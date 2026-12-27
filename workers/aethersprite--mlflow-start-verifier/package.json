@@ -1,0 +1,13 @@
+{
+  "name": "@skyaflaum/aethersprite-mlflow-start-verifier",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check upstream/experiments/outbound-hosted/mlflow-start-verifier.mjs",
+    "test": "node --permission --allow-fs-read=. --allow-fs-read=../../node_modules --allow-fs-read=./node_modules --test --test-isolation=none tests/entry.test.mjs"
+  },
+  "dependencies": {
+    "pg": "8.16.3"
+  }
+}
