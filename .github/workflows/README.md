@@ -12,6 +12,8 @@ actionlint
 
 The [inventory](source-inventory.md) records the project baseline. Existing [Migration checks](migration.yml) remain in service. The **Worker CI gate** requires lint, secret scanning, and all selected jobs.
 
+[Documentation lint](../../docs/ci/documentation-lint.md) checks links and bundle references in tracked documentation across product staging and `main`.
+
 ## Enroll a build or suite
 
 Set a Worker workspace build script that writes its self-contained deployment bundle under `dist/`. The entrypoint defaults to `dist/worker.mjs`. Set `skyjaflaum.entrypoint` for an alternate JavaScript entrypoint.
