@@ -1,0 +1,14 @@
+{
+  "name": "@skyaflaum/civn-compute-private-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MPL-2.0",
+  "scripts": {
+    "check": "node --permission --allow-fs-read=. --check test/compute-private-gateway.test.mjs",
+    "test": "node --permission --allow-fs-read=. --allow-fs-read=../../node_modules --allow-child-process --test test/compute-private-gateway.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7"
+  }
+}
