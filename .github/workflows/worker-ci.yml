@@ -150,12 +150,9 @@ jobs:
           WORKER: ${{ matrix.worker }}
           CI_PUBLISH: ${{ needs.affected.outputs.publish }}
         run: node ci/worker-artifact.mjs build "$WORKER" "worker-output"
-      - name: Scan release payloads
-        env:
-          CI_PUBLISH: ${{ needs.affected.outputs.publish }}
-          WORKER: ${{ matrix.worker }}
+      - name: Scan packed payloads
         run: |
-          if jq -e --arg worker "$WORKER" 'any(.[]; .worker == $worker)' <<< "$CI_PUBLISH" > /dev/null; then
+          if jq -e 'has("release") or has("qualification")' worker-output/receipt.json > /dev/null; then
             curl -fsSLo "$RUNNER_TEMP/gitleaks.tgz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
             echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tgz" | sha256sum --check
             tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
@@ -212,7 +209,14 @@ jobs:
           node-version: '26.14.0'
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm exec --offline --no -- playwright install --with-deps chromium
+      - name: Install Chromium for browser journeys
+        env:
+          JOURNEY: ${{ matrix.journey }}
+        run: |
+          runner=$(jq -er --arg journey "$JOURNEY" '.e2e[$journey] | objects | .runner // "browser"' ci/catalog.json)
+          if [[ "$runner" == browser ]]; then
+            npm exec --offline --no -- playwright install --with-deps chromium
+          fi
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: worker-*

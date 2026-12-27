@@ -27,8 +27,9 @@ try {
   const running = await harness.start({ workers, scratch, frontend: suite.frontend, inputs: suite.inputs });
   try {
     const env = { ...process.env, ...running.env, CI_WORKER_ARTIFACTS: JSON.stringify(workers) };
-    if (kind === 'integration') execFileSync(process.execPath, ['--test', spec], { env, stdio: 'inherit' });
-    else {
+    if (kind === 'integration' || suite.runner === 'node') {
+      execFileSync(process.execPath, ['--test', spec], { env, stdio: 'inherit' });
+    } else {
       const filter = `${spec.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`;
       execFileSync('npm', ['exec', '--offline', '--no', '--', 'playwright', 'test', filter], { env, stdio: 'inherit' });
     }

@@ -11,8 +11,40 @@
         "tests/thrust/space-harness.mjs",
         "tests/thrust/package.json"
       ]
+    },
+    "tenjin-tracking-response-loss": {
+      "spec": "tests/tenjin/tracking-loss.integration.test.mjs",
+      "harness": "tests/tenjin/tracking-loss-harness.mjs",
+      "workers": [
+        "tenjin--gateway",
+        "tenjin--core"
+      ],
+      "inputs": [
+        "tests/tenjin/p02/metric-fault-worker.mjs",
+        "tests/tenjin/p02-workerd.mjs",
+        "tests/tenjin/tracking-loss-harness.mjs",
+        "tools/tenjin-verify-observations.mjs",
+        "tests/tenjin/p02-sdk.mjs"
+      ]
     }
   },
-  "e2e": {},
+  "e2e": {
+    "tenjin-p02-tracking": {
+      "spec": "tests/tenjin/p02-tracking.spec.mjs",
+      "harness": "tests/tenjin/p02-workerd.mjs",
+      "workers": [
+        "tenjin--gateway",
+        "tenjin--core"
+      ],
+      "inputs": [
+        "tests/tenjin/p02/**",
+        "tests/tenjin/p02-workerd.mjs",
+        "tests/tenjin/p02-sdk.mjs",
+        "tools/tenjin-verify-observations.mjs",
+        "tests/tenjin/p02-sdk.mjs"
+      ],
+      "runner": "node"
+    }
+  },
   "release": {}
 }
