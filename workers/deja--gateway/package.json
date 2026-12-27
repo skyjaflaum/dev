@@ -1,0 +1,10 @@
+{
+  "name": "@skyaflaum/deja-gateway",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --permission --allow-fs-read=. --experimental-vm-modules --disable-warning=ExperimentalWarning ./tests/check-syntax.mjs",
+    "test": "node --permission --allow-fs-read=. --import ./tests/fixture-resolver.mjs --test-isolation=none --test ./tests/preview.test.mts ./tests/observability.test.mts"
+  }
+}
