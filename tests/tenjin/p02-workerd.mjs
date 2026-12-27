@@ -66,8 +66,11 @@ export async function start({ workers, scratch, exerciseResponseLoss = false }) 
   const gateway = workers['tenjin--gateway'];
   const core = workers['tenjin--core'];
   const metadata = JSON.parse(await readFile(join(dirname(core), '..', 'package.json'), 'utf8'));
-  if (metadata.name !== '@skyjaflaum/tenjin-core' || metadata.version !== '0.1.0' || metadata.main !== 'dist/worker.mjs') {
-    throw new Error('Extract the verified Tenjin Core 0.1.0 archive before starting the fixture.');
+  const workspace = JSON.parse(await readFile(new URL('../../workers/tenjin--core/package.json', import.meta.url), 'utf8'));
+  if (metadata.name !== '@skyjaflaum/tenjin-core' || metadata.name !== workspace.skyjaflaum?.packForTests?.name
+    || metadata.version !== workspace.version || metadata.version !== workspace.skyjaflaum?.packForTests?.version
+    || metadata.main !== 'dist/worker.mjs') {
+    throw new Error('Extract the verified Tenjin Core archive for this source revision before starting the fixture.');
   }
   const active = credential('fixture', 300);
   const inaccessible = exerciseResponseLoss ? [credential('expired', -1), credential('unscoped', 300)] : [];

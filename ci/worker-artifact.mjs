@@ -177,9 +177,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const candidates = JSON.parse(process.env.CI_PUBLISH ?? '[]').filter(row => row.worker === worker);
     if (candidates.length > 1) throw new Error('Duplicate publish rows.');
     build(worker, directory, candidates[0], process.env.GITHUB_SHA);
+  } else if (mode === 'verify-pack') {
+    const { commit, release, qualification } = verify(directory, worker, process.env.GITHUB_SHA);
+    const pack = release ?? qualification;
+    if (!pack) throw new Error('Expected a verified packed Worker archive.');
+    const { name, version, tarball, integrity } = pack;
+    console.log(JSON.stringify({ verifiedPack: { worker, commit, name, version, tarball, integrity } }));
   } else if (mode === 'publish') {
     publish(directory, JSON.parse(process.env.CI_CANDIDATE), process.env.GITHUB_SHA);
   } else {
-    throw new Error('Expected build or publish mode.');
+    throw new Error('Expected build, verify-pack, or publish mode.');
   }
 }
