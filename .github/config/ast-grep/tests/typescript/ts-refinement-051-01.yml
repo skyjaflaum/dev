@@ -1,0 +1,18 @@
+id: ts-refinement-051-01
+valid:
+  - 'function run() { return load().then(value => encode(value)) }'
+  - 'async function run() { return load().then(value => encode(value), onError) }'
+  - 'async function run() { return load().then(() => encode()) }'
+  - 'async function run() { return load().then((v, x) => encode(v, x)) }'
+  - 'async function run() { return load().then(v => { return encode(v) }) }'
+  - 'async function run() { function nested() { return load().then(v => encode(v)) } }'
+  - 'async function run() { return Object.wrap(load().then(v => encode(v))) }'
+  - "function async() { return p.then(x => x) }"
+  - "class Tasks { async() { return p.then(x => x) } }"
+  - "async function run() { function async() { return p.then(x => x) } }"
+invalid:
+  - 'async function run() { return load().then((...values) => encode(values)) }'
+  - 'async function run() { return load().then(value => encode(value)) }'
+  - 'const run = async () => { return load().then((value: string) => encode(value)) }'
+  - 'class Runner { async run() { return load().then(value => encode(value)) } }'
+  - "class Tasks { async async() { return p.then(x => x) } }"

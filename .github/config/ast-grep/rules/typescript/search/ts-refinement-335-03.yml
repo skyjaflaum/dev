@@ -1,0 +1,21 @@
+id: ts-refinement-335-03
+language: TypeScript
+severity: off
+message: "Review whether this reference belongs in the project configuration or a module import."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+rule:
+  kind: comment
+  regex: '^///\s*<(?i-u:reference)\s+(?:[\w:-]+\s*=\s*(?:"[^"]*"|''[^'']*'')\s+)*(?i-u:path|types|lib)\s*=\s*(?:"[^"]*"|''[^'']*'')(?:\s+[\w:-]+\s*=\s*(?:"[^"]*"|''[^'']*''))*\s*\/>'
+  inside: { kind: program }
+  not:
+    follows:
+      not:
+        any:
+          - kind: comment
+          - kind: hash_bang_line
+      stopBy: end

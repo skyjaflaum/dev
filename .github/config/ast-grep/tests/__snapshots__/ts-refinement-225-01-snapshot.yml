@@ -1,0 +1,172 @@
+id: ts-refinement-225-01
+snapshots:
+  "const loop = () => { for (const k in config) { emit(k, config[k]) } }":
+    labels:
+    - source: for (const k in config) { emit(k, config[k]) }
+      style: primary
+      start: 21
+      end: 67
+    - source: in
+      style: secondary
+      start: 34
+      end: 36
+    - source: k
+      style: secondary
+      start: 32
+      end: 33
+    - source: config
+      style: secondary
+      start: 37
+      end: 43
+    - source: config
+      style: secondary
+      start: 55
+      end: 61
+    - source: k
+      style: secondary
+      start: 62
+      end: 63
+    - source: config[k]
+      style: secondary
+      start: 55
+      end: 64
+    - source: config[k]
+      style: secondary
+      start: 55
+      end: 64
+  "for (const k in data) { copy[k] = (data[k]) }":
+    labels:
+    - source: for (const k in data) { copy[k] = (data[k]) }
+      style: primary
+      start: 0
+      end: 45
+    - source: in
+      style: secondary
+      start: 13
+      end: 15
+    - source: k
+      style: secondary
+      start: 11
+      end: 12
+    - source: data
+      style: secondary
+      start: 16
+      end: 20
+    - source: data
+      style: secondary
+      start: 35
+      end: 39
+    - source: k
+      style: secondary
+      start: 40
+      end: 41
+    - source: data[k]
+      style: secondary
+      start: 35
+      end: 42
+    - source: data[k]
+      style: secondary
+      start: 35
+      end: 42
+  "for (const k in o) { use(o[k].field) }":
+    labels:
+    - source: for (const k in o) { use(o[k].field) }
+      style: primary
+      start: 0
+      end: 38
+    - source: in
+      style: secondary
+      start: 13
+      end: 15
+    - source: k
+      style: secondary
+      start: 11
+      end: 12
+    - source: o
+      style: secondary
+      start: 16
+      end: 17
+    - source: o
+      style: secondary
+      start: 25
+      end: 26
+    - source: k
+      style: secondary
+      start: 27
+      end: 28
+    - source: o[k]
+      style: secondary
+      start: 25
+      end: 29
+    - source: o[k]
+      style: secondary
+      start: 25
+      end: 29
+  "for (const k in obj) { consume(obj[k]) }":
+    labels:
+    - source: for (const k in obj) { consume(obj[k]) }
+      style: primary
+      start: 0
+      end: 40
+    - source: in
+      style: secondary
+      start: 13
+      end: 15
+    - source: k
+      style: secondary
+      start: 11
+      end: 12
+    - source: obj
+      style: secondary
+      start: 16
+      end: 19
+    - source: obj
+      style: secondary
+      start: 31
+      end: 34
+    - source: k
+      style: secondary
+      start: 35
+      end: 36
+    - source: obj[k]
+      style: secondary
+      start: 31
+      end: 37
+    - source: obj[k]
+      style: secondary
+      start: 31
+      end: 37
+  "for (const key in settings) { report(key, settings[key]) }":
+    labels:
+    - source: for (const key in settings) { report(key, settings[key]) }
+      style: primary
+      start: 0
+      end: 58
+    - source: in
+      style: secondary
+      start: 15
+      end: 17
+    - source: key
+      style: secondary
+      start: 11
+      end: 14
+    - source: settings
+      style: secondary
+      start: 18
+      end: 26
+    - source: settings
+      style: secondary
+      start: 42
+      end: 50
+    - source: key
+      style: secondary
+      start: 51
+      end: 54
+    - source: settings[key]
+      style: secondary
+      start: 42
+      end: 55
+    - source: settings[key]
+      style: secondary
+      start: 42
+      end: 55

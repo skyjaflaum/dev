@@ -1,0 +1,102 @@
+id: ts-refinement-272-01
+snapshots:
+  "type Visitor = ((item: string) => void);":
+    labels:
+    - source: "type Visitor = ((item: string) => void);"
+      style: primary
+      start: 0
+      end: 40
+    - source: Visitor
+      style: secondary
+      start: 5
+      end: 12
+    - source: "(item: string) => void"
+      style: secondary
+      start: 16
+      end: 38
+    - source: "((item: string) => void)"
+      style: secondary
+      start: 15
+      end: 39
+  type Visitor = () => void:
+    labels:
+    - source: type Visitor = () => void
+      style: primary
+      start: 0
+      end: 25
+    - source: Visitor
+      style: secondary
+      start: 5
+      end: 12
+    - source: () => void
+      style: secondary
+      start: 15
+      end: 25
+  "type Visitor = (first: Context, this: Context) => void":
+    labels:
+    - source: "type Visitor = (first: Context, this: Context) => void"
+      style: primary
+      start: 0
+      end: 54
+    - source: Visitor
+      style: secondary
+      start: 5
+      end: 12
+    - source: "(first: Context, this: Context) => void"
+      style: secondary
+      start: 15
+      end: 54
+  "type Visitor = (next: (this: Context) => void) => void":
+    labels:
+    - source: "type Visitor = (next: (this: Context) => void) => void"
+      style: primary
+      start: 0
+      end: 54
+    - source: Visitor
+      style: secondary
+      start: 5
+      end: 12
+    - source: "(next: (this: Context) => void) => void"
+      style: secondary
+      start: 15
+      end: 54
+  "type Visitor = (record: RecordValue) => void":
+    labels:
+    - source: "type Visitor = (record: RecordValue) => void"
+      style: primary
+      start: 0
+      end: 44
+    - source: Visitor
+      style: secondary
+      start: 5
+      end: 12
+    - source: "(record: RecordValue) => void"
+      style: secondary
+      start: 15
+      end: 44
+  "type Visitor<T> = ((((item: T) => void)));":
+    labels:
+    - source: "type Visitor<T> = ((((item: T) => void)));"
+      style: primary
+      start: 0
+      end: 42
+    - source: Visitor
+      style: secondary
+      start: 5
+      end: 12
+    - source: "(item: T) => void"
+      style: secondary
+      start: 21
+      end: 38
+    - source: "((item: T) => void)"
+      style: secondary
+      start: 20
+      end: 39
+    - source: "(((item: T) => void))"
+      style: secondary
+      start: 19
+      end: 40
+    - source: "((((item: T) => void)))"
+      style: secondary
+      start: 18
+      end: 41

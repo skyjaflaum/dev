@@ -1,0 +1,8 @@
+id: ts-refinement-392-01
+valid:
+  - 'function no(x: unknown): asserts x is string { /* comment */ }'
+invalid:
+  - "function yes(x: unknown): asserts x is string {\ufeff}"
+  - 'function yes(x: unknown): asserts x is string {  }'
+  - "function yes(x: unknown): asserts x is string {\n\t\r\n}"
+  - "function yes(x: unknown): asserts x is string {\u2028\u2029}"

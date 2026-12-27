@@ -23,6 +23,10 @@ Run `python3 -B tools/migration_queue.py /path/to/private/manifest.json --slots 
 
 Use Node.js 26.14.0 and npm 11.21.3. Install from the committed lockfile with `npm ci --ignore-scripts --no-audit --no-fund`.
 
+Run `npm run ast-grep:lint` for advisory TypeScript findings and `npm run ast-grep:search` for opt-in searches. Run `npm run ast-grep:partial` and `npm run ast-grep:partial:search` for the opt-in Partial review. Run `npm run ast-grep:check` to validate the rule sets and their tests. The [ast-grep guide](.github/config/ast-grep/README.md) covers enrollment, exclusions and authoring.
+
+Run `npm run type-refinement:check` to validate the Poor AST-Grep routing and synthetic compiler fixtures. Run `npm run type-refinement:review -- --project <tsconfig>` for the opt-in resolved-`any` return advisory on a selected Worker or shared-package project. See the [TypeScript Worker refinement skill](.agents/skills/typescript-worker-refinement/SKILL.md) for the compiler, package and runtime procedures.
+
 ```sh
 npm run check:product -- cygnus
 npm run check:global

@@ -1,0 +1,10 @@
+id: callable-boundary
+language: TypeScript
+rule:
+  any:
+    - kind: arrow_function
+    - kind: function_declaration
+    - kind: function_expression
+    - kind: generator_function
+    - kind: generator_function_declaration
+    - kind: method_definition

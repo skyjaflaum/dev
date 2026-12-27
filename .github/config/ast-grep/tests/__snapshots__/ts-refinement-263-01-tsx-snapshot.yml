@@ -1,0 +1,271 @@
+id: ts-refinement-263-01-tsx
+snapshots:
+  "export function find(): Query { return { key: \"name\" } }\ninterface Query { key: string }\n":
+    labels:
+    - source: "interface Query { key: string }"
+      style: primary
+      start: 57
+      end: 88
+    - source: Query
+      style: secondary
+      start: 67
+      end: 72
+    - source: |
+        export function find(): Query { return { key: "name" } }
+        interface Query { key: string }
+      style: secondary
+      start: 0
+      end: 89
+    - source: Query
+      style: secondary
+      start: 24
+      end: 29
+    - source: ": Query"
+      style: secondary
+      start: 22
+      end: 29
+    - source: "function find(): Query { return { key: \"name\" } }"
+      style: secondary
+      start: 7
+      end: 56
+    - source: "export function find(): Query { return { key: \"name\" } }"
+      style: secondary
+      start: 0
+      end: 56
+  "interface Hidden { key: string }\nexport declare function read(value: Hidden): Hidden;":
+    labels:
+    - source: "interface Hidden { key: string }"
+      style: primary
+      start: 0
+      end: 32
+    - source: Hidden
+      style: secondary
+      start: 10
+      end: 16
+    - source: |-
+        interface Hidden { key: string }
+        export declare function read(value: Hidden): Hidden;
+      style: secondary
+      start: 0
+      end: 85
+    - source: Hidden
+      style: secondary
+      start: 78
+      end: 84
+    - source: ": Hidden"
+      style: secondary
+      start: 76
+      end: 84
+    - source: "function read(value: Hidden): Hidden;"
+      style: secondary
+      start: 48
+      end: 85
+    - source: "declare function read(value: Hidden): Hidden;"
+      style: secondary
+      start: 40
+      end: 85
+    - source: "export declare function read(value: Hidden): Hidden;"
+      style: secondary
+      start: 33
+      end: 85
+  "interface Hidden { key: string }\nexport default function(value: Hidden) { return value.key; }":
+    labels:
+    - source: "interface Hidden { key: string }"
+      style: primary
+      start: 0
+      end: 32
+    - source: Hidden
+      style: secondary
+      start: 10
+      end: 16
+    - source: |-
+        interface Hidden { key: string }
+        export default function(value: Hidden) { return value.key; }
+      style: secondary
+      start: 0
+      end: 93
+    - source: Hidden
+      style: secondary
+      start: 64
+      end: 70
+    - source: ": Hidden"
+      style: secondary
+      start: 62
+      end: 70
+    - source: "value: Hidden"
+      style: secondary
+      start: 57
+      end: 70
+    - source: "value: Hidden"
+      style: secondary
+      start: 57
+      end: 70
+    - source: "function(value: Hidden) { return value.key; }"
+      style: secondary
+      start: 48
+      end: 93
+    - source: "export default function(value: Hidden) { return value.key; }"
+      style: secondary
+      start: 33
+      end: 93
+  "interface Hidden { key: string }\nexport function* read(value: Hidden) { yield value; }":
+    labels:
+    - source: "interface Hidden { key: string }"
+      style: primary
+      start: 0
+      end: 32
+    - source: Hidden
+      style: secondary
+      start: 10
+      end: 16
+    - source: |-
+        interface Hidden { key: string }
+        export function* read(value: Hidden) { yield value; }
+      style: secondary
+      start: 0
+      end: 86
+    - source: Hidden
+      style: secondary
+      start: 62
+      end: 68
+    - source: ": Hidden"
+      style: secondary
+      start: 60
+      end: 68
+    - source: "value: Hidden"
+      style: secondary
+      start: 55
+      end: 68
+    - source: "value: Hidden"
+      style: secondary
+      start: 55
+      end: 68
+    - source: "function* read(value: Hidden) { yield value; }"
+      style: secondary
+      start: 40
+      end: 86
+    - source: "export function* read(value: Hidden) { yield value; }"
+      style: secondary
+      start: 33
+      end: 86
+  "interface Local { key: string }\nexport function find(q: Local): string\nexport function find(q: unknown): string { return \"\" }\n":
+    labels:
+    - source: "interface Local { key: string }"
+      style: primary
+      start: 0
+      end: 31
+    - source: Local
+      style: secondary
+      start: 10
+      end: 15
+    - source: |
+        interface Local { key: string }
+        export function find(q: Local): string
+        export function find(q: unknown): string { return "" }
+      style: secondary
+      start: 0
+      end: 126
+    - source: Local
+      style: secondary
+      start: 56
+      end: 61
+    - source: ": Local"
+      style: secondary
+      start: 54
+      end: 61
+    - source: "q: Local"
+      style: secondary
+      start: 53
+      end: 61
+    - source: "q: Local"
+      style: secondary
+      start: 53
+      end: 61
+    - source: "function find(q: Local): string"
+      style: secondary
+      start: 39
+      end: 70
+    - source: "export function find(q: Local): string"
+      style: secondary
+      start: 32
+      end: 70
+  "interface Query { key: string }\nexport function find(token: string, q: Query) { return q.key }\n":
+    labels:
+    - source: "interface Query { key: string }"
+      style: primary
+      start: 0
+      end: 31
+    - source: Query
+      style: secondary
+      start: 10
+      end: 15
+    - source: |
+        interface Query { key: string }
+        export function find(token: string, q: Query) { return q.key }
+      style: secondary
+      start: 0
+      end: 95
+    - source: Query
+      style: secondary
+      start: 71
+      end: 76
+    - source: ": Query"
+      style: secondary
+      start: 69
+      end: 76
+    - source: "q: Query"
+      style: secondary
+      start: 68
+      end: 76
+    - source: "q: Query"
+      style: secondary
+      start: 68
+      end: 76
+    - source: "function find(token: string, q: Query) { return q.key }"
+      style: secondary
+      start: 39
+      end: 94
+    - source: "export function find(token: string, q: Query) { return q.key }"
+      style: secondary
+      start: 32
+      end: 94
+  "type Input = string\nexport function decode(v?: Input) { return v }\n":
+    labels:
+    - source: type Input = string
+      style: primary
+      start: 0
+      end: 19
+    - source: Input
+      style: secondary
+      start: 5
+      end: 10
+    - source: |
+        type Input = string
+        export function decode(v?: Input) { return v }
+      style: secondary
+      start: 0
+      end: 67
+    - source: Input
+      style: secondary
+      start: 47
+      end: 52
+    - source: ": Input"
+      style: secondary
+      start: 45
+      end: 52
+    - source: "v?: Input"
+      style: secondary
+      start: 43
+      end: 52
+    - source: "v?: Input"
+      style: secondary
+      start: 43
+      end: 52
+    - source: "function decode(v?: Input) { return v }"
+      style: secondary
+      start: 27
+      end: 66
+    - source: "export function decode(v?: Input) { return v }"
+      style: secondary
+      start: 20
+      end: 66

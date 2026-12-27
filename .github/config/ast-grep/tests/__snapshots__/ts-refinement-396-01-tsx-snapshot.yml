@@ -1,0 +1,252 @@
+id: ts-refinement-396-01-tsx
+snapshots:
+  "function load(): (Result<User, Failure>) { throw missing; }":
+    labels:
+    - source: throw missing;
+      style: primary
+      start: 43
+      end: 57
+    - source: Result
+      style: secondary
+      start: 18
+      end: 24
+    - source: Failure
+      style: secondary
+      start: 31
+      end: 38
+    - source: <User, Failure>
+      style: secondary
+      start: 24
+      end: 39
+    - source: Result<User, Failure>
+      style: secondary
+      start: 18
+      end: 39
+    - source: (Result<User, Failure>)
+      style: secondary
+      start: 17
+      end: 40
+    - source: ": (Result<User, Failure>)"
+      style: secondary
+      start: 15
+      end: 40
+    - source: "function load(): (Result<User, Failure>) { throw missing; }"
+      style: secondary
+      start: 0
+      end: 59
+    - source: "{ throw missing; }"
+      style: secondary
+      start: 41
+      end: 59
+  "function read<A, B>(): ((Result<A, B>)) { throw fault; }":
+    labels:
+    - source: throw fault;
+      style: primary
+      start: 42
+      end: 54
+    - source: Result
+      style: secondary
+      start: 25
+      end: 31
+    - source: B
+      style: secondary
+      start: 35
+      end: 36
+    - source: <A, B>
+      style: secondary
+      start: 31
+      end: 37
+    - source: Result<A, B>
+      style: secondary
+      start: 25
+      end: 37
+    - source: (Result<A, B>)
+      style: secondary
+      start: 24
+      end: 38
+    - source: ((Result<A, B>))
+      style: secondary
+      start: 23
+      end: 39
+    - source: ": ((Result<A, B>))"
+      style: secondary
+      start: 21
+      end: 39
+    - source: "function read<A, B>(): ((Result<A, B>)) { throw fault; }"
+      style: secondary
+      start: 0
+      end: 56
+    - source: "{ throw fault; }"
+      style: secondary
+      start: 40
+      end: 56
+  "function read<T>(): Result<T, Error> { throw new Error() }":
+    labels:
+    - source: throw new Error()
+      style: primary
+      start: 39
+      end: 56
+    - source: Result
+      style: secondary
+      start: 20
+      end: 26
+    - source: Error
+      style: secondary
+      start: 30
+      end: 35
+    - source: <T, Error>
+      style: secondary
+      start: 26
+      end: 36
+    - source: Result<T, Error>
+      style: secondary
+      start: 20
+      end: 36
+    - source: ": Result<T, Error>"
+      style: secondary
+      start: 18
+      end: 36
+    - source: "function read<T>(): Result<T, Error> { throw new Error() }"
+      style: secondary
+      start: 0
+      end: 58
+    - source: "{ throw new Error() }"
+      style: secondary
+      start: 37
+      end: 58
+  "function read<T>(): Result<T, Fault> { throw fault; }":
+    labels:
+    - source: throw fault;
+      style: primary
+      start: 39
+      end: 51
+    - source: Result
+      style: secondary
+      start: 20
+      end: 26
+    - source: Fault
+      style: secondary
+      start: 30
+      end: 35
+    - source: <T, Fault>
+      style: secondary
+      start: 26
+      end: 36
+    - source: Result<T, Fault>
+      style: secondary
+      start: 20
+      end: 36
+    - source: ": Result<T, Fault>"
+      style: secondary
+      start: 18
+      end: 36
+    - source: "function read<T>(): Result<T, Fault> { throw fault; }"
+      style: secondary
+      start: 0
+      end: 53
+    - source: "{ throw fault; }"
+      style: secondary
+      start: 37
+      end: 53
+  "function send<A, B>(): Result<A, B> { throw error; }":
+    labels:
+    - source: throw error;
+      style: primary
+      start: 38
+      end: 50
+    - source: Result
+      style: secondary
+      start: 23
+      end: 29
+    - source: B
+      style: secondary
+      start: 33
+      end: 34
+    - source: <A, B>
+      style: secondary
+      start: 29
+      end: 35
+    - source: Result<A, B>
+      style: secondary
+      start: 23
+      end: 35
+    - source: ": Result<A, B>"
+      style: secondary
+      start: 21
+      end: 35
+    - source: "function send<A, B>(): Result<A, B> { throw error; }"
+      style: secondary
+      start: 0
+      end: 52
+    - source: "{ throw error; }"
+      style: secondary
+      start: 36
+      end: 52
+  "function yes1(): Result<User, string> { throw new Error('missing'); }":
+    labels:
+    - source: throw new Error('missing');
+      style: primary
+      start: 40
+      end: 67
+    - source: Result
+      style: secondary
+      start: 17
+      end: 23
+    - source: string
+      style: secondary
+      start: 30
+      end: 36
+    - source: <User, string>
+      style: secondary
+      start: 23
+      end: 37
+    - source: Result<User, string>
+      style: secondary
+      start: 17
+      end: 37
+    - source: ": Result<User, string>"
+      style: secondary
+      start: 15
+      end: 37
+    - source: "function yes1(): Result<User, string> { throw new Error('missing'); }"
+      style: secondary
+      start: 0
+      end: 69
+    - source: "{ throw new Error('missing'); }"
+      style: secondary
+      start: 38
+      end: 69
+  "function yes2(): Result<User, string> { log(); throw new Error('missing'); }":
+    labels:
+    - source: throw new Error('missing');
+      style: primary
+      start: 47
+      end: 74
+    - source: Result
+      style: secondary
+      start: 17
+      end: 23
+    - source: string
+      style: secondary
+      start: 30
+      end: 36
+    - source: <User, string>
+      style: secondary
+      start: 23
+      end: 37
+    - source: Result<User, string>
+      style: secondary
+      start: 17
+      end: 37
+    - source: ": Result<User, string>"
+      style: secondary
+      start: 15
+      end: 37
+    - source: "function yes2(): Result<User, string> { log(); throw new Error('missing'); }"
+      style: secondary
+      start: 0
+      end: 76
+    - source: "{ log(); throw new Error('missing'); }"
+      style: secondary
+      start: 38
+      end: 76

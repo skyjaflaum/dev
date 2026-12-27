@@ -1,0 +1,44 @@
+id: ts-refinement-390-01
+snapshots:
+  "function f<T extends any>(x: T): T { return x }":
+    labels:
+    - source: T extends any
+      style: primary
+      start: 11
+      end: 24
+    - source: any
+      style: secondary
+      start: 21
+      end: 24
+    - source: extends any
+      style: secondary
+      start: 13
+      end: 24
+  type Default<T extends any = string> = T:
+    labels:
+    - source: T extends any = string
+      style: primary
+      start: 13
+      end: 35
+    - source: any
+      style: secondary
+      start: 23
+      end: 26
+    - source: extends any
+      style: secondary
+      start: 15
+      end: 26
+  type X<T extends any> = T:
+    labels:
+    - source: T extends any
+      style: primary
+      start: 7
+      end: 20
+    - source: any
+      style: secondary
+      start: 17
+      end: 20
+    - source: extends any
+      style: secondary
+      start: 9
+      end: 20

@@ -1,0 +1,15 @@
+id: ts-refinement-066-01
+valid:
+  - 'function normalizeOptions(input: Raw): { timeout: number } { return {timeout: 500} }'
+  - 'function normalizeOptions(input: Raw): Result<Options | null> { return parse(input) }'
+  - 'function parseOptions(input: Raw): { settings: { timeout?: number } } { return parse(input) }'
+  - 'function other(input: Raw): { timeout?: number } { return {} }'
+  - 'function normalizeOptions(input: Raw) { return {} }'
+  - "function normalizeOptions(): (Promise<Options | null>) { return result }"
+  - "function parseOptions(): ({ nested: { timeout?: number } }) { return result }"
+invalid:
+  - 'function normalizeOptions(input: Raw): { timeout?: number } { return {} }'
+  - 'function normalizeOptions(input: Raw): Options | null { return null }'
+  - 'function parseOptions(input: Raw): Options | (Error | undefined) { return undefined }'
+  - "function normalizeOptions(): (Options | null) { return null }"
+  - "function parseOptions(): (({ timeout?: number })) { return {} }"

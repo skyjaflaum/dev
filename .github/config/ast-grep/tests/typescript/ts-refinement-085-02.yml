@@ -1,0 +1,7 @@
+id: ts-refinement-085-02
+valid:
+  - 'interface One { owner?: string; after: string }'
+  - 'type Filters = { owner?: string; after?: string }'
+invalid:
+  - 'interface Metadata { width?: number; height?: number }'
+  - 'interface Filters { owner?: string; after?: string }'

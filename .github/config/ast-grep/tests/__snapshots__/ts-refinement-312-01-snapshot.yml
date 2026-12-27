@@ -1,0 +1,214 @@
+id: ts-refinement-312-01
+snapshots:
+  "export default function (ids: string[]) { return ids.length }":
+    labels:
+    - source: "ids: string[]"
+      style: primary
+      start: 25
+      end: 38
+    - source: "export default function (ids: string[]) { return ids.length }"
+      style: secondary
+      start: 0
+      end: 61
+    - source: "function (ids: string[]) { return ids.length }"
+      style: secondary
+      start: 15
+      end: 61
+    - source: "(ids: string[])"
+      style: secondary
+      start: 24
+      end: 39
+    - source: string[]
+      style: secondary
+      start: 30
+      end: 38
+    - source: ": string[]"
+      style: secondary
+      start: 28
+      end: 38
+  "export default function named(ids: string[]) { return ids.length }":
+    labels:
+    - source: "ids: string[]"
+      style: primary
+      start: 30
+      end: 43
+    - source: "export default function named(ids: string[]) { return ids.length }"
+      style: secondary
+      start: 0
+      end: 66
+    - source: "function named(ids: string[]) { return ids.length }"
+      style: secondary
+      start: 15
+      end: 66
+    - source: "(ids: string[])"
+      style: secondary
+      start: 29
+      end: 44
+    - source: string[]
+      style: secondary
+      start: 35
+      end: 43
+    - source: ": string[]"
+      style: secondary
+      start: 33
+      end: 43
+  "export default function* (ids: string[]) { yield ids.length }":
+    labels:
+    - source: "ids: string[]"
+      style: primary
+      start: 26
+      end: 39
+    - source: "export default function* (ids: string[]) { yield ids.length }"
+      style: secondary
+      start: 0
+      end: 61
+    - source: "function* (ids: string[]) { yield ids.length }"
+      style: secondary
+      start: 15
+      end: 61
+    - source: "(ids: string[])"
+      style: secondary
+      start: 25
+      end: 40
+    - source: string[]
+      style: secondary
+      start: 31
+      end: 39
+    - source: ": string[]"
+      style: secondary
+      start: 29
+      end: 39
+  "export function direct(ids: string[]) { return ids.length }":
+    labels:
+    - source: "ids: string[]"
+      style: primary
+      start: 23
+      end: 36
+    - source: "export function direct(ids: string[]) { return ids.length }"
+      style: secondary
+      start: 0
+      end: 59
+    - source: "function direct(ids: string[]) { return ids.length }"
+      style: secondary
+      start: 7
+      end: 59
+    - source: "(ids: string[])"
+      style: secondary
+      start: 22
+      end: 37
+    - source: string[]
+      style: secondary
+      start: 28
+      end: 36
+    - source: ": string[]"
+      style: secondary
+      start: 26
+      end: 36
+  "export function optional(ids?: string[]) {}":
+    labels:
+    - source: "ids?: string[]"
+      style: primary
+      start: 25
+      end: 39
+    - source: "export function optional(ids?: string[]) {}"
+      style: secondary
+      start: 0
+      end: 43
+    - source: "function optional(ids?: string[]) {}"
+      style: secondary
+      start: 7
+      end: 43
+    - source: "(ids?: string[])"
+      style: secondary
+      start: 24
+      end: 40
+    - source: string[]
+      style: secondary
+      start: 31
+      end: 39
+    - source: ": string[]"
+      style: secondary
+      start: 29
+      end: 39
+  "export function yes1(ids: string[]) { return ids.length }":
+    labels:
+    - source: "ids: string[]"
+      style: primary
+      start: 21
+      end: 34
+    - source: "export function yes1(ids: string[]) { return ids.length }"
+      style: secondary
+      start: 0
+      end: 57
+    - source: "function yes1(ids: string[]) { return ids.length }"
+      style: secondary
+      start: 7
+      end: 57
+    - source: "(ids: string[])"
+      style: secondary
+      start: 20
+      end: 35
+    - source: string[]
+      style: secondary
+      start: 26
+      end: 34
+    - source: ": string[]"
+      style: secondary
+      start: 24
+      end: 34
+  "export function yes2(ids: Array<string>) { return ids.length }":
+    labels:
+    - source: "ids: Array<string>"
+      style: primary
+      start: 21
+      end: 39
+    - source: "export function yes2(ids: Array<string>) { return ids.length }"
+      style: secondary
+      start: 0
+      end: 62
+    - source: "function yes2(ids: Array<string>) { return ids.length }"
+      style: secondary
+      start: 7
+      end: 62
+    - source: "(ids: Array<string>)"
+      style: secondary
+      start: 20
+      end: 40
+    - source: Array
+      style: secondary
+      start: 26
+      end: 31
+    - source: Array<string>
+      style: secondary
+      start: 26
+      end: 39
+    - source: ": Array<string>"
+      style: secondary
+      start: 24
+      end: 39
+  "export function* collect(ids: string[]) { yield ids[0] }":
+    labels:
+    - source: "ids: string[]"
+      style: primary
+      start: 25
+      end: 38
+    - source: "export function* collect(ids: string[]) { yield ids[0] }"
+      style: secondary
+      start: 0
+      end: 56
+    - source: "function* collect(ids: string[]) { yield ids[0] }"
+      style: secondary
+      start: 7
+      end: 56
+    - source: "(ids: string[])"
+      style: secondary
+      start: 24
+      end: 39
+    - source: string[]
+      style: secondary
+      start: 30
+      end: 38
+    - source: ": string[]"
+      style: secondary
+      start: 28
+      end: 38

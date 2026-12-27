@@ -1,0 +1,302 @@
+id: ts-refinement-072-02-tsx
+snapshots:
+  "/**\n * This helper does not\n * mutate tokens.\n */\nfunction scan(tokens: string[]) {}":
+    labels:
+    - source: |-
+        /**
+         * This helper does not
+         * mutate tokens.
+         */
+      style: primary
+      start: 0
+      end: 49
+    - source: string[]
+      style: secondary
+      start: 72
+      end: 80
+    - source: ": string[]"
+      style: secondary
+      start: 70
+      end: 80
+    - source: "tokens: string[]"
+      style: secondary
+      start: 64
+      end: 80
+    - source: "tokens: string[]"
+      style: secondary
+      start: 64
+      end: 80
+    - source: "function scan(tokens: string[]) {}"
+      style: secondary
+      start: 50
+      end: 84
+  "/** Does not mutate records. */ export function summarize(records: Array<RecordRow>) {}":
+    labels:
+    - source: /** Does not mutate records. */
+      style: primary
+      start: 0
+      end: 31
+    - source: Array
+      style: secondary
+      start: 67
+      end: 72
+    - source: Array<RecordRow>
+      style: secondary
+      start: 67
+      end: 83
+    - source: ": Array<RecordRow>"
+      style: secondary
+      start: 65
+      end: 83
+    - source: "records: Array<RecordRow>"
+      style: secondary
+      start: 58
+      end: 83
+    - source: "records: Array<RecordRow>"
+      style: secondary
+      start: 58
+      end: 83
+    - source: "function summarize(records: Array<RecordRow>) {}"
+      style: secondary
+      start: 39
+      end: 87
+    - source: "export function summarize(records: Array<RecordRow>) {}"
+      style: secondary
+      start: 32
+      end: 87
+  "/** Does not mutate records. */ function f(records: RecordRow[]) {}":
+    labels:
+    - source: /** Does not mutate records. */
+      style: primary
+      start: 0
+      end: 31
+    - source: RecordRow[]
+      style: secondary
+      start: 52
+      end: 63
+    - source: ": RecordRow[]"
+      style: secondary
+      start: 50
+      end: 63
+    - source: "records: RecordRow[]"
+      style: secondary
+      start: 43
+      end: 63
+    - source: "records: RecordRow[]"
+      style: secondary
+      start: 43
+      end: 63
+    - source: "function f(records: RecordRow[]) {}"
+      style: secondary
+      start: 32
+      end: 67
+  "/** Does not mutate records. */ function summarize(records: RecordRow[]) {}":
+    labels:
+    - source: /** Does not mutate records. */
+      style: primary
+      start: 0
+      end: 31
+    - source: RecordRow[]
+      style: secondary
+      start: 60
+      end: 71
+    - source: ": RecordRow[]"
+      style: secondary
+      start: 58
+      end: 71
+    - source: "records: RecordRow[]"
+      style: secondary
+      start: 51
+      end: 71
+    - source: "records: RecordRow[]"
+      style: secondary
+      start: 51
+      end: 71
+    - source: "function summarize(records: RecordRow[]) {}"
+      style: secondary
+      start: 32
+      end: 75
+  "/** Does not mutate rows. */ export default function*(rows: string[]) { yield* rows; }":
+    labels:
+    - source: /** Does not mutate rows. */
+      style: primary
+      start: 0
+      end: 28
+    - source: string[]
+      style: secondary
+      start: 60
+      end: 68
+    - source: ": string[]"
+      style: secondary
+      start: 58
+      end: 68
+    - source: "rows: string[]"
+      style: secondary
+      start: 54
+      end: 68
+    - source: "rows: string[]"
+      style: secondary
+      start: 54
+      end: 68
+    - source: "function*(rows: string[]) { yield* rows; }"
+      style: secondary
+      start: 44
+      end: 86
+    - source: "export default function*(rows: string[]) { yield* rows; }"
+      style: secondary
+      start: 29
+      end: 86
+  "/** Does not mutate tokens. */ export function* scan(tokens: string[]) { yield* tokens; }":
+    labels:
+    - source: /** Does not mutate tokens. */
+      style: primary
+      start: 0
+      end: 30
+    - source: string[]
+      style: secondary
+      start: 61
+      end: 69
+    - source: ": string[]"
+      style: secondary
+      start: 59
+      end: 69
+    - source: "tokens: string[]"
+      style: secondary
+      start: 53
+      end: 69
+    - source: "tokens: string[]"
+      style: secondary
+      start: 53
+      end: 69
+    - source: "function* scan(tokens: string[]) { yield* tokens; }"
+      style: secondary
+      start: 38
+      end: 89
+    - source: "export function* scan(tokens: string[]) { yield* tokens; }"
+      style: secondary
+      start: 31
+      end: 89
+  "/** Never mutates tokens. */ function scan(tokens: (((Array<string>)))) {}":
+    labels:
+    - source: /** Never mutates tokens. */
+      style: primary
+      start: 0
+      end: 28
+    - source: Array
+      style: secondary
+      start: 54
+      end: 59
+    - source: Array<string>
+      style: secondary
+      start: 54
+      end: 67
+    - source: (Array<string>)
+      style: secondary
+      start: 53
+      end: 68
+    - source: ((Array<string>))
+      style: secondary
+      start: 52
+      end: 69
+    - source: (((Array<string>)))
+      style: secondary
+      start: 51
+      end: 70
+    - source: ": (((Array<string>)))"
+      style: secondary
+      start: 49
+      end: 70
+    - source: "tokens: (((Array<string>)))"
+      style: secondary
+      start: 43
+      end: 70
+    - source: "tokens: (((Array<string>)))"
+      style: secondary
+      start: 43
+      end: 70
+    - source: "function scan(tokens: (((Array<string>)))) {}"
+      style: secondary
+      start: 29
+      end: 74
+  "/** does not mutate */ function f(records: Array<RecordRow>) {}":
+    labels:
+    - source: /** does not mutate */
+      style: primary
+      start: 0
+      end: 22
+    - source: Array
+      style: secondary
+      start: 43
+      end: 48
+    - source: Array<RecordRow>
+      style: secondary
+      start: 43
+      end: 59
+    - source: ": Array<RecordRow>"
+      style: secondary
+      start: 41
+      end: 59
+    - source: "records: Array<RecordRow>"
+      style: secondary
+      start: 34
+      end: 59
+    - source: "records: Array<RecordRow>"
+      style: secondary
+      start: 34
+      end: 59
+    - source: "function f(records: Array<RecordRow>) {}"
+      style: secondary
+      start: 23
+      end: 63
+  "/** does not mutate other things */ function f(records: RecordRow[]) {}":
+    labels:
+    - source: /** does not mutate other things */
+      style: primary
+      start: 0
+      end: 35
+    - source: RecordRow[]
+      style: secondary
+      start: 56
+      end: 67
+    - source: ": RecordRow[]"
+      style: secondary
+      start: 54
+      end: 67
+    - source: "records: RecordRow[]"
+      style: secondary
+      start: 47
+      end: 67
+    - source: "records: RecordRow[]"
+      style: secondary
+      start: 47
+      end: 67
+    - source: "function f(records: RecordRow[]) {}"
+      style: secondary
+      start: 36
+      end: 71
+  "/** never mutates records */ function f(records: RecordRow[]) {}":
+    labels:
+    - source: /** never mutates records */
+      style: primary
+      start: 0
+      end: 28
+    - source: RecordRow[]
+      style: secondary
+      start: 49
+      end: 60
+    - source: ": RecordRow[]"
+      style: secondary
+      start: 47
+      end: 60
+    - source: "records: RecordRow[]"
+      style: secondary
+      start: 40
+      end: 60
+    - source: "records: RecordRow[]"
+      style: secondary
+      start: 40
+      end: 60
+    - source: "function f(records: RecordRow[]) {}"
+      style: secondary
+      start: 29
+      end: 64

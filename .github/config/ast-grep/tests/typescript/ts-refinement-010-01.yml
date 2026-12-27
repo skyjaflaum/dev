@@ -1,0 +1,12 @@
+id: ts-refinement-010-01
+valid:
+  - 'export function f(): any { return raw }'
+  - 'export function f(): Promise<Job> { return run() }'
+  - 'export function f(): Promise<Envelope<any>> { return run() }'
+  - 'export function f(): Promise<any, Result> { return run() }'
+  - 'export /* comment */ default function f(): Promise<any> { return run() }'
+  - 'function local(): Promise<any> { return run() }'
+  - 'export const f = (): Promise<any> => run()'
+invalid:
+  - 'export async function loadJob(): Promise<any> { return readJob() }'
+  - 'export function loadJob(): Promise< /* contract */ any > { return readJob() }'

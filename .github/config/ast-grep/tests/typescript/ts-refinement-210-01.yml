@@ -1,0 +1,31 @@
+id: ts-refinement-210-01
+valid:
+  - 'type Tail<T> = T extends [unknown, ...infer R] ? (| /* only */ Tail<R>) : never'
+  - 'type Tail<T> = T extends [unknown, ...infer R] ? & Tail<R> : never'
+  - 'type Tail<T> = T extends [unknown, ...infer R] ? | Tail<R> : never'
+  - 'type Tail<S> = S extends [any, ...infer R] ? Tail<R> : never'
+  - 'type Walk<S> = S extends [infer H, ...infer R] ? H | Other<R> : never'
+  - 'type Walk<S> = S extends Walk<string> ? string : never'
+  - 'type Walk<S> = S extends string ? Box<Walk<S>> : never'
+  - 'type Walk<S> = S extends string ? (Walk<S>) : never'
+invalid:
+  - 'type Walk<T> = T extends [] ? | ([Walk<T>]) : [];'
+  - 'type Walk<T> = T extends never ? & (Walk<T> & {count: 1}) : never;'
+  - 'type Trail<S> = S extends [unknown, ...infer R] ? [next: Trail<R>] : [];'
+  - 'type Trail<S> = S extends [unknown, ...infer R] ? [...Trail<R>] : [];'
+  - 'type Trail<S> = (S extends [unknown, ...infer R] ? 0 | Trail<R> : never);'
+  - 'type Trail<S> = S extends [infer H, ...infer R] ? [head: H, next: Trail<R>] : [];'
+  - 'type Lift<T> = T extends [] ? [] : [next: Lift<T>];'
+  - 'type Join<T> = (T extends [] ? [] : [Join<T>]);'
+  - 'type Chain<T extends unknown[]> = T extends [infer H, ...infer R] ? [H, ...Chain<R>] : [];'
+  - 'type Lift<T> = T extends [] ? | [Lift<T>] : [];'
+  - 'type Lift<T> = T extends [] ? & [Lift<T>] : [];'
+
+  - 'type Tail<T> = T extends [] ? never : [...rest: Tail<T>]'
+  - 'type Chars<S> = S extends [infer H, ...infer R] ? H | Chars<R> : never'
+  - 'type Build<S> = S extends [infer H, ...infer R] ? [H, Build<R>] : []'
+  - 'type Join<S> = S extends string ? Base : (Extra & Join<Path<S>>)'
+  - 'type Join<S> = S extends string ? First | Join<Path<S>> | Last : never'
+  - "type Tail<T> = T extends [unknown, ...infer R] ? | Tail<R> | T : never"
+  - "type Tail<T> = T extends [unknown, ...infer R] ? & Tail<R> & T : never"
+  - "type Tail<T> = T extends [unknown, ...infer R] ? [Tail<R>] : never"

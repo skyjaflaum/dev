@@ -1,0 +1,7 @@
+id: optional-property
+language: TypeScript
+rule:
+  kind: property_signature
+  has:
+    regex: '^\?$'
+    stopBy: neighbor

@@ -1,0 +1,26 @@
+id: ts-refinement-007-01-tsx
+snapshots:
+  "// @ts-ignore legacy suppression\nroute(123)":
+    labels:
+    - source: // @ts-ignore legacy suppression
+      style: primary
+      start: 0
+      end: 32
+  "// @ts-ignore: temporary":
+    labels:
+    - source: "// @ts-ignore: temporary"
+      style: primary
+      start: 0
+      end: 24
+  //@ts-ignore:
+    labels:
+    - source: //@ts-ignore
+      style: primary
+      start: 0
+      end: 12
+  "//\uFEFF@ts-ignore\nroute(123)":
+    labels:
+    - source: "//\uFEFF@ts-ignore"
+      style: primary
+      start: 0
+      end: 15

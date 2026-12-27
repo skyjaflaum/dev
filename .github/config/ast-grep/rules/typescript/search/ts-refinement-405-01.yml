@@ -1,0 +1,15 @@
+id: ts-refinement-405-01
+language: TypeScript
+severity: off
+message: 'Review whether this simple void signature needs a type parameter.'
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  pattern:
+    context: 'function $F<$T extends $BOUND>($ARG: $T): void { $$$BODY }'
+    selector: function_declaration

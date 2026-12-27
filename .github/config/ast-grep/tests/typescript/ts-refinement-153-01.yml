@@ -1,0 +1,28 @@
+id: ts-refinement-153-01
+tsx:
+  omitValid: []
+  omitInvalid:
+    - "((<any>window)).debug = hook"
+  addValid: []
+  addInvalid: []
+valid:
+- (settings as any).tag = 1
+- globalThis.debugHook = hook
+- (globalThis as any).debugHook
+- "(sanitize(globalThis as any)).debug = hook"
+- "(globalThis as any as Safe).debug = hook"
+- "((settings as any)).debug = hook"
+- "((globalThis as any))[key] = hook"
+- "(sanitize(window as any)).debug = hook"
+- '((window as any)[`debug${suffix}`]) = hook'
+invalid:
+- (globalThis as any).debugHook = hook
+- (window as any).polyfill = value
+- "((globalThis as any)).debug = hook"
+- "((self) as (any))[\"x\"] = hook"
+- "((<any>window)).debug = hook"
+- "((self as any)).debug = hook"
+- "(window as any)[`debug`] = hook"
+- "(window as any)[7] = hook"
+- '(((self) as any).tag) = label'
+- '((window as any)[`debug$`]) = hook'

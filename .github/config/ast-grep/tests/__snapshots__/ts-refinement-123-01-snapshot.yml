@@ -1,0 +1,32 @@
+id: ts-refinement-123-01
+snapshots:
+  "interface Entity { id: string }":
+    labels:
+    - source: "interface Entity { id: string }"
+      style: primary
+      start: 0
+      end: 31
+    - source: Entity
+      style: secondary
+      start: 10
+      end: 16
+  type Entity = string:
+    labels:
+    - source: type Entity = string
+      style: primary
+      start: 0
+      end: 20
+    - source: Entity
+      style: secondary
+      start: 5
+      end: 11
+  "type Info = { invoiceId: string }":
+    labels:
+    - source: "type Info = { invoiceId: string }"
+      style: primary
+      start: 0
+      end: 33
+    - source: Info
+      style: secondary
+      start: 5
+      end: 9

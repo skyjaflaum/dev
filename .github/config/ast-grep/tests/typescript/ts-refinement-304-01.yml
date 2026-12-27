@@ -1,0 +1,11 @@
+id: ts-refinement-304-01
+valid:
+  - 'const no1: Signature = (input: Request): Response => execute(input);'
+  - 'const no2 = (input: Request) => execute(input);'
+  - 'const no3 = (input = (nested: string) => 1): Response => execute(input);'
+  - 'const no4 = (): Response => execute();'
+invalid:
+  - 'const yes = (x: number): asserts x => { throw 1 }'
+  - 'const yes = (input: Request, retry = false): Response => execute(input, retry);'
+  - 'const yes2 = (input?: Request): Response => execute(input);'
+  - 'const run = (request: Request): Promise<Response> => handle(request)'

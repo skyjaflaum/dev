@@ -1,0 +1,42 @@
+id: ts-refinement-288-03
+snapshots:
+  "const [fn, value] = [() => true, raw as Output]":
+    labels:
+    - source: const [fn, value] = [() => true, raw as Output]
+      style: primary
+      start: 0
+      end: 47
+    - source: raw as Output
+      style: secondary
+      start: 33
+      end: 46
+  const message = <string>value:
+    labels:
+    - source: const message = <string>value
+      style: primary
+      start: 0
+      end: 29
+    - source: <string>value
+      style: secondary
+      start: 16
+      end: 29
+  const message = value as string:
+    labels:
+    - source: const message = value as string
+      style: primary
+      start: 0
+      end: 31
+    - source: value as string
+      style: secondary
+      start: 16
+      end: 31
+  const target = registry.get(id)!:
+    labels:
+    - source: const target = registry.get(id)!
+      style: primary
+      start: 0
+      end: 32
+    - source: registry.get(id)!
+      style: secondary
+      start: 15
+      end: 32

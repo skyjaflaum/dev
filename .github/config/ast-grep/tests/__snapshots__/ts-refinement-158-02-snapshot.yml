@@ -1,0 +1,56 @@
+id: ts-refinement-158-02
+snapshots:
+  const event = (payload as any) as Event:
+    labels:
+    - source: (payload as any) as Event
+      style: primary
+      start: 14
+      end: 39
+  const event = <Event>(payload as unknown):
+    labels:
+    - source: <Event>(payload as unknown)
+      style: primary
+      start: 14
+      end: 41
+  const event = payload as any as unknown as Event:
+    labels:
+    - source: payload as any as unknown as Event
+      style: primary
+      start: 14
+      end: 48
+  const event = payload as unknown as Event:
+    labels:
+    - source: payload as unknown as Event
+      style: primary
+      start: 14
+      end: 41
+  const item = ((data as unknown as A) as B):
+    labels:
+    - source: (data as unknown as A) as B
+      style: primary
+      start: 14
+      end: 41
+  const item = <B>(<A><unknown>data):
+    labels:
+    - source: <B>(<A><unknown>data)
+      style: primary
+      start: 13
+      end: 34
+  const item = data as unknown as A as any as B:
+    labels:
+    - source: data as unknown as A as any as B
+      style: primary
+      start: 13
+      end: 45
+  const item = wrap(data as unknown as A) as B:
+    labels:
+    - source: data as unknown as A
+      style: primary
+      start: 18
+      end: 38
+  "export function nested() { const event = (payload as unknown) as Event }":
+    labels:
+    - source: (payload as unknown) as Event
+      style: primary
+      start: 41
+      end: 70

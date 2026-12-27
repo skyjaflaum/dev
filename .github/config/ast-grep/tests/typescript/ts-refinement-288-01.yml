@@ -1,0 +1,14 @@
+id: ts-refinement-288-01
+valid:
+  - 'const value = { done: true } as const'
+  - 'const value: Shape = raw as Shape'
+  - 'const { a } = raw as Shape'
+  - 'const value = (raw as unknown) as Shape'
+  - 'const value = decode(raw as Shape)'
+invalid:
+  - 'const response = { status: 200 } as Reply'
+  - 'const count = value as number'
+  - 'let count = <number>value'
+tsx:
+  omitInvalid:
+    - 'let count = <number>value'

@@ -1,0 +1,41 @@
+id: ts-refinement-335-02
+language: TypeScript
+severity: warning
+message: "Declare the field and assign it explicitly when the project requires erasable syntax."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  any:
+    - kind: required_parameter
+    - kind: optional_parameter
+  inside:
+    kind: formal_parameters
+    inside:
+      kind: method_definition
+      field: parameters
+      any:
+        - matches: written-instance-constructor
+        # Verify the cooked string with the TypeScript parser in the runner.
+        - has:
+            field: name
+            kind: string
+            has: {kind: escape_sequence}
+          not:
+            has: {regex: '^static$'}
+      inside: { kind: class_body }
+  has:
+    any:
+      - kind: accessibility_modifier
+      - kind: override_modifier
+      - pattern: $$MODIFIER
+        regex: '^readonly$'
+        not: { kind: identifier }
+  not:
+    inside:
+      kind: ambient_declaration
+      stopBy: end
