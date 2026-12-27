@@ -1,0 +1,21 @@
+# Modified by Skyaflaum on 2026-12-27. See ci/pilot/README.md and .github/actions/setup-rust/LICENSE.
+name: Thrust JSON lint pilot
+on:
+  pull_request:
+    paths:
+      - '**/*.json'
+      - '.github/workflows/thrust-json-lint.yml'
+      - 'ci/pilot/check-json.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  json:
+    name: Tracked JSON syntax and duplicate keys
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -I ci/pilot/check-json.py
