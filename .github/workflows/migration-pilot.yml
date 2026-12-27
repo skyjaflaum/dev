@@ -1,0 +1,50 @@
+name: Migration CI pilot
+
+on:
+  pull_request:
+    branches: [main, 'migration/*']
+    paths:
+      - '.github/actions/setup-rust/**'
+      - '.github/workflows/migration-pilot.yml'
+      - 'ci/pilot/**'
+      - '*.md'
+      - '*.mdx'
+      - '*.markdown'
+      - 'docs/**'
+      - '.agents/plans/**'
+      - 'diagrams/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: Documentation links and bundles
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -I ci/pilot/check-docs.py
+
+  rust-fixture:
+    name: Pinned Rust action fixture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        id: rust
+        with:
+          toolchain-file: ci/pilot/rust-toolchain.toml
+      - name: Compile and run the fixture
+        shell: bash
+        env:
+          TOOLCHAIN: ${{ steps.rust.outputs.toolchain }}
+        run: |
+          rustup run "$TOOLCHAIN" rustc --edition=2021 --test ci/pilot/toolchain-smoke.rs -o "$RUNNER_TEMP/toolchain-smoke"
+          "$RUNNER_TEMP/toolchain-smoke"

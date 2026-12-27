@@ -1,0 +1,28 @@
+# Modified by Skyaflaum on 2026-12-27. See README.md and LICENSE.
+name: Setup pinned Rust
+description: Install an exact Rust toolchain, with optional rustup targets and components.
+inputs:
+  toolchain-file:
+    description: Path to a rust-toolchain.toml file with an exact MAJOR.MINOR.PATCH channel.
+    default: rust-toolchain.toml
+  targets:
+    description: Comma-separated rustup targets without spaces.
+    default: ''
+  components:
+    description: Comma-separated rustup components without spaces.
+    default: ''
+outputs:
+  toolchain:
+    description: The exact installed Rust channel.
+    value: ${{ steps.setup.outputs.toolchain }}
+runs:
+  using: composite
+  steps:
+    - id: setup
+      name: Read and install the pinned Rust version
+      shell: bash
+      env:
+        TOOLCHAIN_FILE: ${{ inputs.toolchain-file }}
+        RUST_TARGETS: ${{ inputs.targets }}
+        RUST_COMPONENTS: ${{ inputs.components }}
+      run: bash "$GITHUB_ACTION_PATH/setup.sh"
