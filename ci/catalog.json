@@ -57,5 +57,7 @@
       "runner": "node"
     }
   },
-  "release": {}
+  "release": {
+    "tenjin--core": "@skyjaflaum/tenjin-core"
+  }
 }

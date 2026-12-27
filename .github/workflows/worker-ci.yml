@@ -149,7 +149,12 @@ jobs:
       - env:
           WORKER: ${{ matrix.worker }}
           CI_PUBLISH: ${{ needs.affected.outputs.publish }}
-        run: node ci/worker-artifact.mjs build "$WORKER" "worker-output"
+        run: |
+          # Match the generated file modes used by the Tenjin pack rehearsal.
+          if [[ "$WORKER" == tenjin--core ]]; then
+            umask 077
+          fi
+          node ci/worker-artifact.mjs build "$WORKER" "worker-output"
       - name: Scan packed payloads
         run: |
           if jq -e 'has("release") or has("qualification")' worker-output/receipt.json > /dev/null; then
