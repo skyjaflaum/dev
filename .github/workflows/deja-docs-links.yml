@@ -1,0 +1,25 @@
+# Modified by Skyaflaum on 2026-12-27. See ci/deja/README.md and its license notices.
+name: Deja documentation links
+on:
+  pull_request:
+    branches: [main, 'migration/deja']
+    paths:
+      - '.github/workflows/deja-docs-links.yml'
+      - 'ci/deja/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    name: Deja documentation link fixture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - run: node --test ci/deja/check-doc-links.test.mjs
