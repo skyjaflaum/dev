@@ -1,0 +1,286 @@
+name: Worker CI
+
+on:
+  pull_request:
+    branches: [main, 'migration/*']
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  affected:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      base: ${{ steps.event.outputs.base }}
+      unit: ${{ steps.plan.outputs.unit }}
+      build: ${{ steps.plan.outputs.build }}
+      integration: ${{ steps.plan.outputs.integration }}
+      e2e: ${{ steps.plan.outputs.e2e }}
+      publish: ${{ steps.plan.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - id: event
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ci/event.mjs
+      - id: diff-tree
+        continue-on-error: true
+        if: steps.event.outputs.base != ''
+        env:
+          DIFF_HEAD: ${{ steps.event.outputs.head }}
+        run: |
+          diff_tree="$RUNNER_TEMP/worker-ci-diff"
+          git worktree add --detach "$diff_tree" "$DIFF_HEAD"
+          echo "path=$diff_tree" >> "$GITHUB_OUTPUT"
+      - id: files
+        if: steps.diff-tree.outcome == 'success'
+        continue-on-error: true
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
+        with:
+          working-directory: ${{ steps.diff-tree.outputs.path }}
+          token: ''
+          base: ${{ steps.event.outputs.base }}
+          ref: ${{ steps.event.outputs.head }}
+          list-files: json
+          filters: |
+            everything:
+              - '**'
+      - id: plan
+        env:
+          CI_CHANGED_FILES: ${{ steps.files.outcome == 'success' && (steps.files.outputs.everything_files || (steps.files.outputs.everything_count == '0' && '[]') || '') || '' }}
+          CI_BASE_SHA: ${{ steps.event.outputs.base }}
+          CI_RELEASE_ELIGIBLE: ${{ steps.event.outputs.eligible }}
+        run: node ci/plan-affected.mjs
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - run: node --test ci/*.test.mjs
+      - name: Lint workflows
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/actionlint.tgz" https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint"
+
+  secret-scan:
+    needs: affected
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Scan commits
+        env:
+          DIFF_BASE: ${{ needs.affected.outputs.base }}
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/gitleaks.tgz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+          if [[ -n "$DIFF_BASE" ]]; then
+            "$RUNNER_TEMP/gitleaks" git --redact --log-opts="$DIFF_BASE..HEAD"
+          else
+            "$RUNNER_TEMP/gitleaks" git --redact
+          fi
+
+  unit:
+    needs: affected
+    if: needs.affected.outputs.unit != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: ${{ fromJSON(needs.affected.outputs.unit) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - env:
+          WORKER: ${{ matrix.worker }}
+        run: node ci/run-unit.mjs "$WORKER"
+
+  build:
+    needs: affected
+    if: needs.affected.outputs.build != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: ${{ fromJSON(needs.affected.outputs.build) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - env:
+          WORKER: ${{ matrix.worker }}
+          CI_PUBLISH: ${{ needs.affected.outputs.publish }}
+        run: node ci/worker-artifact.mjs build "$WORKER" "worker-output"
+      - name: Scan release payloads
+        env:
+          CI_PUBLISH: ${{ needs.affected.outputs.publish }}
+          WORKER: ${{ matrix.worker }}
+        run: |
+          if jq -e --arg worker "$WORKER" 'any(.[]; .worker == $worker)' <<< "$CI_PUBLISH" > /dev/null; then
+            curl -fsSLo "$RUNNER_TEMP/gitleaks.tgz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+            echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tgz" | sha256sum --check
+            tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+            "$RUNNER_TEMP/gitleaks" dir --redact --max-archive-depth 2 worker-output
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: worker-${{ matrix.worker }}
+          path: worker-output/
+          if-no-files-found: error
+          retention-days: 7
+
+  integration:
+    needs: [affected, build]
+    if: needs.affected.outputs.integration != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(needs.affected.outputs.integration) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: worker-*
+          path: artifacts
+      - env:
+          SUITE: ${{ matrix.suite }}
+        run: node ci/run-suite.mjs integration "$SUITE" artifacts
+
+  e2e:
+    needs: [affected, build]
+    if: needs.affected.outputs.e2e != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        journey: ${{ fromJSON(needs.affected.outputs.e2e) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm exec --offline --no -- playwright install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: worker-*
+          path: artifacts
+      - env:
+          JOURNEY: ${{ matrix.journey }}
+        run: node ci/run-suite.mjs e2e "$JOURNEY" artifacts
+
+  worker-ci:
+    name: Worker CI gate
+    needs: [affected, lint, secret-scan, unit, build, integration, e2e]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify required job results
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: |
+          jq -e '
+            . as $jobs
+            | $jobs.affected.result == "success"
+              and $jobs.lint.result == "success"
+              and $jobs["secret-scan"].result == "success"
+              and (($jobs.affected.outputs.publish | fromjson | type) == "array")
+              and all(["unit", "build", "integration", "e2e"][];
+                . as $job
+                | ($jobs.affected.outputs[$job] | fromjson) as $rows
+                | ($rows | type) == "array"
+                  and $jobs[$job].result == (if ($rows | length) == 0 then "skipped" else "success" end)
+              )
+          ' <<< "$JOBS"
+
+  publish:
+    needs: [affected, worker-ci]
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'skyjaflaum/dev' &&
+      github.ref == 'refs/heads/main' &&
+      vars.WORKER_NPM_PUBLISH == 'true' &&
+      needs.worker-ci.result == 'success' &&
+      needs.affected.outputs.publish != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.affected.outputs.publish) }}
+    concurrency:
+      group: npm-publish-${{ matrix.worker }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.14.0'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: worker-${{ matrix.worker }}
+          path: worker-output
+      - env:
+          CI_CANDIDATE: ${{ toJSON(matrix) }}
+        run: node ci/worker-artifact.mjs publish - worker-output

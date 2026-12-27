@@ -16,7 +16,7 @@ if (process.argv[2] === 'candidate') {
     encoding: 'utf8',
   }).trim().split('\n');
   if (parents !== `${base} ${head}`) {
-    throw new Error('The checked-out merge parents do not match the PR event. Revalidate the current candidate.');
+    throw new Error('The checked-out merge parents do not match the live base and PR head. Revalidate the current candidate.');
   }
   console.log(`Candidate ${commit}\nBase ${base}\nHead ${head}\nTree ${tree}`);
   process.exit(0);
