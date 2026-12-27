@@ -14,5 +14,4 @@ Platform owns deployment configuration. The pinned reference has no staging rout
 - [Preview fixture](tests/preview.test.mts)
 - [Observability fixture](tests/observability.test.mts)
 - [Pinned Gateway specification](https://github.com/aRustyDev/status/blob/1d04ccca2b7407f7c498922dc1eb4970f8998972/docs/src/deja-worker-gateway.md)
-- [MIT license](LICENSE)
-- [BetterStatusPage notice](THIRD_PARTY_LICENSE_BetterStatusPage)
+- [MIT license and BetterStatusPage attribution](LICENSE)
