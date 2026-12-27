@@ -1,0 +1,16 @@
+id: ts-refinement-400-01
+valid:
+  - "type State = { status: | 'pending'; value?: Payload }"
+  - "type No1 = { status?: 'pending' | 'ready'; value?: Payload }; type No2 = { status: Status; value?: Payload }; type No3 = { status: 'pending' | Status; value?: Payload }; type No5 = { status: 'pending'; value?: Payload }; type No6 = { status: 'pending' | 'ready'; value: Payload }; type No7 = { status: 'pending' | 'ready'; inner: { value?: Payload } }"
+  - "type State = { 'status'?: 0 | 1; value?: number };"
+  - 'type State = { status: | (0); "value"?: number };'
+  - "type State = { status: (0) | (Other); value?: number };"
+  - "type State = { status: 0 | 1; value? };"
+invalid:
+  - "type S = { 'status': ('a' | 'b'); 'value'?: X }"
+  - "type Yes1 = { status: 'pending' | 'ready'; value?: Payload };"
+  - "type Yes2 = { label: string; value?: Payload; status: 'pending' | 'ready' | 'done' };"
+  - "type State = {'status': 0 | 1; value?: number};"
+  - 'type State = {status: 0 | 1; "value"?: number};'
+  - "type State = {status: (0) | ((1)); value?: number};"
+  - "type State = {status: | (0 | 1); value?: number};"

@@ -1,0 +1,19 @@
+id: ts-refinement-220-03
+valid:
+  - "export function ready(x: unknown): x is string { if (typeof x === 'string') { return true } return false }"
+  - "export function ready(x: unknown): asserts x is string { if (typeof x === 'string') { return undefined } return undefined }"
+  - 'export function status(ok: boolean): number { if (ok) { return 200 } return 503 }'
+  - 'function status(ok: boolean) { if (ok) { return 200 } return 503 }'
+  - 'export function status(ok: boolean) { return ok ? 200 : 503 }'
+  - 'export function status(ok: boolean) { if (ok) { function run() { return 200 } } return 503 }'
+invalid:
+  - 'export function f<T>(ok: boolean, x: T) { if (ok) { return x } return null }'
+
+  - 'export function status<T>(ok: T) { if (ok) { return 200 } return 503 }'
+  - 'export function status(ok: boolean) { if (ok) { return 200 } return 503 }'
+  - 'export function state(ok: boolean) { if (ok) { return "ok" } return "no" }'
+tsx:
+  omitValid: []
+  omitInvalid: []
+  addValid: []
+  addInvalid: []

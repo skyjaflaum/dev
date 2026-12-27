@@ -1,0 +1,5 @@
+id: ts-refinement-396-02
+valid:
+  - "return { ok: false, code: 'missing' } as const"
+invalid:
+  - "return new Error('missing')"

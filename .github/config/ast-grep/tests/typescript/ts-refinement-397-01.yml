@@ -1,0 +1,16 @@
+id: ts-refinement-397-01
+valid:
+  - "type Phase = | 'pending'; const Phase = { pending: 'pending' } as const"
+  - "type WrongName = 'a' | 'b'; const WrongValue = { a: 'a' } as const"
+  - "type Phase = Left | Right; const Phase = { a: 'a' } as const"
+  - "type Phase = ('a' | 'b'); const Phase = ({ a: 'a', b: 'b' }) as const"
+  - 'export type Phase = 0 | 1; const Phase = {a: 0} as const;'
+  - 'type Phase = 0 | 1; export const Phase = {a: 0} as const;'
+invalid:
+  - 'type Phase = (0) | 1; const Phase = {a: 0} as const;'
+  - 'type Phase = 0 | 1; const Phase = ({a: 0}) as const;'
+  - 'type Phase = 0 | 1; const Phase = (({a: 0} as const));'
+  - "type Foo = 'a' | 'b'; const Foo = { a: 'a', b: 'b' } as const"
+  - |-
+    const Bar = { a: 'a', b: 'b' } as const;
+    type Bar = 'a' | 'b'

@@ -1,0 +1,38 @@
+id: ts-refinement-277-02
+language: TypeScript
+severity: off
+message: "Remove this explicit Node dependency from the browser declaration."
+files:
+  - 'packages/example-browser/dist/**/*.d.{ts,mts,cts}'
+rule:
+  kind: string
+  regex: '^["'']node:'
+  any:
+    - inside:
+        field: source
+        any:
+          - kind: import_statement
+          - kind: export_statement
+          - kind: import_require_clause
+    - inside:
+        kind: arguments
+        inside:
+          kind: call_expression
+          field: arguments
+          has: { field: function, kind: import }
+    # The TypeScript grammar splits an exported import-equals after require.
+    - inside:
+        kind: parenthesized_expression
+        inside:
+          kind: expression_statement
+          follows:
+            kind: export_statement
+            has:
+              field: declaration
+              kind: import_alias
+              has:
+                kind: identifier
+                regex: '^require$'
+                nthChild: { position: 2, ofRule: { kind: identifier } }
+              not: { regex: ';$' }
+            stopBy: {not: {kind: comment}}

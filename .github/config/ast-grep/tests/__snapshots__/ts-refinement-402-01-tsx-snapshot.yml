@@ -1,0 +1,38 @@
+id: ts-refinement-402-01-tsx
+snapshots:
+  "function f(): | any | string { return 1 }":
+    labels:
+    - source: any
+      style: primary
+      start: 16
+      end: 19
+  type Format = "json" | "csv" | any:
+    labels:
+    - source: any
+      style: primary
+      start: 31
+      end: 34
+  type Format = unknown | string:
+    labels:
+    - source: unknown
+      style: primary
+      start: 14
+      end: 21
+  "type T =\n | /* first */ any\n | string\n | number":
+    labels:
+    - source: any
+      style: primary
+      start: 24
+      end: 27
+  type T = | any | string:
+    labels:
+    - source: any
+      style: primary
+      start: 11
+      end: 14
+  type T = | string | unknown:
+    labels:
+    - source: unknown
+      style: primary
+      start: 20
+      end: 27

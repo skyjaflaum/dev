@@ -1,0 +1,12 @@
+id: direct-union-top-type
+language: TypeScript
+rule:
+  kind: predefined_type
+  regex: '^(any|unknown)$'
+  inside:
+    kind: union_type
+    stopBy: neighbor
+    any:
+      - not: { matches: singleton-union }
+      # In "| any | T", the singleton is the left child of a genuine union.
+      - inside: { kind: union_type }

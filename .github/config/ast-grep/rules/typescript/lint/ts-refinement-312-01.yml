@@ -1,0 +1,45 @@
+id: ts-refinement-312-01
+language: TypeScript
+severity: off
+message: Consider a readonly parameter if this function and its callees only read
+  the array.
+files:
+- workers/**/*
+- packages/**/*
+ignores:
+- '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+- '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+- '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - any:
+        - kind: required_parameter
+        - kind: optional_parameter
+    - inside:
+        kind: formal_parameters
+        inside:
+          field: parameters
+          any:
+            - any:
+                - kind: function_declaration
+                - kind: generator_function_declaration
+              inside: {kind: export_statement, field: declaration}
+            - any:
+                - kind: function_expression
+                - kind: generator_function
+              inside: {kind: export_statement, field: value}
+    - not:
+        has:
+          field: pattern
+          kind: rest_pattern
+    - has:
+        field: type
+        kind: type_annotation
+        has:
+          any:
+            - kind: array_type
+            - kind: generic_type
+              has:
+                field: name
+                kind: type_identifier
+                regex: '^Array$'

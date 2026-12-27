@@ -1,0 +1,15 @@
+id: ts-refinement-401-01
+language: TypeScript
+severity: off
+message: 'Review whether a union-valued key can decouple this generic key and payload.'
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  pattern:
+    context: 'function $F<$K extends keyof $MAP>($KEY: $K, $VALUE: $MAP[$K]) { $$$BODY }'
+    selector: function_declaration

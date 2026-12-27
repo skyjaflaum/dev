@@ -1,0 +1,20 @@
+---
+name: typescript-worker-refinement
+description: Verify TypeScript Worker and shared-package contracts when findings depend on resolved types, compiler inputs, package consumers, or runtime artifacts. Use for Poor AST-Grep assessments, type regression fixtures, host type isolation, and compiler performance reviews.
+---
+
+# TypeScript Worker refinement
+
+Look up the assessment ID in the [routing inventory](../../../docs/src/ast-grep/typescript/poor-routing.json). Use its verification reference and read the limitation before drawing a conclusion. The [design review](../../../docs/src/ast-grep/typescript/poor.md) explains each rule and the cases it covers.
+
+- Use [type-contract recipes](references/contracts.md) for inferred returns, generics, optional and indexed access, overrides, overload selection, type coverage, and editor behavior.
+- Use [environment and consumer recipes](references/environment.md) for effective configuration, package entry points, declaration or binding changes, runtime checks, generated files, and source maps.
+- Use [compiler tooling and performance recipes](references/performance.md) for file membership, separating checking from bundling, cache invalidation, and changes driven by profiling.
+
+Run `npm run type-refinement:check` after a locked install. It verifies the routing decisions, helper IDs, recipe anchors and named test results against the [reviewed obligations](../../../scripts/type-refinement/obligations.mjs). Each required test must pass exactly once in its assigned file. Use paired diagnostic markers in synthetic fixtures. Native suppression directives invalidate the fixture. Run `npm run ast-grep:check` separately for generation, rule and integration checks.
+
+For TS-133.02, run `npm run type-refinement:review -- --project <tsconfig>` against a Worker or shared-package leaf configuration. Select a JSON object with explicit project settings, inputs or inheritance. Empty objects and package manifests are rejected. Other project checks use the target’s locked compiler and existing build and test commands.
+
+Use linked ast-grep rules to locate written forms. Follow each rule’s activation and file scope in the [ast-grep guide](../../../.github/config/ast-grep/README.md). A match identifies syntax. The linked compiler or project check supplies the evidence for the broader assessment.
+
+For each reviewed assessment, record the ID, project and artifact or config, resolved compiler version when relevant, command or observation, and result. Label synthetic fixture evidence explicitly. Record missing project, host, or artifact evidence as unverified with the missing input. Summarize traces, debugger output, and source map contents without copying private paths or source into shared evidence.

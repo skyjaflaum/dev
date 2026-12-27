@@ -1,0 +1,224 @@
+id: ts-refinement-397-01
+snapshots:
+  "const Bar = { a: 'a', b: 'b' } as const;\ntype Bar = 'a' | 'b'":
+    labels:
+    - source: type Bar = 'a' | 'b'
+      style: primary
+      start: 41
+      end: 61
+    - source: Bar
+      style: secondary
+      start: 46
+      end: 49
+    - source: "'a' | 'b'"
+      style: secondary
+      start: 52
+      end: 61
+    - source: const
+      style: secondary
+      start: 0
+      end: 5
+    - source: Bar
+      style: secondary
+      start: 6
+      end: 9
+    - source: const
+      style: secondary
+      start: 34
+      end: 39
+    - source: "{ a: 'a', b: 'b' }"
+      style: secondary
+      start: 12
+      end: 30
+    - source: "{ a: 'a', b: 'b' } as const"
+      style: secondary
+      start: 12
+      end: 39
+    - source: "Bar = { a: 'a', b: 'b' } as const"
+      style: secondary
+      start: 6
+      end: 39
+    - source: "const Bar = { a: 'a', b: 'b' } as const;"
+      style: secondary
+      start: 0
+      end: 40
+  "type Foo = 'a' | 'b'; const Foo = { a: 'a', b: 'b' } as const":
+    labels:
+    - source: type Foo = 'a' | 'b';
+      style: primary
+      start: 0
+      end: 21
+    - source: Foo
+      style: secondary
+      start: 5
+      end: 8
+    - source: "'a' | 'b'"
+      style: secondary
+      start: 11
+      end: 20
+    - source: const
+      style: secondary
+      start: 22
+      end: 27
+    - source: Foo
+      style: secondary
+      start: 28
+      end: 31
+    - source: const
+      style: secondary
+      start: 56
+      end: 61
+    - source: "{ a: 'a', b: 'b' }"
+      style: secondary
+      start: 34
+      end: 52
+    - source: "{ a: 'a', b: 'b' } as const"
+      style: secondary
+      start: 34
+      end: 61
+    - source: "Foo = { a: 'a', b: 'b' } as const"
+      style: secondary
+      start: 28
+      end: 61
+    - source: "const Foo = { a: 'a', b: 'b' } as const"
+      style: secondary
+      start: 22
+      end: 61
+  "type Phase = (0) | 1; const Phase = {a: 0} as const;":
+    labels:
+    - source: type Phase = (0) | 1;
+      style: primary
+      start: 0
+      end: 21
+    - source: Phase
+      style: secondary
+      start: 5
+      end: 10
+    - source: (0) | 1
+      style: secondary
+      start: 13
+      end: 20
+    - source: const
+      style: secondary
+      start: 22
+      end: 27
+    - source: Phase
+      style: secondary
+      start: 28
+      end: 33
+    - source: const
+      style: secondary
+      start: 46
+      end: 51
+    - source: "{a: 0}"
+      style: secondary
+      start: 36
+      end: 42
+    - source: "{a: 0} as const"
+      style: secondary
+      start: 36
+      end: 51
+    - source: "Phase = {a: 0} as const"
+      style: secondary
+      start: 28
+      end: 51
+    - source: "const Phase = {a: 0} as const;"
+      style: secondary
+      start: 22
+      end: 52
+  "type Phase = 0 | 1; const Phase = (({a: 0} as const));":
+    labels:
+    - source: type Phase = 0 | 1;
+      style: primary
+      start: 0
+      end: 19
+    - source: Phase
+      style: secondary
+      start: 5
+      end: 10
+    - source: 0 | 1
+      style: secondary
+      start: 13
+      end: 18
+    - source: const
+      style: secondary
+      start: 20
+      end: 25
+    - source: Phase
+      style: secondary
+      start: 26
+      end: 31
+    - source: const
+      style: secondary
+      start: 46
+      end: 51
+    - source: "{a: 0}"
+      style: secondary
+      start: 36
+      end: 42
+    - source: "{a: 0} as const"
+      style: secondary
+      start: 36
+      end: 51
+    - source: "({a: 0} as const)"
+      style: secondary
+      start: 35
+      end: 52
+    - source: "(({a: 0} as const))"
+      style: secondary
+      start: 34
+      end: 53
+    - source: "Phase = (({a: 0} as const))"
+      style: secondary
+      start: 26
+      end: 53
+    - source: "const Phase = (({a: 0} as const));"
+      style: secondary
+      start: 20
+      end: 54
+  "type Phase = 0 | 1; const Phase = ({a: 0}) as const;":
+    labels:
+    - source: type Phase = 0 | 1;
+      style: primary
+      start: 0
+      end: 19
+    - source: Phase
+      style: secondary
+      start: 5
+      end: 10
+    - source: 0 | 1
+      style: secondary
+      start: 13
+      end: 18
+    - source: const
+      style: secondary
+      start: 20
+      end: 25
+    - source: Phase
+      style: secondary
+      start: 26
+      end: 31
+    - source: const
+      style: secondary
+      start: 46
+      end: 51
+    - source: "{a: 0}"
+      style: secondary
+      start: 35
+      end: 41
+    - source: "({a: 0})"
+      style: secondary
+      start: 34
+      end: 42
+    - source: "({a: 0}) as const"
+      style: secondary
+      start: 34
+      end: 51
+    - source: "Phase = ({a: 0}) as const"
+      style: secondary
+      start: 26
+      end: 51
+    - source: "const Phase = ({a: 0}) as const;"
+      style: secondary
+      start: 20
+      end: 52

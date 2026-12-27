@@ -1,0 +1,23 @@
+id: ts-refinement-225-01
+tsx:
+  omitValid: []
+  omitInvalid: []
+  addValid: []
+  addInvalid: []
+valid:
+  - 'for (const k in o) { use(o[(k as string)]); o[k] = 1 }'
+  - 'for (const k in o) { ({ value: o[k] } = source) }'
+  - for (const key of Object.keys(settings)) { report(key, settings[key]) }
+  - for (const key in settings) { report(key) }
+  - for (const k in config) { function nested() { return config[k] } }
+  - for (const k in config) { config[k] += 1 }
+  - "for (const k in data) { delete (data[k]) }"
+  - "for (const k in data) { ((data[k])) += 1 }"
+  - "for (const k in data) { (data[k])++ }"
+  - "for (const k in data) { (data[k])() }"
+invalid:
+  - 'for (const k in o) { use(o[k].field) }'
+  - for (const key in settings) { report(key, settings[key]) }
+  - for (const k in obj) { consume(obj[k]) }
+  - const loop = () => { for (const k in config) { emit(k, config[k]) } }
+  - "for (const k in data) { copy[k] = (data[k]) }"

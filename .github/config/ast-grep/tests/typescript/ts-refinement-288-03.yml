@@ -1,0 +1,12 @@
+id: ts-refinement-288-03
+valid:
+  - 'const value = { done: true } as const'
+  - 'const read = () => registry.get(id)!'
+invalid:
+  - 'const target = registry.get(id)!'
+  - 'const message = value as string'
+  - 'const [fn, value] = [() => true, raw as Output]'
+  - 'const message = <string>value'
+tsx:
+  omitInvalid:
+    - 'const message = <string>value'

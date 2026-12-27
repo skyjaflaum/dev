@@ -1,0 +1,22 @@
+id: ts-refinement-153-02-tsx
+snapshots:
+  globalThis.currentRequestId = value:
+    labels:
+    - source: globalThis.currentRequestId = value
+      style: primary
+      start: 0
+      end: 35
+    - source: globalThis.currentRequestId
+      style: secondary
+      start: 0
+      end: 27
+  "globalThis[key] = value":
+    labels:
+    - source: globalThis[key] = value
+      style: primary
+      start: 0
+      end: 23
+    - source: globalThis[key]
+      style: secondary
+      start: 0
+      end: 15

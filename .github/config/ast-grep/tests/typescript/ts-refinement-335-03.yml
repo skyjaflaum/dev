@@ -1,0 +1,21 @@
+id: ts-refinement-335-03
+valid:
+  - "const x = 1;\n/// <reference types=\"node\" />"
+  - "// <reference types=\"node\" />"
+  - "/// <reference no-default-lib=\"true\" />"
+  - "function f(){\n/// <reference path=\"x\" />\n}"
+  - "/// <reference types=\"node\">"
+  - '/// <reference notpath="a" />'
+  - '/// <reference preserve="true" />'
+invalid:
+  - '/// <REFERENCE types="node" />'
+  - '/// <Reference LiB="es2020" />'
+  - "/// <reference path='' />"
+  - '/// <reference types="" />'
+  - '/// <reference types="node" /> reason'
+  - '/// <reference types="node" preserve="x>y" />'
+  - '/// <reference preserve="true" types="node" />'
+  - '/// <reference types="node" /> // reason'
+  - "/// <reference types=\"node\" />"
+  - "/* license */\n/// <reference path=\"./types.d.ts\" />\nconst x = 1"
+  - "// intro\n/// <reference lib='esnext' />"

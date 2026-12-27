@@ -1,0 +1,38 @@
+id: ts-refinement-395-01-tsx
+snapshots:
+  "interface Same { x: number } interface Same { y: number }":
+    labels:
+      - source: "interface Same { x: number }"
+        style: primary
+        start: 0
+        end: 28
+      - source: Same
+        style: secondary
+        start: 10
+        end: 14
+      - source: Same
+        style: secondary
+        start: 39
+        end: 43
+      - source: "interface Same { y: number }"
+        style: secondary
+        start: 29
+        end: 57
+  "interface Same { x: number } type Spacer = string; interface Same { y: number }":
+    labels:
+      - source: "interface Same { x: number }"
+        style: primary
+        start: 0
+        end: 28
+      - source: Same
+        style: secondary
+        start: 10
+        end: 14
+      - source: Same
+        style: secondary
+        start: 61
+        end: 65
+      - source: "interface Same { y: number }"
+        style: secondary
+        start: 51
+        end: 79

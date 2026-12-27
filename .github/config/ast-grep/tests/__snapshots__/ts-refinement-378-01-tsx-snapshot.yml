@@ -1,0 +1,118 @@
+id: ts-refinement-378-01-tsx
+snapshots:
+  "const adapter: Adapter = require('./mod');":
+    labels:
+    - source: "const adapter: Adapter = require('./mod');"
+      style: primary
+      start: 0
+      end: 42
+    - source: const
+      style: secondary
+      start: 0
+      end: 5
+    - source: require('./mod')
+      style: secondary
+      start: 25
+      end: 41
+    - source: "adapter: Adapter = require('./mod')"
+      style: secondary
+      start: 6
+      end: 41
+    - source: "const adapter: Adapter = require('./mod');"
+      style: secondary
+      start: 0
+      end: 42
+  "const ready = true, adapter = require('./mod');":
+    labels:
+    - source: const ready = true, adapter = require('./mod');
+      style: primary
+      start: 0
+      end: 47
+    - source: const
+      style: secondary
+      start: 0
+      end: 5
+    - source: require('./mod')
+      style: secondary
+      start: 30
+      end: 46
+    - source: adapter = require('./mod')
+      style: secondary
+      start: 20
+      end: 46
+    - source: const ready = true, adapter = require('./mod');
+      style: secondary
+      start: 0
+      end: 47
+  const top = require('foo');:
+    labels:
+    - source: const top = require('foo');
+      style: primary
+      start: 0
+      end: 27
+    - source: const
+      style: secondary
+      start: 0
+      end: 5
+    - source: require('foo')
+      style: secondary
+      start: 12
+      end: 26
+    - source: top = require('foo')
+      style: secondary
+      start: 6
+      end: 26
+    - source: const top = require('foo');
+      style: secondary
+      start: 0
+      end: 27
+  "const x = 0, y = require('foo')":
+    labels:
+    - source: const x = 0, y = require('foo')
+      style: primary
+      start: 0
+      end: 31
+    - source: const
+      style: secondary
+      start: 0
+      end: 5
+    - source: require('foo')
+      style: secondary
+      start: 17
+      end: 31
+    - source: y = require('foo')
+      style: secondary
+      start: 13
+      end: 31
+    - source: const x = 0, y = require('foo')
+      style: secondary
+      start: 0
+      end: 31
+  exports.run = handler;:
+    labels:
+    - source: exports.run = handler
+      style: primary
+      start: 0
+      end: 21
+    - source: exports.run = handler;
+      style: secondary
+      start: 0
+      end: 22
+    - source: exports.run = handler;
+      style: secondary
+      start: 0
+      end: 22
+  module.exports = handler;:
+    labels:
+    - source: module.exports = handler
+      style: primary
+      start: 0
+      end: 24
+    - source: module.exports = handler;
+      style: secondary
+      start: 0
+      end: 25
+    - source: module.exports = handler;
+      style: secondary
+      start: 0
+      end: 25

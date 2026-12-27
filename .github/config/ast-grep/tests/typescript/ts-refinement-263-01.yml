@@ -1,0 +1,32 @@
+id: ts-refinement-263-01
+valid:
+  - 'interface Local { key: string }; export function unrelated<Local>(x: Local): Local { return x }'
+  - 'export interface Query { key: string }; export function find(q: Query) { return q.key }'
+  - 'interface Query { key: string }; function find(q: Query) { return q.key }'
+  - 'interface Query { key: string }; export function find(q: Promise<Query>) {}'
+  - 'interface Query { key: string }; export function find(q: Other) { return q.key }'
+  - 'interface Query { key: string }; export function find(q: Query) { return q.key }; export { Query }'
+  - 'namespace Mod { interface Query { key: string }; export function find(q: Query) { return q.key } }'
+invalid:
+  - |-
+    interface Hidden { key: string }
+    export default function(value: Hidden) { return value.key; }
+  - |-
+    interface Hidden { key: string }
+    export declare function read(value: Hidden): Hidden;
+  - |-
+    interface Hidden { key: string }
+    export function* read(value: Hidden) { yield value; }
+  - |
+    interface Local { key: string }
+    export function find(q: Local): string
+    export function find(q: unknown): string { return "" }
+  - |
+    interface Query { key: string }
+    export function find(token: string, q: Query) { return q.key }
+  - |
+    export function find(): Query { return { key: "name" } }
+    interface Query { key: string }
+  - |
+    type Input = string
+    export function decode(v?: Input) { return v }

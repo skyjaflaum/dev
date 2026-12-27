@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Scoped ast-grep policies",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "enrollments"],
+  "properties": {
+    "version": { "const": 1 },
+    "enrollments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule", "files", "severity"],
+        "properties": {
+          "rule": {
+            "enum": [
+              "ts-refinement-007-01",
+              "ts-refinement-008-01",
+              "ts-refinement-009-01",
+              "ts-refinement-021-01",
+              "ts-refinement-066-01",
+              "ts-refinement-096-01",
+              "ts-refinement-123-01",
+              "ts-refinement-138-01",
+              "ts-refinement-147-02",
+              "ts-refinement-170-01",
+              "ts-refinement-220-01",
+              "ts-refinement-220-02",
+              "ts-refinement-220-03",
+              "ts-refinement-231-01",
+              "ts-refinement-252-01",
+              "ts-refinement-263-01",
+              "ts-refinement-266-01",
+              "ts-refinement-266-02",
+              "ts-refinement-272-01",
+              "ts-refinement-277-02",
+              "ts-refinement-288-03",
+              "ts-refinement-353-01",
+              "ts-refinement-353-02",
+              "ts-refinement-370-05",
+              "ts-refinement-378-01",
+              "ts-refinement-386-01",
+              "ts-refinement-386-02",
+              "ts-refinement-396-01",
+              "ts-refinement-396-02",
+              "ts-refinement-399-01"
+            ]
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^(workers|packages)/[A-Za-z0-9_-][A-Za-z0-9._-]*/[A-Za-z0-9_.*{},/-]+$"
+            }
+          },
+          "severity": { "enum": ["warning", "info", "hint"] },
+          "options": { "type": "object" }
+        },
+        "if": { "properties": { "rule": { "const": "ts-refinement-231-01" } } },
+        "then": {
+          "properties": {
+            "options": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "registry": { "$ref": "#/definitions/identifier" },
+                "keyType": {
+                  "allOf": [
+                    { "$ref": "#/definitions/identifier" },
+                    { "not": { "enum": [
+                      "any", "bigint", "boolean", "intrinsic", "never", "number",
+                      "object", "string", "symbol", "undefined", "unknown"
+                    ] } }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "if": { "properties": { "rule": { "const": "ts-refinement-386-02" } } },
+          "then": {
+            "properties": {
+              "options": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": { "environmentType": { "$ref": "#/definitions/identifier" } }
+              }
+            }
+          },
+          "else": { "properties": { "options": false } }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+      "not": {
+        "enum": [
+          "await", "break", "case", "catch", "class", "const", "continue", "debugger", "default",
+          "delete", "do", "else", "enum", "export", "extends", "false", "finally", "for", "function",
+          "if", "implements", "import", "in", "instanceof", "interface", "let", "new", "null",
+          "package", "private", "protected", "public", "return", "static", "super", "switch", "this",
+          "throw", "true", "try", "typeof", "var", "void", "while", "with", "yield"
+        ]
+      }
+    }
+  }
+}

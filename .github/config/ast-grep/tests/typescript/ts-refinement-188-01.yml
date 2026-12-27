@@ -1,0 +1,17 @@
+id: ts-refinement-188-01
+valid:
+  - "type IsText<T> = [T] extends [string] ? true : false"
+  - "type IsText<T> = X extends string ? true : false"
+  - "type IsText<T> = string extends T ? true : false"
+  - "type Has<X, Y> = X extends Y ? X : never"
+  - "type Constrained<T extends string> = T extends string ? 1 : 0"
+  - "type Default<T = string> = T extends string ? true : false"
+  - "type Inner<T> = Box<T extends string ? T : never>"
+  - 'namespace N { type Is<T> = T extends string ? true : false }'
+  - 'namespace N { export type Is<T> = T extends string ? true : false }'
+  - 'function f() { type Select<T> = T extends true ? 1 : 0; }'
+invalid:
+  - "type IsText<T> = T extends string ? true : false"
+  - "type IsText<Item> = Item extends string ? Item : never"
+  - 'export type IsText<T> = T extends string ? true : false;'
+  - 'type Select<T> = T /*x*/ extends true ? 1 : 0;'

@@ -1,0 +1,20 @@
+id: ts-refinement-394-01
+language: TypeScript
+severity: off
+message: "Prefer a package-specific declaration over a catch-all module shim."
+files:
+  - 'workers/**/*.d.{ts,mts,cts}'
+  - 'packages/**/*.d.{ts,mts,cts}'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+rule:
+  kind: ambient_declaration
+  has:
+    kind: module
+    has:
+      field: name
+      kind: string
+      any:
+        - regex: '^"\*"$'
+        - regex: '^''\*''$'

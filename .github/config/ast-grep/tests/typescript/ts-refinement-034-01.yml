@@ -1,0 +1,17 @@
+id: ts-refinement-034-01
+valid:
+  - "function f() { const a = s.job; const other = 1; if (a != null) { return s.job; } }"
+  - 'function f() { const a = s.job; if (a != null) { s.other; } }'
+  - 'function f() { const a = s.job; log(a); if (a != null) { return s.job; } }'
+  - 'function f() { const a = s.job; if (a != null) { function bad() { return s.job; } } }'
+  - 'function f() { const a = s.job; if (a != null) { return s.other; } }'
+  - 'function f() { const a = s.job; if (b != null) { return s.job; } }'
+  - 'function f() { const a = s.job; if (a != null) { return a; } else { return s.job; } }'
+invalid:
+  - "function f() { const a = s.job; /* one */ // two\n if (a != null) { return s.job; } }"
+  - "function f() { const a = s.job; /* immediately before */ if (a != null) { return s.job; } }"
+  - "function f() { const a = s.job; // immediately before\n if (a != null) { return s.job; } }"
+  - 'function f() { const a = s.job; if (a != null) { /* keep */ return s.job; } }'
+  - 'function f() { const a = s.job; if (a != null) { return s.job; } }'
+  - 'function f() { const a = /* init */ s.job; if (a != null) { return s.job; } }'
+  - 'function f() { const a = s.job; if (a != null) { work(); if (a.ok) return s.job; } }'

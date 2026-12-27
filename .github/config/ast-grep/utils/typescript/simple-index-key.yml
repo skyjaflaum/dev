@@ -1,0 +1,4 @@
+id: simple-index-key
+language: TypeScript
+rule:
+  kind: predefined_type

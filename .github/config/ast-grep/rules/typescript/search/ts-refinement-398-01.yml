@@ -1,0 +1,18 @@
+id: ts-refinement-398-01
+language: TypeScript
+severity: off
+message: 'Verify the runtime provider for this ambient variable declaration.'
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: ambient_declaration
+  has:
+    any:
+      - kind: lexical_declaration
+      - kind: variable_declaration
+    stopBy: neighbor

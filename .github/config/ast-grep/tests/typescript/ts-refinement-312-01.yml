@@ -1,0 +1,17 @@
+id: ts-refinement-312-01
+valid:
+  - 'export function no1(ids: readonly string[]) { return ids.length }'
+  - 'export function no2(ids: ReadonlyArray<string>) { return ids.length }'
+  - 'export function no3(...ids: string[]) { return ids.length }'
+  - 'export const read = (ids: string[]) => ids.length'
+  - 'function read(ids: string[]) { return ids.length } export {read}'
+  - 'export function outer() { function nested(ids: string[]) { return ids.length } }'
+invalid:
+  - 'export function direct(ids: string[]) { return ids.length }'
+  - 'export default function (ids: string[]) { return ids.length }'
+  - 'export default function* (ids: string[]) { yield ids.length }'
+  - 'export function* collect(ids: string[]) { yield ids[0] }'
+  - 'export default function named(ids: string[]) { return ids.length }'
+  - 'export function optional(ids?: string[]) {}'
+  - 'export function yes1(ids: string[]) { return ids.length }'
+  - 'export function yes2(ids: Array<string>) { return ids.length }'
