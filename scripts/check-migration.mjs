@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const products = new Set([
-  'aethersprite', 'civn', 'cygnus', 'deja', 'fulcrum', 'mapi', 'melange',
+  'aethersprite', 'civn', 'cygnus', 'deja', 'flarebase', 'fulcrum', 'gud', 'mapi', 'melange',
   'pande', 'tenjin', 'thrust',
 ]);
 
