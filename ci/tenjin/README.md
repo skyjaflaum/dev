@@ -1,0 +1,7 @@
+# Tenjin qualification runner
+
+Worker CI selects Linux ARM64 for the Tenjin tracking response-loss and P02 SDK cases. Those jobs install the dedicated Miniflare 5.20261208.1 and workerd 1.20261208.1 toolkit from the retained qualification lock. P02 installs the 89 reviewed Linux ARM64 wheels by exact version and SHA-256 using CPython 3.12.13. The package manifests and wheel hashes come from the zero-NIC witness inputs. [GitHub runner labels](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) · [Python build availability](https://github.com/actions/python-versions/blob/main/versions-manifest.json)
+
+After provisioning, the launcher creates a new Linux network namespace with loopback as its only interface. It drops back to the runner's UID and GID, clears capabilities, prevents privilege escalation, and runs with a fresh environment and a process deadline. If namespace entry or the in-process checks fail, the case fails. It uses the existing verified artifact and readback commands against synthetic inputs.
+
+The launcher captures fixture and verifier output in private scratch and emits only validated count verdicts. It removes that scratch on exit. The reviewed local configuration uses the 2026-12-06 compatibility date and keeps live R2, hosted webhooks, and hosted positive replay disabled. Hosted Cloudflare observation remains a separate qualification step.

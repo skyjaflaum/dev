@@ -1,4 +1,5 @@
-import { execFileSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -27,11 +28,14 @@ try {
   const running = await harness.start({ workers, scratch, frontend: suite.frontend, inputs: suite.inputs });
   try {
     const env = { ...process.env, ...running.env, CI_WORKER_ARTIFACTS: JSON.stringify(workers) };
-    if (kind === 'integration') execFileSync(process.execPath, ['--test', spec], { env, stdio: 'inherit' });
-    else {
-      const filter = `${spec.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`;
-      execFileSync('npm', ['exec', '--offline', '--no', '--', 'playwright', 'test', filter], { env, stdio: 'inherit' });
-    }
+    const filter = `${spec.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`;
+    const [command, ...args] = kind === 'integration' || suite.runner === 'node'
+      ? [process.execPath, '--test', spec]
+      : ['npm', 'exec', '--offline', '--no', '--', 'playwright', 'test', filter];
+    // Keep the harness responsive to requests and runtime output while the test process runs.
+    const child = spawn(command, args, { env, stdio: 'inherit' });
+    const [code, signal] = await once(child, 'close');
+    if (code !== 0) throw new Error(`${kind} suite ${id} ended with ${signal ?? `exit code ${code}`}.`);
   } finally {
     await running.close();
   }

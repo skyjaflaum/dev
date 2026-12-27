@@ -50,13 +50,14 @@ function pack(bundle, output, workspace, manifest, release, entrypoint) {
   const [packed] = JSON.parse(npm(['pack', '--json', '--ignore-scripts', '--pack-destination', resolve(output)],
     { cwd: bundle, stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' }));
   const integrity = digest(join(output, release.tarball));
+  const contents = files(bundle);
   if (packed.name !== release.name || packed.version !== release.version ||
       packed.filename !== release.tarball || packed.integrity !== integrity ||
-      JSON.stringify(packed.files.map(file => file.path).sort()) !== JSON.stringify(files(bundle))) {
+      JSON.stringify(packed.files.map(file => file.path).sort()) !== JSON.stringify(contents)) {
     throw new Error('The tarball differs from the approved file list or package identity.');
   }
   rmSync(bundle, { recursive: true });
-  return { ...release, integrity };
+  return { ...release, integrity, files: contents };
 }
 
 export function build(worker, output, release, commit) {
@@ -65,16 +66,26 @@ export function build(worker, output, release, commit) {
   const manifest = json(join(workspace, 'package.json'));
   const entrypoint = manifest.skyjaflaum?.entrypoint ?? 'dist/worker.mjs';
   if (!entry.test(entrypoint)) throw new Error('The deployable entrypoint must be inside dist/.');
-  if (release) {
-    checkCandidate(release, worker);
-    if (release.version !== manifest.version) throw new Error('Release version differs from the workspace.');
+  const packForTests = manifest.skyjaflaum?.packForTests;
+  const qualification = packForTests === undefined ? undefined : {
+    worker, name: packForTests?.name, version: packForTests?.version,
+    tarball: `${String(packForTests?.name).slice(1).replace('/', '-')}-${packForTests?.version}.tgz`,
+  };
+  if (qualification) checkCandidate(qualification, worker);
+  if (release && qualification && (release.name !== qualification.name || release.version !== qualification.version)) {
+    throw new Error('Release package differs from the qualification package.');
+  }
+  const candidate = release ?? qualification;
+  if (candidate) {
+    checkCandidate(candidate, worker);
+    if (release && release.version !== manifest.version) throw new Error('Release version differs from the workspace.');
   }
   npm(['run', 'build', '--workspace', `./${workspace}`]);
   const dist = join(workspace, 'dist');
   if (!lstatSync(dist).isDirectory()) throw new Error('Build output must be a real directory.');
   const outputs = files(dist).map(file => `dist/${file}`);
   if (!outputs.includes(entrypoint)) throw new Error('Build did not produce the declared entrypoint.');
-  if (release) {
+  if (candidate) {
     const allowed = manifest.skyjaflaum?.files;
     if (!Array.isArray(allowed) || JSON.stringify([...allowed].sort()) !== JSON.stringify(outputs)) {
       throw new Error('Publishable build output differs from the explicit workspace package file list.');
@@ -84,7 +95,8 @@ export function build(worker, output, release, commit) {
   const bundle = join(output, 'bundle');
   mkdirSync(bundle);
   cpSync(dist, join(bundle, 'dist'), { recursive: true });
-  const result = release ? { release: pack(bundle, output, workspace, manifest, release, entrypoint) }
+  const result = candidate
+    ? { [release ? 'release' : 'qualification']: pack(bundle, output, workspace, manifest, candidate, entrypoint) }
     : { files: snapshot(bundle) };
   writeFileSync(join(output, 'receipt.json'), JSON.stringify({ worker, entrypoint, commit, ...result }, null, 2));
 }
@@ -95,9 +107,11 @@ function verify(directory, worker, commit) {
   if (receipt.commit !== commit || receipt.worker !== worker || !entry.test(receipt.entrypoint)) {
     throw new Error('Artifact receipt does not match CI.');
   }
-  if (receipt.release) {
-    checkCandidate(receipt.release, worker);
-    if (digest(join(directory, receipt.release.tarball)) !== receipt.release.integrity) {
+  if (receipt.release && receipt.qualification) throw new Error('Ambiguous artifact receipt.');
+  const candidate = receipt.release ?? receipt.qualification;
+  if (candidate) {
+    checkCandidate(candidate, worker);
+    if (digest(join(directory, candidate.tarball)) !== candidate.integrity) {
       throw new Error('Tarball integrity check failed.');
     }
   } else if (JSON.stringify(snapshot(join(directory, 'bundle'))) !== JSON.stringify(receipt.files)) {
@@ -108,10 +122,19 @@ function verify(directory, worker, commit) {
 
 export function unpack(directory, worker, commit, temp) {
   const receipt = verify(directory, worker, commit);
-  if (!receipt.release) return resolve(directory, 'bundle', receipt.entrypoint);
+  const candidate = receipt.release ?? receipt.qualification;
+  if (!candidate) return resolve(directory, 'bundle', receipt.entrypoint);
   mkdirSync(temp);
-  execFileSync('tar', ['-xzf', join(directory, receipt.release.tarball), '--strip-components=1', '-C', temp]);
-  if (!files(temp).includes(receipt.entrypoint)) throw new Error('The tested tarball is missing its entrypoint.');
+  execFileSync('tar', ['-xzf', join(directory, candidate.tarball), '--strip-components=1', '-C', temp]);
+  const contents = files(temp);
+  if (!contents.includes(receipt.entrypoint)) throw new Error('The tested tarball is missing its entrypoint.');
+  if (candidate.files && JSON.stringify(contents) !== JSON.stringify(candidate.files)) {
+    throw new Error('The unpacked files differ from the artifact receipt.');
+  }
+  const manifest = json(join(temp, 'package.json'));
+  if (manifest.name !== candidate.name || manifest.version !== candidate.version || manifest.main !== receipt.entrypoint) {
+    throw new Error('The unpacked package identity differs from the artifact receipt.');
+  }
   return resolve(temp, receipt.entrypoint);
 }
 

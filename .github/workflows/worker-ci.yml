@@ -149,13 +149,15 @@ jobs:
       - env:
           WORKER: ${{ matrix.worker }}
           CI_PUBLISH: ${{ needs.affected.outputs.publish }}
-        run: node ci/worker-artifact.mjs build "$WORKER" "worker-output"
-      - name: Scan release payloads
-        env:
-          CI_PUBLISH: ${{ needs.affected.outputs.publish }}
-          WORKER: ${{ matrix.worker }}
         run: |
-          if jq -e --arg worker "$WORKER" 'any(.[]; .worker == $worker)' <<< "$CI_PUBLISH" > /dev/null; then
+          # Match the generated file modes used by the Tenjin pack rehearsal.
+          if [[ "$WORKER" == tenjin--core ]]; then
+            umask 077
+          fi
+          node ci/worker-artifact.mjs build "$WORKER" "worker-output"
+      - name: Scan packed payloads
+        run: |
+          if jq -e 'has("release") or has("qualification")' worker-output/receipt.json > /dev/null; then
             curl -fsSLo "$RUNNER_TEMP/gitleaks.tgz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
             echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tgz" | sha256sum --check
             tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
@@ -171,7 +173,7 @@ jobs:
   integration:
     needs: [affected, build]
     if: needs.affected.outputs.integration != '[]'
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.suite == 'tenjin-tracking-response-loss' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -185,19 +187,30 @@ jobs:
         with:
           node-version: '26.14.0'
           package-manager-cache: false
+      - name: Set up pinned Tenjin Python
+        if: matrix.suite == 'tenjin-tracking-response-loss'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.13'
+          architecture: arm64
       - run: npm ci --ignore-scripts --no-audit --no-fund
+        if: matrix.suite != 'tenjin-tracking-response-loss'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: worker-*
           path: artifacts
-      - env:
+      - name: Qualify Tenjin in a loopback-only namespace
+        if: matrix.suite == 'tenjin-tracking-response-loss'
+        run: bash ci/tenjin/qualify.sh tracking-loss artifacts
+      - if: matrix.suite != 'tenjin-tracking-response-loss'
+        env:
           SUITE: ${{ matrix.suite }}
         run: node ci/run-suite.mjs integration "$SUITE" artifacts
 
   e2e:
     needs: [affected, build]
     if: needs.affected.outputs.e2e != '[]'
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.journey == 'tenjin-p02-tracking' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -211,13 +224,32 @@ jobs:
         with:
           node-version: '26.14.0'
           package-manager-cache: false
+      - name: Set up pinned Tenjin Python
+        if: matrix.journey == 'tenjin-p02-tracking'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.13'
+          architecture: arm64
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm exec --offline --no -- playwright install --with-deps chromium
+        if: matrix.journey != 'tenjin-p02-tracking'
+      - name: Install Chromium for browser journeys
+        if: matrix.journey != 'tenjin-p02-tracking'
+        env:
+          JOURNEY: ${{ matrix.journey }}
+        run: |
+          runner=$(jq -er --arg journey "$JOURNEY" '.e2e[$journey] | objects | .runner // "browser"' ci/catalog.json)
+          if [[ "$runner" == browser ]]; then
+            npm exec --offline --no -- playwright install --with-deps chromium
+          fi
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: worker-*
           path: artifacts
-      - env:
+      - name: Qualify Tenjin in a loopback-only namespace
+        if: matrix.journey == 'tenjin-p02-tracking'
+        run: bash ci/tenjin/qualify.sh p02 artifacts
+      - if: matrix.journey != 'tenjin-p02-tracking'
+        env:
           JOURNEY: ${{ matrix.journey }}
         run: node ci/run-suite.mjs e2e "$JOURNEY" artifacts
 

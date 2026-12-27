@@ -121,6 +121,7 @@ function validateCatalog(root, catalog, workspaces, trackedSpecs) {
         || suite.workers.some(worker => !workspaces.get('workers/' + worker)?.build)
         || !isPath(suite.harness) || !existsSync(join(root, suite.harness))
         || (suite.frontend !== undefined && (!isPath(suite.frontend) || !existsSync(join(root, suite.frontend))))
+        || (suite.runner !== undefined && (kind !== 'e2e' || suite.runner !== 'node'))
         || !Array.isArray(suite.inputs)
         || suite.inputs.some(input => typeof input !== 'string'
           || !isPath(input.replace(/\/\*\*$/, '')) || /[*?\[\]]/.test(input.replace(/\/\*\*$/, '')))) {
