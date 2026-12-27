@@ -127,6 +127,11 @@ for (const script of ['build', 'check', 'typecheck', 'test']) {
 }
 
 const testsDirectory = join(root, 'tests');
+const catalog = JSON.parse(readFileSync(join(root, 'ci/catalog.json'), 'utf8'));
+const harnessSpecs = new Set(
+  [...Object.values(catalog.integration), ...Object.values(catalog.e2e)]
+    .map(suite => join(root, suite.spec)),
+);
 const rootTests = entries(testsDirectory)
   .filter(entry => entry.isFile() && testFile.test(entry.name))
   .map(entry => join(testsDirectory, entry.name));
@@ -134,7 +139,10 @@ const standaloneTests = integration
   .filter(path => !existsSync(join(path, 'package.json')))
   .flatMap(files)
   .filter(path => testFile.test(path));
-const tests = [...rootTests, ...standaloneTests].map(path => relative(root, path));
+// Worker CI runs cataloged specs with their built artifacts and runtime harnesses.
+const tests = [...rootTests, ...standaloneTests]
+  .filter(path => !harnessSpecs.has(path))
+  .map(path => relative(root, path));
 if (tests.length) run(process.execPath, ['--test', ...tests]);
 
 console.log(`Validated ${mode}${product ? ` ${product}` : ''}: ${workers.length} Worker directories, ${markdownFiles.length} Markdown files.`);
