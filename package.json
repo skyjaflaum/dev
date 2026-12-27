@@ -1,0 +1,20 @@
+{
+  "name": "skyaflaum-dev",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": "26.14.0",
+    "npm": "11.21.3"
+  },
+  "workspaces": [
+    "workers/*",
+    "packages/*",
+    "tests/*"
+  ],
+  "scripts": {
+    "check:product": "node scripts/check-migration.mjs product",
+    "check:global": "node scripts/check-migration.mjs global"
+  }
+}
