@@ -1,0 +1,32 @@
+# Background helper test
+
+From the monorepo root, run the package test with the pinned Node.js 26.14.0 and npm 11.21.3 toolchain:
+
+```sh
+npm test --workspace workers/aethersprite--background
+```
+
+The package test invokes `tests/run-helpers.mjs`. That runner selects exactly these six cases by their complete test names:
+
+1. `MLflow signing preserves the exact bytes and unsigned sends omit signature`
+2. `malformed identifiers, timestamps, payload and keys are rejected`
+3. `bounded exponential retry honors valid delay seconds and HTTP dates`
+4. `malformed and inapplicable Retry-After values never escape bounds`
+5. `bounded invocation events preserve outcomes, redact errors, and tolerate sink failure`
+6. `ordinary dispatch outcomes stay bounded and distinct`
+
+The selected cases come from [`mlflow-profile.test.mjs`](../experiments/outbound-hosted/mlflow-profile.test.mjs), [`mlflow-retry.test.mjs`](../experiments/outbound-hosted/mlflow-retry.test.mjs), and [`observability.test.mjs`](../experiments/outbound-hosted/observability.test.mjs). The [`run-helpers.mjs` runner](run-helpers.mjs) compares completed case names with this pinned list, fails if a case fails or is absent, and prints a completion line only after all six pass.
+
+## Fixture and enforcement boundary
+
+These are local helper tests with synthetic values. Signing uses an in-memory fixture key and byte buffers. Retry tests use a fixed clock and deterministic randomness to verify the backoff calculation. The selected dispatch case verifies outcome labels. Observability tests replace `console.info` with an in-memory collector and use synthetic `Response` objects. They do not contact MLflow, a permit service, a signer, a database, or a deployed Worker.
+
+The runner asserts that Node permissions `net`, `fs.write`, and `child` are disabled. It replaces `globalThis.fetch` with a counter that throws on use and asserts the counter remains zero. The global fetch check applies to the selected helpers. The Node permission check covers process-level network access. No filesystem-write or child-process fixture is provided.
+
+On success, npm exits zero after the six exact names pass and prints `Completed 6 pinned helper cases with zero fetch attempts`. A passing result establishes only these selected local helper behaviors and guards at this pinned revision. It does not establish full package suite parity, deployed behavior, live endpoint compatibility, or hosted observability evidence.
+
+## Cleanup and scope
+
+The fixtures use only in-memory objects and temporary replacements of `globalThis.fetch` and `console.info`; the observability tests restore `console.info` in `finally` blocks. No persistent fixture, generated artifact, or external resource is created. No production data, credentials, real delivery, unrestricted traffic, or feature activation is in scope.
+
+The package's `check` script is separate from this test command. Its result is not implied by this README or by a passing focused helper test.
