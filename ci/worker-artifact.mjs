@@ -101,7 +101,7 @@ export function build(worker, output, release, commit) {
   writeFileSync(join(output, 'receipt.json'), JSON.stringify({ worker, entrypoint, commit, ...result }, null, 2));
 }
 
-function verify(directory, worker, commit) {
+export function verify(directory, worker, commit) {
   checkIdentity(worker, commit);
   const receipt = json(join(directory, 'receipt.json'));
   if (receipt.commit !== commit || receipt.worker !== worker || !entry.test(receipt.entrypoint)) {
@@ -152,7 +152,7 @@ function readRegistry(release) {
   throw new Error('The npm registry did not return a verifiable result.');
 }
 
-function publish(directory, candidate, commit) {
+export function publish(directory, candidate, commit) {
   const { release } = verify(directory, candidate.worker, commit);
   if (!release || ['name', 'version', 'tarball'].some(key => candidate[key] !== release[key])) {
     throw new Error('The tested artifact does not match the publish matrix.');

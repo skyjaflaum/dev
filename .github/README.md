@@ -1,6 +1,6 @@
 # GitHub Actions
 
-[Worker CI](workflows/worker-ci.yml) selects checks from changed paths and the [catalog](../ci/catalog.json). Pull requests and pushes to main run CI on the selected candidate.
+[Worker CI](workflows/release-candidate.yml) selects checks from changed paths and the [catalog](../ci/catalog.json). Pull requests and pushes to main run CI on the selected candidate.
 
 - [Workflow operation and release handoff](workflows/README.md)
 - [Project source inventory](workflows/source-inventory.md)
