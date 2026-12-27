@@ -1,0 +1,26 @@
+name: MaPi SQLite capability
+
+on:
+  pull_request:
+    branches: [main, migration/mapi]
+    paths:
+      - '.github/workflows/mapi-sqlite.yml'
+      - 'ci/mapi/sqlite-abort/**'
+
+permissions:
+  contents: read
+
+jobs:
+  sqlite-abort:
+    name: Node SQLite cancellation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - run: node --test ci/mapi/sqlite-abort/sqlite-abort-capability.test.mjs
