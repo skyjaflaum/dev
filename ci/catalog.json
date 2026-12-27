@@ -1,6 +1,18 @@
 {
   "dependencies": {},
-  "integration": {},
+  "integration": {
+    "thrust-space-http": {
+      "spec": "tests/thrust/space.integration.test.mjs",
+      "harness": "tests/thrust/space-harness.mjs",
+      "workers": [
+        "thrust--spike-0004-space"
+      ],
+      "inputs": [
+        "tests/thrust/space-harness.mjs",
+        "tests/thrust/package.json"
+      ]
+    }
+  },
   "e2e": {},
   "release": {}
 }
