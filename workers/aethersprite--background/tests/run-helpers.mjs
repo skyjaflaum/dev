@@ -14,12 +14,14 @@ globalThis.fetch = async () => {
 };
 
 const expected = [
+  'MLflow signing preserves the exact bytes and unsigned sends omit signature',
+  'malformed identifiers, timestamps, payload and keys are rejected',
   'bounded exponential retry honors valid delay seconds and HTTP dates',
   'malformed and inapplicable Retry-After values never escape bounds',
   'bounded invocation events preserve outcomes, redact errors, and tolerate sink failure',
   'ordinary dispatch outcomes stay bounded and distinct',
 ];
-const files = ['mlflow-retry.test.mjs', 'observability.test.mjs']
+const files = ['mlflow-profile.test.mjs', 'mlflow-retry.test.mjs', 'observability.test.mjs']
   .map(name => fileURLToPath(new URL(`../experiments/outbound-hosted/${name}`, import.meta.url)));
 const tests = run({
   files,
@@ -38,4 +40,4 @@ for await (const chunk of tests.compose(tap)) process.stdout.write(chunk);
 
 assert.deepEqual(passed.sort(), expected.sort());
 assert.equal(fetchAttempts, 0);
-console.log('Completed the four pinned helpers with zero fetch attempts');
+console.log(`Completed ${expected.length} pinned helper cases with zero fetch attempts`);
