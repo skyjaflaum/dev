@@ -1,0 +1,14 @@
+{
+  "name": "@skyaflaum/tenjin-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "26.14.0"
+  },
+  "scripts": {
+    "check": "node --check workers/observability.mjs && node --check workers/artifacts/grant.mjs && node --check workers/core/index.mjs && node --check workers/core/artifacts.mjs && node --check workers/core/registry.mjs && node --check workers/core/tracking.mjs && node --check tests/t04/external-registry.test.mjs",
+    "test": "node --permission --allow-fs-read=. --test-isolation=none --test tests/t04/external-registry.test.mjs"
+  }
+}
