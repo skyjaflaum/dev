@@ -14,3 +14,7 @@ npm run check:product -- tenjin
 ```
 
 The [original Registry tests](tests/t04/external-registry.test.mjs) run against in-memory SQLite with network and filesystem writes denied. Two cases cover scoped external reference handling and mutual exclusion between managed artifact pins and purge claims. The [upstream joined integration suite](https://github.com/aRustyDev/tenjin/blob/fdf5afc0ed755a925680283030ae3af04acc052a/tests/integration/r2-workerd.mjs) needs separate Core, Transfer and R2 bindings in a verified isolated environment. The Core D1 transaction and outbox observation remains open.
+
+## Pack-only rehearsal
+
+This candidate exercises the versioned ARM64 release checks in GitHub Actions.
