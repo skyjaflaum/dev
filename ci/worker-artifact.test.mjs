@@ -72,6 +72,13 @@ test('pack-only qualification verifies an archive and cannot publish it', t => {
   assert.equal(receipt.release, undefined);
   assert.equal(receipt.qualification.name, trial.name);
   assert.equal(receipt.qualification.version, trial.version);
+  const check = spawnSync(process.execPath, [script, 'verify-pack', release.worker, 'output'], {
+    cwd, encoding: 'utf8', env: { ...process.env, GITHUB_SHA: commit },
+  });
+  assert.equal(check.status, 0, check.stderr);
+  assert.deepEqual(JSON.parse(check.stdout).verifiedPack, {
+    ...trial, commit, integrity: receipt.qualification.integrity,
+  });
   assert.deepEqual(receipt.qualification.files, ['LICENSE', 'dist/worker.mjs', 'package.json']);
   const worker = unpack(output, release.worker, commit, join(cwd, 'unpacked'));
   assert.equal(readFileSync(worker, 'utf8'), 'export default {}');

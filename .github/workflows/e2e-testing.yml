@@ -1,0 +1,62 @@
+name: Packed end-to-end tests
+
+on:
+  workflow_call:
+    inputs:
+      matrix:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ${{ matrix.journey == 'tenjin-p02-tracking' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        journey: ${{ fromJSON(inputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/node-bootstrap
+        with:
+          install: 'false'
+      - name: Set up pinned Tenjin Python
+        if: matrix.journey == 'tenjin-p02-tracking'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.13'
+          architecture: arm64
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        if: matrix.journey != 'tenjin-p02-tracking'
+      - name: Install Chromium for browser journeys
+        if: matrix.journey != 'tenjin-p02-tracking'
+        env:
+          JOURNEY: ${{ matrix.journey }}
+        run: |
+          runner=$(jq -er --arg journey "$JOURNEY" '.e2e[$journey] | objects | .runner // "browser"' ci/catalog.json)
+          if [[ "$runner" == browser ]]; then
+            npm exec --offline --no -- playwright install --with-deps chromium
+          fi
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: worker-*-${{ github.run_attempt }}
+          path: artifacts
+      - name: Arrange artifacts from this run attempt
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for artifact in artifacts/worker-*-"$GITHUB_RUN_ATTEMPT"; do
+            mv -- "$artifact" "${artifact%-"$GITHUB_RUN_ATTEMPT"}"
+          done
+      - name: Qualify Tenjin in a loopback-only namespace
+        if: matrix.journey == 'tenjin-p02-tracking'
+        run: bash ci/tenjin/qualify.sh p02 artifacts
+      - if: matrix.journey != 'tenjin-p02-tracking'
+        env:
+          JOURNEY: ${{ matrix.journey }}
+        run: node ci/run-suite.mjs e2e "$JOURNEY" artifacts

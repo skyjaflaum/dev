@@ -101,7 +101,7 @@ export function build(worker, output, release, commit) {
   writeFileSync(join(output, 'receipt.json'), JSON.stringify({ worker, entrypoint, commit, ...result }, null, 2));
 }
 
-function verify(directory, worker, commit) {
+export function verify(directory, worker, commit) {
   checkIdentity(worker, commit);
   const receipt = json(join(directory, 'receipt.json'));
   if (receipt.commit !== commit || receipt.worker !== worker || !entry.test(receipt.entrypoint)) {
@@ -152,7 +152,7 @@ function readRegistry(release) {
   throw new Error('The npm registry did not return a verifiable result.');
 }
 
-function publish(directory, candidate, commit) {
+export function publish(directory, candidate, commit) {
   const { release } = verify(directory, candidate.worker, commit);
   if (!release || ['name', 'version', 'tarball'].some(key => candidate[key] !== release[key])) {
     throw new Error('The tested artifact does not match the publish matrix.');
@@ -177,9 +177,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const candidates = JSON.parse(process.env.CI_PUBLISH ?? '[]').filter(row => row.worker === worker);
     if (candidates.length > 1) throw new Error('Duplicate publish rows.');
     build(worker, directory, candidates[0], process.env.GITHUB_SHA);
+  } else if (mode === 'verify-pack') {
+    const { commit, release, qualification } = verify(directory, worker, process.env.GITHUB_SHA);
+    const pack = release ?? qualification;
+    if (!pack) throw new Error('Expected a verified packed Worker archive.');
+    const { name, version, tarball, integrity } = pack;
+    console.log(JSON.stringify({ verifiedPack: { worker, commit, name, version, tarball, integrity } }));
   } else if (mode === 'publish') {
     publish(directory, JSON.parse(process.env.CI_CANDIDATE), process.env.GITHUB_SHA);
   } else {
-    throw new Error('Expected build or publish mode.');
+    throw new Error('Expected build, verify-pack, or publish mode.');
   }
 }

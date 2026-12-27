@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -133,15 +134,21 @@ function validateCatalog(root, catalog, workspaces, trackedSpecs) {
     if (missing.length) throw new Error('Uncataloged ' + kind + ' specs: ' + missing.sort().join(', '));
   }
 
-  const releases = table(catalog.release, 'release');
+  const releases = new Map(table(catalog.release, 'release'));
   const names = new Set();
-  for (const [id, name] of releases) {
+  const slugs = new Set();
+  for (const [id, release] of releases) {
+    const name = typeof release === 'string' ? release : release?.name;
+    const slug = typeof release === 'string' ? release.split('/')[1] : release?.slug;
     const worker = workspaces.get('workers/' + id);
     if (!worker?.build || !worker.unit || typeof name !== 'string' || !publishName.test(name) || names.has(name)
+      || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug ?? '') || slugs.has(slug)
       || Object.values(suites).some(group => !group.some(([, suite]) => suite.workers.includes(id)))) {
       throw new Error('Invalid release enrollment for ' + id + '. Require a unique @skyjaflaum name, build, unit, integration, and E2E.');
     }
     names.add(name);
+    slugs.add(slug);
+    releases.set(id, { name, slug });
   }
   return { dependencies, suites, releases };
 }
@@ -167,6 +174,27 @@ function previousVersion(root, sha, manifest) {
   }
 }
 
+function rcOnlyLockChange(root, baseSha, releaseBranch, releases, changes) {
+  if (!releaseBranch || !changes?.includes('package-lock.json') || !/^[a-f0-9]{40}$/.test(baseSha ?? '')) return false;
+  const entry = [...releases].find(([, release]) => releaseBranch.startsWith('rc/' + release.slug + '/v'));
+  if (!entry) return false;
+  const [worker, { slug }] = entry;
+  const workspace = 'workers/' + worker;
+  if (!changes.includes(workspace + '/package.json')) return false;
+  try {
+    const before = JSON.parse(execFileSync('git', ['show', baseSha + ':package-lock.json'],
+      { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }));
+    const lock = jsonFile(join(root, 'package-lock.json'));
+    const version = lock.packages[workspace].version;
+    if (releaseBranch !== 'rc/' + slug + '/v' + version
+      || !versionIncreases(before.packages[workspace].version, version)) return false;
+    before.packages[workspace].version = version;
+    return isDeepStrictEqual(before, lock);
+  } catch {
+    return false;
+  }
+}
+
 function docsOnly(path) {
   return /\.md$/i.test(path) || within(path, 'docs') || within(path, '.agents/plans');
 }
@@ -180,7 +208,7 @@ function changedPaths(input) {
   }
 }
 
-export function planAffected(root, { paths, baseSha, releaseEligible } = {}) {
+export function planAffected(root, { paths, baseSha, releaseEligible, releaseBranch, releaseLabels, diffBranch } = {}) {
   const workspaces = npmWorkspaces(root);
   const reverse = reverseDependencies(workspaces);
   const { dependencies, suites, releases } = validateCatalog(
@@ -202,7 +230,9 @@ export function planAffected(root, { paths, baseSha, releaseEligible } = {}) {
     for (const consumer of reverse.get(path)) markAffected(consumer, 'build dependency ' + path);
   }
 
+  const versionOnlyLock = rcOnlyLockChange(root, baseSha, releaseBranch || diffBranch, releases, changes);
   for (const path of changes ?? []) {
+    if (versionOnlyLock && path === 'package-lock.json') continue;
     const mappings = dependencies.filter(([prefix]) => within(path, prefix));
     for (const [prefix, consumers] of mappings) {
       for (const consumer of consumers) markAffected(consumer, 'catalog dependency ' + prefix);
@@ -243,13 +273,35 @@ export function planAffected(root, { paths, baseSha, releaseEligible } = {}) {
   }
 
   if (releaseEligible === 'true' && changes) {
-    for (const [worker, name] of releases) {
+    for (const [worker, { name, slug }] of releases) {
       const manifest = 'workers/' + worker + '/package.json';
       const version = workspaces.get('workers/' + worker).packageManifest?.version;
       if (!changes.includes(manifest) || !versionIncreases(previousVersion(root, baseSha, manifest), version)) continue;
+      if (releaseBranch && releaseBranch !== 'rc/' + slug + '/v' + version) continue;
+      if (releaseBranch) {
+        for (const [kind, group] of Object.entries(suites)) {
+          for (const [id, suite] of group) {
+            if (!suite.workers.includes(worker)) continue;
+            reasons[kind].set(id, 'required for RC ' + releaseBranch);
+            for (const member of suite.workers) {
+              reasons.build.set(member, 'required by ' + kind + ' suite ' + id);
+            }
+          }
+        }
+        reasons.unit.set(worker, 'required for RC ' + releaseBranch);
+      }
       const tarball = name.slice(1).replace('/', '-') + '-' + version + '.tgz';
       selected.publish.push({ worker, name, version, tarball });
       reasons.publish.set(worker, 'attested merge and explicit version bump to ' + version);
+    }
+  }
+  if (releaseBranch && selected.publish.length !== 1) {
+    throw new Error('Merged RC must resolve to exactly one cataloged Worker and increasing version.');
+  }
+  const rc = [];
+  if (!fallback && Array.isArray(releaseLabels)) {
+    for (const [worker, { slug }] of releases) {
+      if (releaseLabels.includes('release:' + slug) && affected.has('workers/' + worker)) rc.push(worker);
     }
   }
   selected.publish.sort((left, right) => left.worker.localeCompare(right.worker));
@@ -257,7 +309,7 @@ export function planAffected(root, { paths, baseSha, releaseEligible } = {}) {
   for (const [job, rows] of Object.entries(selected)) {
     if (rows.length > 256) throw new Error(job + ' exceeds the GitHub Actions matrix limit of 256 jobs.');
   }
-  return { selected, reasons, fallback };
+  return { selected, reasons, fallback, rc };
 }
 
 function summary({ selected, reasons, fallback }) {
@@ -278,8 +330,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     paths: process.env.CI_CHANGED_FILES,
     baseSha: process.env.CI_BASE_SHA,
     releaseEligible: process.env.CI_RELEASE_ELIGIBLE,
+    releaseBranch: process.env.CI_RELEASE_BRANCH,
+    releaseLabels: JSON.parse(process.env.CI_RELEASE_LABELS || '[]'),
+    diffBranch: process.env.CI_DIFF_BRANCH,
   });
-  const outputs = Object.entries(result.selected).map(([key, value]) => key + '=' + JSON.stringify(value) + '\n').join('');
+  const outputs = Object.entries({ ...result.selected, rc: result.rc }).map(([key, value]) => key + '=' + JSON.stringify(value) + '\n').join('');
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, outputs);
   else process.stdout.write(outputs);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary(result));

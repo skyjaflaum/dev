@@ -54,6 +54,8 @@ run_case() {
   fi
   "$python" -I -B ci/tenjin/observation-verdict.py "$scenario" "$verifier" >> "$verdict" 2>> "$scratch/verdict-errors.log" ||
     die 'The Tenjin redacted observation verdict failed validation.'
+  "$node" ci/worker-artifact.mjs verify-pack tenjin--core "$artifacts/worker-tenjin--core" ||
+    die 'The packed Tenjin archive failed final integrity verification.'
   cat "$verdict"
 }
 

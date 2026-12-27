@@ -58,6 +58,6 @@
     }
   },
   "release": {
-    "tenjin--core": "@skyjaflaum/tenjin-core"
+    "tenjin--core": { "name": "@skyjaflaum/tenjin-core", "slug": "tenjin-core" }
   }
 }

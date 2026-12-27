@@ -150,6 +150,14 @@ test('a proven stable bump emits the exact release row and tests its cataloged p
     worker: 'mapi--auth', name: '@skyjaflaum/mapi-auth', version: '0.2.0', tarball: 'skyjaflaum-mapi-auth-0.2.0.tgz',
   }]);
   assert.deepEqual(testRelease().e2e, ['foo-sign-in']);
+  const rc = testRelease({ releaseBranch: 'rc/mapi-auth/v0.2.0' });
+  assert.deepEqual(rc.publish, testRelease().publish);
+  assert.deepEqual(rc.integration, ['foo-auth']);
+  assert.deepEqual(rc.e2e, ['foo-sign-in']);
+  assert.throws(() => testRelease({ releaseBranch: 'rc/other-worker/v0.2.0' }), /Merged RC/);
+  assert.throws(() => testRelease({ releaseBranch: 'rc/mapi-auth/v0.2.1' }), /Merged RC/);
+  assert.deepEqual(plan([manifest], { releaseLabels: ['release:mapi-auth'] }).rc, ['mapi--auth']);
+  assert.deepEqual(plan([manifest], { releaseLabels: ['release:other-worker'] }).rc, []);
   assert.deepEqual(testRelease({ releaseEligible: 'false' }).publish, []);
   assert.deepEqual(testRelease({ baseSha: 'missing' }).publish, []);
   assert.deepEqual(plan([],{ baseSha, releaseEligible: 'true' }).selected.publish, []);
