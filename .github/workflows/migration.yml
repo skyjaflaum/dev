@@ -31,11 +31,12 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify product candidate
+        shell: bash
         env:
           BASE_REF: ${{ github.base_ref }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          BASE_SHA=$(git ls-remote --exit-code --refs origin "refs/heads/$BASE_REF" | cut -f1)
           node scripts/check-migration.mjs candidate "$BASE_SHA" "$HEAD_SHA"
           npm run check:product -- "${BASE_REF#migration/}"
 
@@ -55,9 +56,12 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify global candidate
+        shell: bash
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.base_ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          # GitHub can retain an older base SHA in the PR payload after the base advances.
+          BASE_SHA=$(git ls-remote --exit-code --refs origin "refs/heads/$BASE_REF" | cut -f1)
           node scripts/check-migration.mjs candidate "$BASE_SHA" "$HEAD_SHA"
           npm run check:global
