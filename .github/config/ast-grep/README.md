@@ -9,6 +9,7 @@ Run these commands from the repository root with the [project toolchain](../../.
 | `npm run ast-grep:lint` | Report the 16 general Strong advisories and enrolled Strong policies. |
 | `npm run ast-grep:lint:scoped` | Run just the enrolled Strong policies. |
 | `npm run ast-grep:enrollments:check` | Validate the checked-in enrollment configuration and examples. |
+| `npm run ast-grep:enrollments:check -- --preview` | Preview resolved files, rule IDs, severities and options. |
 | `npm run ast-grep:search` | Run only the seven inventories at informational severity. |
 | `npm run ast-grep:partial` | Run the 19 general Partial advisories and enrolled Partial policies. |
 | `npm run ast-grep:partial:scoped` | Run just the enrolled Partial policies. |
@@ -105,6 +106,36 @@ Run `npm run ast-grep:enrollments:check`, then `npm run ast-grep:lint:scoped`. C
 The Worker check covers an inline literal with at most one surrounding pair of parentheses and a direct `satisfies` clause. Review assertions, chained expressions, helper calls and separately typed handlers independently. The registry check tests the spelling of the key type. Only the compiler can establish which keys it represents.
 
 TS-252.01 requires a project-root `package.json`. TS-277.02 requires a literal output directory and declaration patterns such as `packages/client/dist/**/*.d.{ts,mts,cts}`. The runner bypasses VCS ignores only for that policy inside the enrolled output directory. Other scans retain their normal ignore behavior.
+
+## Reusable project profiles
+
+The version 1 file also accepts an optional `profiles` mapping. Each profile names an existing Worker or shared-package root, root-relative include and exclude patterns, optional tsconfig metadata and canonical rule selections. A project without an enrollment or profile keeps scoped checks disabled. A rule-level `include` narrows the profile include, and profile exclusions always win. Rule severity and options use the same schema as individual entries.
+
+```json
+{
+  "version": 1,
+  "enrollments": [],
+  "profiles": {
+    "worker-registry": {
+      "root": "workers/example--api",
+      "include": ["src/**/*.ts", "src/**/*.tsx"],
+      "exclude": ["src/generated/**"],
+      "tsconfig": "tsconfig.json",
+      "rules": [
+        { "id": "ts-refinement-231-01", "severity": "info",
+          "include": ["src/**/registry.{ts,tsx}"],
+          "options": { "registry": "outcomes", "keyType": "Outcome" } }
+      ]
+    }
+  }
+}
+```
+
+Preview the resolved assignments before scanning with `npm run ast-grep:enrollments:check -- --preview`. It lists each selected file, canonical rule ID, advisory severity, options, whether the owner is a profile or individual entry, the profile name when applicable, and optional tsconfig. Then use `npm run ast-grep:lint:scoped` or `npm run ast-grep:partial:scoped`; general Strong and Partial commands include their enrolled policies too. Source-level suppressions affect reported diagnostics and leave preview file eligibility intact. Legacy individual entries take precedence for the same file and rule. Identical profile assignments deduplicate. Different severity, options or tsconfig on an overlapping file and rule fail before the policy scan. Remove a profile or rule entry to disable it. [Negative type fixtures](../../../docs/src/ast-grep/rules/scoped/ts-refinement-007-01.md) and [build-only manifest dependencies](../../../docs/src/ast-grep/rules/scoped/ts-refinement-252-01.md) can also be enrolled in profiles.
+
+Patterns use native ast-grep glob syntax such as `src/**/*.ts`, `src/**/registry.{ts,tsx}` and `type-tests/negative/**/*`. They are root-relative; absolute paths, `.` and `..` segments are rejected. Rule-specific validation also limits extensions and declaration output paths. Roots must be literal existing `workers/<name>` or `packages/<name>` directories without symlinked roots. A configured tsconfig must be an existing nonsymlink file beneath the root. Per-rule file patterns keep the same path and extension limits as individual entries. TS-277.02 is the only policy that bypasses VCS ignores, and it is limited to declaration files below a literal output directory selected by its rule include. Browser profile patterns use `*` within a directory and `**` for recursion. File eligibility and scans still respect `.ignore`, including for these declaration profiles. Other profile traversals retain native VCS and dot ignore behavior.
+
+Profiles can combine TS-007.01 negative type fixtures, TS-231.01 registry contracts, TS-252.01 build-only package manifests, TS-277.02 published browser declarations, TS-386.02 Worker entry contracts and Partial policies. Use specific rule includes: `type-tests/negative/**/*` for TS-007.01, `package.json` for TS-252.01, and `dist/**/*.d.{ts,mts,cts}` for TS-277.02. See the [rule catalog](../../../docs/src/ast-grep/rules/index.md#project-specific-checks), including [TS-231.01](../../../docs/src/ast-grep/rules/scoped/ts-refinement-231-01.md), [TS-277.02](../../../docs/src/ast-grep/rules/scoped/ts-refinement-277-02.md) and [TS-386.02](../../../docs/src/ast-grep/rules/scoped/ts-refinement-386-02.md).
 
 ## Partial checks
 
