@@ -41,6 +41,16 @@ node --permission --allow-fs-read=. ./tests/run-helpers.mjs --dispatch-retry
 
 The runner selects the exact case `the Worker sender persists the chosen delay with the current fenced attempt` from [`mlflow-retry.test.mjs`](../experiments/outbound-hosted/mlflow-retry.test.mjs#L28-L38). A synthetic HTTP 429 response supplies `Retry-After: 12`. The store double captures the pending retry, the attempt epoch, and the 12-second delay. The runner prints `Completed 1 pinned dispatch-retry cases with zero fetch attempts` after the case passes.
 
+## Ambiguous dispatch retry case
+
+From `workers/aethersprite--background`, run the focused case with the pinned Node.js runtime.
+
+```sh
+node --permission --allow-fs-read=. ./tests/run-helpers.mjs --dispatch-ambiguous
+```
+
+The runner selects `a lost response persists an ambiguous fenced retry with the same delivery identity` from [`mlflow-retry.test.mjs`](../experiments/outbound-hosted/mlflow-retry.test.mjs#L39-L48). The receiver double throws to simulate a lost response. The store double captures a pending, ambiguous retry with the original delivery ID, the current attempt epoch, and a three-second delay. The runner prints `Completed 1 pinned dispatch-ambiguous cases with zero fetch attempts` after the case passes.
+
 ## Queue completion case
 
 From `workers/aethersprite--background` (the Background package directory), run the queue completion case with the pinned Node.js 26.14.0 runtime:
@@ -73,7 +83,7 @@ The native-verifier case remains outside this five-case selection even if `HOOK0
 
 ## CI test selection
 
-The global migration check calls the workspace `test` script and runs the six default cases. Worker CI selects `test:unit`, which runs those six cases followed by the receipt observer safety case, the queue completion case, and the fenced dispatch retry case. Run all nine cases from the monorepo root.
+The global migration check calls the workspace `test` script and runs the six default cases. Worker CI selects `test:unit`, which runs those six cases followed by the receipt observer safety case, the queue completion case, the fenced dispatch retry case, and the ambiguous dispatch retry case. Run all ten cases from the monorepo root.
 
 ```sh
 npm run test:unit --workspace workers/aethersprite--background
