@@ -4,8 +4,8 @@ import { tap } from 'node:test/reporters';
 import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
-const dispatch = args.length === 1 && args[0] === '--dispatch';
-assert.ok(args.length === 0 || dispatch, 'Usage: run-helpers.mjs [--dispatch]');
+const mode = args.length === 0 ? 'helper' : args.length === 1 && ['--dispatch', '--queue'].includes(args[0]) ? args[0].slice(2) : null;
+assert.ok(mode, 'Usage: run-helpers.mjs [--dispatch|--queue]');
 
 for (const permission of ['net', 'fs.write', 'child']) {
   assert.equal(process.permission.has(permission), false);
@@ -32,8 +32,25 @@ const dispatchExpected = [
   'permit denial and outage never repeat an ambiguous settlement',
   'signed and unsigned synthetic deliveries preserve MLflow wire bytes; an unreadable key suppresses sending',
 ];
-const selected = dispatch ? dispatchExpected : expected;
-const files = (dispatch ? ['mlflow-retry.test.mjs'] : ['mlflow-profile.test.mjs', 'mlflow-retry.test.mjs', 'observability.test.mjs'])
+const queueExpected = [
+  'queue retry is reported as invocation completion, not delivery success',
+];
+const modes = {
+  helper: {
+    selected: expected,
+    files: ['mlflow-profile.test.mjs', 'mlflow-retry.test.mjs', 'observability.test.mjs'],
+  },
+  dispatch: {
+    selected: dispatchExpected,
+    files: ['mlflow-retry.test.mjs'],
+  },
+  queue: {
+    selected: queueExpected,
+    files: ['observability.test.mjs'],
+  },
+};
+const { selected, files: selectedFiles } = modes[mode];
+const files = selectedFiles
   .map(name => fileURLToPath(new URL(`../experiments/outbound-hosted/${name}`, import.meta.url)));
 const tests = run({
   files,
@@ -58,4 +75,4 @@ for await (const chunk of tests.compose(tap)) process.stdout.write(chunk);
 assert.equal(selectedFailure, false, 'A selected helper case failed, skipped, or is todo');
 assert.deepEqual(completed.sort(), [...selected].sort());
 assert.equal(fetchAttempts, 0);
-console.log(`Completed ${selected.length} pinned ${dispatch ? 'dispatch' : 'helper'} cases with zero fetch attempts`);
+console.log(`Completed ${selected.length} pinned ${mode} cases with zero fetch attempts`);
