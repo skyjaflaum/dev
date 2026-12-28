@@ -7,8 +7,12 @@ valid:
   - "function status(ok: boolean) { if (ok) { return 200 } return 503 }"
   - "export function status(ok: boolean) { return ok ? 200 : 503 }"
   - "export function status(ok: boolean) { if (ok) { function run() { return 200 } } return 503 }"
+  - "export function extra(ok: boolean, other: boolean) { if (ok) { return 200; } if (other) { return 400; } return 503; }"
+  - "function local(ok: boolean) { if (ok) { return 200; } return 503; }"
+  - 'export function isText(value: unknown): value is string { if (typeof value === "string") { return true; } return false; }'
 invalid:
   - "export function f<T>(ok: boolean, x: T) { if (ok) { return x } return null }"
   - "export function status<T>(ok: T) { if (ok) { return 200 } return 503 }"
   - "export function status(ok: boolean) { if (ok) { return 200 } return 503 }"
   - 'export function state(ok: boolean) { if (ok) { return "ok" } return "no" }'
+  - "export function status(ok: boolean) { if (ok) { return 200; } return 503; }"

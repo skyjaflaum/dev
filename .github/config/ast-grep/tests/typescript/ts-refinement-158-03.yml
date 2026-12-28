@@ -13,6 +13,7 @@ valid:
   - "function f(item: Job) { class C { static { item.n++ } } }"
   - "function f(item: Job) { class C { count = item.n++ } }"
   - "function f(item: Job) { const g = () => { (item.n)++ } }"
+  - "function f(item: Item) { item.child.n++; const alias = item; alias.n = 1; function later() { delete item.n; } }"
 invalid:
   - 'function f(item: Item) { ((item).n)++ }'
   - 'function next(job: Job) { job.attempts++ }'
@@ -24,6 +25,7 @@ invalid:
   - "function f(item: Job) { (item.n)++ }"
   - "function f(item: Job) { if (ok) { delete ((item[\"n\"])) } }"
   - "class C { static { function f(item: Job) { item.n++ } } }"
+  - "function f(item: Item) { (item).n = 1; (item).n++; delete (item).n; }"
 tsx:
   addValid:
     - 'function render(job: Job) { const View = <T,>(value: T) => <div>{job.attempts++}</div> }'

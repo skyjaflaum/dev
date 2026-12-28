@@ -11,9 +11,12 @@ valid:
   - for (const k in data) { ((data[k])) += 1 }
   - for (const k in data) { (data[k])++ }
   - for (const k in data) { (data[k])() }
+  - for (const k in o) { report(other[k]); }
+  - "for (const k in o) { ({ value: o[k] } = source); }"
 invalid:
   - for (const k in o) { use(o[k].field) }
   - for (const key in settings) { report(key, settings[key]) }
   - for (const k in obj) { consume(obj[k]) }
   - const loop = () => { for (const k in config) { emit(k, config[k]) } }
   - for (const k in data) { copy[k] = (data[k]) }
+  - "for (const k in o) { ({ [o[k]]: value } = source) }"

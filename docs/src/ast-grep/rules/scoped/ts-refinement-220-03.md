@@ -65,6 +65,26 @@ To preview this policy in the configured paths, run the following from the repos
 ./node_modules/.bin/ast-grep scan --filter '^(ts-refinement-220-03|ts-refinement-220-03-tsx)$' --hint=ts-refinement-220-03 --hint=ts-refinement-220-03-tsx
 ````
 
+### Exported branch boundary examples
+
+The enrolled TypeScript and TSX scans highlight the function from `function` through the closing brace, excluding `export` (zero-based bytes 7–75).
+
+````ts
+export function status(ok: boolean) { if (ok) { return 200; } return 503; }
+````
+
+An extra conditional, a local function, and a written predicate are quiet. The fixture also exercises the unenrolled case.
+
+````ts
+export function extra(ok: boolean, other: boolean) { if (ok) { return 200; } if (other) { return 400; } return 503; }
+function local(ok: boolean) { if (ok) { return 200; } return 503; }
+export function isText(value: unknown): value is string { if (typeof value === "string") { return true; } return false; }
+````
+
+[Configured boundary tests](../../../../../.github/config/ast-grep/integration/milestone-boundaries.test.mjs).
+
+Compiler evidence uses the synthetic `strict`, `noEmit` fixture project with TypeScript 5.9.3; see [Compiler fixtures](../../../../../.github/config/type-refinement/tests/milestone-boundaries.test.mjs) for exact checker observations and diagnostics. The broad `number` fallback accepts `504` while an exhaustive caller rejects the broad result with TS2345; the `200 | 503` contract rejects `504` at the return with TS2322 and permits the exhaustive caller. This does not establish behavior for an enrolled project configuration.
+
 ## Examples
 
 ### Matches
@@ -103,8 +123,8 @@ Shared predicates · [`direct-export`](../utilities.md#direct-export)
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-220-03`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-220-03.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-220-03.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-220-03-snapshot.yml) | 4 | 6 |
-| TSX · [`ts-refinement-220-03-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-220-03-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-220-03-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-220-03-tsx-snapshot.yml) | 4 | 6 |
+| TypeScript · [`ts-refinement-220-03`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-220-03.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-220-03.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-220-03-snapshot.yml) | 5 | 9 |
+| TSX · [`ts-refinement-220-03-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-220-03-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-220-03-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-220-03-tsx-snapshot.yml) | 5 | 9 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

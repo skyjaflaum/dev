@@ -65,6 +65,8 @@ Eager reads can change behavior for getters, proxies and mutation during iterati
 
 The [authored-source filters](../index.md#file-scope) apply under `workers/` and `packages/`.
 
+The paired early-exit trace is executable in the synthetic repository Node fixture: [Enumeration fixtures](../../../../../.github/config/type-refinement/tests/enumeration-effects.test.mjs).
+
 ## Examples
 
 ### Matches
