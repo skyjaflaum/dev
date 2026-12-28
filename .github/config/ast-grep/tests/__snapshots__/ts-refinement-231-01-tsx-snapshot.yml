@@ -64,6 +64,20 @@ snapshots:
       style: secondary
       start: 17
       end: 35
+  "const outcomes: Record<Outcome, number> = { ok: 200 }; function f() { const outcomes = {} }":
+    labels:
+    - source: outcomes = {}
+      style: primary
+      start: 76
+      end: 89
+    - source: outcomes
+      style: secondary
+      start: 76
+      end: 84
+    - source: "{}"
+      style: secondary
+      start: 87
+      end: 89
   "const outcomes: Record<Result, number> = {}":
     labels:
     - source: "outcomes: Record<Result, number> = {}"

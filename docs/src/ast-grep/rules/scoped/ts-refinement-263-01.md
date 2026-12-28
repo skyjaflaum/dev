@@ -105,9 +105,28 @@ Local predicates · `exported-name` · `local-type-annotation` · `signature-exp
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-263-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-263-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-263-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-263-01-snapshot.yml) | 7 | 7 |
-| TSX · [`ts-refinement-263-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-263-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-263-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-263-01-tsx-snapshot.yml) | 7 | 7 |
+| TypeScript · [`ts-refinement-263-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-263-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-263-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-263-01-snapshot.yml) | 8 | 8 |
+| TSX · [`ts-refinement-263-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-263-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-263-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-263-01-tsx-snapshot.yml) | 8 | 8 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.
+
+## Explicit return and emitted package contract
+
+Both parsers report the exact interface span `[0, 31)` in an enrolled file. The exported function names the local interface in its return annotation.
+
+```ts
+interface Query { key: string } declare const result: Query; export function find(): Query { return result; }
+```
+
+The same function with an inferred return yields zero findings in a separate enrolled file.
+
+```ts
+interface Query { key: string } declare const result: Query; export function find() { return result; }
+```
+
+[Configured replay](../../../../../.github/config/ast-grep/integration/enrollments.test.mjs)
+
+The TypeScript 5.9.3 fixture compiles real package-entry consumers against emitted declarations. Structural use succeeds. A named `Query` import fails with TS2305 until the emitted entry exports the type. Review merged declarations and barrels before changing the API.
+[Compiler fixture](../../../../../.github/config/type-refinement/tests/milestone-public-contracts.test.mjs)
