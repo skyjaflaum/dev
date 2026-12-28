@@ -1,5 +1,31 @@
 id: ts-refinement-304-01
 snapshots:
+  "const reads = (x: unknown): asserts x is string => {}":
+    labels:
+    - source: "reads = (x: unknown): asserts x is string => {}"
+      style: primary
+      start: 6
+      end: 53
+    - source: ": unknown"
+      style: secondary
+      start: 16
+      end: 25
+    - source: "x: unknown"
+      style: secondary
+      start: 15
+      end: 25
+    - source: "(x: unknown)"
+      style: secondary
+      start: 14
+      end: 26
+    - source: ": asserts x is string"
+      style: secondary
+      start: 26
+      end: 47
+    - source: "(x: unknown): asserts x is string => {}"
+      style: secondary
+      start: 14
+      end: 53
   "const run = (request: Request): Promise<Response> => handle(request)":
     labels:
     - source: "run = (request: Request): Promise<Response> => handle(request)"

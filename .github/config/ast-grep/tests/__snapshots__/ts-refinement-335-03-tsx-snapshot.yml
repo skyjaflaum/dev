@@ -45,6 +45,16 @@ snapshots:
       style: secondary
       start: 0
       end: 30
+  /// <reference no-default-lib="true" types="node" />:
+    labels:
+    - source: /// <reference no-default-lib="true" types="node" />
+      style: primary
+      start: 0
+      end: 52
+    - source: /// <reference no-default-lib="true" types="node" />
+      style: secondary
+      start: 0
+      end: 52
   /// <reference path='' />:
     labels:
     - source: /// <reference path='' />

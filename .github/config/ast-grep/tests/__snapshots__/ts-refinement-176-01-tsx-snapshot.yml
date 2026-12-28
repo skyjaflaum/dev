@@ -248,6 +248,36 @@ snapshots:
       style: secondary
       start: 14
       end: 24
+  "type Reader<Context extends object = {}> = <Result>() => Result;":
+    labels:
+    - source: type Reader<Context extends object = {}> = <Result>() => Result;
+      style: primary
+      start: 0
+      end: 64
+    - source: ()
+      style: secondary
+      start: 51
+      end: 53
+    - source: Result
+      style: secondary
+      start: 44
+      end: 50
+    - source: Result
+      style: secondary
+      start: 44
+      end: 50
+    - source: <Result>
+      style: secondary
+      start: 43
+      end: 51
+    - source: Result
+      style: secondary
+      start: 57
+      end: 63
+    - source: <Result>() => Result
+      style: secondary
+      start: 43
+      end: 63
   type Reader<Context> = <Result>() => Result;:
     labels:
     - source: type Reader<Context> = <Result>() => Result;

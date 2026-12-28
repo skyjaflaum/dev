@@ -74,17 +74,33 @@ function yes1(v: string): number; function yes1(d: number): number
 
 The primary snapshot highlights `function yes1(d: number): number`.
 
-### Alternative
+### Compiler comparison
 
-````ts
-function size(v: string | number): number { return String(v).length }
-````
+The overload and union-signature versions use the same calls and tuple consumer:
 
-### Outside this check
+```ts
+function select(v: string): number;
+function select(v: number): number;
+function select(v: string | number): number { return typeof v === "number" ? v : v.length; }
+select('a');
+select(1);
+select(Math.random() < 0.5 ? 'a' : 1); // TS2769
+const tuple: Parameters<typeof select> = ['a']; // TS2322
+```
 
-````ts
-function size(v: boolean): number
-````
+```ts
+function select(v: string | number): number { return typeof v === "number" ? v : v.length; }
+select('a');
+select(1);
+select(Math.random() < 0.5 ? 'a' : 1); // clean
+const tuple: Parameters<typeof select> = ['a']; // clean
+```
+
+The exact compiler fixture is linked below. These examples show that equal written returns and successful primitive calls do not establish equivalent union-call behavior.
+
+## Compiler evidence
+
+The paired compiler fixture records TS2769 and TS2322 against overloads and clean results against the union signature: [adjacent primitive overloads](../references/compiler-and-types.md#adjacent-primitive-overloads-ts-39301).
 
 ## Responding to a finding
 
