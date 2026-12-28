@@ -28,6 +28,6 @@ Owners in the imported material are logical role responsibilities, not named ope
 - [Stage plans](../../../civn/design/stages/index.md) and [roadmap](../../../civn/design/roadmap/index.md)
 - [Decision record](../../../civn/design/adrs/index.md) and [bundle manifest](../../../civn/design/bundle.json)
 
-The bundle preserves the design snapshot and its references. Consult the [task inventory](../../../civn/design/tasks/index.md) for the proposed work and evidence requirements.
+The bundle follows the [public main design revision](https://github.com/aRustyDev/hestia/tree/3a28131b75153c5c9e9e19ab2530cf62bb84d5da/docs/src/civ-n). The [earlier design snapshot](https://github.com/aRustyDev/hestia/tree/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n) remains available for comparison. The later revision adds observability acceptance to the decision, data, permissions, roadmap, task and Worker records. It uses the same task graph.
 
-The [observability plan](../../../civn/qualification/observability.md) tracks the later source revision and links its own task, decision, and permissions records.
+Start with the [task inventory](../../../civn/design/tasks/index.md) for dependencies and proposed work. Use the [observability plan](../../../civn/qualification/observability.md) for each role's required checks and the evidence to collect at each stage.
