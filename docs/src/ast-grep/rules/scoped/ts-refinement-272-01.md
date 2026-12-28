@@ -102,9 +102,32 @@ Local predicates · `visitor-without-receiver`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-272-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-272-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-272-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-272-01-snapshot.yml) | 6 | 6 |
-| TSX · [`ts-refinement-272-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-272-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-272-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-272-01-tsx-snapshot.yml) | 6 | 6 |
+| TypeScript · [`ts-refinement-272-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-272-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-272-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-272-01-snapshot.yml) | 7 | 7 |
+| TSX · [`ts-refinement-272-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-272-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-272-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-272-01-tsx-snapshot.yml) | 7 | 7 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.
+
+## Namespace alias and runtime receiver
+
+Both enrolled parser variants report the direct namespace-local `Visitor` alias at byte range `[14, 58)`.
+
+```ts
+namespace N { type Visitor = (record: RecordValue) => void }
+```
+
+A typed `this` parameter, an alternate alias, and a callback under an outer union stay quiet. A callback within an object property also falls outside the check.
+
+```ts
+namespace N { type Visitor = (this: void, record: RecordValue) => void; }
+namespace Other {
+  type Alternate = (record: RecordValue) => void;
+  type Visitor = ((record: RecordValue) => void) | undefined;
+}
+```
+
+[Configured replay](../../../../../.github/config/ast-grep/integration/enrollments.test.mjs)
+
+Under TypeScript 5.9.3 with `strictBindCallApply`, `visit.call({ id: "a" }, "row")` compiles. A mismatched receiver and an unbound call produce TS2322 and TS2684. Trace the actual invocation to confirm the receiver is bound.
+[Compiler fixture](../../../../../.github/config/type-refinement/tests/milestone-public-contracts.test.mjs)

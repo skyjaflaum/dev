@@ -10,6 +10,11 @@ valid:
   - ((globalThis as any))[key] = hook
   - (sanitize(window as any)).debug = hook
   - ((window as any)[`debug${suffix}`]) = hook
+  - ((window as any)[`debug${suffix}`]) = hook;
+  - (window as any).x += 1;
+  - const alias = window; (alias as any).x = 1;
+  - (other.window as any).x = 1;
+  - (globalThis as any).x.y = 1;
 invalid:
   - (globalThis as any).debugHook = hook
   - (window as any).polyfill = value
@@ -20,3 +25,4 @@ invalid:
   - (window as any)[7] = hook
   - (((self) as any).tag) = label
   - ((window as any)[`debug$`]) = hook
+  - ((window as any)[`debug`]) = hook;

@@ -256,6 +256,24 @@ snapshots:
       style: secondary
       start: 6
       end: 17
+  "type X = import(\"node:fs\").Stats;":
+    labels:
+    - source: "\"node:fs\""
+      style: primary
+      start: 16
+      end: 25
+    - source: import
+      style: secondary
+      start: 9
+      end: 15
+    - source: import("node:fs")
+      style: secondary
+      start: 9
+      end: 26
+    - source: ("node:fs")
+      style: secondary
+      start: 15
+      end: 26
   "type X = import('node:buffer').Buffer":
     labels:
     - source: "'node:buffer'"

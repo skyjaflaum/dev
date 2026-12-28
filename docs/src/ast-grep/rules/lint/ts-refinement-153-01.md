@@ -64,6 +64,29 @@ Names can be shadowed. Aliases and indirect setters can hide writes.
 
 The [authored-source filters](../index.md#file-scope) apply under `workers/` and `packages/`.
 
+### Static key boundary examples
+
+Both parsers report the full plain assignment on a grouped target when the receiver spells `window`, `self`, or `globalThis` and is asserted as `any`. The static key can be a string, number, or substitution-free template.
+
+````ts
+((window as any)[`debug`]) = hook;
+````
+
+Interpolated keys, compound assignments, aliases, qualified receivers and nested targets stay quiet.
+
+````ts
+((window as any)[`debug${suffix}`]) = hook;
+(window as any).x += 1;
+const alias = window;
+(alias as any).x = 1;
+(other.window as any).x = 1;
+(globalThis as any).x.y = 1;
+````
+
+[TypeScript fixture](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-153-01.yml) · [TSX fixture](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-153-01-tsx.yml).
+
+Compiler evidence uses the synthetic `strict`, `noEmit` fixture project with TypeScript 5.9.3; see [Compiler fixtures](../../../../../.github/config/type-refinement/tests/milestone-boundaries.test.mjs) for exact checker observations and diagnostics. The fixture resolves the unshadowed `globalThis` to the compiler global symbol (which has no source declaration), the shadowed spelling to a local parameter, `alias` to the DOM library’s `window` declaration and `setDebug(alias)` to the setter symbol. This does not establish behavior for an enrolled project configuration.
+
 ## Examples
 
 ### Matches
@@ -100,8 +123,8 @@ Local predicates · `asserted-global` · `global-name` · `write-target`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-153-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-153-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-153-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-153-01-snapshot.yml) | 10 | 9 |
-| TSX · [`ts-refinement-153-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-153-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-153-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-153-01-tsx-snapshot.yml) | 9 | 9 |
+| TypeScript · [`ts-refinement-153-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-153-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-153-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-153-01-snapshot.yml) | 11 | 14 |
+| TSX · [`ts-refinement-153-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-153-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-153-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-153-01-tsx-snapshot.yml) | 10 | 14 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

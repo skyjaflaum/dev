@@ -23,3 +23,5 @@ For TS-133.02, run `npm run type-refinement:review -- --project <tsconfig>` agai
 Use linked ast-grep rules to locate written forms. Follow each rule’s activation and file scope in the [ast-grep guide](../../../.github/config/ast-grep/README.md). A match identifies syntax. The linked compiler or project check supplies the evidence for the broader assessment.
 
 For each reviewed assessment, record the ID, project and artifact or config, resolved compiler version when relevant, command or observation, and result. Label synthetic fixture evidence explicitly. Record missing project, host, or artifact evidence as unverified with the missing input. Summarize traces, debugger output, and source map contents without copying private paths or source into shared evidence.
+
+- Use [enumeration-effect recipes](references/enumeration-effects.md) before converting `for...in` or indexed `Object.keys` loops to entries. Run the paired observations on fresh objects and record the trace; inherited keys, getters, proxies and writes can change behavior.

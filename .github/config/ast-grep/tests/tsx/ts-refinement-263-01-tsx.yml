@@ -8,6 +8,7 @@ valid:
   - "interface Query { key: string }; export function find(q: Other) { return q.key }"
   - "interface Query { key: string }; export function find(q: Query) { return q.key }; export { Query }"
   - "namespace Mod { interface Query { key: string }; export function find(q: Query) { return q.key } }"
+  - "interface Query { key: string } declare const result: Query; export function find() { return result; }"
 invalid:
   - |-
     interface Hidden { key: string }
@@ -31,3 +32,4 @@ invalid:
   - |
     type Input = string
     export function decode(v?: Input) { return v }
+  - "interface Query { key: string } declare const result: Query; export function find(): Query { return result; }"

@@ -84,6 +84,48 @@ snapshots:
       style: secondary
       start: 0
       end: 39
+  "function f(item: Item) { (item).n = 1; (item).n++; delete (item).n; }":
+    labels:
+    - source: (item).n = 1
+      style: primary
+      start: 25
+      end: 37
+    - source: item
+      style: secondary
+      start: 26
+      end: 30
+    - source: (item)
+      style: secondary
+      start: 25
+      end: 31
+    - source: (item).n
+      style: secondary
+      start: 25
+      end: 33
+    - source: "function f(item: Item) { (item).n = 1; (item).n++; delete (item).n; }"
+      style: secondary
+      start: 0
+      end: 69
+    - source: "{ (item).n = 1; (item).n++; delete (item).n; }"
+      style: secondary
+      start: 23
+      end: 69
+    - source: item
+      style: secondary
+      start: 11
+      end: 15
+    - source: "item: Item"
+      style: secondary
+      start: 11
+      end: 21
+    - source: "item: Item"
+      style: secondary
+      start: 11
+      end: 21
+    - source: "function f(item: Item) { (item).n = 1; (item).n++; delete (item).n; }"
+      style: secondary
+      start: 0
+      end: 69
   "function f(item: Job) { (item.n)++ }":
     labels:
     - source: (item.n)++

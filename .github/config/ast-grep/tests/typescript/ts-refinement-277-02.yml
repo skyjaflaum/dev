@@ -17,6 +17,7 @@ valid:
     export import fs = require
     other();
     ("node:fs");
+  - 'type X = import("node\\u003afs").Stats; type Y = import("fs").Stats'
 invalid:
   - |-
     export import clock = require
@@ -41,3 +42,4 @@ invalid:
   - "type X = import('node:buffer').Buffer"
   - "import fs = require('node:fs')"
   - "import 'node:module'"
+  - 'type X = import("node:fs").Stats;'
