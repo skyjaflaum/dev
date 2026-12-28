@@ -102,7 +102,7 @@ The compiler comparison records the result difference between naked and tuple-wr
 
 Write type tests for a mixed union, `boolean` and `never`. Wrap the operands only when the whole union must pass one test.
 
-No automatic edit is available. The design considered `rewrite`, `fix` under additional safeguards. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
+**Automatic edit decision** · No CLI rewrite, YAML `fix`, or transform. Changing distributive behavior changes whole-union semantics and is only appropriate when an author explicitly requests that contract; otherwise retain the current form. Manual review only. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
 
 ## Implementation and evidence
 

@@ -63,7 +63,7 @@ type Flags<T> = { [K in keyof T]: boolean }
 
 Use an interface only when its merging and assignability behavior fit the contract. Check public consumers before converting an exported type.
 
-No automatic edit is available. The design considered `rewrite`, `fix` under additional safeguards. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
+**Automatic edit decision** · No CLI rewrite, YAML `fix`, or transform. Alias merging, shadowing and assignability need checker-backed review; keep this as manual review. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
 
 ## Implementation and evidence
 

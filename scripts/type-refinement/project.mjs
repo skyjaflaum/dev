@@ -39,15 +39,15 @@ function diagnosticText(ts, diagnostic) {
   return `${relativePath(root, diagnostic.file.fileName)}:${line + 1}:${character + 1} ${message}`;
 }
 
-function readProject(ts, project) {
-  const { config, error } = ts.readConfigFile(project, ts.sys.readFile);
+function readProject(ts, project, readFile) {
+  const { config, error } = ts.readConfigFile(project, readFile);
   if (error) throw new Error(diagnosticText(ts, error));
   const projectKeys = ['compilerOptions', 'extends', 'files', 'include', 'exclude', 'references'];
   if (path.basename(project).toLowerCase() === 'package.json' || !config || typeof config !== 'object' || Array.isArray(config) ||
       !projectKeys.some(key => Object.hasOwn(config, key))) {
     throw new Error(`Expected a TypeScript project config with compiler options, inheritance or inputs: ${relativePath(root, project)}`);
   }
-  const parsed = ts.parseJsonConfigFileContent(config, ts.sys, path.dirname(project), undefined, project);
+  const parsed = ts.parseJsonConfigFileContent(config, { ...ts.sys, readFile }, path.dirname(project), undefined, project);
   if (parsed.errors.length) throw new Error(parsed.errors.map(diagnostic => diagnosticText(ts, diagnostic)).join('\n'));
   if (parsed.projectReferences?.length || parsed.options.noCheck) throw new Error('Project references and noCheck are unsupported.');
   return parsed;
@@ -66,7 +66,7 @@ export function eligibleSources(program, workspace) {
 }
 
 /** Load one leaf workspace TypeScript project with the review CLI's locked compiler and scope checks. */
-export function loadProject(input) {
+export function loadProject(input, { trackRead } = {}) {
   if (!input || !fs.existsSync(input)) throw new Error(`Missing project configuration: ${input}`);
   const project = fs.realpathSync(input);
   const [category, name, child] = path.relative(root, project).split(path.sep);
@@ -76,8 +76,11 @@ export function loadProject(input) {
   const workspace = path.join(root, category, name);
   if (!fs.existsSync(path.join(workspace, 'package.json'))) throw new Error('The selected project must belong to a workspace package with package.json.');
   const ts = compilerFor(project);
-  const { fileNames, options } = readProject(ts, project);
-  const program = ts.createProgram({ rootNames: fileNames, options });
+  const readFile = trackRead ? file => trackRead(file, ts.sys.readFile) : ts.sys.readFile;
+  const { fileNames, options } = readProject(ts, project, readFile);
+  const host = ts.createCompilerHost(options);
+  host.readFile = readFile;
+  const program = ts.createProgram({ rootNames: fileNames, options, host });
   const diagnostics = ts.getPreEmitDiagnostics(program);
   if (diagnostics.length) throw new Error(diagnostics.map(diagnostic => diagnosticText(ts, diagnostic)).join('\n'));
   const sources = eligibleSources(program, workspace);

@@ -70,7 +70,7 @@ type Name = Domain.String
 
 Resolve the symbol and inspect representative callers before choosing the lowercase primitive. Review constructor calls separately.
 
-No automatic edit is available. The design considered `transform`, `fix` under additional safeguards. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
+**Automatic edit decision** · No CLI rewrite, YAML `fix`, or transform. Wrapper names may be shadowed and constructor or instance behavior can differ from primitive types; keep this as manual review. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
 
 ## Implementation and evidence
 
