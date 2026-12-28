@@ -1,6 +1,6 @@
 # S1 Gateway
 
-**Scope and evidence.** Public protocol adapter authenticates users and maps explicitly supported requests to C1/C8; see [native and fork evidence](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/sources.md) and [first-profile matrix](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/revised-seams.md#first-profile-compatibility-matrix). It owns no authoritative metadata or artifact bytes. Native aliases, response shapes and token skew are not claimed compatible.
+**Scope and evidence.** Public protocol adapter authenticates users and maps explicitly supported requests to C1/C8; see [native and fork evidence](../sources.md) and [first-profile matrix](../revised-seams.md#first-profile-compatibility-matrix). It owns no authoritative metadata or artifact bytes. Native aliases, response shapes and token skew are not claimed compatible.
 
 **Entrypoints and actors.** Logical admit, run status, plan review and plan download accept an authenticated user; S2 rechecks tenant, workspace and action. Reject anonymous, cross-tenant, wrong-audience and revoked identities. No runner credential or private binding alone authorizes a user action. Other routes are explicitly unsupported or native-only.
 

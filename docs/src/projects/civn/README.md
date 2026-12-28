@@ -18,4 +18,16 @@ Owners in the imported material are logical role responsibilities, not named ope
 - [Control role](../../../civn/design/workers/control.md)
 - [License](../../../civn/LICENSE)
 
-The imported Worker pages are a bounded capsule. Other role specifications, stage plans, HTML diagrams, and qualification evidence remain separate and must be linked or reviewed before broader publication.
+## Architecture bundle
+
+- [Projected deployment and readiness](../../../civn/design/deployment.html)
+- [Trust and authority boundaries](../../../civn/design/boundaries.html)
+- [Block decomposition](../../../civn/design/blocks.html)
+- [Primary operation blueprint](../../../civn/design/blueprint.html)
+- [Data lineage and permissions](../../../civn/design/data-permissions/index.md)
+- [Stage plans](../../../civn/design/stages/index.md) and [roadmap](../../../civn/design/roadmap/index.md)
+- [Decision record](../../../civn/design/adrs/index.md) and [bundle manifest](../../../civn/design/bundle.json)
+
+The bundle preserves the design snapshot and its references. Consult the [task inventory](../../../civn/design/tasks/index.md) for the proposed work and evidence requirements.
+
+The [observability plan](../../../civn/qualification/observability.md) tracks the later source revision and links its own task, decision, and permissions records.

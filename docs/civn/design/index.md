@@ -1,6 +1,6 @@
 # Civ n: initial system design
 
-Status: Phase 1 candidate, not an approved architecture or implementation. [Sources and evidence](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/sources.md) · [Operations and seams](initial-seams.md).
+Status: Phase 1 candidate, not an approved architecture or implementation. [Sources and evidence](sources.md) · [Operations and seams](initial-seams.md).
 
 Civ n explores a Cloudflare-hosted control plane compatible with selected TerraPod workflows, with an isolated Linux execution environment. The native Kubernetes/FastAPI deployment, Cloudflare Workers control plane, and Linux runner are separate security and runtime environments. The initial proposal retains native semantics as the reference, ports a bounded contract with differential tests, and keeps unqualified capabilities native or deferred. No claim of full TerraPod or TFE compatibility follows from the fork's proof.
 
@@ -16,9 +16,9 @@ The proposal has one authoritative control-plane writer for run, workspace and s
 
 <a id="app-civ-n"></a>
 
-This revision supersedes the initial deployment hypotheses above while retaining them as history. It proposes hosted qualification in a production-target design; the first executable lane is an isolated **synthetic OpenTofu plan**, not a real provider apply. See [revised seams and source deltas](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/revised-seams.md) for contracts, alternatives, provider qualifications and gates. No hosted behavior is asserted.
+This revision supersedes the initial deployment hypotheses above while retaining them as history. It proposes hosted qualification in a production-target design; the first executable lane is an isolated **synthetic OpenTofu plan**, not a real provider apply. See [revised seams and source deltas](revised-seams.md) for contracts, alternatives, provider qualifications and gates. No hosted behavior is asserted.
 
-[Deployment and readiness](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/deployment.html) · [Trust boundaries](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/boundaries.html) · [Block tree](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/blocks.html) · [Primary blueprint](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/blueprint.html) · [Bundle manifest](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/bundle.json)
+[Deployment and readiness](deployment.html) · [Trust boundaries](boundaries.html) · [Block tree](blocks.html) · [Primary blueprint](blueprint.html) · [Bundle manifest](bundle.json)
 
 ### Logical roles and operating criteria
 
@@ -48,24 +48,24 @@ Healthy measures progress or liveness; Ready means admission of the specified wo
 
 ### Phase 5 inventories
 
-[Data lineage, copies and permissions](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/data-permissions/index.md) trace the proposed synthetic workspace and identify future qualification and cleanup evidence.
+[Data lineage, copies and permissions](data-permissions/index.md) trace the proposed synthetic workspace and identify future qualification and cleanup evidence.
 
 ### Phase 6 runtime assessment
 
-[Runtime options and paired qualification](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/runtime/index.md) compare role-stage choices without assuming performance improvements or changing the Linux execution and authority boundaries.
+[Runtime options and paired qualification](runtime/index.md) compare role-stage choices without assuming performance improvements or changing the Linux execution and authority boundaries.
 
 ### Reconciled stage sequence
 
-The [canonical prospective stages](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/stages/index.md) supersede earlier stage sequencing where it differs, while retaining the independent drafts as history. The [provisional portfolio registry](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/stages/portfolio.md) records separately gated integrations. No stage qualification is claimed.
+The [canonical prospective stages](stages/index.md) supersede earlier stage sequencing where it differs, while retaining the independent drafts as history. The [provisional portfolio registry](stages/portfolio.md) records separately gated integrations. No stage qualification is claimed.
 
 ### Phase 10 task conversion
 
-[Task bundle](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/tasks/index.md) contains the proposed machine-readable graph, role-stage records, independent plan and effect gates, and resource retirement work.
+[Task bundle](tasks/index.md) contains the proposed machine-readable graph, role-stage records, independent plan and effect gates, and resource retirement work.
 
 ### Phase 11 roadmap
 
-The [delivery roadmap](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/roadmap/index.md) derives stage milestones, bootstrap and lifecycle obligations from the independently reviewed task graph.
+The [delivery roadmap](roadmap/index.md) derives stage milestones, bootstrap and lifecycle obligations from the independently reviewed task graph.
 
 ### Phase 12 decisions
 
-The [decision status index](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/adrs/index.md) records design boundaries, conditional choices and deferred capabilities with task and evidence links.
+The [decision status index](adrs/index.md) records design boundaries, conditional choices and deferred capabilities with task and evidence links.

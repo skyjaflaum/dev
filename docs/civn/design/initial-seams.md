@@ -1,6 +1,6 @@
 # Initial operation and seam inventory
 
-Status: proposal. Evidence IDs resolve in [sources](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/sources.md). Each owner is a logical responsibility, not a committed deployment. Upstream native behavior must be traced and compared at S-UP before claiming compatibility. Requirements R1–R8 and operations O1–O9 are stable identifiers for later reviews.
+Status: proposal. Evidence IDs resolve in [sources](sources.md). Each owner is a logical responsibility, not a committed deployment. Upstream native behavior must be traced and compared at S-UP before claiming compatibility. Requirements R1–R8 and operations O1–O9 are stable identifiers for later reviews.
 
 | ID / requirement | Entry → outcome; proposed authoritative owner | Boundary, failure and open question | Source |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Components and operation diagrams
 
-Proposed behavior; see [role specs](index.md) and [C1–C8](https://github.com/aRustyDev/hestia/blob/62959941e62b7859af8cf49612b2cef05668d1ba/docs/src/civ-n/revised-seams.md). Labels are logical operations, not claimed wire routes. Synthetic plan is the only initial lane. Mermaid source is intentionally included for accessible text review.
+Proposed behavior; see [role specs](index.md) and [C1–C8](../revised-seams.md). Labels are logical operations, not claimed wire routes. Synthetic plan is the only initial lane. Mermaid source is intentionally included for accessible text review.
 
 ## Component and trust boundaries
 
