@@ -21,7 +21,7 @@ Find a supported callable with one constrained type parameter, one written param
 
 - The function_declaration pattern uses the same metavariable in the constrained declaration and direct parameter annotation. Both parsers report the declaration including its body and exclude the export wrapper. Extra value parameters, a different annotation and a generic return are excluded by the demonstrated shape.
 - The matcher accepts a rest parameter, a type-parameter default and a value-parameter default. One written value parameter does not guarantee that callers pass exactly one argument. A constrained const type parameter, an optional value parameter, a generic arrow and a parenthesized void return do not match.
-- The recursive-bound, initializer and implementation references remain review candidates. TypeScript 5.9.3 emits export declare function rec<T extends object>(item?: T): void; from both parser source files when the function implementation declares item: T = {} as T.
+- The recursive-bound, initializer and implementation references remain review candidates. TypeScript 5.9.3 emits `export declare function rec<T extends object>(item?: T): void;` from both parser source files when the function implementation declares item: T = {} as T.
 - The existing remediation correctly mentions inference and representative calls. The detector needs a more precise description of its search shape, and reviewers need to check initializer references as well as bound and body references.
 
 **Catalog verdict** · Approved with limitations · [Review method](../index.md#review-method)
