@@ -229,6 +229,36 @@ snapshots:
       style: secondary
       start: 32
       end: 94
+  "interface Query { key: string } declare const result: Query; export function find(): Query { return result; }":
+    labels:
+    - source: "interface Query { key: string }"
+      style: primary
+      start: 0
+      end: 31
+    - source: Query
+      style: secondary
+      start: 10
+      end: 15
+    - source: "interface Query { key: string } declare const result: Query; export function find(): Query { return result; }"
+      style: secondary
+      start: 0
+      end: 109
+    - source: Query
+      style: secondary
+      start: 85
+      end: 90
+    - source: ": Query"
+      style: secondary
+      start: 83
+      end: 90
+    - source: "function find(): Query { return result; }"
+      style: secondary
+      start: 68
+      end: 109
+    - source: "export function find(): Query { return result; }"
+      style: secondary
+      start: 61
+      end: 109
   "type Input = string\nexport function decode(v?: Input) { return v }\n":
     labels:
     - source: type Input = string

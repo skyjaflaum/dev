@@ -294,3 +294,45 @@ snapshots:
         style: secondary
         start: 0
         end: 42
+  "const payload: any = await request.json(); export { payload }":
+    labels:
+      - source: "payload: any = await request.json()"
+        style: primary
+        start: 6
+        end: 41
+      - source: any
+        style: secondary
+        start: 15
+        end: 18
+      - source: ": any"
+        style: secondary
+        start: 13
+        end: 18
+      - source: json
+        style: secondary
+        start: 35
+        end: 39
+      - source: request.json
+        style: secondary
+        start: 27
+        end: 39
+      - source: ()
+        style: secondary
+        start: 39
+        end: 41
+      - source: request.json()
+        style: secondary
+        start: 27
+        end: 41
+      - source: await request.json()
+        style: secondary
+        start: 21
+        end: 41
+      - source: const
+        style: secondary
+        start: 0
+        end: 5
+      - source: "const payload: any = await request.json();"
+        style: secondary
+        start: 0
+        end: 42

@@ -1,5 +1,19 @@
 id: ts-refinement-272-01-tsx
 snapshots:
+  "namespace N { type Visitor = (record: RecordValue) => void }":
+    labels:
+    - source: "type Visitor = (record: RecordValue) => void"
+      style: primary
+      start: 14
+      end: 58
+    - source: Visitor
+      style: secondary
+      start: 19
+      end: 26
+    - source: "(record: RecordValue) => void"
+      style: secondary
+      start: 29
+      end: 58
   "type Visitor = ((item: string) => void);":
     labels:
     - source: "type Visitor = ((item: string) => void);"

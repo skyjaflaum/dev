@@ -98,9 +98,29 @@ Local predicates · `registry-contract` · `registry-name`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-231-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-231-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-231-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-231-01-snapshot.yml) | 5 | 5 |
-| TSX · [`ts-refinement-231-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-231-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-231-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-231-01-tsx-snapshot.yml) | 5 | 5 |
+| TypeScript · [`ts-refinement-231-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-231-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-231-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-231-01-snapshot.yml) | 6 | 6 |
+| TSX · [`ts-refinement-231-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-231-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-231-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-231-01-tsx-snapshot.yml) | 6 | 6 |
 
 Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs) · [Enrollments](../../../../../.github/config/ast-grep/integration/enrollments.test.mjs) · [Enrollment validation](../../../../../.github/config/ast-grep/integration/enrollment-validation.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.
+
+## Enrolled registry spelling and compiler keys
+
+Enroll both files for `outcomes` with key type `Outcome`. Both parsers report exactly the inner `outcomes = {}` declarator.
+
+```ts
+const outcomes: Record<Outcome, number> = { ok: 200 }; function f() { const outcomes = {} }
+```
+
+The typed declarator and the matching `satisfies` initializer stay quiet. The positive source also stays quiet off the enrolled path and after enrollment is removed.
+
+```ts
+const outcomes: Record<Outcome, number> = { ok: 200 };
+function f() { const outcomes = {} satisfies Record<Outcome, number>; }
+```
+
+[Configured replay](../../../../../.github/config/ast-grep/integration/enrollments.test.mjs)
+
+The TypeScript 5.9.3 fixture checks fixed keys and index signatures on finite, open string and template-literal domains. It separately resolves the built-in and a shadowing local `Record`.
+[Compiler fixture](../../../../../.github/config/type-refinement/tests/milestone-public-contracts.test.mjs)

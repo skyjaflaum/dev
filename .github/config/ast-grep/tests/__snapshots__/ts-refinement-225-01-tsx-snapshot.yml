@@ -68,6 +68,40 @@ snapshots:
       style: secondary
       start: 35
       end: 42
+  "for (const k in o) { ({ [o[k]]: value } = source) }":
+    labels:
+    - source: "for (const k in o) { ({ [o[k]]: value } = source) }"
+      style: primary
+      start: 0
+      end: 51
+    - source: in
+      style: secondary
+      start: 13
+      end: 15
+    - source: k
+      style: secondary
+      start: 11
+      end: 12
+    - source: o
+      style: secondary
+      start: 16
+      end: 17
+    - source: o
+      style: secondary
+      start: 25
+      end: 26
+    - source: k
+      style: secondary
+      start: 27
+      end: 28
+    - source: o[k]
+      style: secondary
+      start: 25
+      end: 29
+    - source: o[k]
+      style: secondary
+      start: 25
+      end: 29
   "for (const k in o) { use(o[k].field) }":
     labels:
     - source: for (const k in o) { use(o[k].field) }

@@ -142,6 +142,36 @@ snapshots:
       style: secondary
       start: 0
       end: 27
+  "((window as any)[`debug`]) = hook;":
+    labels:
+    - source: ((window as any)[`debug`]) = hook
+      style: primary
+      start: 0
+      end: 33
+    - source: window
+      style: secondary
+      start: 2
+      end: 8
+    - source: window as any
+      style: secondary
+      start: 2
+      end: 15
+    - source: (window as any)
+      style: secondary
+      start: 1
+      end: 16
+    - source: "`debug`"
+      style: secondary
+      start: 17
+      end: 24
+    - source: (window as any)[`debug`]
+      style: secondary
+      start: 1
+      end: 25
+    - source: ((window as any)[`debug`])
+      style: secondary
+      start: 0
+      end: 26
   (globalThis as any).debugHook = hook:
     labels:
     - source: (globalThis as any).debugHook = hook

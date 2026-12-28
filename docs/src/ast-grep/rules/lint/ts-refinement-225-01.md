@@ -65,6 +65,23 @@ Inherited keys and the timing of getter evaluation differ between enumeration st
 
 The [authored-source filters](../index.md#file-scope) apply under `workers/` and `packages/`.
 
+### Read-role boundary examples
+
+The computed-key example `for (const k in o) { ({ [o[k]]: value } = source) }` highlights the full loop (zero-based columns 0–51): evaluating the computed key reads `o[k]`. The destination-only example `({ value: o[k] } = source)` and a read through `other[k]` are quiet controls. TypeScript and TSX fixtures cover the loop boundary; key-only, wrapped-target and sibling-consumer cases remain separate controls.
+
+````ts
+for (const k in o) { ({ [o[k]]: value } = source) }
+````
+
+````ts
+for (const k in o) { report(other[k]); }
+for (const k in o) { ({ value: o[k] } = source); }
+````
+
+[TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-225-01.yml) · [TSX cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-225-01-tsx.yml).
+
+The paired enumeration trace is executable in the synthetic repository Node fixture: [Enumeration fixtures](../../../../../.github/config/type-refinement/tests/enumeration-effects.test.mjs).
+
 ## Examples
 
 ### Matches
@@ -99,8 +116,8 @@ Shared predicates · [`callable-boundary`](../utilities.md#callable-boundary) ·
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-225-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-225-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-225-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-225-01-snapshot.yml) | 5 | 10 |
-| TSX · [`ts-refinement-225-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-225-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-225-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-225-01-tsx-snapshot.yml) | 5 | 10 |
+| TypeScript · [`ts-refinement-225-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-225-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-225-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-225-01-snapshot.yml) | 6 | 12 |
+| TSX · [`ts-refinement-225-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-225-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-225-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-225-01-tsx-snapshot.yml) | 6 | 12 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

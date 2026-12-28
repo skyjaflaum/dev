@@ -14,6 +14,11 @@ valid:
 - 'const body: any = await request?.json()'
 - 'const body: any = await request.json?.()'
 - 'const body: any = await (request.json())'
+- "export const directBody: any = await request.json();"
+- "let mutableBody: any = await request.json();"
+- "const groupedBody: any = await (request.json());"
+- "const optionalBody: any = await request.json?.();"
+- "const checkedBody: unknown = await request.json();"
 invalid:
 - 'const payload: any = await ctx.request.json()'
 - 'const body: any = await other.json()'
@@ -22,3 +27,4 @@ invalid:
 - 'const data: any = await request.json(), ready = true;'
 - 'const ready = true, data: any = await request.json();'
 - 'const a: any = await request.json(), b: any = await request.json();'
+- "const payload: any = await request.json(); export { payload }"

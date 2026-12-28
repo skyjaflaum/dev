@@ -66,6 +66,26 @@ To preview this policy in the configured paths, run the following from the repos
 ./node_modules/.bin/ast-grep scan --filter '^(ts-refinement-147-02|ts-refinement-147-02-tsx)$' --hint=ts-refinement-147-02 --hint=ts-refinement-147-02-tsx
 ````
 
+### Boundary examples and range
+
+The enrolled TypeScript and TSX scans report the declarator `payload: any = await request.json()` from zero-based byte 6 through 41. The later export list leaves the direct declaration shape eligible.
+
+````ts
+const payload: any = await request.json(); export { payload }
+````
+
+````ts
+export const directBody: any = await request.json();
+let mutableBody: any = await request.json();
+const groupedBody: any = await (request.json());
+const optionalBody: any = await request.json?.();
+const checkedBody: unknown = await request.json();
+````
+
+The second block and an unenrolled copy stay quiet. [Configured boundary tests](../../../../../.github/config/ast-grep/integration/milestone-boundaries.test.mjs).
+
+Receiver-resolution evidence uses the synthetic `strict`, `noEmit` fixture with `lib: [ES2022, DOM]` and TypeScript 5.9.3. The checker resolves `Request.json` to the DOM library and `Mock.json` to the fixture declaration. Both the native request and mock feed their JSON result into the decoder. A string ID returns a trusted value and a numeric ID throws a `TypeError`. See [Compiler fixtures](../../../../../.github/config/type-refinement/tests/milestone-boundaries.test.mjs). This is fixture evidence, not an enrolled Worker result.
+
 ## Examples
 
 ### Matches
@@ -102,8 +122,8 @@ Shared predicates · [`explicit-any`](../utilities.md#explicit-any)
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-147-02`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-147-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-147-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-147-02-snapshot.yml) | 7 | 9 |
-| TSX · [`ts-refinement-147-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-147-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-147-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-147-02-tsx-snapshot.yml) | 7 | 9 |
+| TypeScript · [`ts-refinement-147-02`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-147-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-147-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-147-02-snapshot.yml) | 8 | 14 |
+| TSX · [`ts-refinement-147-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-147-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-147-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-147-02-tsx-snapshot.yml) | 8 | 14 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 
