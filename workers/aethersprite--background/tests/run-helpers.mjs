@@ -4,8 +4,8 @@ import { tap } from 'node:test/reporters';
 import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
-const mode = args.length === 0 ? 'helper' : args.length === 1 && ['--dispatch', '--dispatch-retry', '--queue', '--outbound', '--safety'].includes(args[0]) ? args[0].slice(2) : null;
-assert.ok(mode, 'Usage: run-helpers.mjs [--dispatch|--dispatch-retry|--queue|--outbound|--safety]');
+const mode = args.length === 0 ? 'helper' : args.length === 1 && ['--dispatch', '--dispatch-ambiguous', '--dispatch-retry', '--queue', '--outbound', '--safety'].includes(args[0]) ? args[0].slice(2) : null;
+assert.ok(mode, 'Usage: run-helpers.mjs [--dispatch|--dispatch-ambiguous|--dispatch-retry|--queue|--outbound|--safety]');
 
 for (const permission of ['net', 'fs.write', 'child']) {
   assert.equal(process.permission.has(permission), false);
@@ -26,9 +26,10 @@ const expected = [
   'ordinary dispatch outcomes stay bounded and distinct',
 ];
 const dispatchRetryCase = 'the Worker sender persists the chosen delay with the current fenced attempt';
+const dispatchAmbiguousCase = 'a lost response persists an ambiguous fenced retry with the same delivery identity';
 const dispatchExpected = [
   dispatchRetryCase,
-  'a lost response persists an ambiguous fenced retry with the same delivery identity',
+  dispatchAmbiguousCase,
   'private permit and live fence are required before every synthetic send',
   'permit denial and outage never repeat an ambiguous settlement',
   'signed and unsigned synthetic deliveries preserve MLflow wire bytes; an unreadable key suppresses sending',
@@ -53,6 +54,10 @@ const modes = {
   },
   dispatch: {
     selected: dispatchExpected,
+    files: ['mlflow-retry.test.mjs'],
+  },
+  'dispatch-ambiguous': {
+    selected: [dispatchAmbiguousCase],
     files: ['mlflow-retry.test.mjs'],
   },
   'dispatch-retry': {
