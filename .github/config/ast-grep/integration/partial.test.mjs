@@ -146,6 +146,41 @@ test('Every scoped parser variant is off by default and scans only enrolled file
 });
 
 for (const ext of ['ts', 'tsx']) {
+  test(ext + ' reports grouped direct-export mutable array parameters exactly once at hint severity', t => {
+    const { root, scan, write } = project(t);
+    const ruleId = id('312-01', ext);
+    const parserLine = ext === 'tsx' ? '\nconst View = <p>{String(1)}</p>' : '';
+    const fixtures = [
+      ['grouped-default', 'export default ((function (ids: (((string[])))) {}))', 'ids: (((string[])))'],
+      ['grouped-generator', 'export default (function* (items: (Array<string>)) {})', 'items: (Array<string>)'],
+      ['grouped-named', 'export function named(values: (string[])) {}', 'values: (string[])'],
+    ];
+    const expected = [];
+    for (const [name, code, parameter] of fixtures) {
+      const file = worker + '/src/' + name + '.' + ext;
+      const source = '// résumé before byte offsets\n' + code + parserLine;
+      write(file, source);
+      const at = source.indexOf(parameter);
+      assert.ok(at >= 0 && at === source.lastIndexOf(parameter), parameter);
+      expected.push([file, ruleId, Buffer.byteLength(source.slice(0, at)), Buffer.byteLength(source.slice(0, at + parameter.length)), parameter]);
+      if (name === 'grouped-default') write(worker + '/src/excluded.test.' + ext, source);
+    }
+    write(worker + '/src/exclusions.' + ext, [
+      'export default (function() { const nested = function(inner: string[]) {} })',
+      'export default ((function*() { const nested = function*(inner: string[]) {} }))',
+      'export function quiet(values: string[] | number[]) {}',
+      'export function quiet(...values: string[]) {}',
+      'export const arrow = (other: (string[])) => other.length',
+      'export default (wrap(function(inner: string[]) {}))',
+    ].join('\n') + parserLine);
+    assert.deepEqual(scan(worker), []);
+    const hits = scan('--filter', '^' + ruleId + '$', '--hint=' + ruleId, worker);
+    assert.deepEqual(hits.map(hit => [hit.file, hit.ruleId, hit.range.byteOffset.start, hit.range.byteOffset.end, hit.text]).sort(), expected.sort());
+    for (const hit of hits) {
+      assert.equal(hit.severity, 'hint');
+      span(hit, readFileSync(join(root, hit.file), 'utf8'));
+    }
+  });
   test(ext + ' reports exact Partial ranges across grouping, comments and statement boundaries', t => {
     const { write, scan } = project(t);
     const prefix = '// résumé\n' + (ext === 'tsx' ? 'const View = <T,>(v: T) => <p>{String(v)}</p>\n' : '');
