@@ -17,6 +17,20 @@ The package test invokes `tests/run-helpers.mjs`. That runner selects exactly th
 
 The selected cases come from [`mlflow-profile.test.mjs`](../experiments/outbound-hosted/mlflow-profile.test.mjs), [`mlflow-retry.test.mjs`](../experiments/outbound-hosted/mlflow-retry.test.mjs), and [`observability.test.mjs`](../experiments/outbound-hosted/observability.test.mjs). The [`run-helpers.mjs` runner](run-helpers.mjs) compares completed case names with this pinned list, fails if a case fails or is absent, and prints a completion line only after all six pass.
 
+The opt-in dispatch suite uses a separate command and selects exactly these five cases from `mlflow-retry.test.mjs`:
+
+```sh
+npm run test:dispatch --workspace workers/aethersprite--background
+```
+
+1. `the Worker sender persists the chosen delay with the current fenced attempt`
+2. `a lost response persists an ambiguous fenced retry with the same delivery identity`
+3. `private permit and live fence are required before every synthetic send`
+4. `permit denial and outage never repeat an ambiguous settlement`
+5. `signed and unsigned synthetic deliveries preserve MLflow wire bytes; an unreadable key suppresses sending`
+
+The opt-in command retains the same Node permission flags and runner enforcement. Both commands reject unknown or extra arguments. Selected failures, skips, todos, missing cases and duplicate cases fail the exact completion check. The fixture cases use in-process ledger, permit, signer and receiver doubles. The six-case default command and its selected names remain unchanged.
+
 ## Fixture and enforcement boundary
 
 These are local helper tests with synthetic values. Signing uses an in-memory fixture key and byte buffers. Retry tests use a fixed clock and deterministic randomness to verify the backoff calculation. The selected dispatch case verifies outcome labels. Observability tests replace `console.info` with an in-memory collector and use synthetic `Response` objects. They do not contact MLflow, a permit service, a signer, a database, or a deployed Worker.
