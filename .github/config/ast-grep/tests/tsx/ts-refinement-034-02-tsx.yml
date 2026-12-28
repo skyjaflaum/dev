@@ -6,6 +6,13 @@ valid:
   - function f() { if (s.job) { use(s.job.id); touch(s); } }
   - function f() { if (s.job) { touch(other); use(s.job.id); } }
   - function f() { if (s.job) { touch(s); function later() { use(s.job.id); } } }
+  - "function f(obj: Item) { if (obj.p) { const x = obj; touch(x); return obj.p.length } }"
+  - "function f(obj: Item) { if (obj.p) { var x = obj; touch(x); return obj.p.length } }"
+  - "function f(obj: Item) { if (obj.p) { return obj.p.length; touch(obj); } }"
+  - "function f(obj: Item, other: Item) { if (obj.p) { touch(other); return obj.p.length } }"
+  - "function f(obj: Item) { if (obj.p) { touch(obj); const later = () => obj.p.length; } }"
+  - "function f(obj: Item) { if (obj.p) { touch((obj)); return obj.p.length } }"
+  - "function f(obj: Item) { if (obj.p) { touch(obj); var x = obj.p.length; return x } }"
 invalid:
   - function f() { if (s.job) { before(); touch(s); between(); use(s.job.id); } }
   - if (box.item) { store(a, b, box); const next = box.item; }
@@ -17,3 +24,5 @@ invalid:
   - function f() { if (s.job) { before(); touch(s, 1); return s.job; } }
   - function f() { if (s.job) { touch(s); use(s.job); } }
   - function f() { if (s.job) { before(); touch(s); between(); use(s.job); } }
+  - "function f(obj: Item) { if (obj.p) { before(); touch(obj); between(); return obj.p.length } }"
+  - "function f(obj: Item) { if (obj.p) { touch(obj); return obj.p.length } }"

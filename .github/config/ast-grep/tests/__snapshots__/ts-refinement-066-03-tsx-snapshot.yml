@@ -204,6 +204,40 @@ snapshots:
       style: secondary
       start: 31
       end: 75
+  "function emit(values: Entry[][]) { for (const value of values) publish(value); }":
+    labels:
+    - source: for (const value of values) publish(value);
+      style: primary
+      start: 35
+      end: 78
+    - source: values
+      style: secondary
+      start: 14
+      end: 20
+    - source: Entry[][]
+      style: secondary
+      start: 22
+      end: 31
+    - source: Entry[][]
+      style: secondary
+      start: 22
+      end: 31
+    - source: "values: Entry[][]"
+      style: secondary
+      start: 14
+      end: 31
+    - source: "values: Entry[][]"
+      style: secondary
+      start: 14
+      end: 31
+    - source: "function emit(values: Entry[][]) { for (const value of values) publish(value); }"
+      style: secondary
+      start: 0
+      end: 80
+    - source: "{ for (const value of values) publish(value); }"
+      style: secondary
+      start: 33
+      end: 80
   "function emit(values: ReadonlyArray<Entry>, opt: string): void { for (const value of values) publish(value) }":
     labels:
     - source: for (const value of values) publish(value)
@@ -356,6 +390,40 @@ snapshots:
       style: secondary
       start: 40
       end: 88
+  "function emit(values?: Entry[]) { if (!values) return; for (const value of values) publish(value); }":
+    labels:
+    - source: for (const value of values) publish(value);
+      style: primary
+      start: 55
+      end: 98
+    - source: values
+      style: secondary
+      start: 14
+      end: 20
+    - source: Entry[]
+      style: secondary
+      start: 23
+      end: 30
+    - source: Entry[]
+      style: secondary
+      start: 23
+      end: 30
+    - source: "values?: Entry[]"
+      style: secondary
+      start: 14
+      end: 30
+    - source: "values?: Entry[]"
+      style: secondary
+      start: 14
+      end: 30
+    - source: "function emit(values?: Entry[]) { if (!values) return; for (const value of values) publish(value); }"
+      style: secondary
+      start: 0
+      end: 100
+    - source: "{ if (!values) return; for (const value of values) publish(value); }"
+      style: secondary
+      start: 32
+      end: 100
   "function emit(values?: readonly Entry[]) { for (const value of values) publish(value) }":
     labels:
     - source: for (const value of values) publish(value)

@@ -11,9 +11,13 @@ valid:
   - function async() { return p.then(x => x) }
   - class Tasks { async() { return p.then(x => x) } }
   - async function run() { function async() { return p.then(x => x) } }
+  - async function run() { return load()?.then(value => encode(value)) }
+  - async function run() { return load().then(value => encode(value), error => recover(error)) }
 invalid:
   - async function run() { return load().then((...values) => encode(values)) }
   - async function run() { return load().then(value => encode(value)) }
   - "const run = async () => { return load().then((value: string) => encode(value)) }"
   - class Runner { async run() { return load().then(value => encode(value)) } }
   - class Tasks { async async() { return p.then(x => x) } }
+  - async function run() { return load().then((value = 0) => encode(value),) }
+  - async function run() { return load().then(value => encode(value),) }

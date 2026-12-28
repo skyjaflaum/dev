@@ -25,6 +25,11 @@ Ordered calls with direct receiver and property arguments, direct returns, and d
 
 10 original reproducer checks passed. 14 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-034-02.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-034-02-tsx.yml)
 
+
+## Follow-up evidence · ordered direct shapes
+
+The direct ordered `touch(obj); return obj.p.length` shape reports in both parsers. Reversed order, a different receiver, a nested callable, `touch((obj))`, and `touch(obj); var x = obj.p.length` are recorded as nonmatches. These observations describe current parser behavior; the rule remains structural and cannot prove callee purity. See [control-flow evidence](../../../../../.agents/skills/typescript-worker-refinement/references/control-flow.md#ts-03402--callee-effects).
+
 ## Original independent review
 
 **Independent verdict** · Changes required · [Review method](../index.md#independent-review)

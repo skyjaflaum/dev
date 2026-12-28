@@ -32,6 +32,13 @@ Direct loops over the written array parameter accept let, var, destructuring, ex
 
 14 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-066-03.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-066-03-tsx.yml)
 
+
+## Follow-up evidence · direct owner array shapes
+
+The ordinary loop must appear directly in the owning function body, with a direct identifier for the array parameter in the iterable position. The covered written annotations are `T[]`, `readonly T[]`, `Array<T>` and `ReadonlyArray<T>`. A guarded optional array and `Entry[][]` both report in the TypeScript and TSX fixtures.
+
+Parenthesized types, unions, grouped iterable expressions such as `of (values)`, and nested-body loops stay quiet. Use the [control-flow evidence](../../../../../.agents/skills/typescript-worker-refinement/references/control-flow.md#ts-06603--iteration-does-not-establish-an-iterable-contract) to check repeated traversal and caller operations before widening to `Iterable<T>`.
+
 ## Original independent review
 
 **Independent verdict** · Changes required · [Review method](../index.md#independent-review)

@@ -25,6 +25,11 @@ Both parsers counted a sole rest or typed destructured parameter and rejected tw
 
 6 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-051-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-051-01-tsx.yml)
 
+
+## Follow-up evidence · fulfillment chain scope
+
+The defaulted formal with trailing comma reports in TS and TSX. Optional chaining, a second callback formal, a rejection callback supplied as a second `.then` argument, and a nearest synchronous callable all stay quiet. Runtime Promise and custom thenable return, catch and finally paths are asserted separately in [control-flow evidence](../../../../../.agents/skills/typescript-worker-refinement/references/control-flow.md#ts-05101--fulfillment-and-rejection).
+
 ## Original independent review
 
 **Independent verdict** · Changes required · [Review method](../index.md#independent-review)

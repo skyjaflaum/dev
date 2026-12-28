@@ -7,6 +7,7 @@ description: Verify TypeScript Worker and shared-package contracts when findings
 
 Look up the assessment ID in the [routing inventory](../../../docs/src/ast-grep/typescript/poor-routing.json). Use its verification reference and read the limitation before drawing a conclusion. The [design review](../../../docs/src/ast-grep/typescript/poor.md) explains each rule and the cases it covers.
 
+- Use [control-flow and evaluation recipes](references/control-flow.md) to compare property reads, callee effects, loop conversion, iterable reuse, and Promise rejection behavior.
 - Use [type-contract recipes](references/contracts.md) for inferred returns, generics, optional and indexed access, overrides, overload selection, type coverage, and editor behavior.
 - Use [environment and consumer recipes](references/environment.md) for effective configuration, package entry points, declaration or binding changes, runtime checks, generated files, and source maps.
 - Use [compiler tooling and performance recipes](references/performance.md) for file membership, separating checking from bundling, cache invalidation, and changes driven by profiling.
