@@ -33,7 +33,7 @@ run_case() {
   ulimit -f 2048
   case "$scenario" in
     p02)
-      "$node" tools/tenjin-qualify-p02.mjs "$artifacts" > "$capture" 2>&1 ||
+      "$node" tests/tenjin/qualification/tenjin-qualify-p02.mjs "$artifacts" > "$capture" 2>&1 ||
         die 'The isolated P02 SDK fixture failed.'
       ;;
     tracking-loss)
@@ -46,7 +46,7 @@ run_case() {
   [[ -f "$TENJIN_OBSERVATION_CONTROLS" && ! -L "$TENJIN_OBSERVATION_CONTROLS" &&
      $(stat -c '%a' "$TENJIN_OBSERVATION_CONTROLS") == 600 ]] ||
     die 'The fixture did not produce private observation controls.'
-  "$node" tools/tenjin-verify-observations.mjs "$scenario" "$TENJIN_OBSERVATION_CONTROLS" "$capture" \
+  "$node" tests/tenjin/qualification/tenjin-verify-observations.mjs "$scenario" "$TENJIN_OBSERVATION_CONTROLS" "$capture" \
     > "$verifier" 2>&1 || die 'The private Tenjin observation check failed.'
   if [[ "$scenario" == p02 ]]; then
     "$python" -I -B ci/tenjin/p02-verdict.py "$capture" > "$verdict" 2> "$scratch/verdict-errors.log" ||
