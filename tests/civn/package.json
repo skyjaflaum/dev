@@ -1,0 +1,13 @@
+{
+  "name": "@skyaflaum/civn-broker-config-profile",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MPL-2.0",
+  "scripts": {
+    "test": "node --import ./config-resolution.mjs --test ./profile/test/fixture-profile.test.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/config": "1.0.0-rc.5"
+  }
+}
