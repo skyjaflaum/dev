@@ -26,18 +26,13 @@ jobs:
           persist-credentials: false
       - name: Validate tracked links and documentation bundles
         run: python3 -I docs/src/ci/check-docs.py
+      - name: Set up mdBook
+        uses: peaceiris/actions-mdbook@ee69d230fe19748b7abf22df32acaa93833fad08 # v2.0.0
+        with:
+          mdbook-version: '0.5.4'
       - name: Build the mdBook
         id: book
-        run: |
-          book_tools="$RUNNER_TEMP/mdbook"
-          mkdir -p "$book_tools"
-          curl --fail --silent --show-error --location --retry 3 \
-            https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz \
-            -o "$book_tools/mdbook.tar.gz"
-          printf '%s  %s\n' 3f28de05dafca9d0f2eab99c662116b0e37b89b1d96a08f8f430b9eeae958cd7 \
-            "$book_tools/mdbook.tar.gz" | sha256sum --check
-          tar -xzf "$book_tools/mdbook.tar.gz" -C "$book_tools"
-          "$book_tools/mdbook" build docs
+        run: mdbook build docs
       - name: Cache Lychee results
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
