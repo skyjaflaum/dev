@@ -32,3 +32,15 @@ Use `@esbuild/linux-x64/bin/esbuild`, `@esbuild/linux-arm64/bin/esbuild`, or the
 The selector runs the three exact cases in one process. They verify ciphertext transfer commit and wrapped-key recording, commit rejection after grant revocation, and commit rejection after workspace deletion. They use in-memory SQLite and local R2 bucket and Broker doubles. The selector checks denied capabilities before fixture import and prints `Ambient fetch calls: 0` only after confirming exactly three passes.
 
 The fixture is adapted from Hestia's `cloudflare-poc/test/configuration-transfer.test.mjs` in donor revision `45257031c7e3a568147af6ff154d0b0cb689fdac` under MPL-2.0. Its test bodies and values are retained, and its esbuild preamble is replaced by loading the wrapper's compiled bundle.
+
+## SQL migration upgrade fixture
+
+Run the focused SQL migration cases from this Worker directory with Node 26.14.0. No dependency install is required for this test.
+
+```sh
+node --test --test-timeout=40000 test/migration-upgrade.test.mjs
+```
+
+The cases cover migration 0016 compatibility for queued runs and old-style inserts, and preservation of populated 0004-era data through every later migration. They use only in-memory SQLite and close each database after its assertions. They create no persistent fixture data and need no loopback listener or external service. The full Worker suite command above already discovers this test.
+
+The test is copied byte-for-byte from Hestia's `cloudflare-poc/test/migration-upgrade.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` under the [MPL-2.0 license](../LICENSE).
