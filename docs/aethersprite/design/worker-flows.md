@@ -1,6 +1,6 @@
 # Worker flows and state
 
-[Data-flow inventory](https://github.com/aRustyDev/cHook0f/blob/3d203b4b9dc1435ff72830118588cab55b270a32/docs/design/data-flows.md) · [Permissions](https://github.com/aRustyDev/cHook0f/blob/3d203b4b9dc1435ff72830118588cab55b270a32/docs/design/permissions.md) · [Worker index](workers.md) · [Producer](worker-producer-api.md) · [Administration](worker-private-admin.md) · [Dispatch](https://github.com/aRustyDev/cHook0f/blob/3d203b4b9dc1435ff72830118588cab55b270a32/docs/design/worker-dispatch.md). All diagrams describe proposed behavior; no observed implementation is implied.
+[Data-flow inventory](data-flows.md) · [Permissions](permissions.md) · [Worker index](workers.md) · [Producer](worker-producer-api.md) · [Administration](worker-private-admin.md) · [Dispatch](worker-dispatch.md). All diagrams describe proposed behavior; no observed implementation is implied.
 
 ## Overall flow
 

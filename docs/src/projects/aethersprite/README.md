@@ -16,4 +16,11 @@ No named contract owner is assigned in the imported private administration spec.
 - [Private administration](../../../aethersprite/design/worker-private-admin.md)
 - [License](../../../aethersprite/LICENSE)
 
-The first import is intentionally limited to this capsule; other design, qualification, and hosted trial documents remain outside this chapter.
+## Architecture and verification
+
+- [Design index](../../../aethersprite/design/index.md) and [system design](../../../aethersprite/design/system-design.md)
+- [Dispatch contract](../../../aethersprite/design/worker-dispatch.md), [data flows](../../../aethersprite/design/data-flows.md), and [permissions](../../../aethersprite/design/permissions.md)
+- [Architecture decisions](../../../aethersprite/design/architecture-decisions.md), [stage plan](../../../aethersprite/design/stage-plan.md), and [roadmap](../../../aethersprite/design/roadmap.md)
+- [Local testing](../../../aethersprite/testing/README.md), including links to the current staging fixtures and pinned historical results
+
+The imported design and the historical local reports come from [the cHook0f source revision](https://github.com/aRustyDev/cHook0f/tree/3d203b4b9dc1435ff72830118588cab55b270a32) under the [MIT license](../../../aethersprite/LICENSE). The local reports cover synthetic fixtures. Hosted delivery and operational qualification remain separate gates.
