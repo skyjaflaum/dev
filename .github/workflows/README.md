@@ -12,7 +12,7 @@ actionlint
 
 The [inventory](source-inventory.md) records the project baseline. Existing [Migration checks](migration.yml) remain in service. The **Worker CI gate** requires lint, secret scanning, and all selected jobs.
 
-[Documentation lint](../../docs/ci/documentation-lint.md) checks links and bundle references in tracked documentation across product staging and `main`.
+[Documentation lint](../../docs/src/ci/documentation-lint.md) checks links and bundle references in tracked documentation across product staging and `main`.
 
 ## Enroll a build or suite
 

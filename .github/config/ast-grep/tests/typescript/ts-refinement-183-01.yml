@@ -1,6 +1,9 @@
 id: ts-refinement-183-01
 valid:
   - 'function choose(x: string): number; function other(x: number): number;'
+  - 'declare namespace A { function read(x: string): string }'
+  - 'declare namespace A { function read(x: string): string } declare namespace B { function read(x: number): number }'
+  - 'declare namespace C { function read(x: number): number; const gap: number; function read(x: string): string }'
   - 'function choose(x: string): number; const state = 0; function choose(x: number): number;'
   - 'function choose(x: string): number; function choose(x: string) { return x.length }'
   - 'interface Api { choose(x: string): number; choose(x: number): boolean }'
@@ -11,6 +14,7 @@ invalid:
     export declare function fetchItem(v: string): string;
 
   - 'declare function choose(x: string): number; declare function choose(x: number): number;'
+  - 'declare namespace A { function read(x: number): number; function read(x: string): string }'
   - "function code(x: 'a'): 1; function code(x: 'b'): 2;"
   - |
     export function code(x: 'a'): 1;

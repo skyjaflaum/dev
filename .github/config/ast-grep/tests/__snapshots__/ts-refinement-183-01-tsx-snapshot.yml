@@ -26,6 +26,24 @@ snapshots:
       style: secondary
       start: 0
       end: 43
+  "declare namespace A { function read(x: number): number; function read(x: string): string }":
+    labels:
+    - source: "function read(x: number): number;"
+      style: primary
+      start: 22
+      end: 55
+    - source: read
+      style: secondary
+      start: 31
+      end: 35
+    - source: read
+      style: secondary
+      start: 65
+      end: 69
+    - source: "function read(x: string): string"
+      style: secondary
+      start: 56
+      end: 88
   "export declare function fetchItem(v: number): number;\n/* another variant */\nexport declare function fetchItem(v: string): string;":
     labels:
     - source: "function fetchItem(v: number): number;"

@@ -1,12 +1,12 @@
 # Documentation lint
 
-Run `python3 -I ci/docs/check-docs.py` from the repository root. The [Documentation workflow](../../.github/workflows/documentation-lint.yml) runs on PRs into `main` and `migration/*` and again on `main` after a merge. It checks the entire candidate so a change that deletes a link target can fail even when the PR edits no Markdown.
+Run `python3 -I docs/src/ci/check-docs.py` from the repository root. The [Documentation workflow](../../../.github/workflows/documentation-lint.yml) runs on PRs into `main` and `migration/*` and again on `main` after a merge. It checks the entire candidate so a change that deletes a link target can fail even when the PR edits no Markdown.
 
 The checker reads tracked Markdown at the repository root, under `docs/`, `diagrams/`, `.agents/plans/`, and `.github/workflows/`, and in each `workers/<workspace>/README.md`. It verifies relative link targets and the local inputs and artifacts listed in documentation bundles. The reported counts are for the full candidate. Per-project enrollment requires a tracked project page or bundle on that branch.
 
 ## Project enrollment
 
-Bring the shared check into the current product staging candidate before recording product qualification. Add approved documentation under the mapped roots when the staging branch has none. `docs/<project>/` and `diagrams/<project>/` are also available for product documentation and diagrams.
+Bring the shared check into the current product staging candidate before recording product qualification. Add approved documentation under the mapped roots when the staging branch has none. Put book chapters under `docs/src/<project>/` and list them in `docs/src/SUMMARY.md`. Use `diagrams/<project>/` for repository diagrams.
 
 | Project | Staging branch | Documentation scope | Staging baseline |
 | --- | --- | --- | --- |
@@ -20,4 +20,4 @@ Bring the shared check into the current product staging candidate before recordi
 | GuD | `migration/gud` | `.agents/plans/gud/`, `workers/gud--*/README.md` | Add approved project documentation when available |
 | Flarebase | `migration/flarebase` | `.agents/plans/flarebase/`, `workers/flarebase--*/README.md` | Add approved project documentation when available |
 
-The checker and [MIT notice](../../ci/docs/LICENSE-aethersprite) come from the [staged pilot](https://github.com/skyjaflaum/dev/tree/f9beeafda31f363dc6748b06ef98956128d30784/ci/pilot). The shared version adds workflow documentation and Worker READMEs to the checked roots. Fix a broken link in the candidate that broke it and rerun the lint. The [source inventory](https://github.com/skyjaflaum/dev/blob/99ebbe91dd03f25801cebbdb125bac735c18d655/.github/workflows/source-inventory.md) records the broader workflow migration.
+The checker and [MIT notice](LICENSE-aethersprite) come from the [staged pilot](https://github.com/skyjaflaum/dev/tree/f9beeafda31f363dc6748b06ef98956128d30784/ci/pilot). The shared version adds workflow documentation and Worker READMEs to the checked roots. Fix a broken link in the candidate that broke it and rerun the lint. The [source inventory](https://github.com/skyjaflaum/dev/blob/99ebbe91dd03f25801cebbdb125bac735c18d655/.github/workflows/source-inventory.md) records the broader workflow migration.

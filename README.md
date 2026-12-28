@@ -10,6 +10,7 @@ This repository contains Skyaflaum’s TypeScript and JavaScript Cloudflare Work
 | `packages/` | Shared workspace dependencies with a designated owner. |
 | `tests/<product>/` and `tests/shared/` | Product and shared integration scenarios. Record the participating Workers and required fixtures. |
 | `.agents/plans/<product>/<worker>/` | Worker-specific plans and their supporting material. |
+| [`docs/`](docs/README.md) | The mdBook for repository CI and TypeScript tooling. |
 
 Keep local inventories, raw source captures and publication decisions in private storage outside this repository. Only cleared source, plans and redacted evidence belong in public history.
 

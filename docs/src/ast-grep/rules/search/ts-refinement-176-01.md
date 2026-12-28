@@ -84,6 +84,18 @@ declare function get(): Job
 function get<T>(value: T): T { return value }
 ````
 
+
+### Inner and outer return boundary
+
+With a constrained and defaulted outer alias parameter, the inner unbounded `<Result>()` callable still reports only when its return is directly `Result`. Returning outer `Context` is quiet:
+
+```ts
+type Reader<Context extends object = {}> = <Result>() => Result; // reports
+type Reader<Context extends object = {}> = <Result>() => Context; // quiet
+```
+
+This is a syntax boundary; compiler evidence for explicit, contextual, and free calls is in [compiler and resolved-type comparisons](../references/compiler-and-types.md#return-only-generic-calls-ts-17601).
+
 ## Responding to a finding
 
 Determine how the implementation can produce a value of a caller-selected type. Pass a decoder or return a concrete type where appropriate.
@@ -98,8 +110,8 @@ Local predicates · `return-only-generic`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-176-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-176-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-176-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-176-01-snapshot.yml) | 9 | 8 |
-| TSX · [`ts-refinement-176-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-176-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-176-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-176-01-tsx-snapshot.yml) | 9 | 8 |
+| TypeScript · [`ts-refinement-176-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-176-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-176-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-176-01-snapshot.yml) | 10 | 9 |
+| TSX · [`ts-refinement-176-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-176-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-176-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-176-01-tsx-snapshot.yml) | 10 | 9 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

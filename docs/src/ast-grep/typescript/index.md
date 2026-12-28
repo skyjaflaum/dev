@@ -122,7 +122,7 @@ For each proposed edit, the review and preferred examples illustrate the change.
 | Preferred diagnostic on overlap | Assessments | Resolution |
 | --- | --- | --- |
 | ` ts-refinement-015-01 ` | [TS-005.01](strong.md#ts-005-01) · [TS-015.01](strong.md#ts-015-01) | Share one scoped local-literal check. |
-| ` ts-refinement-133-01 ` | [TS-010.01](partial.md#ts-010-01) · [TS-133.01](strong.md#ts-133-01) | Prefer the specific bare return diagnostic, with a separately configurable Promise<any> branch. |
+| ` ts-refinement-133-01 ` | [TS-010.01](partial.md#ts-010-01) · [TS-133.01](strong.md#ts-133-01) | Prefer the specific bare return diagnostic, with a separately configurable `Promise<any>` branch. |
 | ` ts-refinement-008-01 ` | [TS-008.01](partial.md#ts-008-01) · [TS-346.01](partial.md#ts-346-01) · [TS-385.01](partial.md#ts-385-01) | Use one raw JSON assertion diagnostic for matching Worker boundaries. |
 | ` ts-refinement-142-01 ` | [TS-142.01](partial.md#ts-142-01) · [TS-158.02](partial.md#ts-158-02) | Prioritize the exported-initializer diagnostic when both double-assertion patterns match. |
 

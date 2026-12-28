@@ -82,6 +82,34 @@ function code(x: 'a' | 'b'): 1 | 2 { return x === 'a' ? 1 : 2 }
 function choose(x: string): number; const state = 0; function choose(x: number): number;
 ````
 
+
+### Namespace adjacency boundary
+
+Adjacent same-name signatures report inside one namespace.
+
+```ts
+declare namespace A { function read(x: number): number; function read(x: string): string }
+```
+
+The same spelling in two namespaces yields zero findings.
+
+```ts
+declare namespace A { function read(x: string): string }
+declare namespace B { function read(x: number): number }
+```
+
+An intervening declaration also breaks adjacency.
+
+```ts
+declare namespace C { function read(x: number): number; const gap: number; function read(x: string): string }
+```
+
+Compiler call and `Parameters` behavior is separate; see [overload consolidation](../references/compiler-and-types.md#overload-consolidation-ts-18301).
+
+## Compiler evidence
+
+The compiler comparison shows why adjacency does not establish safe consolidation: [overload consolidation](../references/compiler-and-types.md#overload-consolidation-ts-18301).
+
 ## Responding to a finding
 
 Keep discriminating overloads when a single union would lose that relationship. Test call-site inference before simplifying.
@@ -96,8 +124,8 @@ Local predicates · `non-comment` · `overload-name`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-183-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-183-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-183-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-183-01-snapshot.yml) | 4 | 4 |
-| TSX · [`ts-refinement-183-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-183-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-183-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-183-01-tsx-snapshot.yml) | 4 | 4 |
+| TypeScript · [`ts-refinement-183-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-183-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-183-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-183-01-snapshot.yml) | 5 | 7 |
+| TSX · [`ts-refinement-183-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-183-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-183-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-183-01-tsx-snapshot.yml) | 5 | 7 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

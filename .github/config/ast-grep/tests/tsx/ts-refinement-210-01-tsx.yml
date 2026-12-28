@@ -8,6 +8,9 @@ valid:
   - "type Walk<S> = S extends [infer H, ...infer R] ? H | Other<R> : never"
   - "type Walk<S> = S extends Walk<string> ? string : never"
   - "type Walk<S> = S extends string ? Box<Walk<S>> : never"
+  - "type Walk<T> = T extends string ? { next: Walk<T> } : never"
+  - "type Walk<T> = T extends string ? [...Walk<T>[]] : never"
+  - "type Box<T> = T; type Walk<T> = T extends string ? Box<Walk<T>> : never"
   - "type Walk<S> = S extends string ? (Walk<S>) : never"
 invalid:
   - "type Walk<T> = T extends [] ? | ([Walk<T>]) : [];"
@@ -22,6 +25,7 @@ invalid:
   - "type Lift<T> = T extends [] ? | [Lift<T>] : [];"
   - "type Lift<T> = T extends [] ? & [Lift<T>] : [];"
   - "type Tail<T> = T extends [] ? never : [...rest: Tail<T>]"
+  - "type Walk<T> = T extends string ? [next: Walk<T>] : never"
   - "type Chars<S> = S extends [infer H, ...infer R] ? H | Chars<R> : never"
   - "type Build<S> = S extends [infer H, ...infer R] ? [H, Build<R>] : []"
   - "type Join<S> = S extends string ? Base : (Extra & Join<Path<S>>)"

@@ -1,0 +1,14 @@
+[book]
+title = "Skyaflaum Dev"
+src = "src"
+
+[build]
+create-missing = false
+
+[preprocessor.repository-links]
+command = "python3 -I repository-links.py"
+renderers = ["html"]
+after = ["links"]
+
+[output.html]
+git-repository-url = "https://github.com/skyjaflaum/dev"

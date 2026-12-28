@@ -80,6 +80,24 @@ type IsText<T> = [T] extends [string] ? true : false
 type Has<X, Y> = X extends Y ? X : never
 ````
 
+
+### Direct operand boundary
+
+Only the bare top-level parameter directly on the conditional's left side is in this finding's shape. Parentheses, tuple wrapping, and namespace nesting are quiet:
+
+```ts
+type IsText<T> = T extends string ? true : false; // reports
+type Grouped<T> = (T) extends string ? true : false; // quiet
+type Wrapped<T> = [T] extends [string] ? true : false; // quiet
+namespace Local { type IsText<T> = T extends string ? true : false; } // quiet
+```
+
+The compiler-level semantic difference is documented in [conditional distribution](../references/compiler-and-types.md#conditional-distribution-ts-18801).
+
+## Compiler evidence
+
+The compiler comparison records the result difference between naked and tuple-wrapped operands: [conditional distribution](../references/compiler-and-types.md#conditional-distribution-ts-18801).
+
 ## Responding to a finding
 
 Write type tests for a mixed union, `boolean` and `never`. Wrap the operands only when the whole union must pass one test.
@@ -92,8 +110,8 @@ No automatic edit is available. The design considered `rewrite`, `fix` under add
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-188-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-188-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-188-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-188-01-snapshot.yml) | 4 | 10 |
-| TSX · [`ts-refinement-188-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-188-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-188-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-188-01-tsx-snapshot.yml) | 4 | 10 |
+| TypeScript · [`ts-refinement-188-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-188-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-188-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-188-01-snapshot.yml) | 4 | 12 |
+| TSX · [`ts-refinement-188-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-188-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-188-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-188-01-tsx-snapshot.yml) | 4 | 12 |
 
 Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs)
 
