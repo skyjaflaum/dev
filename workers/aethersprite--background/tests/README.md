@@ -29,7 +29,17 @@ npm run test:dispatch --workspace workers/aethersprite--background
 4. `permit denial and outage never repeat an ambiguous settlement`
 5. `signed and unsigned synthetic deliveries preserve MLflow wire bytes; an unreadable key suppresses sending`
 
-The opt-in command retains the same Node permission flags and runner enforcement. The default command accepts no arguments. Dispatch, queue, outbound, and safety modes each accept only their one exact flag. Every mode rejects unknown or extra arguments. Selected failures, skips, todos, missing cases and duplicate cases fail the exact completion check. The fixture cases use in-process ledger, permit, signer and receiver doubles. The six-case default command and its selected names remain unchanged. Successful runs print `Completed 6 pinned helper cases with zero fetch attempts`, `Completed 5 pinned dispatch cases with zero fetch attempts`, `Completed 1 pinned queue cases with zero fetch attempts`, `Completed 5 pinned outbound cases with zero fetch attempts`, or `Completed 1 pinned safety cases with zero fetch attempts` for their respective modes.
+The opt-in command retains the same Node permission flags and runner enforcement. The default command accepts no arguments. Each focused mode accepts its exact flag. Every mode rejects unknown or extra arguments. Selected failures, skips, todos, missing cases and duplicate cases fail the exact completion check. The fixture cases use in-process ledger, permit, signer and receiver doubles. The six-case default command and its selected names remain unchanged. Successful runs print `Completed 6 pinned helper cases with zero fetch attempts`, `Completed 5 pinned dispatch cases with zero fetch attempts`, `Completed 1 pinned queue cases with zero fetch attempts`, `Completed 5 pinned outbound cases with zero fetch attempts`, or `Completed 1 pinned safety cases with zero fetch attempts` for their respective modes.
+
+## Fenced dispatch retry case
+
+From `workers/aethersprite--background`, run the focused case with the pinned Node.js runtime.
+
+```sh
+node --permission --allow-fs-read=. ./tests/run-helpers.mjs --dispatch-retry
+```
+
+The runner selects the exact case `the Worker sender persists the chosen delay with the current fenced attempt` from [`mlflow-retry.test.mjs`](../experiments/outbound-hosted/mlflow-retry.test.mjs#L28-L38). A synthetic HTTP 429 response supplies `Retry-After: 12`. The store double captures the pending retry, the attempt epoch, and the 12-second delay. The runner prints `Completed 1 pinned dispatch-retry cases with zero fetch attempts` after the case passes.
 
 ## Queue completion case
 
@@ -63,13 +73,13 @@ The native-verifier case remains outside this five-case selection even if `HOOK0
 
 ## CI test selection
 
-The global migration check calls the workspace `test` script and runs the six default cases. Worker CI selects `test:unit`, which runs those six cases followed by the receipt observer safety case and the queue completion case. Run all eight cases from the monorepo root.
+The global migration check calls the workspace `test` script and runs the six default cases. Worker CI selects `test:unit`, which runs those six cases followed by the receipt observer safety case, the queue completion case, and the fenced dispatch retry case. Run all nine cases from the monorepo root.
 
 ```sh
 npm run test:unit --workspace workers/aethersprite--background
 ```
 
-Dispatch and outbound fixture modes remain opt-in.
+The full five-case dispatch suite and the outbound fixture suite remain opt-in.
 
 ## Receipt observer safety case
 

@@ -4,8 +4,8 @@ import { tap } from 'node:test/reporters';
 import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
-const mode = args.length === 0 ? 'helper' : args.length === 1 && ['--dispatch', '--queue', '--outbound', '--safety'].includes(args[0]) ? args[0].slice(2) : null;
-assert.ok(mode, 'Usage: run-helpers.mjs [--dispatch|--queue|--outbound|--safety]');
+const mode = args.length === 0 ? 'helper' : args.length === 1 && ['--dispatch', '--dispatch-retry', '--queue', '--outbound', '--safety'].includes(args[0]) ? args[0].slice(2) : null;
+assert.ok(mode, 'Usage: run-helpers.mjs [--dispatch|--dispatch-retry|--queue|--outbound|--safety]');
 
 for (const permission of ['net', 'fs.write', 'child']) {
   assert.equal(process.permission.has(permission), false);
@@ -25,8 +25,9 @@ const expected = [
   'bounded invocation events preserve outcomes, redact errors, and tolerate sink failure',
   'ordinary dispatch outcomes stay bounded and distinct',
 ];
+const dispatchRetryCase = 'the Worker sender persists the chosen delay with the current fenced attempt';
 const dispatchExpected = [
-  'the Worker sender persists the chosen delay with the current fenced attempt',
+  dispatchRetryCase,
   'a lost response persists an ambiguous fenced retry with the same delivery identity',
   'private permit and live fence are required before every synthetic send',
   'permit denial and outage never repeat an ambiguous settlement',
@@ -52,6 +53,10 @@ const modes = {
   },
   dispatch: {
     selected: dispatchExpected,
+    files: ['mlflow-retry.test.mjs'],
+  },
+  'dispatch-retry': {
+    selected: [dispatchRetryCase],
     files: ['mlflow-retry.test.mjs'],
   },
   queue: {
