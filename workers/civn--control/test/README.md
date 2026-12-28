@@ -17,3 +17,18 @@ npm test --workspace workers/civn--control
 ```
 
 Allow the local loopback listener before starting either command. A sandbox that denies the bind reports `EPERM`. After a run, confirm the test process exited and no test-owned Miniflare process remains. No persistent fixture data is created.
+
+## Configuration transfer fixture
+
+For this local CIV n control test, set `CIVN_ESBUILD` to the installed platform-native binary for the lockfile's esbuild 0.27.7 package. On macOS arm64, for example, run:
+
+```sh
+export CIVN_ESBUILD="$PWD/../../node_modules/@esbuild/darwin-arm64/bin/esbuild"
+test/run-configuration-transfer.sh
+```
+
+Use `@esbuild/linux-x64/bin/esbuild`, `@esbuild/linux-arm64/bin/esbuild`, or the matching locked Node platform and architecture package on other systems. The wrapper checks Node 26.14.0 and esbuild 0.27.7. It compiles only `src/configuration-transfer.ts` in an environment-clean build invocation, then exits that compiler before starting Node with an empty environment and permissions limited to the selector, fixture, compiled bundle and seven named SQL files. The wrapper removes the private bundle directory on success, failure or handled signal.
+
+The selector runs the three exact cases in one process. They verify ciphertext transfer commit and wrapped-key recording, commit rejection after grant revocation, and commit rejection after workspace deletion. They use in-memory SQLite and local R2 bucket and Broker doubles. The selector checks denied capabilities before fixture import and prints `Ambient fetch calls: 0` only after confirming exactly three passes.
+
+The fixture is adapted from Hestia's `cloudflare-poc/test/configuration-transfer.test.mjs` in donor revision `45257031c7e3a568147af6ff154d0b0cb689fdac` under MPL-2.0. Its test bodies and values are retained, and its esbuild preamble is replaced by loading the wrapper's compiled bundle.
