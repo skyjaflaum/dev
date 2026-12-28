@@ -6,27 +6,11 @@ Authority remains embedded in Operations. This fixture carries no D1 transaction
 
 ## Local replay
 
-Run from this fixture directory using Node.js 26.14.0 and the already installed esbuild 0.28.2. Set `AUTHORITY_ESBUILD` to the executable's absolute path. esbuild bundles the exact module and test into temporary scratch. The existing test runs with Node permissions denying network and application writes.
+Run `run.sh` from any working directory using Node.js 26.14.0 and the standalone esbuild 0.28.2 executable. Set `AUTHORITY_ESBUILD` to esbuild's absolute path, and keep Node on `PATH` so the runner can resolve and invoke its absolute executable path. The runner validates both tool versions, bundles the exact module and test into private temporary scratch, then runs the existing test with Node permissions denying network and application writes. It does not install or download tools.
 
 ```sh
-(
-  set -eu
-  umask 077
-  : "${AUTHORITY_ESBUILD:?Set AUTHORITY_ESBUILD to local esbuild 0.28.2}"
-  fixture=$(pwd -P)
-  test "$(env -i "$AUTHORITY_ESBUILD" --version)" = 0.28.2
-  test "$(node --version)" = v26.14.0
-  scratch_spelling=$(mktemp -d)
-  scratch=$(cd "$scratch_spelling" && pwd -P)
-  trap 'rm -f -- "$scratch/unit.mjs"; rmdir -- "$scratch"' EXIT
-  trap 'exit 130' HUP INT TERM
-  env -i "$AUTHORITY_ESBUILD" apps/worker/test/idempotency.fixture.ts \
-    --bundle --platform=node --format=esm --target=node26 \
-    --tsconfig-raw='{"compilerOptions":{}}' --outfile="$scratch/unit.mjs" --log-level=warning
-  env -i "$(command -v node)" --permission \
-    --allow-fs-read="$scratch/unit.mjs" --allow-fs-read="$fixture/no-network.mjs" \
-    --import "$fixture/no-network.mjs" "$scratch/unit.mjs"
-)
+AUTHORITY_ESBUILD=/absolute/path/to/esbuild \
+  /absolute/path/to/authority-idempotency/run.sh
 ```
 
 Expect one passing test covering oversized, stalled and cloned-stalled streams and zero ambient fetch calls. Authority's D1 guard, commit and projection and Machine Intake's scoped draft intake have separate OBS-v1 requirements.
