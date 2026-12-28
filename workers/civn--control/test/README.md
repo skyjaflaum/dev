@@ -68,3 +68,15 @@ The seven cases cover rollback history, stale-plan invalidation, retry convergen
 Each case uses sequential calls and in-memory SQLite in one synthetic workspace. The default Worker selector, `node --test --test-concurrency=1 --test-timeout=40000 test/*.test.mjs`, includes this file.
 
 Copied byte-for-byte from Hestia's `cloudflare-poc/test/operator-state.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `f1bcb88e5c39f8b2d6c348d7df88b16e4bf6aaa7`) under the [MPL-2.0 license](../LICENSE).
+
+## State lifecycle fixture
+
+Run the focused suite from the Worker directory with Node 26.14.0 and the repository lockfile dependencies installed, including esbuild 0.27.7.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/state-lifecycle.test.mjs
+```
+
+The fixture bundles the real `src/state-lifecycle.ts` entrypoints and uses synthetic in-memory SQLite and `STATE` doubles. It verifies that deletion rejects current and pending state, records a durable deletion audit before reaping the object, marks cleanup complete, returns 404 on repeat deletion, and rejects deletion of a baseline referenced by a queued run. The existing default `test/*.test.mjs` selector includes this fixture. This focused case needs no hosted environment or loopback listener and creates no persistent fixture data.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/state-lifecycle.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `273c7d388e0d63a7105fbf62986efe6b5a837e77`) under the [MPL-2.0 license](../LICENSE).
