@@ -73,6 +73,8 @@ To preview this policy in the configured paths, run the following from the repos
 
 ### Matches
 
+The configured verifier treats a rationale comment after U+2028 as trailing to the preceding statement, so the following exported assertion is reported. An LF makes the same comment leading and suppresses the finding. The published example reports the declaration span `const value = input!`. The configured fixtures report `const unicodeSeparated = input!;` for the exported case and `const unicodeLocal = input!;` for the local case. Nested callable ownership and `as const` controls remain separate. [Configured TypeScript and TSX comparisons](../../../../../.github/config/ast-grep/integration/verifier.test.mjs).
+
 ````ts
 const target = registry.get(id)!
 ````
@@ -83,6 +85,21 @@ const target = registry.get(id)!
 // Startup initializes this.
 const target = registry.get(id)!
 
+````
+
+### Comment ownership
+
+The first block contains U+2028 before the rationale and reports the declaration. The second uses LF and is suppressed by the configured verifier.
+
+````ts
+prepare(); // rationale
+export const value = input!
+````
+
+````ts
+prepare();
+// rationale
+export const value = input!
 ````
 
 ### Outside this check
@@ -107,8 +124,8 @@ Shared predicates · [`callable-boundary`](../utilities.md#callable-boundary)
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-288-03`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-288-03.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-288-03.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-288-03-snapshot.yml) | 4 | 2 |
-| TSX · [`ts-refinement-288-03-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-288-03-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-288-03-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-288-03-tsx-snapshot.yml) | 3 | 2 |
+| TypeScript · [`ts-refinement-288-03`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-288-03.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-288-03.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-288-03-snapshot.yml) | 7 | 2 |
+| TSX · [`ts-refinement-288-03-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-288-03-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-288-03-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-288-03-tsx-snapshot.yml) | 6 | 2 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

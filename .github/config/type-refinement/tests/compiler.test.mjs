@@ -22,6 +22,23 @@ test('[markers] compiler fixture markers match exact diagnostic code, file and s
   assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
 });
 
+test('[072.02] readonly array is shallow and callers retain mutable aliases', async t => {
+  const root = await fixture(t, [
+    'type Row = { id: number };',
+    'function inspect(rows: readonly Row[]) {',
+    '  /* @expect-error TS2542:start */rows[0]/* @expect-error TS2542:end */ = { id: 2 };',
+    '  rows./* @expect-error TS2339:start */push/* @expect-error TS2339:end */({ id: 3 });',
+    '  rows[0].id++;',
+    '}',
+    'const mutable: Row[] = [{ id: 1 }];',
+    'inspect(mutable);',
+    'mutable.push({ id: 4 });',
+  ].join('\n'));
+  const result = await compileFixtureProject({ project: path.join(root, 'tsconfig.json'), fixtureRoot: root });
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+  assert.deepEqual(result.expected.map(item => item.code), [2542, 2339]);
+});
+
 test('[inspection] synchronous compiler inspection runs only after exact agreement and sees isolated cross-file symbols', async t => {
   const fixture = await materializeFixtureProject({
     files: {

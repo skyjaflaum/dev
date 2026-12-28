@@ -1,5 +1,39 @@
 id: ts-refinement-096-01
 snapshots:
+  "const MISSING = -1; function parseCount(): number { function findJob(): number { return -1; } return MISSING; }":
+    labels:
+    - source: return -1;
+      style: primary
+      start: 81
+      end: 91
+    - source: '-'
+      style: secondary
+      start: 88
+      end: 89
+    - source: "1"
+      style: secondary
+      start: 89
+      end: 90
+    - source: "-1"
+      style: secondary
+      start: 88
+      end: 90
+    - source: findJob
+      style: secondary
+      start: 61
+      end: 68
+    - source: number
+      style: secondary
+      start: 72
+      end: 78
+    - source: ": number"
+      style: secondary
+      start: 70
+      end: 78
+    - source: "function findJob(): number { return -1; }"
+      style: secondary
+      start: 52
+      end: 93
   "function findJob(s: string): number { return 0 }":
     labels:
     - source: return 0

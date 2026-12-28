@@ -38,6 +38,40 @@ snapshots:
       style: secondary
       start: 41
       end: 59
+  "function outer(): Result<A, B> { function inner(): Result<A, B> { throw error; } return inner(); }":
+    labels:
+    - source: throw error;
+      style: primary
+      start: 66
+      end: 78
+    - source: Result
+      style: secondary
+      start: 51
+      end: 57
+    - source: B
+      style: secondary
+      start: 61
+      end: 62
+    - source: <A, B>
+      style: secondary
+      start: 57
+      end: 63
+    - source: Result<A, B>
+      style: secondary
+      start: 51
+      end: 63
+    - source: ": Result<A, B>"
+      style: secondary
+      start: 49
+      end: 63
+    - source: "function inner(): Result<A, B> { throw error; }"
+      style: secondary
+      start: 33
+      end: 80
+    - source: "{ throw error; }"
+      style: secondary
+      start: 64
+      end: 80
   "function read<A, B>(): ((Result<A, B>)) { throw fault; }":
     labels:
     - source: throw fault;

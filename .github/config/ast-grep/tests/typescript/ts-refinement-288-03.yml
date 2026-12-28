@@ -7,6 +7,9 @@ invalid:
   - 'const message = value as string'
   - 'const [fn, value] = [() => true, raw as Output]'
   - 'const message = <string>value'
+  - 'export const value = input!'
+  - 'function read() { const value = input!; }'
+  - 'const value = input! as const'
 tsx:
   omitInvalid:
     - 'const message = <string>value'
