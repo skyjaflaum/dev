@@ -102,6 +102,11 @@ for (const ext of ['ts', 'tsx']) {
       'export type Malformed<T> = T;',
       'prepare();\r/** @typeParam T Legacy line breaks. */\rexport type Legacy<T> = T;',
       'export default function namedDefault() {}',
+      'prepare();\u2028/** @typeParam T The type parameter belongs to this export. */\nexport type unicodeSeparated<T> = T;',
+      'prepare();\n/** @typeParam T The type parameter belongs to this export. */\nexport type lfSeparated<T> = T;',
+      '/** @typeParam Missing unrelated. */ export function wrong<T>(x: T) { return x; }',
+      '/** @typeParam U documented. */ export function partial<T, U>(x: T, y: U) { return x; }',
+      'export function untagged<T>(x: T) { return x; }',
     ].join('\r\n');
     const registrySource = [
       '// This rationale belongs to the export.',
@@ -117,6 +122,12 @@ for (const ext of ['ts', 'tsx']) {
       '  return raw as Entry;',
       '}',
       'export const safe = { status: true } as const;',
+      'prepare();\u2028// Assertion reason.\nexport const unicodeSeparated = input!;',
+      'prepare();\n// Assertion reason.\nexport const lfSeparated = input!;',
+      'prepare();\u2028// Assertion reason.\nconst unicodeLocal = input!;',
+      'prepare();\n// Assertion reason.\nconst lfLocal = input!;',
+      'function outer() { const value = input!; }',
+      'export const fixed = { value: 1 } as const;',
     ].join('\r\n');
     write(api, apiSource);
     write(registry, registrySource);
@@ -126,15 +137,30 @@ for (const ext of ['ts', 'tsx']) {
     const raw = scan(...enable(keys), api, registry);
     assert.ok(raw.some(match => match.text.includes('function documented')));
     assert.ok(raw.some(match => match.text === 'const initial = raw as Entry;'));
+    const compared = [
+      [keys[0], api, apiSource, ['export type unicodeSeparated<T> = T;', 'export type lfSeparated<T> = T;']],
+      [keys[2], registry, registrySource, [
+        'const unicodeSeparated = input!;', 'const lfSeparated = input!;',
+        'const unicodeLocal = input!;', 'const lfLocal = input!;',
+      ]],
+    ];
+    for (const [rule, file, source, snippets] of compared) {
+      const candidates = raw.filter(match => match.ruleId === rule && snippets.includes(match.text));
+      assert.deepEqual(candidates.map(match => match.text), snippets);
+      for (const match of candidates) {
+        assert.equal(match.file, file);
+        checkRange(match, source, match.text);
+      }
+    }
     assert.deepEqual(run('partial:scoped'), []);
     enroll(suffixes.map((suffix, index) => ({
       rule: id(suffix), files: [index === 2 ? registry : api], severity: 'info',
     })));
     const matches = run('partial:scoped');
     const expected = [
-      ['export function trailing<T>(value: T) { return value; }', 'export type Ordinary<T> = T;', 'export type Malformed<T> = T;'],
-      ['export function trailing<T>(value: T) { return value; }', 'export function trailingBlock() {}', 'export function interrupted() {}', 'export type Ordinary<T> = T;'],
-      ['const unrelated = raw as Entry;', 'const inside = /* Inside the declaration. */ raw as Entry;'],
+      ['export function trailing<T>(value: T) { return value; }', 'export type Ordinary<T> = T;', 'export type Malformed<T> = T;', 'export type unicodeSeparated<T> = T;', 'export function untagged<T>(x: T) { return x; }'],
+      ['export function trailing<T>(value: T) { return value; }', 'export function trailingBlock() {}', 'export function interrupted() {}', 'export type Ordinary<T> = T;', 'export type unicodeSeparated<T> = T;', 'export function untagged<T>(x: T) { return x; }'],
+      ['const unrelated = raw as Entry;', 'const inside = /* Inside the declaration. */ raw as Entry;', 'const unicodeSeparated = input!;', 'const unicodeLocal = input!;', 'const value = input!;'],
     ];
     assert.equal(matches.length, expected.flat().length);
     for (const [index, rule] of keys.entries()) {

@@ -2,6 +2,9 @@
 id: ts-refinement-396-01-tsx
 valid:
   - "function no1(): Result<User, string> { if (foo) { throw new Error('missing'); } }"
+  - "function outer(): Result<A, B> { const inner = (): Result<A, B> => { throw error; }; return inner(); }"
+  - "function qualified(): ns.Result<A, B> { throw error; }"
+  - "function wrongArity(): Result<A> { throw error; }"
 invalid:
   - "function send<A, B>(): Result<A, B> { throw error; }"
   - "function read<A, B>(): ((Result<A, B>)) { throw fault; }"
@@ -10,3 +13,4 @@ invalid:
   - "function read<T>(): Result<T, Error> { throw new Error() }"
   - "function yes1(): Result<User, string> { throw new Error('missing'); }"
   - "function yes2(): Result<User, string> { log(); throw new Error('missing'); }"
+  - "function outer(): Result<A, B> { function inner(): Result<A, B> { throw error; } return inner(); }"

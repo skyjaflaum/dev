@@ -17,6 +17,15 @@ Report an actual member or indexed read on a whole value asserted to any. Assign
 
 The structured review records fixtures, diagnostic ranges and the decisions from both review passes. [Review evidence](../review-results.json)
 
+## Observed alias boundary
+
+| Source | Observation |
+| --- | --- |
+| `const direct = (value as any).name` | The direct whole-object assertion is the access receiver and the rule reports `(value as any).name`. |
+| `const alias = value as any; const hidden = alias.name` | The earlier assertion is outside the member read; the rule stays quiet. |
+
+This is direct syntax matching, not alias or data-flow analysis. See the [alias tracing recipe](../../../../../.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#trace-decoded-values-through-aliases).
+
 ## Repair verification
 
 **Repair review verdict** · Approved with limitations

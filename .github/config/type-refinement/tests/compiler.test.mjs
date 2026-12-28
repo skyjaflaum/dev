@@ -22,6 +22,23 @@ test('[markers] compiler fixture markers match exact diagnostic code, file and s
   assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
 });
 
+test('[072.02] readonly array is shallow and callers retain mutable aliases', async t => {
+  const root = await fixture(t, [
+    'type Row = { id: number };',
+    'function inspect(rows: readonly Row[]) {',
+    '  /* @expect-error TS2542:start */rows[0]/* @expect-error TS2542:end */ = { id: 2 };',
+    '  rows./* @expect-error TS2339:start */push/* @expect-error TS2339:end */({ id: 3 });',
+    '  rows[0].id++;',
+    '}',
+    'const mutable: Row[] = [{ id: 1 }];',
+    'inspect(mutable);',
+    'mutable.push({ id: 4 });',
+  ].join('\n'));
+  const result = await compileFixtureProject({ project: path.join(root, 'tsconfig.json'), fixtureRoot: root });
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+  assert.deepEqual(result.expected.map(item => item.code), [2542, 2339]);
+});
+
 test('[inspection] synchronous compiler inspection runs only after exact agreement and sees isolated cross-file symbols', async t => {
   const fixture = await materializeFixtureProject({
     files: {
@@ -165,3 +182,113 @@ for (const ext of ['ts', 'tsx']) {
     assert.equal(result.expected.length, 1);
   });
 }
+
+test('[ast-grep evidence] reordered exact object bodies stay distinct lexically while remaining assignable', async t => {
+  const fixture = await materializeFixtureProject({ files: { 'case.ts': [
+    'type A = { id: string; n: number };',
+    'type Exact = { id: string; n: number };',
+    'type Reordered = { n: number; id: string };',
+    'declare const a: A; declare const exact: Exact; declare const reordered: Reordered;',
+    'const exactForward: Exact = a; const exactReverse: A = exact;',
+    'const reorderedForward: Reordered = a; const reorderedReverse: A = reordered;',
+  ].join('\n') } });
+  t.after(fixture.cleanup);
+  const result = await compileFixtureProject({ project: fixture.project, fixtureRoot: fixture.fixtureRoot });
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+});
+
+test('[ast-grep evidence] compiler resolves native Request.json separately from a same-named mock', async t => {
+  const fixture = await materializeFixtureProject({ files: { 'case.ts': [
+    'interface Mock { json(): Promise<unknown> }',
+    'async function native(request: Request) { return request.json() }',
+    'async function mocked(request: Mock) { return request.json() }',
+  ].join('\n') }, compilerOptions: { noEmit: true, strict: true, lib: ['ES2022', 'DOM'], types: [] } });
+  t.after(fixture.cleanup);
+  const result = await compileFixtureProject({ project: fixture.project, fixtureRoot: fixture.fixtureRoot, inspect: ({ program, checker, ts }) => {
+    const source = program.getSourceFile(path.join(fixture.fixtureRoot, 'case.ts'));
+    const calls = [];
+    const visit = node => { if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'json') {
+      const receiverType = checker.getTypeAtLocation(node.expression.expression);
+      const symbol = checker.getSymbolAtLocation(node.expression.name);
+      calls.push({ receiver: checker.typeToString(receiverType), declaration: symbol?.declarations?.[0]?.getSourceFile().fileName });
+    } ts.forEachChild(node, visit); };
+    visit(source);
+    return calls;
+  } });
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+  assert.deepEqual(result.inspection.map(call => ({
+    receiver: call.receiver, declaration: path.basename(call.declaration),
+  })), [
+    { receiver: 'Request', declaration: 'lib.dom.d.ts' },
+    { receiver: 'Mock', declaration: 'case.ts' },
+  ]);
+});
+
+test('[ast-grep evidence] satisfies contextual inference, missing members, and shorter handlers', async t => {
+  const fixture = await materializeFixtureProject({ files: { 'case.ts': [
+    'interface Env { TOKEN: string }',
+    'type Handler = { fetch(request: Request, env: Env): Response; scheduled(): void }',
+    'const complete = { fetch(request, env) { return new Response(env.TOKEN) }, scheduled() {} } satisfies Handler;',
+    'const asserted = { fetch(request: Request, env: Env) { return new Response(env.TOKEN) } } as Handler;',
+    'const missing = { fetch(request: Request, env: Env) { return new Response(env.TOKEN) } } /* @expect-error TS1360:start */satisfies/* @expect-error TS1360:end */ Handler;',
+    'const shorter = { fetch(request: Request) { return new Response() }, scheduled() {} } satisfies Handler;',
+  ].join('\n') } });
+  t.after(fixture.cleanup);
+  const result = await compileFixtureProject({ project: fixture.project, fixtureRoot: fixture.fixtureRoot, inspect: ({ program, checker, ts }) => {
+    const source = program.getSourceFile(path.join(fixture.fixtureRoot, 'case.ts'));
+    const declaration = source.statements[2].declarationList.declarations[0];
+    const object = ts.isSatisfiesExpression(declaration.initializer) ? declaration.initializer.expression : declaration.initializer;
+    const method = object.properties.find(p => ts.isMethodDeclaration(p));
+    return method.parameters.map(parameter => checker.typeToString(checker.getTypeAtLocation(parameter)));
+  } });
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+  assert.deepEqual(result.inspection, ['Request', 'Env']);
+});
+
+test('[ast-grep evidence] spread order, writes, and finite-key narrowing follow the checker', async t => {
+  const fixture = await materializeFixtureProject({ files: { 'case.ts': [
+    "type Tag = 'flush' | 'drain'; const incoming: { kind: Tag } = { kind: 'drain' }; const preferred = { kind: 'flush' as const };",
+    'const openLast = { ...preferred, ...incoming }; const fixedLast = { ...incoming, ...preferred };',
+    'const wide: Tag = openLast.kind; const fixedConsumer: \'flush\' = fixedLast.kind;',
+    "const /* @expect-error TS2322:start */rejectedLiteral/* @expect-error TS2322:end */: 'flush' = openLast.kind;",
+    'const mutable = { kind: \'flush\' }; mutable.kind = \'drain\';',
+    "const fixed = { kind: 'flush' } as const; fixed./* @expect-error TS2540:start */kind/* @expect-error TS2540:end */ = 'drain';",
+    'function guarded(obj: { id: number }, key: string) { if (key === "id") return obj[key] }',
+    'function unguarded(obj: { id: number }, key: string) { return /* @expect-error TS7053:start */obj[key]/* @expect-error TS7053:end */ }',
+    'function indexed(obj: Record<string, number>, key: string) { return obj[key] }',
+    'function shadowed(obj: { id: number }, key: string) { if (key === "id") { const key = "id"; return obj[key] } }',
+    'const fromFinite: number | undefined = guarded({ id: 1 }, "id");',
+    'const fromIndexed: number = indexed({ id: 1 }, "id");',
+  ].join('\n') } });
+  t.after(fixture.cleanup);
+  const result = await compileFixtureProject({ project: fixture.project, fixtureRoot: fixture.fixtureRoot, inspect: ({ program, checker, ts }) => {
+    const source = program.getSourceFile(path.join(fixture.fixtureRoot, 'case.ts'));
+    const names = new Set(['openLast', 'fixedLast']); const values = {};
+    let guardedKeyType; let guardedAccessType;
+    const guarded = source.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === 'guarded');
+    const collectGuarded = node => { if (ts.isElementAccessExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'obj') { guardedKeyType = checker.typeToString(checker.getTypeAtLocation(node.argumentExpression)); guardedAccessType = checker.typeToString(checker.getTypeAtLocation(node)); } ts.forEachChild(node, collectGuarded); }; collectGuarded(guarded);
+    const visit = node => { if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && names.has(node.name.text)) values[node.name.text] = checker.typeToString(checker.getTypeAtLocation(node.name)); ts.forEachChild(node, visit); };
+    visit(source);
+    const shadow = source.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === 'shadowed');
+    const branch = shadow.body.statements[0];
+    const guardKey = branch.expression.left;
+    const [localStatement, guardedReturn] = branch.thenStatement.statements;
+    const innerDeclaration = localStatement.declarationList.declarations[0];
+    const indexKey = guardedReturn.expression.argumentExpression;
+    const parameter = shadow.parameters.find(candidate => candidate.name.getText() === 'key');
+    return {
+      values,
+      guardedKeyType,
+      guardedAccessType,
+      guardUsesParameter: checker.getSymbolAtLocation(guardKey)?.declarations?.includes(parameter),
+      accessUsesInnerBinding: checker.getSymbolAtLocation(indexKey)?.declarations?.includes(innerDeclaration),
+    };
+  } });
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+  assert.match(result.inspection.values.openLast, /kind: Tag/);
+  assert.match(result.inspection.values.fixedLast, /kind: "flush"/);
+  assert.equal(result.inspection.guardUsesParameter, true);
+  assert.equal(result.inspection.accessUsesInnerBinding, true);
+  assert.equal(result.inspection.guardedKeyType, '"id"');
+  assert.equal(result.inspection.guardedAccessType, 'number');
+});

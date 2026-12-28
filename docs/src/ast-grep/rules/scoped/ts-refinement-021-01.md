@@ -17,6 +17,20 @@ Review a plain named binding with a direct object initializer and a written stri
 
 The structured review records fixtures, diagnostic ranges and the decisions from both review passes. [Review evidence](../review-results.json)
 
+## Observed initializer syntax matrix
+
+The configured TypeScript and TSX scans use these direct source forms:
+
+| Initializer | Result |
+| --- | --- |
+| `const job = { kind: 'flush' }` | Reported: direct object initializer on an identifier. |
+| `const grouped = ({ kind: 'flush' })` | Quiet: parenthesized initializer. |
+| `const { kind } = { kind: 'flush' }` | Quiet: destructuring declaration, not an identifier target. |
+| `const annotated: Job = { kind: 'flush' }` | Quiet: explicit variable annotation. |
+| `const checked = { kind: 'flush' } satisfies Job` | Quiet: initializer is a satisfies expression. |
+
+The matrix describes structural matching. Widening, spread precedence, writes, and downstream consumers need the project checker; see the [compiler evidence](../../../../../.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#check-inference-spreads-and-consumers).
+
 ## Repair verification
 
 **Repair review verdict** · Approved with limitations
@@ -24,6 +38,10 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 Both parsers reported a named later declarator with a quoted discriminant. Destructuring and a written binding annotation stayed quiet. The initializer shape leaves its inferred type to TypeScript.
 
 8 original reproducer checks passed. 6 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-021-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-021-01-tsx.yml)
+
+## Compiler evidence: widening and spread order
+
+A synthetic isolated TypeScript 5.9.3 fixture compiled with `strict` and `noEmit`. With a union-valued object spread last, the resulting `kind` remained the union; placing a literal-valued spread last retained the `"flush"` literal and satisfied a literal consumer. The same consumer rejected the union-valued result with TS2322. Reassigning the ordinary mutable property compiled, while assigning to the `as const` property produced TS2540. The check records compiler behavior separately from the AST initializer matrix above. [Compiler fixture](../../../../../.github/config/type-refinement/tests/compiler.test.mjs).
 
 ## Original independent review
 

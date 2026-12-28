@@ -69,6 +69,8 @@ To preview this policy in the configured paths, run the following from the repos
 
 ### Matches
 
+The configured verifier follows TypeScript comment ownership: a type-parameter JSDoc after U+2028 is trailing and the following export is reported, while the same comment after LF is leading and suppresses it. A conventional `@typeParam` spelling is only lexical evidence: an unrelated name can suppress a finding, and one tag can suppress a declaration with multiple type parameters. Review parameter names and explanatory text separately. [Configured TypeScript and TSX comparisons](../../../../../.github/config/ast-grep/integration/verifier.test.mjs).
+
 ````ts
 export type Decoder<T> = (input: T) => T
 ````
@@ -78,6 +80,34 @@ export type Decoder<T> = (input: T) => T
 ````ts
 /** @typeParam T Input value */
 export type Decoder<T> = T
+````
+
+### Comment ownership
+
+The first block contains U+2028 between the call and the comment. The second uses LF. The raw matcher finds the export in both, and the configured verifier reports only the first.
+
+````ts
+prepare(); /** @typeParam T reason */
+export type X<T> = T
+````
+
+````ts
+prepare();
+/** @typeParam T reason */
+export type X<T> = T
+````
+
+### Written tag coverage
+
+The configured verifier reports the untagged export. The wrong-name and partial examples stay quiet because each has a conventional tag on its owning export.
+
+````ts
+export function find<T>(item: T): T { return item; }
+
+/** @typeParam Missing reason */
+export function wrong<T>(item: T): T { return item; }
+/** @typeParam U reason */
+export function partial<T, U>(item: T, other: U): T { return item; }
 ````
 
 ### Outside this check
@@ -103,8 +133,8 @@ Local predicates · `generic-declaration`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-170-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-170-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-170-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-170-01-snapshot.yml) | 8 | 2 |
-| TSX · [`ts-refinement-170-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-170-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-170-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-170-01-tsx-snapshot.yml) | 8 | 2 |
+| TypeScript · [`ts-refinement-170-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-170-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-170-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-170-01-snapshot.yml) | 11 | 2 |
+| TSX · [`ts-refinement-170-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-170-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-170-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-170-01-tsx-snapshot.yml) | 11 | 2 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

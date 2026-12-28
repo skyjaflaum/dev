@@ -18,6 +18,8 @@ Review conventional non-mutation phrases alongside directly written mutable arra
 
 The structured review records fixtures, diagnostic ranges and the decisions from both review passes. [Review evidence](../review-results.json)
 
+The shallow-readonly follow-up is checked with a pinned synthetic compiler fixture covering index reassignment, `push`, element-property mutation, and passing a mutable caller array: [`compiler.test.mjs`](../../../../../.github/config/type-refinement/tests/compiler.test.mjs).
+
 ## Repair verification
 
 **Repair review verdict** · Approved with limitations
@@ -71,6 +73,8 @@ The [authored-source filters](../index.md#file-scope) apply under `workers/` and
 
 The primary snapshot highlights `/** Does not mutate records. */`.
 
+Grouped direct mutable `RecordRow[]` and ungrouped direct mutable arrays are in scope. `readonly RecordRow[]`, `ReadonlyArray<RecordRow>`, and a mutable alias such as `type Rows = RecordRow[]` stay outside this written-syntax check; silence does not establish immutability.
+
 ### Alternative
 
 ````ts
@@ -97,8 +101,8 @@ Local predicates · `declaration` · `mutable-array`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-072-02`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-072-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-072-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-072-02-snapshot.yml) | 10 | 9 |
-| TSX · [`ts-refinement-072-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-072-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-072-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-072-02-tsx-snapshot.yml) | 10 | 9 |
+| TypeScript · [`ts-refinement-072-02`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-072-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-072-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-072-02-snapshot.yml) | 11 | 12 |
+| TSX · [`ts-refinement-072-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-072-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-072-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-072-02-tsx-snapshot.yml) | 11 | 12 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

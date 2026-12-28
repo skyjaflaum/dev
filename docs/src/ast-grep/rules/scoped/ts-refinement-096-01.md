@@ -69,6 +69,8 @@ To preview this policy in the configured paths, run the following from the repos
 
 ### Matches
 
+A direct scalar sentinel return can be reported. A named constant return such as `return MISSING` stays quiet. An independently eligible inner function with a direct sentinel return is reported within its own callable, even when the outer function has a numeric return annotation; the outer return is not inferred from the inner one.
+
 ````ts
 function parseCount(s: string): number { if (invalid(s)) return -1; return count(s) }
 ````
@@ -105,8 +107,8 @@ Local predicates · `configured-lookup` · `number-return-type` · `numeric-sent
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-096-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-096-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-096-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-096-01-snapshot.yml) | 7 | 6 |
-| TSX · [`ts-refinement-096-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-096-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-096-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-096-01-tsx-snapshot.yml) | 7 | 6 |
+| TypeScript · [`ts-refinement-096-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-096-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-096-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-096-01-snapshot.yml) | 8 | 7 |
+| TSX · [`ts-refinement-096-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-096-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-096-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-096-01-tsx-snapshot.yml) | 8 | 7 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

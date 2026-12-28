@@ -14,3 +14,6 @@ invalid:
   - "export function pick<T>(x: T): T;"
   - "export declare function pick<T>(x: T): T;"
   - "export function* iterate<T>(item: T) { yield item; }"
+  - "/** @typeParam Missing unrelated. */ export function wrong<T>(x: T) { return x; }"
+  - "/** @typeParam U documented. */ export function partial<T, U>(x: T, y: U) { return x; }"
+  - "export function untagged<T>(x: T) { return x; }"

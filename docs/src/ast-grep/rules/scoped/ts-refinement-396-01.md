@@ -69,6 +69,8 @@ To preview this policy in the configured paths, run the following from the repos
 
 ### Matches
 
+For an independently eligible inner function with an unqualified `Result<A, B>` return type, the primary label spans `throw error;` and the secondary label identifies the inner declaration. The outer declaration receives no label. A nested arrow is not an eligible function declaration. Qualified `ns.Result<A, B>` and wrong-arity `Result<A>` remain quiet. These are written-shape observations and do not establish type identity.
+
 ````ts
 function yes1(): Result<User, string> { throw new Error('missing'); }
 ````
@@ -103,8 +105,8 @@ Local predicates · `result-contract`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-396-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-396-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-396-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-396-01-snapshot.yml) | 7 | 1 |
-| TSX · [`ts-refinement-396-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-396-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-396-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-396-01-tsx-snapshot.yml) | 7 | 1 |
+| TypeScript · [`ts-refinement-396-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-396-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-396-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-396-01-snapshot.yml) | 8 | 4 |
+| TSX · [`ts-refinement-396-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-396-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-396-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-396-01-tsx-snapshot.yml) | 8 | 4 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 
