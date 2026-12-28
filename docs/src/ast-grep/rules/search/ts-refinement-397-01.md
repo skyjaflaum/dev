@@ -60,15 +60,20 @@ The name match does not compare every object value with the union members.
 
 The [authored-source filters](../index.md#file-scope) apply under `workers/` and `packages/`.
 
+## Same lexical owner boundary
+
+`type Phase = 0 | 1; const Phase = { a: 0 } as const;` is a same-owner positive in both parsers. A `Phase` alias inside one function and a `Phase` const inside another function are separate-owner controls and stay quiet. This establishes only the check's lexical co-location shape; it does not prove that the object values cover the union.
+
 ## Examples
 
 ### Matches
 
 ````ts
-type Foo = 'a' | 'b'; const Foo = { a: 'a', b: 'b' } as const
+type Phase = 0 | 1;
+const Phase = { a: 0 } as const;
 ````
 
-The primary snapshot highlights `type Foo = 'a' | 'b';`.
+The primary snapshot highlights `type Phase = 0 | 1;`.
 
 ### Alternative
 
@@ -79,7 +84,8 @@ const Foo = { a: 'a', b: 'b' } as const; type Foo = (typeof Foo)[keyof typeof Fo
 ### Outside this check
 
 ````ts
-type WrongName = 'a' | 'b'; const WrongValue = { a: 'a' } as const
+function f() { type Phase = 0 | 1; }
+function g() { const Phase = { a: 0 } as const; }
 ````
 
 ## Responding to a finding
@@ -98,8 +104,8 @@ Local predicates · `companion` · `const-object-assertion` · `object-operand`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-397-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-397-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-397-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-397-01-snapshot.yml) | 5 | 6 |
-| TSX · [`ts-refinement-397-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-397-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-397-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-397-01-tsx-snapshot.yml) | 5 | 6 |
+| TypeScript · [`ts-refinement-397-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-397-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-397-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-397-01-snapshot.yml) | 6 | 7 |
+| TSX · [`ts-refinement-397-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-397-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-397-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-397-01-tsx-snapshot.yml) | 6 | 7 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

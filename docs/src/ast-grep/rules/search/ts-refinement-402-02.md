@@ -69,6 +69,10 @@ A fallback may intentionally handle an open set of external values. Type aliases
 
 The [authored-source filters](../index.md#file-scope) apply under `workers/` and `packages/`.
 
+## Defaulted owner and switch syntax
+
+A direct required `mode: string = "a"` formal qualifies when the switch is in its function body. The same two cases inside an inherited arrow body are quiet. A duplicate direct string case pair is a positive syntactic count. A grouped selector and a template-literal case paired with a string case are separate quiet controls. These are lexical findings; duplicate labels do not establish distinct domain values.
+
 ## Examples
 
 ### Matches
@@ -107,8 +111,8 @@ Local predicates · `literal-switch-parameter`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-402-02`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-402-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-402-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-402-02-snapshot.yml) | 5 | 8 |
-| TSX · [`ts-refinement-402-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-402-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-402-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-402-02-tsx-snapshot.yml) | 5 | 8 |
+| TypeScript · [`ts-refinement-402-02`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-402-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-402-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-402-02-snapshot.yml) | 7 | 11 |
+| TSX · [`ts-refinement-402-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-402-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-402-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-402-02-tsx-snapshot.yml) | 7 | 11 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

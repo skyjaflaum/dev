@@ -4,7 +4,10 @@ valid:
   - 'const button = event.target as EventTarget'
   - 'const button = ((event.target).parentElement) as HTMLDivElement'
   - 'const button = wrap(event.target) as HTMLDivElement'
+  - 'const button = make() as HTMLButtonElement'
+  - 'const button = event["target"] as HTMLButtonElement'
 invalid:
+  - 'const button = make().target as HTMLButtonElement'
   - 'const button = ((event.target)).target as HTMLButtonElement'
   - 'const button = event.target as HTMLButtonElement'
   - 'const button = (event.target) as HTMLDivElement'

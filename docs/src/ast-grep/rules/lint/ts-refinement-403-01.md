@@ -63,6 +63,42 @@ Reading an undeclared identifier directly can throw even where `typeof` succeeds
 
 The [authored-source filters](../index.md#file-scope) apply under `workers/` and `packages/`.
 
+## Ignore placement and raw candidates
+
+The configured runner reports the verified comparison span. A native scan shows the parser's raw candidate. For a forward comparison in a logical expression, an ignore immediately above the comparison leaves the earlier native candidate visible. The configured runner suppresses it.
+
+```ts
+ok &&
+// ast-grep-ignore: ts-refinement-403-01
+typeof x! === "null";
+```
+
+An ignore above the earlier logical anchor suppresses the forward candidate in both native and configured output. Use the TSX rule ID in a TSX source file.
+
+```tsx
+// ast-grep-ignore: ts-refinement-403-01-tsx
+ok &&
+typeof x! === "null";
+```
+
+For reversed operands below an earlier logical anchor, both layers report. The configured span includes `!`; the native span stops before it. Moving the ignore immediately above the reversed comparison suppresses both results.
+
+```tsx
+// ast-grep-ignore: ts-refinement-403-01-tsx
+ok &&
+"null" === typeof x!;
+```
+
+Repeat with and without each ignore in `workers/example--api/src/` on a synthetic project, once as `.ts` and once as `.tsx`. Use the corresponding parser ID in each file, and repeat with the other parser's ID as a control. The wrong parser's ID leaves the finding visible. Keep a separate unsuppressed comparison in each file.
+
+```sh
+./node_modules/.bin/ast-grep scan --filter '^ts-refinement-403-01(-tsx)?$' --json=compact
+npm run ast-grep:lint -- --json=compact
+npm run ast-grep:test:integration
+```
+
+[Paired TypeScript and TSX replay](../../../../../.github/config/ast-grep/integration/typeof-ignore-placement.test.mjs)
+
 ## Examples
 
 ### Matches
@@ -97,8 +133,8 @@ Local predicates · `null-string` · `typeof-operand`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-403-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-403-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-403-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-403-01-snapshot.yml) | 18 | 8 |
-| TSX · [`ts-refinement-403-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-403-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-403-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-403-01-tsx-snapshot.yml) | 18 | 8 |
+| TypeScript · [`ts-refinement-403-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-403-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-403-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-403-01-snapshot.yml) | 19 | 8 |
+| TSX · [`ts-refinement-403-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-403-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-403-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-403-01-tsx-snapshot.yml) | 19 | 8 |
 
 Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs)
 

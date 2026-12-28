@@ -1,5 +1,27 @@
 id: ts-refinement-378-01-tsx
 snapshots:
+  "const a = require(\"a\"), b = require(\"b\"); module.exports = a; exports.run = b;":
+    labels:
+    - source: const a = require("a"), b = require("b");
+      style: primary
+      start: 0
+      end: 41
+    - source: const
+      style: secondary
+      start: 0
+      end: 5
+    - source: require("a")
+      style: secondary
+      start: 10
+      end: 22
+    - source: a = require("a")
+      style: secondary
+      start: 6
+      end: 22
+    - source: const a = require("a"), b = require("b"); module.exports = a; exports.run = b;
+      style: secondary
+      start: 0
+      end: 78
   "const adapter: Adapter = require('./mod');":
     labels:
     - source: "const adapter: Adapter = require('./mod');"

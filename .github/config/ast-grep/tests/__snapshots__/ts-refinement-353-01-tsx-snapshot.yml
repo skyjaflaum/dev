@@ -84,3 +84,21 @@ snapshots:
       style: secondary
       start: 15
       end: 27
+  const button = make().target as HTMLButtonElement:
+    labels:
+    - source: make().target as HTMLButtonElement
+      style: primary
+      start: 15
+      end: 49
+    - source: HTMLButtonElement
+      style: secondary
+      start: 32
+      end: 49
+    - source: target
+      style: secondary
+      start: 22
+      end: 28
+    - source: make().target
+      style: secondary
+      start: 15
+      end: 28

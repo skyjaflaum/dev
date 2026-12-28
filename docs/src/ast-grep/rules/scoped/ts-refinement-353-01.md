@@ -66,6 +66,10 @@ To preview this policy in the configured paths, run the following from the repos
 ./node_modules/.bin/ast-grep scan --filter '^(ts-refinement-353-01|ts-refinement-353-01-tsx)$' --info=ts-refinement-353-01 --info=ts-refinement-353-01-tsx
 ````
 
+## Verified direct operand boundary
+
+A call can be the receiver of `.target`: `make().target as HTMLButtonElement` is a positive in both parser fixtures. The call result itself (`make() as HTMLButtonElement`), a wrapper (`wrap(event.target) as HTMLButtonElement`), and computed access (`event["target"] as HTMLButtonElement`) are quiet controls. The finding still does not establish that the receiver is an event or that the runtime target is a button.
+
 ## Examples
 
 ### Matches
@@ -104,8 +108,8 @@ Local predicates · `supported-type` · `target-operand`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-353-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-353-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-353-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-353-01-snapshot.yml) | 5 | 4 |
-| TSX · [`ts-refinement-353-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-353-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-353-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-353-01-tsx-snapshot.yml) | 4 | 4 |
+| TypeScript · [`ts-refinement-353-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-353-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-353-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-353-01-snapshot.yml) | 6 | 6 |
+| TSX · [`ts-refinement-353-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-353-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-353-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-353-01-tsx-snapshot.yml) | 5 | 6 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

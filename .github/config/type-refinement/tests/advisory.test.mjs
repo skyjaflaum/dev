@@ -22,8 +22,8 @@ async function workspace(t, config, source, packageJson = { name: 'fixture', dev
   await fs.copyFile(path.join(repo, 'scripts/type-refinement/project.mjs'), path.join(root, 'scripts/type-refinement/project.mjs'));
   return root;
 }
-function invoke(dir, project = 'workers/sample/tsconfig.json') {
-  return spawnSync(process.execPath, [path.join(dir, 'scripts/type-refinement/review.mjs'), '--project', path.join(dir, project)], { cwd: dir, encoding: 'utf8' });
+function invoke(dir, project = 'workers/sample/tsconfig.json', extra = []) {
+  return spawnSync(process.execPath, [path.join(dir, 'scripts/type-refinement/review.mjs'), '--project', path.join(dir, project), ...extra], { cwd: dir, encoding: 'utf8' });
 }
 const config = { compilerOptions: { strict: true, noEmit: true }, include: ['*.ts'] };
 
@@ -321,4 +321,21 @@ test('[jsx-result] JSX without a declared JSX.Element really infers any', async 
   assert.deepEqual(result.stdout.trim().split('\n'), [
     'Eligible authored sources: 1', 'workers/sample/component.tsx:2:24 TS-133.02',
   ]);
+});
+
+
+test('[switch-bindings] opt-in TS-402.02 resolves selector symbols without changing the baseline review', async t => {
+  const dir = await workspace(t, config, [
+    "function owned(mode: string) { switch (mode) { case 'a': break; case 'b': break; } }",
+    "function shadowed(mode: string) { { const mode: string = 'a'; switch (mode) { case 'a': break; case 'b': break; } } }",
+  ].join('\n'));
+  const baseline = invoke(dir);
+  assert.equal(baseline.status, 0, baseline.stderr);
+  assert.match(baseline.stdout, /Eligible authored sources: 1/);
+  assert.doesNotMatch(baseline.stdout, /TS-402\.02/);
+  const checked = invoke(dir, 'workers/sample/tsconfig.json', ['--check', 'TS-402.02']);
+  assert.equal(checked.status, 0, checked.stderr);
+  assert.match(checked.stdout, /TS-402\.02 parameter binding checks: 2/);
+  assert.match(checked.stdout, /binding=verified parameter=mode/);
+  assert.match(checked.stdout, /binding=shadowed parameter=mode/);
 });

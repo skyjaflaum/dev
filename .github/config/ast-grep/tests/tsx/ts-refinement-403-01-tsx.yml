@@ -28,3 +28,7 @@ invalid:
   - (typeof x) === 'null'
   - ("null") !== ((typeof x))
   - typeof x! === 'null'
+  - |
+    ok &&
+    // ast-grep-ignore: ts-refinement-403-01
+    typeof x! === "null";
