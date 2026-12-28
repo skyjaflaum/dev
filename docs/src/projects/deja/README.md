@@ -29,3 +29,7 @@ These are design gates, not completed test results. Follow the [Worker and servi
 - [Better Status Page product guides](../../../deja/product/README.md) and [OpenAPI reference](../../../deja/product/openapi.yaml)
 
 The Better Status Page guides describe the donor application's product profiles. Use the Worker design documents above when checking the narrower Deja scope.
+
+## Compatibility record
+
+The [historical compatibility baseline](../../../deja/compatibility/README.md) includes the pinned Node, upstream, and Worker route matrix with its three synthetic captures. Use the archived captures to compare historical behavior. The index also links the staged unit fixture guides for the current candidate.
