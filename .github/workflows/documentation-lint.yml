@@ -14,9 +14,56 @@ jobs:
   docs:
     name: Documentation lint
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
+    env:
+      LYCHEE_VERSION: v0.25.0
+      LYCHEE_REMAP: >-
+        ^https://github\.com/skyjaflaum/dev/(blob|tree)/main/
+        https://github.com/skyjaflaum/dev/$1/${{ github.sha }}/
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: python3 -I docs/src/ci/check-docs.py
+      - name: Validate tracked links and documentation bundles
+        run: python3 -I docs/src/ci/check-docs.py
+      - name: Build the mdBook
+        id: book
+        run: |
+          book_tools="$RUNNER_TEMP/mdbook"
+          mkdir -p "$book_tools"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz \
+            -o "$book_tools/mdbook.tar.gz"
+          printf '%s  %s\n' 3f28de05dafca9d0f2eab99c662116b0e37b89b1d96a08f8f430b9eeae958cd7 \
+            "$book_tools/mdbook.tar.gz" | sha256sum --check
+          tar -xzf "$book_tools/mdbook.tar.gz" -C "$book_tools"
+          "$book_tools/mdbook" build docs
+      - name: Cache Lychee results
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lycheecache
+          key: lychee-${{ env.LYCHEE_VERSION }}-${{ hashFiles('.github/config/lychee.toml') }}-${{ github.sha }}
+          restore-keys: lychee-${{ env.LYCHEE_VERSION }}-${{ hashFiles('.github/config/lychee.toml') }}-
+      - name: Check Markdown links and anchors
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: ${{ env.LYCHEE_VERSION }}
+          output: lychee/markdown.md
+          args: >-
+            --config .github/config/lychee.toml --no-progress
+            --remap "$LYCHEE_REMAP" --hidden --extensions md,mdx,markdown
+            --exclude-path '(^|/)docs/book(/|$)'
+            '*.md' '*.mdx' '*.markdown' docs 'diagrams/**/*'
+            '.agents/plans/**/*' .github/workflows 'workers/*/[Rr][Ee][Aa][Dd][Mm][Ee].*'
+      - name: Check rendered book links and anchors
+        if: ${{ !cancelled() && steps.book.outcome == 'success' }}
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: ${{ env.LYCHEE_VERSION }}
+          output: lychee/book.md
+          args: >-
+            --config .github/config/lychee.toml --no-progress
+            --remap "$LYCHEE_REMAP" --no-ignore --extensions html
+            --root-dir "$GITHUB_WORKSPACE/docs/book"
+            --fallback-extensions html --index-files index.html
+            docs/book

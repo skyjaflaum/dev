@@ -75,9 +75,9 @@ This check supplies no `rewrite`, `transform` or `fix`.
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-395-02`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-395-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-395-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-395-02-snapshot.yml) | 3 | 4 |
-| TSX · [`ts-refinement-395-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-395-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-395-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-395-02-tsx-snapshot.yml) | 3 | 4 |
+| TypeScript · [`ts-refinement-395-02`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/search/ts-refinement-395-02.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-395-02.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-395-02-snapshot.yml) | 3 | 4 |
+| TSX · [`ts-refinement-395-02-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/search/ts-refinement-395-02-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-395-02-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-395-02-tsx-snapshot.yml) | 3 | 4 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

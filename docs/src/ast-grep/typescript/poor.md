@@ -4,9 +4,9 @@
 
 **12 original headings · 29 subrules**
 
-See the [implementation routing](poor-routing.json) for each assessment's verification and limitations. The [TypeScript Worker refinement skill](../../../../.agents/skills/typescript-worker-refinement/SKILL.md) links to project recipes. Run `npm run type-refinement:check` to verify the routing and synthetic fixtures. Run `npm run type-refinement:review -- --project <tsconfig>` for the opt-in TS-133.02 advisory.
+See the [implementation routing](poor-routing.json) for each assessment's verification and limitations. The [TypeScript Worker refinement skill](https://github.com/skyjaflaum/dev/blob/main/.agents/skills/typescript-worker-refinement/SKILL.md) links to project recipes. Run `npm run type-refinement:check` to verify the routing and synthetic fixtures. Run `npm run type-refinement:review -- --project <tsconfig>` for the opt-in TS-133.02 advisory.
 
-The [reviewed obligations](../../../../scripts/type-refinement/obligations.mjs) specify routes, deliveries, helpers, recipe anchors and required tests independently of the routing inventory. When an approved obligation changes, update both records and the corresponding tests. Prefix required test names with a stable `[id]` in the assigned file. Each must pass exactly once. The fixture harness uses exact diagnostic markers and rejects native suppression directives. The separate `npm run ast-grep:check` verifies generated output and integration behavior. Synthetic results leave real consumer and deployed behavior unverified.
+The [reviewed obligations](https://github.com/skyjaflaum/dev/blob/main/scripts/type-refinement/obligations.mjs) specify routes, deliveries, helpers, recipe anchors and required tests independently of the routing inventory. When an approved obligation changes, update both records and the corresponding tests. Prefix required test names with a stable `[id]` in the assigned file. Each must pass exactly once. The fixture harness uses exact diagnostic markers and rejects native suppression directives. The separate `npm run ast-grep:check` verifies generated output and integration behavior. Synthetic results leave real consumer and deployed behavior unverified.
 
 Use a compiler, type-aware linter, package inspection or test to answer the underlying question. A local pattern alone has weak diagnostic value. All matchers, severities and edits are design projections. Examples include fragments and review scenarios. A preferred example illustrates a direction and only constitutes a proposed edit where the capability is marked conditional or recommended.
 
@@ -188,7 +188,7 @@ logPath(targetUrl.pathname)
 
 **Better check** · Check the resolved return type where a declaration omits or aliases the annotation.
 
-**How to apply it** · Select a leaf config in a Worker or shared package with explicit compiler options, inputs or inheritance. Empty objects and package manifests are rejected. The advisory checks bare resolved `any` and one native Promise fulfillment level after the configured program passes diagnostics. See [project selection and controls](../../../../.agents/skills/typescript-worker-refinement/references/contracts.md#resolved-any-returns).
+**How to apply it** · Select a leaf config in a Worker or shared package with explicit compiler options, inputs or inheritance. Empty objects and package manifests are rejected. The advisory checks bare resolved `any` and one native Promise fulfillment level after the configured program passes diagnostics. See [project selection and controls](https://github.com/skyjaflaum/dev/blob/main/.agents/skills/typescript-worker-refinement/references/contracts.md#resolved-any-returns).
 
 **Limits** · Syntax misses calls to any-returning functions and propagation through aliases. noImplicitAny alone does not catch an inferred any from an explicitly any-typed dependency.
 

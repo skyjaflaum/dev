@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Grouped parameter receivers preserve exact update, delete and assignment ranges. Chained property targets and nested callable uses remain outside the structural scope.
 
-6 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-158-03.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-158-03-tsx.yml)
+6 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-158-03.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-158-03-tsx.yml)
 
 ## Original independent review
 
@@ -75,9 +75,9 @@ function f(item: Item) { (item).n = 1; (item).n++; delete (item).n; }
 function f(item: Item) { item.child.n++; const alias = item; alias.n = 1; function later() { delete item.n; } }
 ````
 
-[Exact operation ranges](../../../../../.github/config/ast-grep/integration/milestone-boundaries.test.mjs).
+[Exact operation ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/milestone-boundaries.test.mjs).
 
-Compiler evidence uses the synthetic `strict`, `noEmit` fixture project with TypeScript 5.9.3; see [Compiler fixtures](../../../../../.github/config/type-refinement/tests/milestone-boundaries.test.mjs) for exact checker observations and diagnostics. The checker resolves the first `job` receiver to the parameter and the shadowed receiver to its inner variable declaration. Calling `next(pending)` increments the caller’s object. The same-named local update leaves the caller’s value unchanged. The `Readonly<Job>` update produces TS2540.
+Compiler evidence uses the synthetic `strict`, `noEmit` fixture project with TypeScript 5.9.3; see [Compiler fixtures](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/milestone-boundaries.test.mjs) for exact checker observations and diagnostics. The checker resolves the first `job` receiver to the parameter and the shadowed receiver to its inner variable declaration. Calling `next(pending)` increments the caller’s object. The same-named local update leaves the caller’s value unchanged. The `Readonly<Job>` update produces TS2540.
 
 ## Examples
 
@@ -117,9 +117,9 @@ Local predicates · `named-root` · `named-target`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-158-03`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-158-03.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-158-03.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-158-03-snapshot.yml) | 11 | 14 |
-| TSX · [`ts-refinement-158-03-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-158-03-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-158-03-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-158-03-tsx-snapshot.yml) | 11 | 15 |
+| TypeScript · [`ts-refinement-158-03`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-158-03.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-158-03.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-158-03-snapshot.yml) | 11 | 14 |
+| TSX · [`ts-refinement-158-03-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-158-03-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-158-03-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-158-03-tsx-snapshot.yml) | 11 | 15 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

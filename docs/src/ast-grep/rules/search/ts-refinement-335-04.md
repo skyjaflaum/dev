@@ -12,7 +12,7 @@ Inventory explicit class member visibility, including static methods named const
 
 Explicit visibility ranges identify ordinary class members and static methods named constructor. Instance constructors, including cooked quoted names and overloads, are excluded.
 
-2 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-335-04.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-335-04-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/verifier.test.mjs)
+2 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-335-04.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-335-04-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/verifier.test.mjs)
 
 Use the npm command for verified results. Its native YAML and snapshots show candidates.
 
@@ -91,9 +91,9 @@ Shared predicates · [`written-instance-constructor`](../utilities.md#written-in
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-335-04`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-335-04.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-335-04.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-04-snapshot.yml) | 12 | 9 |
-| TSX · [`ts-refinement-335-04-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-335-04-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-335-04-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-04-tsx-snapshot.yml) | 12 | 9 |
+| TypeScript · [`ts-refinement-335-04`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/search/ts-refinement-335-04.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-335-04.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-04-snapshot.yml) | 12 | 9 |
+| TSX · [`ts-refinement-335-04-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/search/ts-refinement-335-04-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-335-04-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-04-tsx-snapshot.yml) | 12 | 9 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs) · [Matcher regressions](../../../../../.github/config/ast-grep/integration/matcher-regressions.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs) · [Matcher regressions](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/matcher-regressions.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Both parsers reported the second compatible one-argument signature. An erased this receiver, optional argument and unequal return annotations stayed quiet. Overload resolution still requires TypeScript verification.
 
-4 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-393-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-393-01-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/compiler-regressions.test.mjs)
+4 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-393-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-393-01-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/compiler-regressions.test.mjs)
 
 ## Original independent review
 
@@ -114,9 +114,9 @@ This check supplies no `rewrite`, `transform` or `fix`.
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-393-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-393-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-393-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-393-01-snapshot.yml) | 3 | 2 |
-| TSX · [`ts-refinement-393-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-393-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-393-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-393-01-tsx-snapshot.yml) | 3 | 2 |
+| TypeScript · [`ts-refinement-393-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-393-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-393-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-393-01-snapshot.yml) | 3 | 2 |
+| TSX · [`ts-refinement-393-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-393-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-393-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-393-01-tsx-snapshot.yml) | 3 | 2 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

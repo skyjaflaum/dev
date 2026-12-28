@@ -1,6 +1,6 @@
 # Compiler and resolved-type comparisons
 
-These recipes are synthetic compiler evidence. They use lockfile TypeScript 5.9.3 and do not establish behavior for an owning application unless that project and its callers are checked separately. Fixtures are in [type-refinement contracts](../../../../../.github/config/type-refinement/tests/contracts.test.mjs).
+These recipes are synthetic compiler evidence. They use lockfile TypeScript 5.9.3 and do not establish behavior for an owning application unless that project and its callers are checked separately. Fixtures are in [type-refinement contracts](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/contracts.test.mjs).
 
 <a id="return-only-generic-calls-ts-17601"></a>
 

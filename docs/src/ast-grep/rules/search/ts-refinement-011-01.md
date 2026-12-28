@@ -26,7 +26,7 @@ These compiler checks use the repository's pinned TypeScript 5.9.3. The AST rule
 | `type A = { id: string; n: number }; type B = { id: string; n: number }` | Reports the repeated exact object body. | Assignable in both directions. |
 | `type A = { id: string; n: number }; type B = { n: number; id: string }` | Quiet: member order differs lexically. | Assignable in both directions. |
 
-Equivalent assignability does not expand this lexical matcher. Even exact bodies may be independently owned contracts; review generic constraints, consumers, owners, and history before consolidation (see the [ownership recipe](../../../../../.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#contract-ownership)).
+Equivalent assignability does not expand this lexical matcher. Even exact bodies may be independently owned contracts; review generic constraints, consumers, owners, and history before consolidation (see the [ownership recipe](https://github.com/skyjaflaum/dev/blob/main/.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#contract-ownership)).
 
 ## Repair verification
 
@@ -34,7 +34,7 @@ Equivalent assignability does not expand this lexical matcher. Even exact bodies
 
 Both parsers excluded either locally exported alias, including type-only and renamed specifiers. A source re-export and an exported alias with a different local name stayed outside the exclusion. Shape equality remains lexical.
 
-4 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-011-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-011-01-tsx.yml)
+4 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-011-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-011-01-tsx.yml)
 
 ## Original independent review
 
@@ -106,9 +106,9 @@ Local predicates · `alias-container` · `local-export`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-011-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-011-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-011-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-011-01-snapshot.yml) | 4 | 5 |
-| TSX · [`ts-refinement-011-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-011-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-011-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-011-01-tsx-snapshot.yml) | 4 | 5 |
+| TypeScript · [`ts-refinement-011-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/search/ts-refinement-011-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-011-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-011-01-snapshot.yml) | 4 | 5 |
+| TSX · [`ts-refinement-011-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/search/ts-refinement-011-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-011-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-011-01-tsx-snapshot.yml) | 4 | 5 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

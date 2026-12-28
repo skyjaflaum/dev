@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Direct target assertions accept redundant operand grouping and preserve exact assertion ranges. Computed access, call results, and element unions are outside the current shape.
 
-13 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-353-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-353-01-tsx.yml)
+13 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-353-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-353-01-tsx.yml)
 
 ## Original independent review
 
@@ -54,7 +54,7 @@ Event bubbling and retargeting can make the actual target differ from the listen
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Use an element guard or known listener element before subtype-specific APIs.
 
@@ -108,9 +108,9 @@ Local predicates · `supported-type` · `target-operand`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-353-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-353-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-353-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-353-01-snapshot.yml) | 6 | 6 |
-| TSX · [`ts-refinement-353-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-353-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-353-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-353-01-tsx-snapshot.yml) | 5 | 6 |
+| TypeScript · [`ts-refinement-353-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-353-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-353-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-353-01-snapshot.yml) | 6 | 6 |
+| TSX · [`ts-refinement-353-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-353-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-353-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-353-01-tsx-snapshot.yml) | 5 | 6 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

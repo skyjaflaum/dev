@@ -16,6 +16,7 @@
   - [Utility catalog](ast-grep/typescript/utilities.md)
 - [AST-Grep rule catalog](ast-grep/rules/index.md)
   - [Matcher utilities](ast-grep/rules/utilities.md)
+  - [Compiler and resolved-type comparisons](ast-grep/rules/references/compiler-and-types.md)
   - [Directly exported `Promise<any>` return](ast-grep/rules/lint/ts-refinement-010-01.md)
   - [Broad function annotations](ast-grep/rules/lint/ts-refinement-010-02.md)
   - [Primitive annotations on mutable locals](ast-grep/rules/lint/ts-refinement-015-01.md)

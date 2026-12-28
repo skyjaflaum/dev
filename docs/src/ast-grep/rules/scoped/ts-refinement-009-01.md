@@ -23,11 +23,11 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Both parsers retained the whole export range for grouped handler targets. Qualified handler types and wrapped call operands stayed quiet. Worker binding and contextual inference still need compiler review.
 
-5 original reproducer checks passed. 6 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-009-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-009-01-tsx.yml)
+5 original reproducer checks passed. 6 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-009-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-009-01-tsx.yml)
 
 ## Compiler evidence: contextual handler inference
 
-A synthetic isolated TypeScript 5.9.3 fixture compiled with `strict` and `noEmit`. A complete `satisfies Handler` object contextually inferred `request: Request` and `env: Env`. An asserted object missing `scheduled` compiled; the equivalent `satisfies Handler` form produced exactly TS1360. A complete handler whose `fetch` method accepts fewer parameters compiled. These results describe compiler behavior, not the Worker contract selected by any deployment. [Compiler fixture](../../../../../.github/config/type-refinement/tests/compiler.test.mjs).
+A synthetic isolated TypeScript 5.9.3 fixture compiled with `strict` and `noEmit`. A complete `satisfies Handler` object contextually inferred `request: Request` and `env: Env`. An asserted object missing `scheduled` compiled; the equivalent `satisfies Handler` form produced exactly TS1360. A complete handler whose `fetch` method accepts fewer parameters compiled. These results describe compiler behavior, not the Worker contract selected by any deployment. [Compiler fixture](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/compiler.test.mjs).
 
 ## Original independent review
 
@@ -61,7 +61,7 @@ An imported alias or a separately constructed handler may use the same contract.
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Review asserted Worker entrypoint handler literals.
 
@@ -111,9 +111,9 @@ Local predicates · `asserted-handler` · `handler-target`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-009-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-009-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-009-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-009-01-snapshot.yml) | 7 | 7 |
-| TSX · [`ts-refinement-009-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-009-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-009-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-009-01-tsx-snapshot.yml) | 5 | 7 |
+| TypeScript · [`ts-refinement-009-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-009-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-009-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-009-01-snapshot.yml) | 7 | 7 |
+| TSX · [`ts-refinement-009-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-009-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-009-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-009-01-tsx-snapshot.yml) | 5 | 7 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

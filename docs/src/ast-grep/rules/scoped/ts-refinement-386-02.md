@@ -35,7 +35,7 @@ A separately typed variable, a class, a helper or an assertion needs its own rev
 
 ## Running the check
 
-The YAML defaults to `off`. The [sample enrollment](../../../../../.github/config/ast-grep/examples/enrollments.json) uses `hint`. Select the project files and severity in the [enrollment configuration](../../../../../.github/config/ast-grep/enrollments.json), then run `npm run ast-grep:lint:scoped`.
+The YAML defaults to `off`. The [sample enrollment](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/examples/enrollments.json) uses `hint`. Select the project files and severity in the [enrollment configuration](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/enrollments.json), then run `npm run ast-grep:lint:scoped`.
 
 > Check this inline handler with `satisfies ExportedHandler<Env>`.
 
@@ -77,9 +77,9 @@ Local predicates · [`handler-contract`](../utilities.md#ts-refinement-386-02-ha
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-386-02`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-386-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-386-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-386-02-snapshot.yml) | 5 | 7 |
-| TSX · [`ts-refinement-386-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-386-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-386-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-386-02-tsx-snapshot.yml) | 5 | 7 |
+| TypeScript · [`ts-refinement-386-02`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-386-02.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-386-02.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-386-02-snapshot.yml) | 5 | 7 |
+| TSX · [`ts-refinement-386-02-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-386-02-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-386-02-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-386-02-tsx-snapshot.yml) | 5 | 7 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs) · [Enrollments](../../../../../.github/config/ast-grep/integration/enrollments.test.mjs) · [Enrollment validation](../../../../../.github/config/ast-grep/integration/enrollment-validation.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs) · [Enrollments](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollments.test.mjs) · [Enrollment validation](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollment-validation.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

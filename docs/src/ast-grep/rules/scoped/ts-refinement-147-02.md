@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Each independently qualified non-exported const declarator is reported by exact range for a directly awaited zero-argument json call on any receiver. Optional and grouped calls, other types, let and exported declarations remain excluded.
 
-10 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-147-02.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-147-02-tsx.yml)
+10 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-147-02.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-147-02-tsx.yml)
 
 ## Original independent review
 
@@ -54,7 +54,7 @@ The receiver may be shadowed. Changing only the annotation does not validate the
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `hint`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `hint`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Use unknown at the JSON boundary and validate it.
 
@@ -82,9 +82,9 @@ const optionalBody: any = await request.json?.();
 const checkedBody: unknown = await request.json();
 ````
 
-The second block and an unenrolled copy stay quiet. [Configured boundary tests](../../../../../.github/config/ast-grep/integration/milestone-boundaries.test.mjs).
+The second block and an unenrolled copy stay quiet. [Configured boundary tests](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/milestone-boundaries.test.mjs).
 
-Receiver-resolution evidence uses the synthetic `strict`, `noEmit` fixture with `lib: [ES2022, DOM]` and TypeScript 5.9.3. The checker resolves `Request.json` to the DOM library and `Mock.json` to the fixture declaration. Both the native request and mock feed their JSON result into the decoder. A string ID returns a trusted value and a numeric ID throws a `TypeError`. See [Compiler fixtures](../../../../../.github/config/type-refinement/tests/milestone-boundaries.test.mjs). This is fixture evidence, not an enrolled Worker result.
+Receiver-resolution evidence uses the synthetic `strict`, `noEmit` fixture with `lib: [ES2022, DOM]` and TypeScript 5.9.3. The checker resolves `Request.json` to the DOM library and `Mock.json` to the fixture declaration. Both the native request and mock feed their JSON result into the decoder. A string ID returns a trusted value and a numeric ID throws a `TypeError`. See [Compiler fixtures](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/milestone-boundaries.test.mjs). This is fixture evidence, not an enrolled Worker result.
 
 ## Examples
 
@@ -122,9 +122,9 @@ Shared predicates · [`explicit-any`](../utilities.md#explicit-any)
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-147-02`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-147-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-147-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-147-02-snapshot.yml) | 8 | 14 |
-| TSX · [`ts-refinement-147-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-147-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-147-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-147-02-tsx-snapshot.yml) | 8 | 14 |
+| TypeScript · [`ts-refinement-147-02`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-147-02.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-147-02.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-147-02-snapshot.yml) | 8 | 14 |
+| TSX · [`ts-refinement-147-02-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-147-02-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-147-02-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-147-02-tsx-snapshot.yml) | 8 | 14 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

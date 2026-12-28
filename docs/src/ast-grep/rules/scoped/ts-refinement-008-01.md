@@ -31,7 +31,7 @@ The following behavior was checked with the configured TypeScript and TSX rules,
 | `JSON.parse(text)` without an assertion | Quiet. |
 | Identical copies outside the enrolled files | Quiet. |
 
-These are enrollment and syntax boundaries, not receiver identity proofs. The rule does not establish that a same-named receiver is the platform `Request`; use the [compiler recipe](../../../../../.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#resolve-requestjson-receivers). For indirect assertions, trace aliases and validate malformed input as described in the [data-flow recipe](../../../../../.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#trace-decoded-values-through-aliases).
+These are enrollment and syntax boundaries, not receiver identity proofs. The rule does not establish that a same-named receiver is the platform `Request`; use the [compiler recipe](https://github.com/skyjaflaum/dev/blob/main/.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#resolve-requestjson-receivers). For indirect assertions, trace aliases and validate malformed input as described in the [data-flow recipe](https://github.com/skyjaflaum/dev/blob/main/.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#trace-decoded-values-through-aliases).
 
 ## Repair verification
 
@@ -39,11 +39,11 @@ These are enrollment and syntax boundaries, not receiver identity proofs. The ru
 
 Checks module-wide literal JSON.parse and direct request receivers in the supported entrypoints and adapters. Receiver identity is written-name based and can require human confirmation.
 
-12 original reproducer checks passed. 20 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-008-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-008-01-tsx.yml)
+12 original reproducer checks passed. 20 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-008-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-008-01-tsx.yml)
 
 ## Compiler evidence: receiver identity
 
-A synthetic, isolated `noEmit` fixture compiled with TypeScript 5.9.3 (`strict`, `lib: [ES2022, DOM]`, `types: []`). The checker reported `Request` for the platform receiver and resolved the mock's `json` declaration to the fixture source. This confirms the same spelling can have distinct receiver declarations; it is not evidence about an enrolled Worker deployment. [Compiler fixture](../../../../../.github/config/type-refinement/tests/compiler.test.mjs).
+A synthetic, isolated `noEmit` fixture compiled with TypeScript 5.9.3 (`strict`, `lib: [ES2022, DOM]`, `types: []`). The checker reported `Request` for the platform receiver and resolved the mock's `json` declaration to the fixture source. This confirms the same spelling can have distinct receiver declarations; it is not evidence about an enrolled Worker deployment. [Compiler fixture](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/compiler.test.mjs).
 
 ## Original independent review
 
@@ -80,7 +80,7 @@ A mock can have the same API. An intermediate variable can hide an unsafe cast.
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `warning`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `warning`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Review direct assertions on decoded request input.
 
@@ -132,9 +132,9 @@ Local predicates · `awaited-request` · `belongs-to-default` · `grouped-await`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-008-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-008-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-008-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-008-01-snapshot.yml) | 19 | 19 |
-| TSX · [`ts-refinement-008-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-008-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-008-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-008-01-tsx-snapshot.yml) | 16 | 20 |
+| TypeScript · [`ts-refinement-008-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-008-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-008-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-008-01-snapshot.yml) | 19 | 19 |
+| TSX · [`ts-refinement-008-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-008-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-008-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-008-01-tsx-snapshot.yml) | 16 | 20 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

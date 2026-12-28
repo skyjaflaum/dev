@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Both parsers reported the grouped outer callback without a typed first receiver. A grouped typed receiver and a callback inside a property stayed quiet. Invocation determines whether the receiver is actually bound.
 
-12 original reproducer checks passed. 6 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-272-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-272-01-tsx.yml)
+12 original reproducer checks passed. 6 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-272-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-272-01-tsx.yml)
 
 ## Original independent review
 
@@ -54,7 +54,7 @@ The invocation contract determines whether callers actually bind a receiver.
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Declare the callback receiver type.
 
@@ -102,10 +102,10 @@ Local predicates · `visitor-without-receiver`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-272-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-272-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-272-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-272-01-snapshot.yml) | 7 | 7 |
-| TSX · [`ts-refinement-272-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-272-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-272-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-272-01-tsx-snapshot.yml) | 7 | 7 |
+| TypeScript · [`ts-refinement-272-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-272-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-272-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-272-01-snapshot.yml) | 7 | 7 |
+| TSX · [`ts-refinement-272-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-272-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-272-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-272-01-tsx-snapshot.yml) | 7 | 7 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.
 
@@ -127,7 +127,7 @@ namespace Other {
 }
 ```
 
-[Configured replay](../../../../../.github/config/ast-grep/integration/enrollments.test.mjs)
+[Configured replay](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollments.test.mjs)
 
 Under TypeScript 5.9.3 with `strictBindCallApply`, `visit.call({ id: "a" }, "row")` compiles. A mismatched receiver and an unbound call produce TS2322 and TS2684. Trace the actual invocation to confirm the receiver is bound.
-[Compiler fixture](../../../../../.github/config/type-refinement/tests/milestone-public-contracts.test.mjs)
+[Compiler fixture](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/milestone-public-contracts.test.mjs)

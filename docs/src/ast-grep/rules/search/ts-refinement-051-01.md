@@ -23,12 +23,12 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Both parsers counted a sole rest or typed destructured parameter and rejected two optional parameters. A nested synchronous callable stayed outside the outer async owner. The match leaves thenable and rejection semantics for review.
 
-6 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-051-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-051-01-tsx.yml)
+6 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-051-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-051-01-tsx.yml)
 
 
 ## Follow-up evidence · fulfillment chain scope
 
-The defaulted formal with trailing comma reports in TS and TSX. Optional chaining, a second callback formal, a rejection callback supplied as a second `.then` argument, and a nearest synchronous callable all stay quiet. Runtime Promise and custom thenable return, catch and finally paths are asserted separately in [control-flow evidence](../../../../../.agents/skills/typescript-worker-refinement/references/control-flow.md#ts-05101--fulfillment-and-rejection).
+The defaulted formal with trailing comma reports in TS and TSX. Optional chaining, a second callback formal, a rejection callback supplied as a second `.then` argument, and a nearest synchronous callable all stay quiet. Runtime Promise and custom thenable return, catch and finally paths are asserted separately in [control-flow evidence](https://github.com/skyjaflaum/dev/blob/main/.agents/skills/typescript-worker-refinement/references/control-flow.md#ts-05101--fulfillment-and-rejection).
 
 ## Original independent review
 
@@ -105,9 +105,9 @@ Shared predicates · [`callable-boundary`](../utilities.md#callable-boundary)
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-051-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-051-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-051-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-051-01-snapshot.yml) | 5 | 10 |
-| TSX · [`ts-refinement-051-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-051-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-051-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-051-01-tsx-snapshot.yml) | 5 | 10 |
+| TypeScript · [`ts-refinement-051-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/search/ts-refinement-051-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-051-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-051-01-snapshot.yml) | 5 | 10 |
+| TSX · [`ts-refinement-051-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/search/ts-refinement-051-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-051-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-051-01-tsx-snapshot.yml) | 5 | 10 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

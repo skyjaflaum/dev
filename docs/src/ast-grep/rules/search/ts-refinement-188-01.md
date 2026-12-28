@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Both parsers reported a commented, directly exported top-level conditional alias and excluded namespace-local, constrained and tuple-wrapped controls. Whether the type should distribute remains a compiler and design question.
 
-6 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-188-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-188-01-tsx.yml)
+6 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-188-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-188-01-tsx.yml)
 
 ## Original independent review
 
@@ -110,9 +110,9 @@ Write type tests for a mixed union, `boolean` and `never`. Wrap the operands onl
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-188-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-188-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-188-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-188-01-snapshot.yml) | 4 | 12 |
-| TSX · [`ts-refinement-188-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-188-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-188-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-188-01-tsx-snapshot.yml) | 4 | 12 |
+| TypeScript · [`ts-refinement-188-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/search/ts-refinement-188-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-188-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-188-01-snapshot.yml) | 4 | 12 |
+| TSX · [`ts-refinement-188-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/search/ts-refinement-188-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-188-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-188-01-tsx-snapshot.yml) | 4 | 12 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

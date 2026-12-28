@@ -24,7 +24,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Both parsers reported one whole const statement for multiple require declarators and the exact assignment expressions without semicolons for module.exports and exports.name. Default scans, unenrolled paths, and nested or indirect uses stayed quiet. The inventory is lexical.
 
-4 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-378-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-378-01-tsx.yml)
+4 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-378-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-378-01-tsx.yml)
 
 ## Original independent review
 
@@ -54,7 +54,7 @@ Resolution, interop, side effects and loading order can change under ECMAScript 
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Review direct CommonJS syntax in this migration scope.
 
@@ -114,9 +114,9 @@ Reusable profiles are tracked in [#41 · Project path enrollment profiles](https
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-378-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-378-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-378-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-378-01-snapshot.yml) | 7 | 5 |
-| TSX · [`ts-refinement-378-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-378-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-378-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-378-01-tsx-snapshot.yml) | 7 | 5 |
+| TypeScript · [`ts-refinement-378-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-378-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-378-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-378-01-snapshot.yml) | 7 | 5 |
+| TSX · [`ts-refinement-378-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-378-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-378-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-378-01-tsx-snapshot.yml) | 7 | 5 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

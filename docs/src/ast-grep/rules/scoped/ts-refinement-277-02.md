@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Configured enrollment found exact written node: strings across .d.ts, .d.mts, and .d.cts, including a commented exported import-equals. Escaped spellings whose cooked value starts node: are outside the literal search.
 
-3 original reproducer checks passed. 18 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-277-02.yml)
+3 original reproducer checks passed. 18 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-277-02.yml)
 
 ## Original independent review
 
@@ -56,7 +56,7 @@ An unprefixed built-in or a transitive dependency can still require Node types. 
 
 ## Running the check
 
-The YAML defaults to `off`. The [sample enrollment](../../../../../.github/config/ast-grep/examples/enrollments.json) uses `warning`. Select the project files and severity in the [enrollment configuration](../../../../../.github/config/ast-grep/enrollments.json), then run `npm run ast-grep:lint:scoped`.
+The YAML defaults to `off`. The [sample enrollment](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/examples/enrollments.json) uses `warning`. Select the project files and severity in the [enrollment configuration](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/enrollments.json), then run `npm run ast-grep:lint:scoped`.
 
 > Remove this explicit Node dependency from the browser declaration.
 
@@ -98,9 +98,9 @@ Reusable profiles are tracked in [#41 · Project path enrollment profiles](https
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-277-02`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-277-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-277-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-277-02-snapshot.yml) | 18 | 12 |
+| TypeScript · [`ts-refinement-277-02`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-277-02.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-277-02.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-277-02-snapshot.yml) | 18 | 12 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs) · [Enrollments](../../../../../.github/config/ast-grep/integration/enrollments.test.mjs) · [Enrollment validation](../../../../../.github/config/ast-grep/integration/enrollment-validation.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs) · [Enrollments](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollments.test.mjs) · [Enrollment validation](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollment-validation.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.
 
@@ -119,7 +119,7 @@ type X = import("node\u003afs").Stats;
 type Y = import("fs").Stats;
 ```
 
-[Configured replay](../../../../../.github/config/ast-grep/integration/enrollments.test.mjs)
+[Configured replay](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollments.test.mjs)
 
 The TypeScript 5.9.3 probe compiles the same browser consumer and entry declaration with `types: []` and `skipLibCheck: false`. A transitive dependency on `node:buffer` fails with TS2307. A browser-only declaration using `Uint8Array` compiles.
-[Compiler fixture](../../../../../.github/config/type-refinement/tests/milestone-public-contracts.test.mjs)
+[Compiler fixture](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/milestone-public-contracts.test.mjs)

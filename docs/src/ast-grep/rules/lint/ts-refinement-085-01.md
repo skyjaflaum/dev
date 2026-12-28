@@ -83,9 +83,9 @@ Local predicates · [`union-property`](../utilities.md#ts-refinement-085-01-unio
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-085-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-085-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-085-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-085-01-snapshot.yml) | 2 | 5 |
-| TSX · [`ts-refinement-085-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-085-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-085-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-085-01-tsx-snapshot.yml) | 2 | 5 |
+| TypeScript · [`ts-refinement-085-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-085-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-085-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-085-01-snapshot.yml) | 2 | 5 |
+| TSX · [`ts-refinement-085-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-085-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-085-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-085-01-tsx-snapshot.yml) | 2 | 5 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

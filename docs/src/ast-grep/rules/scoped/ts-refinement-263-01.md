@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 A bare local named type directly written in an exported signature produces one declaration diagnostic. Resolved aliasing, buried references, merged symbols, and barrel exports require review.
 
-6 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-263-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-263-01-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/compiler-regressions.test.mjs)
+6 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-263-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-263-01-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/compiler-regressions.test.mjs)
 
 ## Original independent review
 
@@ -53,7 +53,7 @@ A barrel export or a merged declaration can already make the type public.
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Export signature types used by public APIs.
 
@@ -105,10 +105,10 @@ Local predicates · `exported-name` · `local-type-annotation` · `signature-exp
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-263-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-263-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-263-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-263-01-snapshot.yml) | 8 | 8 |
-| TSX · [`ts-refinement-263-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-263-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-263-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-263-01-tsx-snapshot.yml) | 8 | 8 |
+| TypeScript · [`ts-refinement-263-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-263-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-263-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-263-01-snapshot.yml) | 8 | 8 |
+| TSX · [`ts-refinement-263-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-263-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-263-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-263-01-tsx-snapshot.yml) | 8 | 8 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.
 
@@ -126,7 +126,7 @@ The same function with an inferred return yields zero findings in a separate enr
 interface Query { key: string } declare const result: Query; export function find() { return result; }
 ```
 
-[Configured replay](../../../../../.github/config/ast-grep/integration/enrollments.test.mjs)
+[Configured replay](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollments.test.mjs)
 
 The TypeScript 5.9.3 fixture compiles real package-entry consumers against emitted declarations. Structural use succeeds. A named `Query` import fails with TS2305 until the emitted entry exports the type. Review merged declarations and barrels before changing the API.
-[Compiler fixture](../../../../../.github/config/type-refinement/tests/milestone-public-contracts.test.mjs)
+[Compiler fixture](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/milestone-public-contracts.test.mjs)

@@ -77,9 +77,9 @@ Shared predicates · [`simple-index-key`](../utilities.md#simple-index-key)
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-326-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-326-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-326-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-326-01-snapshot.yml) | 1 | 1 |
-| TSX · [`ts-refinement-326-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-326-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-326-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-326-01-tsx-snapshot.yml) | 1 | 1 |
+| TypeScript · [`ts-refinement-326-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/search/ts-refinement-326-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-326-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-326-01-snapshot.yml) | 1 | 1 |
+| TSX · [`ts-refinement-326-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/search/ts-refinement-326-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-326-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-326-01-tsx-snapshot.yml) | 1 | 1 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

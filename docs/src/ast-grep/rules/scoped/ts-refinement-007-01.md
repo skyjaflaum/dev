@@ -12,7 +12,7 @@ Report recognized suppression directives in enrolled negative tests. Match TypeS
 
 Exact double-slash directive, horizontal TypeScript whitespace, tag boundary, and explicit enrollment behaved as specified.
 
-4 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-007-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-007-01-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/compiler-regressions.test.mjs)
+4 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-007-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-007-01-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/compiler-regressions.test.mjs)
 
 ## Original independent review
 
@@ -41,7 +41,7 @@ A fixture shared across compiler versions may deliberately tolerate a disappeari
 
 ## Running the check
 
-The YAML defaults to `off`. The [sample enrollment](../../../../../.github/config/ast-grep/examples/enrollments.json) uses `warning`. Select the project files and severity in the [enrollment configuration](../../../../../.github/config/ast-grep/enrollments.json), then run `npm run ast-grep:lint:scoped`.
+The YAML defaults to `off`. The [sample enrollment](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/examples/enrollments.json) uses `warning`. Select the project files and severity in the [enrollment configuration](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/enrollments.json), then run `npm run ast-grep:lint:scoped`.
 
 > Use @ts-expect-error when the test must fail if this line stops producing a diagnostic.
 
@@ -85,9 +85,9 @@ Reusable profiles are tracked in [#41 · Project path enrollment profiles](https
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-007-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-007-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-007-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-007-01-snapshot.yml) | 4 | 6 |
-| TSX · [`ts-refinement-007-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-007-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-007-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-007-01-tsx-snapshot.yml) | 4 | 6 |
+| TypeScript · [`ts-refinement-007-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-007-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-007-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-007-01-snapshot.yml) | 4 | 6 |
+| TSX · [`ts-refinement-007-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-007-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-007-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-007-01-tsx-snapshot.yml) | 4 | 6 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs) · [Enrollments](../../../../../.github/config/ast-grep/integration/enrollments.test.mjs) · [Enrollment validation](../../../../../.github/config/ast-grep/integration/enrollment-validation.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs) · [Enrollments](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollments.test.mjs) · [Enrollment validation](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollment-validation.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

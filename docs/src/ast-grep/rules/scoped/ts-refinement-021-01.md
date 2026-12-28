@@ -29,7 +29,7 @@ The configured TypeScript and TSX scans use these direct source forms:
 | `const annotated: Job = { kind: 'flush' }` | Quiet: explicit variable annotation. |
 | `const checked = { kind: 'flush' } satisfies Job` | Quiet: initializer is a satisfies expression. |
 
-The matrix describes structural matching. Widening, spread precedence, writes, and downstream consumers need the project checker; see the [compiler evidence](../../../../../.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#check-inference-spreads-and-consumers).
+The matrix describes structural matching. Widening, spread precedence, writes, and downstream consumers need the project checker; see the [compiler evidence](https://github.com/skyjaflaum/dev/blob/main/.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#check-inference-spreads-and-consumers).
 
 ## Repair verification
 
@@ -37,11 +37,11 @@ The matrix describes structural matching. Widening, spread precedence, writes, a
 
 Both parsers reported a named later declarator with a quoted discriminant. Destructuring and a written binding annotation stayed quiet. The initializer shape leaves its inferred type to TypeScript.
 
-8 original reproducer checks passed. 6 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-021-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-021-01-tsx.yml)
+8 original reproducer checks passed. 6 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-021-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-021-01-tsx.yml)
 
 ## Compiler evidence: widening and spread order
 
-A synthetic isolated TypeScript 5.9.3 fixture compiled with `strict` and `noEmit`. With a union-valued object spread last, the resulting `kind` remained the union; placing a literal-valued spread last retained the `"flush"` literal and satisfied a literal consumer. The same consumer rejected the union-valued result with TS2322. Reassigning the ordinary mutable property compiled, while assigning to the `as const` property produced TS2540. The check records compiler behavior separately from the AST initializer matrix above. [Compiler fixture](../../../../../.github/config/type-refinement/tests/compiler.test.mjs).
+A synthetic isolated TypeScript 5.9.3 fixture compiled with `strict` and `noEmit`. With a union-valued object spread last, the resulting `kind` remained the union; placing a literal-valued spread last retained the `"flush"` literal and satisfied a literal consumer. The same consumer rejected the union-valued result with TS2322. Reassigning the ordinary mutable property compiled, while assigning to the `as const` property produced TS2540. The check records compiler behavior separately from the AST initializer matrix above. [Compiler fixture](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/compiler.test.mjs).
 
 ## Original independent review
 
@@ -72,7 +72,7 @@ The property may need to change, and the matcher cannot establish its inferred t
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Review widened named discriminants in direct object initializers.
 
@@ -120,9 +120,9 @@ Reusable profiles are tracked in [#41 · Project path enrollment profiles](https
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-021-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-021-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-021-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-021-01-snapshot.yml) | 3 | 3 |
-| TSX · [`ts-refinement-021-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-021-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-021-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-021-01-tsx-snapshot.yml) | 3 | 3 |
+| TypeScript · [`ts-refinement-021-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-021-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-021-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-021-01-snapshot.yml) | 3 | 3 |
+| TSX · [`ts-refinement-021-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-021-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-021-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-021-01-tsx-snapshot.yml) | 3 | 3 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Grouped whole targets and literal numeric and substitution-free template keys are reported for named globals. Dynamic subscripts, qualified receivers and nested target members remain excluded.
 
-6 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-153-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-153-01-tsx.yml)
+6 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-153-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-153-01-tsx.yml)
 
 ## Original independent review
 
@@ -83,9 +83,9 @@ const alias = window;
 (globalThis as any).x.y = 1;
 ````
 
-[TypeScript fixture](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-153-01.yml) · [TSX fixture](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-153-01-tsx.yml).
+[TypeScript fixture](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-153-01.yml) · [TSX fixture](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-153-01-tsx.yml).
 
-Compiler evidence uses the synthetic `strict`, `noEmit` fixture project with TypeScript 5.9.3; see [Compiler fixtures](../../../../../.github/config/type-refinement/tests/milestone-boundaries.test.mjs) for exact checker observations and diagnostics. The fixture resolves the unshadowed `globalThis` to the compiler global symbol (which has no source declaration), the shadowed spelling to a local parameter, `alias` to the DOM library’s `window` declaration and `setDebug(alias)` to the setter symbol. This does not establish behavior for an enrolled project configuration.
+Compiler evidence uses the synthetic `strict`, `noEmit` fixture project with TypeScript 5.9.3; see [Compiler fixtures](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/milestone-boundaries.test.mjs) for exact checker observations and diagnostics. The fixture resolves the unshadowed `globalThis` to the compiler global symbol (which has no source declaration), the shadowed spelling to a local parameter, `alias` to the DOM library’s `window` declaration and `setDebug(alias)` to the setter symbol. This does not establish behavior for an enrolled project configuration.
 
 ## Examples
 
@@ -123,9 +123,9 @@ Local predicates · `asserted-global` · `global-name` · `write-target`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-153-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-153-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-153-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-153-01-snapshot.yml) | 11 | 14 |
-| TSX · [`ts-refinement-153-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-153-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-153-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-153-01-tsx-snapshot.yml) | 10 | 14 |
+| TypeScript · [`ts-refinement-153-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-153-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-153-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-153-01-snapshot.yml) | 11 | 14 |
+| TSX · [`ts-refinement-153-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-153-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-153-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-153-01-tsx-snapshot.yml) | 10 | 14 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

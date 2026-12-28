@@ -12,7 +12,7 @@ Report conventional braced parameter and return tags, including unstarred contin
 
 Conventional braced tags are detected lexically in the whole documentation block, including unstarred continuation, standalone, and fenced cases.
 
-8 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-266-02.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-266-02-tsx.yml)
+8 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-266-02.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-266-02-tsx.yml)
 
 ## Original independent review
 
@@ -43,7 +43,7 @@ A fenced documentation example with a tag at the start of a line can still match
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Use TypeScript syntax in documentation tags.
 
@@ -91,9 +91,9 @@ Shared predicates · [`typed-doc-tag`](../utilities.md#typed-doc-tag)
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-266-02`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-266-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-266-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-266-02-snapshot.yml) | 2 | 2 |
-| TSX · [`ts-refinement-266-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-266-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-266-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-266-02-tsx-snapshot.yml) | 2 | 2 |
+| TypeScript · [`ts-refinement-266-02`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-266-02.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-266-02.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-266-02-snapshot.yml) | 2 | 2 |
+| TSX · [`ts-refinement-266-02-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-266-02-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-266-02-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-266-02-tsx-snapshot.yml) | 2 | 2 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.
