@@ -1,6 +1,6 @@
 # API and facades · svc-api
 
-[Bundle](index.md) · [Flows](https://github.com/aRustyDev/GuD/blob/308087eddcf31aecc85ac951aeff4ab81c2b8483/docs/microservices/worker-specs/flows.html) · [Seam inventory](https://github.com/aRustyDev/GuD/blob/308087eddcf31aecc85ac951aeff4ab81c2b8483/docs/service-seams/production/index.md)
+[Bundle](index.md) · [Flows](flows.html) · [Seam inventory](../service-seams/production/index.md)
 
 ## Entry, caller and bindings
 

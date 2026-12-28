@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "kind": "architecture",
+  "mode": "greenfield",
+  "application_id": "app-gud",
+  "environment": null,
+  "inputs": [
+    "../../source-overview.md",
+    "../../design/prd.md",
+    "../../design/features.md",
+    "../../design/spec.md",
+    "https://github.com/aRustyDev/GuD/blob/ce8f85c602872cd36aa296a13e0b5c304d6f5ba7/docs/design/decisions.md"
+  ],
+  "artifacts": [
+    "index.md"
+  ]
+}

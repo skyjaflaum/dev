@@ -1,6 +1,6 @@
 # Proposed contract register
 
-[Bundle](index.md) · [Flow views](https://github.com/aRustyDev/GuD/blob/308087eddcf31aecc85ac951aeff4ab81c2b8483/docs/microservices/worker-specs/flows.html) · [Seam contracts](https://github.com/aRustyDev/GuD/blob/308087eddcf31aecc85ac951aeff4ab81c2b8483/docs/service-seams/production/index.md#contracts-and-write-ownership). Schema, transport versions, identity issuer, size and TTL are unknown; all grants are least-scope proposals requiring account-specific qualification.
+[Bundle](index.md) · [Flow views](flows.html) · [Seam contracts](../service-seams/production/index.md#contracts-and-write-ownership). Schema, transport versions, identity issuer, size and TTL are unknown; all grants are least-scope proposals requiring account-specific qualification.
 
 | ID | Producer → consumer and scoped authority | Required fields, outcomes and retry |
 | --- | --- | --- |
