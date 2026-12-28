@@ -67,7 +67,9 @@ if [[ "$mode" == test ]]; then
   lease=$(printf '%s\n' "$owner" "$packet" "$base")
 fi
 while (( $# )); do
-  if [[ ! "$2" =~ ^[a-f0-9]{40}$ ]] || ! git -C "$1" cat-file -e "$2^{commit}"; then
+  if [[ ! "$2" =~ ^([a-f0-9]{40}|[a-f0-9]{64})$ ]] ||
+      ! source_commit=$(git -C "$1" rev-parse --verify --quiet "$2^{commit}") ||
+      [[ "$source_commit" != "$2" ]]; then
     echo 'A pinned source commit is unavailable. Reconcile source custody before setup.' >&2
     exit 1
   fi
