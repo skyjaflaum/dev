@@ -1,6 +1,6 @@
 # Contract register
 
-[Index](README.md) · [Flows](flows.md) · [Source wire cases](https://github.com/aRustyDev/pande/blob/5d8bf303178b6eabe0de3e1cff0f51b20ddf7029/.agents/plans/zenml/docs/source-spec.md). Fields and versions below are proposed, not implemented. All decision owners and actual wire schema are open. Correlation/trace ID identifies an observation; per-request key identifies a retry; natural identity identifies the business run; epoch fences workspace authority; generation fences a particular execution. None substitutes for another.
+[Index](README.md) · [Flows](flows.md) · [Source wire cases](../archive/zenml/docs/source-spec.md). Fields and versions below are proposed, not implemented. All decision owners and actual wire schema are open. Correlation/trace ID identifies an observation; per-request key identifies a retry; natural identity identifies the business run; epoch fences workspace authority; generation fences a particular execution. None substitutes for another.
 
 | Contract | Producer → consumer; authorization | Proposed fields, result, authority and retry/evidence |
 | --- | --- | --- |

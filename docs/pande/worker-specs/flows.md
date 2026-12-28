@@ -1,6 +1,6 @@
 # System flows and state
 
-[Index](README.md) · [Contracts](contracts.md) · [Seam deployment diagram](https://github.com/aRustyDev/pande/blob/5d8bf303178b6eabe0de3e1cff0f51b20ddf7029/docs/microservices/initial-seams/architecture.md). These diagrams describe proposed contracts; all platform qualification and independent review remain open.
+[Index](README.md) · [Contracts](contracts.md) · [Seam deployment diagram](../initial-seams/architecture.md). These diagrams describe proposed contracts; all platform qualification and independent review remain open.
 
 ## Authentication, reservation and admission
 
@@ -95,4 +95,4 @@ stateDiagram-v2
   ReverseGate --> Held: replay unavailable
 ```
 
-Native production acknowledgement requires independent replay-complete seal and conditional head plus D1 apply. Recovery target is conditional on surviving archive and referenced bytes; hybrid backup is independent. Restore before new native receipts still requires fencing and verified ownership. [Recovery specification](https://github.com/aRustyDev/pande/blob/5d8bf303178b6eabe0de3e1cff0f51b20ddf7029/docs/microservices/worker-specs/authority-recovery.md).
+Native production acknowledgement requires independent replay-complete seal and conditional head plus D1 apply. Recovery target is conditional on surviving archive and referenced bytes; hybrid backup is independent. Restore before new native receipts still requires fencing and verified ownership. [Recovery specification](authority-recovery.md).
