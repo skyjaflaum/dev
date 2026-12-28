@@ -19,3 +19,13 @@ The [Admin UI design](../../../deja/design/deja-worker-admin-ui.md) treats the U
 | Legacy board deployment | Treat it as an alternate deployment and D1 writer. Fence the new writer before restoring legacy command paths, keep only one command-family writer active, then verify compatible bindings and audit/receipt behavior before reopening. |
 
 These are design gates, not completed test results. Follow the [Worker and service designs](../../../deja/design/deja-workers.md) for prerequisites and evidence. Deployment ownership remains with `aRustyDev/platform`.
+
+## Design diagrams and product guides
+
+- [System design and proposed logical boundaries](../../../deja/design/deja-microservices.md)
+- [Worker architecture and operation sequences](../../../deja/design/deja-worker-flows.md)
+- [Decisions](../../../deja/design/deja-architecture-decisions.md), [data flows](../../../deja/design/deja-data-flows.md), and [permissions](../../../deja/design/deja-cloudflare-permissions.md)
+- [Protected publication design](../../../deja/design/deja-protected-publication.md)
+- [Better Status Page product guides](../../../deja/product/README.md) and [OpenAPI reference](../../../deja/product/openapi.yaml)
+
+The Better Status Page guides describe the donor application's product profiles. Use the Worker design documents above when checking the narrower Deja scope.
