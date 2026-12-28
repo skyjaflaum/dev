@@ -582,3 +582,37 @@ snapshots:
       style: secondary
       start: 15
       end: 65
+  "type Walk<T> = T extends string ? [next: Walk<T>] : never":
+    labels:
+    - source: "type Walk<T> = T extends string ? [next: Walk<T>] : never"
+      style: primary
+      start: 0
+      end: 57
+    - source: Walk
+      style: secondary
+      start: 5
+      end: 9
+    - source: Walk
+      style: secondary
+      start: 41
+      end: 45
+    - source: Walk<T>
+      style: secondary
+      start: 41
+      end: 48
+    - source: ": Walk<T>"
+      style: secondary
+      start: 39
+      end: 48
+    - source: "next: Walk<T>"
+      style: secondary
+      start: 35
+      end: 48
+    - source: "[next: Walk<T>]"
+      style: secondary
+      start: 34
+      end: 49
+    - source: "T extends string ? [next: Walk<T>] : never"
+      style: secondary
+      start: 15
+      end: 57

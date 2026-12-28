@@ -71,9 +71,20 @@ The [authored-source filters](../index.md#file-scope) apply under `workers/` and
 
 ### Alternative
 
-````ts
-import type { Stats } from "node:fs"
-````
+This version compiles with `lib: ["ES2020"]`.
+
+```ts
+/// <reference lib="es2022.array" />
+const values: number[] = [];
+values.at(0);
+```
+
+Without the directive, the same source yields TS2550 under `ES2020` and compiles under `lib: ["ES2022"]`.
+
+```ts
+const values: number[] = [];
+values.at(0);
+```
 
 ### Outside this check
 
@@ -81,6 +92,35 @@ import type { Stats } from "node:fs"
 const x = 1;
 /// <reference types="node" />
 ````
+
+
+### Compiler directive contrasts
+
+The clean reference is lexically inventoried. TypeScript 5.9.3 recognizes `node` in `typeReferenceDirectives` with no parse diagnostics:
+
+```ts
+/// <reference types="node" />
+export {};
+```
+
+The malformed trailing-attribute form is recognized by TypeScript and TSX SourceFiles too, but is outside this check's lexical contract:
+
+```ts
+/// <reference types="node" trailing-garbage />
+export {};
+```
+
+Both following forms are lexical matches. Compiler precedence differs: the mixed form sets `hasNoDefaultLib` and has no type-reference directives; the types-only form records `node` and leaves `hasNoDefaultLib` false. These fields describe compiler recognition, not package resolution. See the [TS/TSX compiler regression](../../../../../.github/config/ast-grep/integration/compiler-regressions.test.mjs) and the [Array.at library-need recipe](../references/compiler-and-types.md#triple-slash-reference-need-ts-33503).
+
+```ts
+/// <reference no-default-lib="true" types="node" />
+export {};
+```
+
+```ts
+/// <reference types="node" />
+export {};
+```
 
 ## Responding to a finding
 
@@ -94,8 +134,8 @@ This check supplies no `rewrite`, `transform` or `fix`.
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-335-03`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-335-03.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-335-03.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-03-snapshot.yml) | 11 | 7 |
-| TSX · [`ts-refinement-335-03-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-335-03-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-335-03-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-03-tsx-snapshot.yml) | 11 | 7 |
+| TypeScript · [`ts-refinement-335-03`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-335-03.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-335-03.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-03-snapshot.yml) | 12 | 8 |
+| TSX · [`ts-refinement-335-03-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-335-03-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-335-03-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-03-tsx-snapshot.yml) | 12 | 8 |
 
 Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs)
 

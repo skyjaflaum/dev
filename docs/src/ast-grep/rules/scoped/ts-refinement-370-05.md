@@ -83,6 +83,10 @@ interface Combined extends CoreOptions, QueueOptions {}
 type No1 = { id: string } & QueueOptions; type No2 = CoreOptions & Wrapper<QueueOptions>; type No3 = CoreOptions & QueueOptions & More
 ````
 
+## Compiler evidence
+
+The synthetic type fixture accepts the conflicting intersection and rejects interface extension with TS2320; it provides no cost measurement or conversion recommendation: [named intersection conversion](../references/compiler-and-types.md#named-intersection-conversion-ts-37005).
+
 ## Responding to a finding
 
 Examine the definitions and measure the build before and after a proposed interface conversion.

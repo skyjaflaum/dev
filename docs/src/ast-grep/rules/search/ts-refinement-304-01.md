@@ -65,22 +65,53 @@ The [authored-source filters](../index.md#file-scope) apply under `workers/` and
 ### Matches
 
 ````ts
-const yes = (input: Request, retry = false): Response => execute(input, retry);
+declare const input: unknown;
+const isString = (value: unknown): asserts value is string => {
+  if (typeof value !== "string") throw new Error("Expected string");
+};
+isString(input);
+input.toUpperCase();
 ````
 
-The primary snapshot highlights `yes = (input: Request, retry = false): Response => execute(input, retry)`.
+The search highlights the directly initialized binding. TypeScript emits TS2775 at `isString(input)` and TS18046 at the next use because `input` remains `unknown`.
 
 ### Alternative
 
 ````ts
-const no1: Signature = (input: Request): Response => execute(input);
+declare const input: unknown;
+type IsString = (value: unknown) => asserts value is string;
+const isString: IsString = value => {
+  if (typeof value !== "string") throw new Error("Expected string");
+};
+isString(input);
+input.toUpperCase();
 ````
+
+TypeScript accepts the same two caller statements and narrows `input` to `string` after the assertion call.
 
 ### Outside this check
 
 ````ts
 const no2 = (input: Request) => execute(input);
 ````
+
+
+### Direct arrow boundary
+
+A directly initialized arrow with its own assertion parameter and result annotations reports. Grouping the whole initializer and supplying the arrow as a contextually typed callback are quiet:
+
+```ts
+const reads = (x: unknown): asserts x is string => {}; // reports
+const grouped = ((x: unknown): asserts x is string => {}); // quiet
+const values = ["a"].map(x => x); // quiet
+const contextual = ["a"].map((x: unknown): asserts x is string => {}); // quiet
+```
+
+The compiler comparison for inferred and explicitly annotated assertion targets is in [compiler and resolved-type comparisons](../references/compiler-and-types.md#assertion-target-annotations-ts-30401).
+
+## Compiler evidence
+
+The same-call compiler evidence is in [assertion target annotations](../references/compiler-and-types.md#assertion-target-annotations-ts-30401).
 
 ## Responding to a finding
 
@@ -94,8 +125,8 @@ This check supplies no `rewrite`, `transform` or `fix`.
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-304-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-304-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-304-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-304-01-snapshot.yml) | 4 | 4 |
-| TSX · [`ts-refinement-304-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-304-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-304-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-304-01-tsx-snapshot.yml) | 4 | 4 |
+| TypeScript · [`ts-refinement-304-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-304-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-304-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-304-01-snapshot.yml) | 5 | 7 |
+| TSX · [`ts-refinement-304-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-304-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-304-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-304-01-tsx-snapshot.yml) | 5 | 7 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

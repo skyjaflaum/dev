@@ -73,3 +73,20 @@ for (const ext of ['ts', 'tsx']) {
     assert.match(regular.emit(), /constructor\(id\)/);
   });
 }
+
+
+for (const ext of ['ts', 'tsx']) {
+  test(ext + ' SourceFile preserves reference recognition separately from lexical shape and precedence', () => {
+    const parse = text => ts.createSourceFile('reference.' + ext, text, ts.ScriptTarget.Latest, true,
+      ext === 'tsx' ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+    const clean = parse('/// <reference types="node" />\nexport {};');
+    const malformed = parse('/// <reference types="node" trailing-garbage />\nexport {};');
+    const mixed = parse('/// <reference no-default-lib="true" types="node" />\nexport {};');
+    assert.deepEqual(clean.typeReferenceDirectives.map(item => item.fileName), ['node']);
+    assert.equal(clean.hasNoDefaultLib, false);
+    assert.deepEqual(malformed.typeReferenceDirectives.map(item => item.fileName), ['node']);
+    assert.equal(malformed.parseDiagnostics.length, 0);
+    assert.deepEqual(mixed.typeReferenceDirectives, []);
+    assert.equal(mixed.hasNoDefaultLib, true);
+  });
+}

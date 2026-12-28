@@ -11,7 +11,7 @@ type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B 
 type Expect<T extends true> = T;
 `;
 
-async function run(t, files, options = { strict: true }) {
+async function run(t, files, options = { strict: true }, inspect) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'type-contract-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const fixtureRoot = path.join(root, 'fixtures');
@@ -22,7 +22,7 @@ async function run(t, files, options = { strict: true }) {
     compilerOptions: { types: [], strict: true, ...options, noEmit: true },
     include: ['fixtures/**/*'],
   }));
-  return compileFixtureProject({ project, fixtureRoot });
+  return compileFixtureProject({ project, fixtureRoot, inspect });
 }
 
 test('[inference] fixtures retain inference, callback contextual parameters and receiver contracts', async t => {
@@ -227,4 +227,163 @@ test('[readonly-parameters] implementation aliases, callees and downstream calle
     'api.ts': 'export function count(ids: readonly string[]) { (ids as string[]).push("x"); return ids.length }\n',
   });
   assert.ok(assertionEscape.ok, JSON.stringify(assertionEscape.diagnostics));
+});
+
+test('[issue-124] return-only generic explicit and contextual calls infer string while the free result is unknown', async t => {
+  const result = await run(t, { 'return-only.ts': `${exactTypes}
+function get<T>(): T { throw new Error("unavailable"); }
+const explicit = get<string>();
+const contextual: string = get();
+const free = get();
+type Explicit = Expect<Equal<typeof explicit, string>>;
+type Contextual = Expect<Equal<typeof contextual, string>>;
+type Free = Expect<Equal<typeof free, unknown>>;
+` });
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+});
+
+test('[issue-128] overload and union rewrite preserve different literal and union call contracts', async t => {
+  const overload = await run(t, { 'overload.ts': `${exactTypes}
+declare function code(x: 'a'): 1; declare function code(x: 'b'): 2;
+declare const input: 'a' | 'b';
+const literal: 1 = code('a');
+const otherLiteral: 2 = code('b');
+code(/* @expect-error TS2769:start */input/* @expect-error TS2769:end */);
+type LastParameters = Parameters<typeof code>;
+type ExactLastParameters = Expect<Equal<LastParameters, [x: 'b']>>;
+const lastParameters: LastParameters = ['b'];
+const notLastParameters: LastParameters = [/* @expect-error TS2322:start */'a'/* @expect-error TS2322:end */];
+` });
+  assert.equal(overload.ok, true, JSON.stringify(overload.diagnostics));
+  const union = await run(t, { 'union.ts': `${exactTypes}
+declare function code(x: 'a' | 'b'): 1 | 2;
+declare const input: 'a' | 'b';
+const literal = code('a');
+const otherLiteral = code('b');
+type LiteralResult = Expect<Equal<typeof literal, 1 | 2>>;
+type OtherLiteralResult = Expect<Equal<typeof otherLiteral, 1 | 2>>;
+code(input);
+type UnionParameters = Parameters<typeof code>;
+type ExactUnionParameters = Expect<Equal<UnionParameters, [x: 'a' | 'b']>>;
+const unionParameters: UnionParameters = ['a'];
+const alsoUnionParameters: UnionParameters = ['b'];
+` });
+  assert.equal(union.ok, true, JSON.stringify(union.diagnostics));
+});
+
+test('[issue-130] distributive conditional and tuple-wrapped forms differ for mixed, never and boolean inputs', async t => {
+  const result = await run(t, { 'distribution.ts': `${exactTypes}
+type Distributed<T> = T extends string ? true : false;
+type Wrapped<T> = [T] extends [string] ? true : false;
+type MixedD = Expect<Equal<Distributed<string | number>, boolean>>;
+type MixedW = Expect<Equal<Wrapped<string | number>, false>>;
+type NeverD = Expect<Equal<Distributed<never>, never>>;
+type NeverW = Expect<Equal<Wrapped<never>, true>>;
+type BooleanD = Expect<Equal<Distributed<boolean>, false>>;
+type BooleanW = Expect<Equal<Wrapped<boolean>, false>>;
+type SingletonD = Expect<Equal<Distributed<string>, true>>;
+type SingletonW = Expect<Equal<Wrapped<string>, true>>;
+declare const mixedDistributed: Distributed<string | number>;
+const /* @expect-error TS2322:start */mustBeTrue/* @expect-error TS2322:end */: true = mixedDistributed;
+const wrappedFalse: false = null as unknown as Wrapped<string | number>;
+` });
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+});
+
+test('[issue-150] assertion call narrows only with an explicitly annotated assertion target', async t => {
+  const inferred = await run(t, { 'inferred.ts': `
+declare const input: unknown;
+const isString = (value: unknown): asserts value is string => {
+  if (typeof value !== "string") throw new Error("Expected string");
+};
+/* @expect-error TS2775:start */isString/* @expect-error TS2775:end */(input);
+/* @expect-error TS18046:start */input/* @expect-error TS18046:end */.toUpperCase();
+` });
+  assert.equal(inferred.ok, true, JSON.stringify(inferred.diagnostics));
+  const annotated = await run(t, { 'annotated.ts': `
+declare const input: unknown;
+type IsString = (value: unknown) => asserts value is string;
+const isString: IsString = value => {
+  if (typeof value !== "string") throw new Error("Expected string");
+};
+isString(input);
+input.toUpperCase();
+` });
+  assert.equal(annotated.ok, true, JSON.stringify(annotated.diagnostics));
+});
+
+test('[issue-153] conflicting named intersection is accepted while interface extension is rejected with TS2320', async t => {
+  const result = await run(t, { 'intersection.ts': `
+type Left = { value: string };
+type Right = { value: number };
+type Combined = Left & Right;
+interface ILeft { value: string }
+interface IRight { value: number }
+interface /* @expect-error TS2320:start */ICombined/* @expect-error TS2320:end */ extends ILeft, IRight {}
+` });
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+});
+
+
+test('[issue-156] overload signatures reject union call and Parameters tuple that the union signature accepts', async t => {
+  const overload = await run(t, { 'overload.ts': `
+function select(v: string): number;
+function select(v: number): number;
+function select(v: string | number): number { return typeof v === 'number' ? v : v.length; }
+select('a');
+select(1);
+select(/* @expect-error TS2769:start */Math.random() < 0.5 ? 'a' : 1/* @expect-error TS2769:end */);
+const tuple: Parameters<typeof select> = [/* @expect-error TS2322:start */'a'/* @expect-error TS2322:end */];
+` });
+  assert.equal(overload.ok, true, JSON.stringify(overload.diagnostics));
+  const union = await run(t, { 'union.ts': `
+function select(v: string | number): number { return typeof v === 'number' ? v : v.length; }
+select('a');
+select(1);
+select(Math.random() < 0.5 ? 'a' : 1);
+const tuple: Parameters<typeof select> = ['a'];
+` });
+  assert.equal(union.ok, true, JSON.stringify(union.diagnostics));
+});
+
+test('[issue-152] Array.at requires es2022.array under ES2020 but not under ES2022', async t => {
+  const withReference = await run(t, { 'array-at.ts': `/// <reference lib="es2022.array" />
+const values: number[] = [];
+values.at(0);
+` }, { lib: ['ES2020'] });
+  assert.equal(withReference.ok, true, JSON.stringify(withReference.diagnostics));
+  const withoutReference = await run(t, { 'array-at.ts': `const values: number[] = [];
+values./* @expect-error TS2550:start */at/* @expect-error TS2550:end */(0);
+` }, { lib: ['ES2020'] });
+  assert.equal(withoutReference.ok, true, JSON.stringify(withoutReference.diagnostics));
+  const es2022 = await run(t, { 'array-at.ts': `const values: number[] = [];
+values.at(0);
+` }, { lib: ['ES2022'] });
+  assert.equal(es2022.ok, true, JSON.stringify(es2022.diagnostics));
+});
+
+test('[issue-133] direct and accumulator recursive tuple aliases produce equal results across representative inputs', async t => {
+  const result = await run(t, { 'recursive.ts': `${exactTypes}
+type Chars<S> = S extends readonly [infer H, ...infer R] ? H | Chars<R> : never;
+type CharsAcc<S, A = never> = S extends readonly [infer H, ...infer R] ? CharsAcc<R, A | H> : A;
+type A0 = Expect<Equal<Chars<readonly []>, CharsAcc<readonly []>>>;
+type A1 = Expect<Equal<Chars<readonly ['a']>, CharsAcc<readonly ['a']>>>;
+type A2 = Expect<Equal<Chars<readonly ['a', 'b']>, CharsAcc<readonly ['a', 'b']>>>;
+type A3 = Expect<Equal<Chars<readonly [1, 'x', true]>, CharsAcc<readonly [1, 'x', true]>>>;
+` }, { strict: true }, ({ ts, program, checker }) => {
+    const source = program.getSourceFiles().find(file => file.fileName.endsWith('recursive.ts'));
+    const aliases = new Map(source.statements.filter(node => ts.isTypeAliasDeclaration(node) && ['Chars', 'CharsAcc'].includes(node.name.text)).map(node => [node.name.text, node]));
+    return Object.fromEntries([...aliases].map(([name, declaration]) => {
+      const owner = checker.getSymbolAtLocation(declaration.name);
+      let recursive = 0;
+      const visit = node => {
+        if (ts.isTypeReferenceNode(node) && ts.isIdentifier(node.typeName) && node.typeName.text === name && checker.getSymbolAtLocation(node.typeName) === owner) recursive += 1;
+        ts.forEachChild(node, visit);
+      };
+      visit(declaration.type);
+      return [name, recursive > 0];
+    }));
+  });
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+  assert.deepEqual(result.inspection, { Chars: true, CharsAcc: true });
 });

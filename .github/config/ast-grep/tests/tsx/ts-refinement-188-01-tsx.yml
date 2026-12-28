@@ -2,6 +2,8 @@
 id: ts-refinement-188-01-tsx
 valid:
   - "type IsText<T> = [T] extends [string] ? true : false"
+  - "type Grouped<T> = (T) extends string ? true : false"
+  - "namespace Local { type IsText<T> = T extends string ? true : false; }"
   - "type IsText<T> = X extends string ? true : false"
   - "type IsText<T> = string extends T ? true : false"
   - "type Has<X, Y> = X extends Y ? X : never"

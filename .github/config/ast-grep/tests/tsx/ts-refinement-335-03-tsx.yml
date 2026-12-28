@@ -13,6 +13,7 @@ valid:
   - /// <reference types="node">
   - /// <reference notpath="a" />
   - /// <reference preserve="true" />
+  - /// <reference types="node" trailing-garbage />
 invalid:
   - /// <REFERENCE types="node" />
   - /// <Reference LiB="es2020" />
@@ -23,6 +24,7 @@ invalid:
   - /// <reference preserve="true" types="node" />
   - /// <reference types="node" /> // reason
   - /// <reference types="node" />
+  - /// <reference no-default-lib="true" types="node" />
   - |-
     /* license */
     /// <reference path="./types.d.ts" />
