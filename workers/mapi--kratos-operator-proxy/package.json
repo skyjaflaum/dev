@@ -6,6 +6,6 @@
   "license": "MIT",
   "scripts": {
     "check": "node --check upstream/src/workers/kratos/capacity-operator-local-proxy.mjs && node --check upstream/src/workers/kratos/capacity-operator-local-proxy.test.mjs",
-    "test": "node upstream/src/workers/kratos/capacity-operator-local-proxy.test.mjs"
+    "test": "node tests/run.mjs"
   }
 }
