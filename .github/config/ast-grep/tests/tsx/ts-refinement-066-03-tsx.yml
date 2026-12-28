@@ -11,7 +11,11 @@ valid:
   - "async function emit(values: Entry[]) { for await (const value of values) publish(value) }"
   - "async function emit(values: Entry[]) { for /* header */ await (const { id } of values) publish(id) }"
   - "async function emit(values: Entry[]) { if (values.length) { for (const value of values) await publish(value) } }"
+  - "function emit(values: (Entry[])) { for (const value of values) publish(value); }"
+  - "function emit(values: Entry[] | readonly Entry[]) { for (const value of values) publish(value); }"
+  - "function emit(values: Entry[]) { for (const value of (values)) publish(value); }"
 invalid:
+  - "function emit(values: Entry[][]) { for (const value of values) publish(value); }"
   - "async function emit(values: Entry[]) { for (const value of values) { await publish(value) } }"
   - "function emit(values: Entry[]) { for (const await of values) publish(await) }"
   - "function emit(values: readonly Entry[]) { for (var row of values) void row }"
@@ -23,3 +27,4 @@ invalid:
   - "function emit(values: readonly Entry[]) { for (const value of values) publish(value) }"
   - "function emit(title: string, values: Entry[]) { log(title); for (const value of values) { publish(value) } }"
   - "function emit(values: ReadonlyArray<Entry>, opt: string): void { for (const value of values) publish(value) }"
+  - "function emit(values?: Entry[]) { if (!values) return; for (const value of values) publish(value); }"

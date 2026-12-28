@@ -13,6 +13,12 @@ valid:
   - function f() { const ids = []; for (const row in rows) { ids.push(row.id); } }
   - function f() { const a = [,,]; for(const x of list) { a.push(x) } }
   - function f() { const a = [/*a*/1/*b*/]; for(const x of list) { a.push(x) } }
+  - function f() { const ids = []; /* gap */ for (const row of rows) { ids.push(row.id); } }
+  - function f() { const ids = []; /* inline */ for (const row of rows) { ids.push(row.id); } }
+  - |-
+    function f() { const ids = [];
+    /* sibling */
+    for (const row of rows) { ids.push(row.id); } }
 invalid:
   - function f() { const ids = []; for (const row of rows) { ids.push(row.id); } }
   - "function f() { let ids: number[] = []; for (const row of rows) { ids.push(row.id); } }"

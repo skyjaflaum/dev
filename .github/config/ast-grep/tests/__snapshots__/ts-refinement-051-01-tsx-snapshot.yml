@@ -26,6 +26,32 @@ snapshots:
       style: secondary
       start: 42
       end: 53
+  "async function run() { return load().then((value = 0) => encode(value),) }":
+    labels:
+    - source: return load().then((value = 0) => encode(value),)
+      style: primary
+      start: 23
+      end: 72
+    - source: async
+      style: secondary
+      start: 0
+      end: 5
+    - source: async function run() { return load().then((value = 0) => encode(value),) }
+      style: secondary
+      start: 0
+      end: 74
+    - source: encode(value)
+      style: secondary
+      start: 57
+      end: 70
+    - source: value = 0
+      style: secondary
+      start: 43
+      end: 52
+    - source: (value = 0)
+      style: secondary
+      start: 42
+      end: 53
   "async function run() { return load().then(value => encode(value)) }":
     labels:
     - source: return load().then(value => encode(value))
@@ -40,6 +66,28 @@ snapshots:
       style: secondary
       start: 0
       end: 67
+    - source: encode(value)
+      style: secondary
+      start: 51
+      end: 64
+    - source: value
+      style: secondary
+      start: 42
+      end: 47
+  "async function run() { return load().then(value => encode(value),) }":
+    labels:
+    - source: return load().then(value => encode(value),)
+      style: primary
+      start: 23
+      end: 66
+    - source: async
+      style: secondary
+      start: 0
+      end: 5
+    - source: async function run() { return load().then(value => encode(value),) }
+      style: secondary
+      start: 0
+      end: 68
     - source: encode(value)
       style: secondary
       start: 51

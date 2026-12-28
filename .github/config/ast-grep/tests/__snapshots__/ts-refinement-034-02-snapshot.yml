@@ -348,6 +348,82 @@ snapshots:
       style: secondary
       start: 26
       end: 51
+  "function f(obj: Item) { if (obj.p) { before(); touch(obj); between(); return obj.p.length } }":
+    labels:
+    - source: if (obj.p) { before(); touch(obj); between(); return obj.p.length }
+      style: primary
+      start: 24
+      end: 91
+    - source: (obj.p)
+      style: secondary
+      start: 27
+      end: 34
+    - source: obj.p.length
+      style: secondary
+      start: 77
+      end: 89
+    - source: obj
+      style: secondary
+      start: 53
+      end: 56
+    - source: obj
+      style: secondary
+      start: 53
+      end: 56
+    - source: touch(obj)
+      style: secondary
+      start: 47
+      end: 57
+    - source: touch(obj);
+      style: secondary
+      start: 47
+      end: 58
+    - source: return obj.p.length
+      style: secondary
+      start: 70
+      end: 89
+    - source: "{ before(); touch(obj); between(); return obj.p.length }"
+      style: secondary
+      start: 35
+      end: 91
+  "function f(obj: Item) { if (obj.p) { touch(obj); return obj.p.length } }":
+    labels:
+    - source: if (obj.p) { touch(obj); return obj.p.length }
+      style: primary
+      start: 24
+      end: 70
+    - source: (obj.p)
+      style: secondary
+      start: 27
+      end: 34
+    - source: obj.p.length
+      style: secondary
+      start: 56
+      end: 68
+    - source: obj
+      style: secondary
+      start: 43
+      end: 46
+    - source: obj
+      style: secondary
+      start: 43
+      end: 46
+    - source: touch(obj)
+      style: secondary
+      start: 37
+      end: 47
+    - source: touch(obj);
+      style: secondary
+      start: 37
+      end: 48
+    - source: return obj.p.length
+      style: secondary
+      start: 49
+      end: 68
+    - source: "{ touch(obj); return obj.p.length }"
+      style: secondary
+      start: 35
+      end: 70
   "if (box.item) { store(a, b, box); const next = box.item; }":
     labels:
     - source: if (box.item) { store(a, b, box); const next = box.item; }

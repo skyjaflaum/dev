@@ -25,6 +25,11 @@ The adjacent empty accumulator and one nonspread push are required. Standalone c
 
 8 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-048-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-048-01-tsx.yml)
 
+
+## Follow-up evidence · adjacency and loop boundary
+
+Both an inline comment and a standalone sibling comment between the empty array declaration and loop are nonmatches in TS and TSX. Existing statement, await, spread and same-name binder exclusions remain covered. The runtime loop and map comparison is recorded in [control-flow evidence](../../../../../.agents/skills/typescript-worker-refinement/references/control-flow.md#ts-04801--loop-versus-map).
+
 ## Original independent review
 
 **Independent verdict** · Changes required · [Review method](../index.md#independent-review)
