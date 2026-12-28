@@ -19,7 +19,7 @@ Compare the annotations of two consecutive plain required parameters and highlig
 
 **Independent findings**
 
-- Box</* x */ T> and Box<T> produce no warning in either parser. Both parsers warn when the same embedded comment appears in both types or when the differing comment is between parameters or before the direct type node.
+- `Box</* x */ T>` and `Box<T>` produce no warning in either parser. Both parsers warn when the same embedded comment appears in both types or when the differing comment is between parameters or before the direct type node.
 
 **Catalog verdict** · Approved with limitations · [Review method](../index.md#review-method)
 

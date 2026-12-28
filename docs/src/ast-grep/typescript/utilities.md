@@ -76,7 +76,7 @@ The `untyped-receiver-access` predicate identifies a member or element access wh
 
 Global candidate · TypeScript · Atomic with field selection
 
-Require a direct type_annotation in the return_type field with a bare any type. A consumer that checks Promise<any> adds a separate branch at the same field. Exclude inferred returns.
+Require a direct type_annotation in the return_type field with a bare any type. A consumer that checks `Promise<any>` adds a separate branch at the same field. Exclude inferred returns.
 
 **Consumers**
 

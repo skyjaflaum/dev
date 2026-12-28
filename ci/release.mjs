@@ -50,7 +50,7 @@ function planRc(worker) {
   for (const [path, consumers] of Object.entries(catalog().dependencies)) {
     if (consumers.includes(workspace)) paths.push(path, path + '/**');
   }
-  const args = ['--config', 'ci/cliff.toml', '--tag-pattern', '^' + slug + '/v[0-9]+\\.[0-9]+\\.[0-9]+$',
+  const args = ['--config', '.github/config/cliff.toml', '--tag-pattern', '^' + slug + '/v[0-9]+\\.[0-9]+\\.[0-9]+$',
     ...paths.flatMap(path => ['--include-path', path])];
   const range = 'refs/tags/' + previous.tag + '..HEAD';
   const bumped = run('git-cliff', ...args, '--bumped-version', range);
