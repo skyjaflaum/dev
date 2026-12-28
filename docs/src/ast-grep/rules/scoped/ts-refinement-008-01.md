@@ -18,6 +18,21 @@ Review assertions on decoded JSON. For fetch ingress, use the first runtime para
 
 The structured review records fixtures, diagnostic ranges and the decisions from both review passes. [Review evidence](../review-results.json)
 
+## Observed ingress scope matrix
+
+The following behavior was checked with the configured TypeScript and TSX rules, using the fixture's enrolled source path. An empty enrollment reports nothing.
+
+| Enrolled source | Result |
+| --- | --- |
+| `export default { async fetch(request: Request) { return (await request.json()) as Job } }` | Reports the asserted decoded value on the supported default-export fetch method. |
+| `export async function decodeRequest(input: string, request: Request) { return (await request.json()) as Job }` | Reports the required `request` identifier even in a later parameter position. |
+| `function parsePayload(text: string) { return JSON.parse(text) as Job }` | Reports direct `JSON.parse` assertions anywhere in the enrolled module. |
+| `request?: Request` adapter parameter | Quiet: optional adapter parameter is excluded. |
+| `JSON.parse(text)` without an assertion | Quiet. |
+| Identical copies outside the enrolled files | Quiet. |
+
+These are enrollment and syntax boundaries, not receiver identity proofs. The rule does not establish that a same-named receiver is the platform `Request`; use the [compiler recipe](../../../../../.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#resolve-requestjson-receivers). For indirect assertions, trace aliases and validate malformed input as described in the [data-flow recipe](../../../../../.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#trace-decoded-values-through-aliases).
+
 ## Repair verification
 
 **Repair review verdict** · Approved with limitations
@@ -25,6 +40,10 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 Checks module-wide literal JSON.parse and direct request receivers in the supported entrypoints and adapters. Receiver identity is written-name based and can require human confirmation.
 
 12 original reproducer checks passed. 20 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-008-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-008-01-tsx.yml)
+
+## Compiler evidence: receiver identity
+
+A synthetic, isolated `noEmit` fixture compiled with TypeScript 5.9.3 (`strict`, `lib: [ES2022, DOM]`, `types: []`). The checker reported `Request` for the platform receiver and resolved the mock's `json` declaration to the fixture source. This confirms the same spelling can have distinct receiver declarations; it is not evidence about an enrolled Worker deployment. [Compiler fixture](../../../../../.github/config/type-refinement/tests/compiler.test.mjs).
 
 ## Original independent review
 

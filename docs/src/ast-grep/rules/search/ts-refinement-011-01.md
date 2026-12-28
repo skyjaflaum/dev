@@ -17,6 +17,17 @@ Find repeated written object type bodies among sibling local aliases. An export 
 
 The structured review records fixtures, diagnostic ranges and the decisions from both review passes. [Review evidence](../review-results.json)
 
+## Observed lexical and semantic case matrix
+
+These compiler checks use the repository's pinned TypeScript 5.9.3. The AST rule compares the written member sequence; TypeScript assignability is checked separately.
+
+| Case | AST rule | TypeScript checker |
+| --- | --- | --- |
+| `type A = { id: string; n: number }; type B = { id: string; n: number }` | Reports the repeated exact object body. | Assignable in both directions. |
+| `type A = { id: string; n: number }; type B = { n: number; id: string }` | Quiet: member order differs lexically. | Assignable in both directions. |
+
+Equivalent assignability does not expand this lexical matcher. Even exact bodies may be independently owned contracts; review generic constraints, consumers, owners, and history before consolidation (see the [ownership recipe](../../../../../.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#contract-ownership)).
+
 ## Repair verification
 
 **Repair review verdict** · Approved with limitations

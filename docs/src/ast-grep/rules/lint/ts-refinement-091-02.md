@@ -25,6 +25,10 @@ Destructuring and loop destinations and wrapped callees are excluded. Computed k
 
 10 original reproducer checks passed. 12 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-091-02.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-091-02-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/read-access-repairs.test.mjs)
 
+## Compiler evidence: narrowing and key symbols
+
+A synthetic isolated TypeScript 5.9.3 fixture compiled with `strict` and `noEmit`. Guarded access on a finite object and unguarded access on `Record<string, number>` compiled; unguarded access on the finite object produced exactly TS7053. In a nested shadowing case, the guard referenced the parameter declaration while the indexed access referenced the inner `const key`. This demonstrates why spelling alone cannot establish binding identity. [Compiler fixture](../../../../../.github/config/type-refinement/tests/compiler.test.mjs).
+
 ## Original independent review
 
 **Independent verdict** · Changes required · [Review method](../index.md#independent-review)

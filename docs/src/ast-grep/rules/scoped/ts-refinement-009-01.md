@@ -25,6 +25,10 @@ Both parsers retained the whole export range for grouped handler targets. Qualif
 
 5 original reproducer checks passed. 6 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-009-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-009-01-tsx.yml)
 
+## Compiler evidence: contextual handler inference
+
+A synthetic isolated TypeScript 5.9.3 fixture compiled with `strict` and `noEmit`. A complete `satisfies Handler` object contextually inferred `request: Request` and `env: Env`. An asserted object missing `scheduled` compiled; the equivalent `satisfies Handler` form produced exactly TS1360. A complete handler whose `fetch` method accepts fewer parameters compiled. These results describe compiler behavior, not the Worker contract selected by any deployment. [Compiler fixture](../../../../../.github/config/type-refinement/tests/compiler.test.mjs).
+
 ## Original independent review
 
 **Independent verdict** · Changes required · [Review method](../index.md#independent-review)
