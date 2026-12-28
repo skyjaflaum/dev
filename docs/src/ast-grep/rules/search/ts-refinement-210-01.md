@@ -72,6 +72,12 @@ The [authored-source filters](../index.md#file-scope) apply under `workers/` and
 type Chars<S> = S extends [infer H, ...infer R] ? H | Chars<R> : never
 ````
 
+An intersection branch also reports.
+
+````ts
+type Join<S> = S extends string ? Base : (Extra & Join<Path<S>>)
+````
+
 ### Alternative
 
 ````ts
@@ -83,6 +89,34 @@ type Chars<S, Acc = never> = S extends [infer H, ...infer R] ? Chars<R, Acc | H>
 ````ts
 type Tail<S> = S extends [any, ...infer R] ? Tail<R> : never
 ````
+
+
+### Tuple wrapper boundary
+
+Direct recursive references in union and intersection branches, tuple elements, labeled tuple elements, and rest tuple elements report. Grouping the whole labeled or rest tuple remains supported. A grouped bare recursive call, object wrapper, arbitrary generic wrapper, and rest-array form are quiet:
+
+```ts
+type Walk<T> = T extends string ? [next: Walk<T>] : never; // reports
+type Walk<T> = T extends string ? { next: Walk<T> } : never; // quiet
+type Box<T> = T; type Walk<T> = T extends string ? Box<Walk<T>> : never; // quiet
+type Walk<T> = T extends string ? [...Walk<T>[]] : never; // quiet (array wrapper)
+```
+
+Grouping the whole tuple preserves the finding for each element form.
+
+```ts
+type Walk<T> = T extends string ? ([next: Walk<T>]) : never; // reports
+type Walk<T> = T extends string ? ([...Walk<T>]) : never; // reports
+```
+
+Grouping just the recursive element also preserves the finding.
+
+```ts
+type Walk<T> = T extends string ? [next: (Walk<T>)] : never; // reports
+type Walk<T> = T extends string ? [...(Walk<T>)] : never; // reports
+```
+
+Recursive resolution and profiling are separate compiler questions. See [recursive alias equivalence and cost](../references/compiler-and-types.md#recursive-alias-equivalence-and-cost-ts-21001).
 
 ## Responding to a finding
 
@@ -100,8 +134,8 @@ Local predicates · `conditional-root` · `recursive-child` · `singleton-inters
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-210-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-210-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-210-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-210-01-snapshot.yml) | 19 | 8 |
-| TSX · [`ts-refinement-210-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-210-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-210-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-210-01-tsx-snapshot.yml) | 19 | 8 |
+| TypeScript · [`ts-refinement-210-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-210-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-210-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-210-01-snapshot.yml) | 20 | 11 |
+| TSX · [`ts-refinement-210-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-210-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-210-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-210-01-tsx-snapshot.yml) | 20 | 11 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 
