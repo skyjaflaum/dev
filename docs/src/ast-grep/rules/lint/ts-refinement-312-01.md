@@ -13,7 +13,7 @@ Review an array annotation on a direct, non-rest parameter of an exported functi
 | Limitation | Disposition | Follow-up |
 | --- | --- | --- |
 | The advisory misses parenthesized default-exported functions and parenthesized mutable array annotations. | Resolved · covered by current fixtures | Recursive immediate-parenthesis handling for the direct default export value and the written array type; nested function bodies and all listed exclusions remain quiet in both parsers. |
-| Body can mutate array through aliases or calls, so a readonly recommendation is not established by this match. | Type-aware tooling | Use the owning TypeScript project and its downstream callers with a trial readonly parameter. Follow local aliases and typed consumer calls, retaining one read-only consumer, one mutable consumer and one direct alias mutation in the proof. Check for runtime mutation hidden by assertions or external code. |
+| Body can mutate array through aliases or calls, so a readonly recommendation is not established by this match. | Type-aware tooling | Compile the owning project and downstream callers with a trial readonly parameter. Follow aliases and typed callee calls; retain clean read-only, mutable-callee, alias-write and mutable-caller controls. Check assertions and external boundaries for runtime mutation that the compiler cannot establish. See the [readonly parameter alias and caller procedure](../../../../../.agents/skills/typescript-worker-refinement/references/contracts.md#readonly-parameter-aliases-and-callers). |
 
 The structured review records fixtures, diagnostic ranges and the decisions from both review passes. [Review evidence](../review-results.json)
 
@@ -91,7 +91,7 @@ export function no1(ids: readonly string[]) { return ids.length }
 
 ## Responding to a finding
 
-Inspect all uses. Prefer readonly access when the implementation and its callees need no mutation.
+Inspect all uses in the owning TypeScript project and its downstream callers before changing a parameter. Trial a readonly parameter, follow local aliases and typed callees, and check whether mutable callers still type-check. An assertion or external boundary can hide runtime mutation from the compiler. Follow the [alias and caller review procedure](../../../../../.agents/skills/typescript-worker-refinement/references/contracts.md#readonly-parameter-aliases-and-callers) before treating this advisory as evidence for a readonly signature.
 
 This check supplies no `rewrite`, `transform` or `fix`.
 

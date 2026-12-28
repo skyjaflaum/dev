@@ -28,7 +28,7 @@ test('TS-147.03 uses the optional zero-argument candidate search in both grammar
 
 test('TS-133.02 reports resolved returns separately from written any in TS and TSX', t => {
   const { root, write, scan } = project(t);
-  for (const item of ['scripts/type-refinement/review.mjs', 'node_modules/typescript', 'package-lock.json']) {
+  for (const item of ['scripts/type-refinement/review.mjs', 'scripts/type-refinement/project.mjs', 'node_modules/typescript', 'package-lock.json']) {
     cpSync(item, join(root, item), { recursive: true });
   }
   write(`${worker}/package.json`, '{"name":"fixture","type":"module"}');
