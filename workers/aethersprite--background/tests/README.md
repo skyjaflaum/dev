@@ -29,7 +29,7 @@ npm run test:dispatch --workspace workers/aethersprite--background
 4. `permit denial and outage never repeat an ambiguous settlement`
 5. `signed and unsigned synthetic deliveries preserve MLflow wire bytes; an unreadable key suppresses sending`
 
-The opt-in command retains the same Node permission flags and runner enforcement. The default command accepts no arguments. Dispatch, queue, and outbound modes each accept only their one exact flag. Every mode rejects unknown or extra arguments. Selected failures, skips, todos, missing cases and duplicate cases fail the exact completion check. The fixture cases use in-process ledger, permit, signer and receiver doubles. The six-case default command and its selected names remain unchanged. Successful runs print `Completed 6 pinned helper cases with zero fetch attempts`, `Completed 5 pinned dispatch cases with zero fetch attempts`, or `Completed 1 pinned queue cases with zero fetch attempts` for their respective modes.
+The opt-in command retains the same Node permission flags and runner enforcement. The default command accepts no arguments. Dispatch, queue, outbound, and safety modes each accept only their one exact flag. Every mode rejects unknown or extra arguments. Selected failures, skips, todos, missing cases and duplicate cases fail the exact completion check. The fixture cases use in-process ledger, permit, signer and receiver doubles. The six-case default command and its selected names remain unchanged. Successful runs print `Completed 6 pinned helper cases with zero fetch attempts`, `Completed 5 pinned dispatch cases with zero fetch attempts`, `Completed 1 pinned queue cases with zero fetch attempts`, `Completed 5 pinned outbound cases with zero fetch attempts`, or `Completed 1 pinned safety cases with zero fetch attempts` for their respective modes.
 
 ## Queue completion case
 
@@ -60,6 +60,18 @@ The exact `--outbound` argument selects these five complete test names from [`di
 The runner compares completed names with this pinned five-case list and prints `Completed 5 pinned outbound cases with zero fetch attempts` only after all five pass. The tests use synthetic attempts, keys, clock values, signer and receiver responses, and in-process store and service doubles. Node network permission remains disabled, and the runner replaces ambient `fetch` with a counter that throws if called.
 
 The native-verifier case remains outside this five-case selection even if `HOOK0_TS` and `HOOK0_RUST` are set. This focused fixture command does not build or invoke either native verifier.
+
+## Receipt observer safety case
+
+From `workers/aethersprite--background` (the Background package directory), run the focused case with the pinned Node.js 26.14.0 and npm 11.21.3 lockfile toolchain and its locked dependencies:
+
+```sh
+node --permission --allow-fs-read=. --allow-fs-read=../../node_modules ./tests/run-helpers.mjs --safety
+```
+
+The exact `--safety` argument selects only `a failed receipt observer does not retry an acknowledged message` from [`mlflow-fixture-safety.test.mjs`](../experiments/outbound-hosted/mlflow-fixture-safety.test.mjs). It verifies in-process that acknowledgment occurs before receipt observation and that a failed observer does not retry the acknowledged message. The runner requires that exact case to pass and prints `Completed 1 pinned safety cases with zero fetch attempts` on success. Network, filesystem-write, and child-process permissions remain disabled. The selected case makes zero ambient fetch attempts, writes, or child-process calls.
+
+The donor file also contains a separate child-process URL-validation case. That case is excluded from this mode. Use only this focused runner and exact `--safety` flag for this migration. This local test result makes no deployment or hosted evidence claim.
 
 ## Fixture and enforcement boundary
 
