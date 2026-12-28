@@ -12,6 +12,7 @@ Look up the assessment ID in the [routing inventory](../../../docs/src/ast-grep/
 - Use [Comments and contract evidence](references/comments-and-contracts.md) to verify JSDoc correspondence, non-mutation claims, sentinel values, and error boundaries.
 - Use [type-contract recipes](references/contracts.md) for inferred returns, generics, optional and indexed access, overrides, overload selection, type coverage, and editor behavior.
 - Use [environment and consumer recipes](references/environment.md) for effective configuration, package entry points, declaration or binding changes, runtime checks, generated files, and source maps.
+- Use [DOM and domain recipes](references/dom-modules-and-domains.md) for event retargeting, module migration semantics, payload correlation, finite-domain completeness, open-domain fallback, and runtime identifier availability.
 - Use [compiler tooling and performance recipes](references/performance.md) for file membership, separating checking from bundling, cache invalidation, and changes driven by profiling.
 - Use the [compiler and resolved-type comparisons](../../../docs/src/ast-grep/rules/references/compiler-and-types.md) for paired generic-call, overload, conditional-type, assertion-target, recursive-type, directive-need, and intersection-conversion evidence. Synthetic compiler findings do not replace owning-project and caller checks.
 

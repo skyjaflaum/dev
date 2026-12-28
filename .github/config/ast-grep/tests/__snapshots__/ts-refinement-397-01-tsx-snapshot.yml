@@ -222,3 +222,45 @@ snapshots:
       style: secondary
       start: 20
       end: 52
+  "type Phase = 0 | 1; const Phase = { a: 0 } as const;":
+    labels:
+    - source: type Phase = 0 | 1;
+      style: primary
+      start: 0
+      end: 19
+    - source: Phase
+      style: secondary
+      start: 5
+      end: 10
+    - source: 0 | 1
+      style: secondary
+      start: 13
+      end: 18
+    - source: const
+      style: secondary
+      start: 20
+      end: 25
+    - source: Phase
+      style: secondary
+      start: 26
+      end: 31
+    - source: const
+      style: secondary
+      start: 46
+      end: 51
+    - source: "{ a: 0 }"
+      style: secondary
+      start: 34
+      end: 42
+    - source: "{ a: 0 } as const"
+      style: secondary
+      start: 34
+      end: 51
+    - source: "Phase = { a: 0 } as const"
+      style: secondary
+      start: 26
+      end: 51
+    - source: "const Phase = { a: 0 } as const;"
+      style: secondary
+      start: 20
+      end: 52

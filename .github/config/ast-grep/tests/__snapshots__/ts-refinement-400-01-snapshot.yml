@@ -34,6 +34,40 @@ snapshots:
       style: secondary
       start: 34
       end: 45
+  "type S = { inner: { status: \"a\" | \"b\"; value?: X } }":
+    labels:
+    - source: "{ status: \"a\" | \"b\"; value?: X }"
+      style: primary
+      start: 18
+      end: 50
+    - source: status
+      style: secondary
+      start: 20
+      end: 26
+    - source: "\"a\" | \"b\""
+      style: secondary
+      start: 28
+      end: 37
+    - source: ": \"a\" | \"b\""
+      style: secondary
+      start: 26
+      end: 37
+    - source: "status: \"a\" | \"b\""
+      style: secondary
+      start: 20
+      end: 37
+    - source: value
+      style: secondary
+      start: 39
+      end: 44
+    - source: ": X"
+      style: secondary
+      start: 45
+      end: 48
+    - source: "value?: X"
+      style: secondary
+      start: 39
+      end: 48
   "type State = {'status': 0 | 1; value?: number};":
     labels:
     - source: "{'status': 0 | 1; value?: number}"

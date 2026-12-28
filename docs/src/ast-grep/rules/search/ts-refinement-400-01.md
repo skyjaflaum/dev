@@ -58,15 +58,19 @@ The payload may be optional independently of status. Aliased tags can hide equiv
 
 The [authored-source filters](../index.md#file-scope) apply under `workers/` and `packages/`.
 
+## Nested object ownership
+
+For `type S = { inner: { status: "a" | "b"; value?: X } }`, the complete inner object owns both fields and is reported at exactly `{ status: "a" | "b"; value?: X }` in both parsers. An outer object with `status` and a nested object with `value` is quiet because no single object owns both direct fields.
+
 ## Examples
 
 ### Matches
 
 ````ts
-type Yes1 = { status: 'pending' | 'ready'; value?: Payload };
+type S = { inner: { status: "a" | "b"; value?: X } }
 ````
 
-The primary snapshot highlights `{ status: 'pending' | 'ready'; value?: Payload }`.
+Both parsers highlight the inner object `{ status: "a" | "b"; value?: X }`.
 
 ### Alternative
 
@@ -77,7 +81,7 @@ type State = { status: 'pending' } | { status: 'ready'; value: Payload }
 ### Outside this check
 
 ````ts
-type State = { status: | 'pending'; value?: Payload }
+type S = { status: "a" | "b"; inner: { value?: X } };
 ````
 
 ## Responding to a finding
@@ -94,8 +98,8 @@ Shared predicates · [`literal-union`](../utilities.md#literal-union) · [`optio
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-400-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-400-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-400-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-400-01-snapshot.yml) | 7 | 6 |
-| TSX · [`ts-refinement-400-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-400-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-400-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-400-01-tsx-snapshot.yml) | 7 | 6 |
+| TypeScript · [`ts-refinement-400-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-400-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-400-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-400-01-snapshot.yml) | 8 | 7 |
+| TSX · [`ts-refinement-400-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-400-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-400-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-400-01-tsx-snapshot.yml) | 8 | 7 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

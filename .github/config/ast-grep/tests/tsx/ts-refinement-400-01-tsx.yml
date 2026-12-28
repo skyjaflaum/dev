@@ -7,7 +7,9 @@ valid:
   - 'type State = { status: | (0); "value"?: number };'
   - "type State = { status: (0) | (Other); value?: number };"
   - "type State = { status: 0 | 1; value? };"
+  - 'type State = { status: "a" | "b"; inner: { value?: X } };'
 invalid:
+  - 'type S = { inner: { status: "a" | "b"; value?: X } }'
   - "type S = { 'status': ('a' | 'b'); 'value'?: X }"
   - "type Yes1 = { status: 'pending' | 'ready'; value?: Payload };"
   - "type Yes2 = { label: string; value?: Payload; status: 'pending' | 'ready' | 'done' };"
