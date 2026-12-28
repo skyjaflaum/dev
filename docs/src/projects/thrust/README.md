@@ -15,4 +15,11 @@ The pinned app architecture records ADR-0002 and ADR-0007 as accepted. Its targe
 - [AGPL-3.0 license](../../../thrust/LICENSE)
 - [Import provenance and link-change notice](../../../thrust/NOTICE.md)
 
-The documentation index says to build with mdBook. This first capsule includes the app architecture, flow, and testing entry pages; linked source pages remain pinned to the original repository until separately imported.
+## Contributing and testing
+
+- [Crates](../../../thrust/contributing/crates.md), [Cargo features](../../../thrust/contributing/features.md), [standards](../../../thrust/contributing/standards.md), and [patterns](../../../thrust/contributing/patterns.md)
+- [Testing strategy](../../../thrust/testing/strategy.md), [change-based test selection](../../../thrust/testing/by-change.md), and [running suites](../../../thrust/testing/running.md)
+- [Evidence and controls](../../../thrust/testing/evidence-and-controls.md), [test techniques](../../../thrust/testing/techniques/README.md), and [test glossary](../../../thrust/testing/glossary.md)
+- [Contrast and colour blindness](../../../thrust/uiux/accessibility.md)
+
+The imported contributor and test procedures describe the pinned Thrust checkout. Read their test status, fixture paths, and commands in that checkout's context.
