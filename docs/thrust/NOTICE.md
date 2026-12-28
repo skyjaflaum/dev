@@ -43,3 +43,5 @@ The root `LICENSE` is GNU Affero General Public License version 3 and is include
 Relative links were updated to point to the imported documents or the exact public source revision. The application flow page omits an environment-specific monitoring address and probe schedule. The AGPL license text is preserved byte for byte.
 
 The contributor, testing, and accessibility pages were imported on 2026-12-28 from the same public revision. Existing testing links now point to their imported copies where available.
+
+On 2026-12-28, the testing index gained a link to original [documentation references](references.md) for historical results, the donor theme, Contrail plans, and Plane provenance. The Contrail summary draws on the design overview, operation inventory, system flows, and Worker specifications at the pinned Thrust revision.

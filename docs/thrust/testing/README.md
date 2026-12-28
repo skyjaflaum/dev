@@ -1,5 +1,7 @@
 # Testing
 
+Use the [historical evidence guide](../references.md#historical-test-evidence) to interpret the pinned donor's test ledger before citing results.
+
 This chapter is the map of how thrust is tested: which technique catches which kind of defect, which tests a change
 needs, and the loop an agent follows to write them test-first. It is written for agents first and people second:
 every page names exact paths and commands, and every technique says whether it is real today.
