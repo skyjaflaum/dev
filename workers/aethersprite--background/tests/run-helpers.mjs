@@ -4,8 +4,8 @@ import { tap } from 'node:test/reporters';
 import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
-const mode = args.length === 0 ? 'helper' : args.length === 1 && ['--dispatch', '--queue'].includes(args[0]) ? args[0].slice(2) : null;
-assert.ok(mode, 'Usage: run-helpers.mjs [--dispatch|--queue]');
+const mode = args.length === 0 ? 'helper' : args.length === 1 && ['--dispatch', '--queue', '--outbound'].includes(args[0]) ? args[0].slice(2) : null;
+assert.ok(mode, 'Usage: run-helpers.mjs [--dispatch|--queue|--outbound]');
 
 for (const permission of ['net', 'fs.write', 'child']) {
   assert.equal(process.permission.has(permission), false);
@@ -35,6 +35,13 @@ const dispatchExpected = [
 const queueExpected = [
   'queue retry is reported as invocation completion, not delivery success',
 ];
+const outboundExpected = [
+  'signs original bytes with the exact version and bounds the response',
+  'HTTP 400 settles as failed and retains the failed telemetry outcome',
+  'denied, unavailable, malformed and wrong-version signer results are held before send',
+  'foreign scope, changed route, wrong leaf and missing bindings hold without I/O',
+  'a stale lease cannot send, and receiver ambiguity has no settlement',
+];
 const modes = {
   helper: {
     selected: expected,
@@ -47,6 +54,10 @@ const modes = {
   queue: {
     selected: queueExpected,
     files: ['observability.test.mjs'],
+  },
+  outbound: {
+    selected: outboundExpected,
+    files: ['dispatch.test.mjs'],
   },
 };
 const { selected, files: selectedFiles } = modes[mode];

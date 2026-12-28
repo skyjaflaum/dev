@@ -29,7 +29,7 @@ npm run test:dispatch --workspace workers/aethersprite--background
 4. `permit denial and outage never repeat an ambiguous settlement`
 5. `signed and unsigned synthetic deliveries preserve MLflow wire bytes; an unreadable key suppresses sending`
 
-The opt-in command retains the same Node permission flags and runner enforcement. The default command accepts no arguments; the dispatch and queue commands each accept only their one exact flag. Every mode rejects unknown or extra arguments. Selected failures, skips, todos, missing cases and duplicate cases fail the exact completion check. The fixture cases use in-process ledger, permit, signer and receiver doubles. The six-case default command and its selected names remain unchanged. Successful runs print `Completed 6 pinned helper cases with zero fetch attempts`, `Completed 5 pinned dispatch cases with zero fetch attempts`, or `Completed 1 pinned queue cases with zero fetch attempts` for their respective modes.
+The opt-in command retains the same Node permission flags and runner enforcement. The default command accepts no arguments. Dispatch, queue, and outbound modes each accept only their one exact flag. Every mode rejects unknown or extra arguments. Selected failures, skips, todos, missing cases and duplicate cases fail the exact completion check. The fixture cases use in-process ledger, permit, signer and receiver doubles. The six-case default command and its selected names remain unchanged. Successful runs print `Completed 6 pinned helper cases with zero fetch attempts`, `Completed 5 pinned dispatch cases with zero fetch attempts`, or `Completed 1 pinned queue cases with zero fetch attempts` for their respective modes.
 
 ## Queue completion case
 
@@ -40,6 +40,26 @@ node --permission --allow-fs-read=. --allow-fs-read=../../node_modules ./tests/r
 ```
 
 The exact `--queue` argument selects only `queue retry is reported as invocation completion, not delivery success` from [`observability.test.mjs`](../experiments/outbound-hosted/observability.test.mjs). It retains the same process permission and zero-fetch guards as the default and dispatch commands. The test uses synthetic data and in-process mocks; it does not use real bindings or perform delivery. This mode rejects unknown and extra arguments and prints `Completed 1 pinned queue cases with zero fetch attempts` only after the exact case passes.
+
+## Outbound fixture cases
+
+Run the outbound fixture cases from `workers/aethersprite--background` (the Background package directory) with Node.js 26.14.0.
+
+```sh
+node --permission --allow-fs-read=. ./tests/run-helpers.mjs --outbound
+```
+
+The exact `--outbound` argument selects these five complete test names from [`dispatch.test.mjs`](../experiments/outbound-hosted/dispatch.test.mjs).
+
+1. `signs original bytes with the exact version and bounds the response`
+2. `HTTP 400 settles as failed and retains the failed telemetry outcome`
+3. `denied, unavailable, malformed and wrong-version signer results are held before send`
+4. `foreign scope, changed route, wrong leaf and missing bindings hold without I/O`
+5. `a stale lease cannot send, and receiver ambiguity has no settlement`
+
+The runner compares completed names with this pinned five-case list and prints `Completed 5 pinned outbound cases with zero fetch attempts` only after all five pass. The tests use synthetic attempts, keys, clock values, signer and receiver responses, and in-process store and service doubles. Node network permission remains disabled, and the runner replaces ambient `fetch` with a counter that throws if called.
+
+The native-verifier case remains outside this five-case selection even if `HOOK0_TS` and `HOOK0_RUST` are set. This focused fixture command does not build or invoke either native verifier.
 
 ## Fixture and enforcement boundary
 
