@@ -19,6 +19,7 @@ async function workspace(t, config, source, packageJson = { name: 'fixture', dev
   await fs.cp(path.join(repo, 'node_modules/typescript'), path.join(root, 'node_modules/typescript'), { recursive: true });
   await fs.mkdir(path.join(root, 'scripts/type-refinement'), { recursive: true });
   await fs.copyFile(path.join(repo, 'scripts/type-refinement/review.mjs'), path.join(root, 'scripts/type-refinement/review.mjs'));
+  await fs.copyFile(path.join(repo, 'scripts/type-refinement/project.mjs'), path.join(root, 'scripts/type-refinement/project.mjs'));
   return root;
 }
 function invoke(dir, project = 'workers/sample/tsconfig.json') {

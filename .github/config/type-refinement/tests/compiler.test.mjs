@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { compileFixtureProject } from '../../../../scripts/type-refinement/compiler.mjs';
+import { materializeFixtureProject } from './fixture-project.mjs';
 
 async function fixture(t, source, config = { compilerOptions: { noEmit: true, strict: true }, include: ['*.ts'] }) {
   const parent = await fs.mkdtemp(path.join(os.tmpdir(), 'type-refinement-'));
@@ -19,6 +20,50 @@ test('[markers] compiler fixture markers match exact diagnostic code, file and s
   const root = await fixture(t, 'const /* @expect-error TS2322:start */value/* @expect-error TS2322:end */: string = 123;\n');
   const result = await compileFixtureProject({ project: path.join(root, 'tsconfig.json'), fixtureRoot: root });
   assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+});
+
+test('[inspection] synchronous compiler inspection runs only after exact agreement and sees isolated cross-file symbols', async t => {
+  const fixture = await materializeFixtureProject({
+    files: {
+      'entry.ts': 'import { answer } from "./helper";\nconst /* @expect-error TS2322:start */value/* @expect-error TS2322:end */: string = answer;\n',
+      'helper.ts': 'export const answer = 42;\n',
+    },
+  });
+  t.after(fixture.cleanup);
+  const result = await compileFixtureProject({
+    project: fixture.project,
+    fixtureRoot: fixture.fixtureRoot,
+    inspect: ({ program, checker, ts }) => {
+      const entry = program.getSourceFile(path.join(fixture.fixtureRoot, 'entry.ts'));
+      const declaration = entry.statements[1].declarationList.declarations[0];
+      const helper = program.getSourceFile(path.join(fixture.fixtureRoot, 'helper.ts'));
+      assert.equal(checker.getTypeAtLocation(declaration.initializer).flags & ts.TypeFlags.NumberLiteral, ts.TypeFlags.NumberLiteral);
+      assert.ok(helper);
+      return program.getSourceFiles().filter(source => !program.isSourceFileDefaultLibrary(source))
+        .map(source => path.resolve(source.fileName)).sort();
+    },
+  });
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+  assert.deepEqual(result.inspection, [path.join(fixture.fixtureRoot, 'entry.ts'), path.join(fixture.fixtureRoot, 'helper.ts')].sort());
+});
+
+test('[inspection-gate] mismatch and omitted callbacks do not expose inspection; async callbacks are rejected', async t => {
+  const fixture = await materializeFixtureProject({ files: { 'entry.ts': 'const value = 1;\n' } });
+  t.after(fixture.cleanup);
+  const base = { project: fixture.project, fixtureRoot: fixture.fixtureRoot };
+  const plain = await compileFixtureProject(base);
+  assert.equal(Object.hasOwn(plain, 'inspection'), false);
+  const mismatch = await compileFixtureProject({ ...base, expected: [{ code: 9999, file: path.join(fixture.fixtureRoot, 'entry.ts'), start: 0, end: 1 }], inspect: () => 'must not run' });
+  assert.equal(mismatch.ok, false);
+  assert.equal(Object.hasOwn(mismatch, 'inspection'), false);
+  await assert.rejects(compileFixtureProject({ ...base, inspect: async () => { throw new Error('async inspector failure'); } }), /inspect must be synchronous/);
+});
+
+test('[fixture-helper] rejects unsafe relative file maps and removes a materialized project', async () => {
+  await assert.rejects(materializeFixtureProject({ files: { '../escape.ts': 'export {}' } }), /Unsafe fixture file path/);
+  const fixture = await materializeFixtureProject({ files: { 'nested/entry.ts': 'export {}' }, compilerOptions: { noEmit: true } });
+  await fixture.cleanup();
+  await assert.rejects(fs.stat(fixture.parent), { code: 'ENOENT' });
 });
 
 test('[extras] unrelated diagnostics cannot satisfy a marked expected error', async t => {

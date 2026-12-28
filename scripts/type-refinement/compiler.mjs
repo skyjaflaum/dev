@@ -81,7 +81,7 @@ function markedSource(file, text) {
 }
 
 /** Compile only fixture sources using an isolated noEmit project's effective options. */
-export async function compileFixtureProject({ project, fixtureRoot, expected = 'markers' }) {
+export async function compileFixtureProject({ project, fixtureRoot, expected = 'markers', inspect }) {
   const configPath = path.resolve(project);
   const fixturePath = path.resolve(fixtureRoot);
   const config = ts.readConfigFile(configPath, ts.sys.readFile);
@@ -132,5 +132,16 @@ export async function compileFixtureProject({ project, fixtureRoot, expected = '
   const normalize = item => `${item.code}|${item.file ? path.resolve(item.file) : '<global>'}|${item.start}|${item.end}`;
   const want = expectationList.map(normalize).sort();
   const got = actual.map(normalize).sort();
-  return { ok: want.length === got.length && want.every((value, index) => value === got[index]), expected: expectationList, diagnostics: actual };
+  const ok = want.length === got.length && want.every((value, index) => value === got[index]);
+  const result = { ok, expected: expectationList, diagnostics: actual };
+  if (inspect !== undefined && typeof inspect !== 'function') throw new TypeError('inspect must be a synchronous function.');
+  if (inspect && ok) {
+    const inspection = inspect({ ts, program, checker: program.getTypeChecker() });
+    if (inspection && typeof inspection.then === 'function') {
+      Promise.resolve(inspection).catch(() => {});
+      throw new TypeError('inspect must be synchronous.');
+    }
+    result.inspection = inspection;
+  }
+  return result;
 }
