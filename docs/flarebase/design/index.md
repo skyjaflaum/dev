@@ -7,11 +7,11 @@
 - [Bootstrap, evidence and open decisions](evidence.md)
 - [Decomposition and platform comparison](decomposition.md)
 - [Worker and role specifications](workers/index.md)
-- [Data flows, permissions and lifecycle](https://github.com/aRustyDev/flarebase/blob/5f612fab7ed3b1a0ffa5adcfed20053f79ae4fef/docs/design/flarebase/phase5/index.md)
-- [Runtime tradeoffs and qualification](https://github.com/aRustyDev/flarebase/blob/5f612fab7ed3b1a0ffa5adcfed20053f79ae4fef/docs/design/flarebase/runtime/index.md)
-- [Reconciled stage design](https://github.com/aRustyDev/flarebase/blob/5f612fab7ed3b1a0ffa5adcfed20053f79ae4fef/docs/design/flarebase/stages/index.md)
-- [Role-stage task graph](https://github.com/aRustyDev/flarebase/blob/5f612fab7ed3b1a0ffa5adcfed20053f79ae4fef/docs/design/flarebase/tasks/index.md)
-- [Delivery roadmap](https://github.com/aRustyDev/flarebase/blob/5f612fab7ed3b1a0ffa5adcfed20053f79ae4fef/docs/design/flarebase/roadmap/index.md)
+- [Data flows, permissions and lifecycle](phase5/index.md)
+- [Runtime tradeoffs and qualification](runtime/index.md)
+- [Reconciled stage design](stages/index.md)
+- [Role-stage task graph](tasks/index.md)
+- [Delivery roadmap](roadmap/index.md)
 - [Architecture decision records](adrs/index.md)
 
 The proposed system controls migrations on preconfigured D1 targets. The first useful slice uses a synthetic scoped caller, one disposable bound target and one allowlisted migration, including a target receipt, stale-approval and scope denial, invalid-SQL rollback, and lost-response lookup. Nothing in this bundle authorizes actual provisioning or execution.
