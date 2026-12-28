@@ -54,3 +54,17 @@ node --test --test-concurrency=1 --test-timeout=40000 test/drift.test.mjs
 ```
 
 The three cases are adapted from Hestia's `cloudflare-poc/test/drift.test.mjs` at donor revision `45257031c7e3a568147af6ff154d0b0cb689fdac`, under the [MPL-2.0 license](../LICENSE). They keep the donor case names and assertions. The first case bounds the SQLite clock window around overlapping calls and checks the stored deadline against the configured 300-second interval. Its batch adapter preserves the sequential SQLite statement effects and returns ordered `{ meta: { changes } }` results in the D1 response shape. Each case applies the Worker's migration SQL to in-memory SQLite and closes the database after its assertions. These cases exercise synthetic scheduling and SQL effects; the existing `test/*.test.mjs` selector includes this file.
+
+## Operator-state local replay
+
+From `workers/civn--control`, run the focused selector with Node 26.14.0 and the repository lockfile dependencies installed using npm 11.21.3 (including esbuild 0.27.7).
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/operator-state.test.mjs
+```
+
+The seven cases cover rollback history, stale-plan invalidation, retry convergence, and rejection of competing proposals or stale fences. They check current grants and tokens when reserving, state-read authorization for rollback and receipt lookup, and receipt visibility for current authorized input. An expired reservation case verifies lock release and fence advance.
+
+Each case uses sequential calls and in-memory SQLite in one synthetic workspace. The default Worker selector, `node --test --test-concurrency=1 --test-timeout=40000 test/*.test.mjs`, includes this file.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/operator-state.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `f1bcb88e5c39f8b2d6c348d7df88b16e4bf6aaa7`) under the [MPL-2.0 license](../LICENSE).
