@@ -505,3 +505,8 @@ Follow parentheses to the exact single- or double-quoted tag `null`. Escapes, co
 Follow parentheses to a `typeof` expression. Wrapping the result in another call ends the match.
 
 [Consumer and tests](lint/ts-refinement-403-01.md) · [Definition](../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-403-01.yml)
+
+
+## Enrollment profiles
+
+The [project profile guide](../../../../.github/config/ast-grep/README.md#reusable-project-profiles) documents root-scoped includes and excludes, optional tsconfig metadata, per-rule narrowing, exact preview output, legacy precedence and overlap rejection. TS-231.01 accepts registry and key-type identifiers. TS-386.02 accepts an environment identifier. TS-277.02 is declaration-only under an explicitly selected literal output directory.

@@ -196,7 +196,7 @@ Run `npm run ast-grep:partial` for Partial advisories and enrolled Partial polic
 
 30 checks · 57 parser variants
 
-Strong policy YAML is off by default. The [active enrollment list](../../../../.github/config/ast-grep/enrollments.json) starts empty. The values below show [example severities](../../../../.github/config/ast-grep/examples/enrollments.json). Use `npm run ast-grep:lint:scoped` for enrolled Strong checks.
+Strong policy YAML is off by default. The [active enrollment list](../../../../.github/config/ast-grep/enrollments.json) starts empty. The values below show [example severities](../../../../.github/config/ast-grep/examples/enrollments.json). Use `npm run ast-grep:lint:scoped` for enrolled Strong checks. See the [profile adoption, preview and removal guide](../../../../.github/config/ast-grep/README.md#reusable-project-profiles).
 
 Use the same enrollment list for the 25 scoped Partial policies. Run `npm run ast-grep:partial:scoped` for those policies alone. The [Partial policy guide](../../../../.github/config/ast-grep/README.md#partial-checks) covers persistent paths and severity, and each page includes a one-time preview.
 

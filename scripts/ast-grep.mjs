@@ -238,20 +238,25 @@ function checkInventory() {
   console.log(version + ' · 28 Strong + 69 Partial checks · 190 rule variants, tests and snapshots');
 }
 
-function enrolled(file = 'enrollments.json') {
-  return enrollmentScans(base + '/' + file, rules, (entry, lang) => yaml(base + '/' + ruleFile(entry, lang)));
+function enrolled(file = 'enrollments.json', preview = false) {
+  return enrollmentScans(base + '/' + file, rules, (entry, lang) => yaml(base + '/' + ruleFile(entry, lang)), { preview });
 }
 
 function checkEnrollments() {
   const active = enrolled();
   const examples = enrolled('examples/enrollments.json');
-  assert.deepEqual(examples.map(item => item.rule).sort(),
+  assert.deepEqual(examples.jobs.map(item => item.rule).sort(),
     rules.filter(r => r.mode === 'scoped').map(r => r.id).sort(), 'Expected one example per scoped policy');
-  console.log('Validated enrollment configuration and examples · ' + active.length + ' active entries');
+  console.log('Validated enrollment configuration and examples · ' + active.jobs.length + ' active entries');
+}
+
+function previewEnrollments() {
+  const result = enrolled('enrollments.json', true);
+  console.log(JSON.stringify(result.preview, null, 2));
 }
 
 function scan(mode, family = 'strong') {
-  const jobs = mode === 'search' ? [] : enrolled().filter(job => job.family === family);
+  const jobs = mode === 'search' ? [] : enrolled().jobs.filter(job => job.family === family);
   if (mode !== 'scoped') {
     const selected = rules.filter(entry => entry.family === family && entry.mode === mode);
     const ids = selected.flatMap(entry => Object.values(entry.variants));
@@ -271,18 +276,19 @@ function scan(mode, family = 'strong') {
   const results = [];
   const verify = createDiagnosticVerifier();
   let scanned = false;
-  for (const { flags, ids, roots, rule } of jobs) {
+  for (const { flags, ids, roots, rule, ownerFiles } of jobs) {
     const paths = roots.filter(existsSync);
     if (!paths.length) continue; // Never let an empty path list fall back to the whole repository.
     const argv = ['scan', ...flags, '--inspect=summary', ...paths];
     const verifies = hasVerifiedRules(ids ?? [rule]);
-    const capture = compact || verifies;
+    const capture = compact || verifies || Boolean(ownerFiles);
     if (capture) argv.push('--json=compact');
     const result = run(argv, capture);
     scanned ||= !/scannedFileCount=0\b/.test(result.stderr);
     if (capture) {
       const matches = JSON.parse(result.stdout);
-      const verified = verifies ? verify(matches) : matches;
+      const owned = ownerFiles ? matches.filter(match => ownerFiles.has(match.file.replace(/^\.\//, ''))) : matches;
+      const verified = verifies ? verify(owned) : owned;
       if (compact) results.push(verified);
       else printScanDiagnostics(verified);
     }
@@ -295,7 +301,10 @@ function scan(mode, family = 'strong') {
 switch (command) {
   case 'sync': sync(true); break;
   case 'check': checkEnrollments(); checkInventory(); run(['test', '--include-off']); break;
-  case 'enrollments': checkEnrollments(); break;
+  case 'enrollments':
+    if (args[0] === '--preview') previewEnrollments();
+    else checkEnrollments();
+    break;
   case 'scoped':
   case 'lint':
   case 'search': scan(command); break;
