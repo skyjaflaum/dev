@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { unpack } from '../ci/worker-artifact.mjs';
-import { checkP02 } from '../tests/tenjin/p02-sdk.mjs';
-import { start } from '../tests/tenjin/p02-workerd.mjs';
-import { attemptCanary, bodyCanary, queryCanary } from '../tests/tenjin/p02/canaries.mjs';
+import { unpack } from '../../../ci/worker-artifact.mjs';
+import { checkP02 } from '../p02-sdk.mjs';
+import { start } from '../p02-workerd.mjs';
+import { attemptCanary, bodyCanary, queryCanary } from '../p02/canaries.mjs';
 
 const [artifacts] = process.argv.slice(2);
 if (!artifacts || !/^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA ?? '')) {
