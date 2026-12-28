@@ -1,5 +1,123 @@
 id: ts-refinement-312-01-tsx
 snapshots:
+  "export default ((function (ids: (((string[])))) { return ids.length }))":
+    labels:
+    - source: "ids: (((string[])))"
+      style: primary
+      start: 27
+      end: 46
+    - source: "export default ((function (ids: (((string[])))) { return ids.length }))"
+      style: secondary
+      start: 0
+      end: 71
+    - source: "((function (ids: (((string[])))) { return ids.length }))"
+      style: secondary
+      start: 15
+      end: 71
+    - source: "(function (ids: (((string[])))) { return ids.length })"
+      style: secondary
+      start: 16
+      end: 70
+    - source: "function (ids: (((string[])))) { return ids.length }"
+      style: secondary
+      start: 17
+      end: 69
+    - source: "(ids: (((string[]))))"
+      style: secondary
+      start: 26
+      end: 47
+    - source: string[]
+      style: secondary
+      start: 35
+      end: 43
+    - source: (string[])
+      style: secondary
+      start: 34
+      end: 44
+    - source: ((string[]))
+      style: secondary
+      start: 33
+      end: 45
+    - source: (((string[])))
+      style: secondary
+      start: 32
+      end: 46
+    - source: ": (((string[])))"
+      style: secondary
+      start: 30
+      end: 46
+  "export default ((function* (ids?: (string[])) { yield ids?.length }))":
+    labels:
+    - source: "ids?: (string[])"
+      style: primary
+      start: 28
+      end: 44
+    - source: "export default ((function* (ids?: (string[])) { yield ids?.length }))"
+      style: secondary
+      start: 0
+      end: 69
+    - source: "((function* (ids?: (string[])) { yield ids?.length }))"
+      style: secondary
+      start: 15
+      end: 69
+    - source: "(function* (ids?: (string[])) { yield ids?.length })"
+      style: secondary
+      start: 16
+      end: 68
+    - source: "function* (ids?: (string[])) { yield ids?.length }"
+      style: secondary
+      start: 17
+      end: 67
+    - source: "(ids?: (string[]))"
+      style: secondary
+      start: 27
+      end: 45
+    - source: string[]
+      style: secondary
+      start: 35
+      end: 43
+    - source: (string[])
+      style: secondary
+      start: 34
+      end: 44
+    - source: ": (string[])"
+      style: secondary
+      start: 32
+      end: 44
+  "export default (function* (ids: Array<string>) { yield ids.length })":
+    labels:
+    - source: "ids: Array<string>"
+      style: primary
+      start: 27
+      end: 45
+    - source: "export default (function* (ids: Array<string>) { yield ids.length })"
+      style: secondary
+      start: 0
+      end: 68
+    - source: "(function* (ids: Array<string>) { yield ids.length })"
+      style: secondary
+      start: 15
+      end: 68
+    - source: "function* (ids: Array<string>) { yield ids.length }"
+      style: secondary
+      start: 16
+      end: 67
+    - source: "(ids: Array<string>)"
+      style: secondary
+      start: 26
+      end: 46
+    - source: Array
+      style: secondary
+      start: 32
+      end: 37
+    - source: Array<string>
+      style: secondary
+      start: 32
+      end: 45
+    - source: ": Array<string>"
+      style: secondary
+      start: 30
+      end: 45
   "export default function (ids: string[]) { return ids.length }":
     labels:
     - source: "ids: string[]"
@@ -104,6 +222,112 @@ snapshots:
       style: secondary
       start: 26
       end: 36
+  "export function grouped(ids: (string[])) {}":
+    labels:
+    - source: "ids: (string[])"
+      style: primary
+      start: 24
+      end: 39
+    - source: "export function grouped(ids: (string[])) {}"
+      style: secondary
+      start: 0
+      end: 43
+    - source: "function grouped(ids: (string[])) {}"
+      style: secondary
+      start: 7
+      end: 43
+    - source: "(ids: (string[]))"
+      style: secondary
+      start: 23
+      end: 40
+    - source: string[]
+      style: secondary
+      start: 30
+      end: 38
+    - source: (string[])
+      style: secondary
+      start: 29
+      end: 39
+    - source: ": (string[])"
+      style: secondary
+      start: 27
+      end: 39
+  "export function groupedGeneric(ids: (Array<string>)) {}":
+    labels:
+    - source: "ids: (Array<string>)"
+      style: primary
+      start: 31
+      end: 51
+    - source: "export function groupedGeneric(ids: (Array<string>)) {}"
+      style: secondary
+      start: 0
+      end: 55
+    - source: "function groupedGeneric(ids: (Array<string>)) {}"
+      style: secondary
+      start: 7
+      end: 55
+    - source: "(ids: (Array<string>))"
+      style: secondary
+      start: 30
+      end: 52
+    - source: Array
+      style: secondary
+      start: 37
+      end: 42
+    - source: Array<string>
+      style: secondary
+      start: 37
+      end: 50
+    - source: (Array<string>)
+      style: secondary
+      start: 36
+      end: 51
+    - source: ": (Array<string>)"
+      style: secondary
+      start: 34
+      end: 51
+  "export function groupedOptional(ids?: (((Array<string>)))) {}":
+    labels:
+    - source: "ids?: (((Array<string>)))"
+      style: primary
+      start: 32
+      end: 57
+    - source: "export function groupedOptional(ids?: (((Array<string>)))) {}"
+      style: secondary
+      start: 0
+      end: 61
+    - source: "function groupedOptional(ids?: (((Array<string>)))) {}"
+      style: secondary
+      start: 7
+      end: 61
+    - source: "(ids?: (((Array<string>))))"
+      style: secondary
+      start: 31
+      end: 58
+    - source: Array
+      style: secondary
+      start: 41
+      end: 46
+    - source: Array<string>
+      style: secondary
+      start: 41
+      end: 54
+    - source: (Array<string>)
+      style: secondary
+      start: 40
+      end: 55
+    - source: ((Array<string>))
+      style: secondary
+      start: 39
+      end: 56
+    - source: (((Array<string>)))
+      style: secondary
+      start: 38
+      end: 57
+    - source: ": (((Array<string>)))"
+      style: secondary
+      start: 36
+      end: 57
   "export function optional(ids?: string[]) {}":
     labels:
     - source: "ids?: string[]"

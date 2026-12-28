@@ -8,22 +8,30 @@ Review an array annotation on a direct, non-rest parameter of an exported functi
 
 ## Limitation review
 
-**Latest verdict** · Approved with limitations · 27 December 2026
+**Historical verdict** · Approved with limitations · 27 December 2026
 
 | Limitation | Disposition | Follow-up |
 | --- | --- | --- |
-| The advisory misses parenthesized default-exported functions and parenthesized mutable array annotations. | Fix in AST-Grep · coverage expansion | Unwrap only parentheses on direct function or generator exports and on written mutable array types. Snapshot the full parameter and preserve the exclusions for readonly types, unions, rest parameters, arrows, nested methods and call wrappers in both parsers. |
+| The advisory misses parenthesized default-exported functions and parenthesized mutable array annotations. | Resolved · covered by current fixtures | Recursive immediate-parenthesis handling for the direct default export value and the written array type; nested function bodies and all listed exclusions remain quiet in both parsers. |
 | Body can mutate array through aliases or calls, so a readonly recommendation is not established by this match. | Type-aware tooling | Use the owning TypeScript project and its downstream callers with a trial readonly parameter. Follow local aliases and typed consumer calls, retaining one read-only consumer, one mutable consumer and one direct alias mutation in the proof. Check for runtime mutation hidden by assertions or external code. |
 
 The structured review records fixtures, diagnostic ranges and the decisions from both review passes. [Review evidence](../review-results.json)
 
 ## Repair verification
 
-**Repair review verdict** · Approved with limitations
+**Historical repair review verdict** · Approved with limitations
 
 Direct exported function and generator formals, including anonymous defaults and optional parameters, are checked for the direct written array shape. Rest parameters and nested callback formals are excluded. Grouped export values or array annotations remain outside this shape.
 
 6 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-312-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-312-01-tsx.yml)
+
+## Current verification
+
+**28 December 2026**
+
+The grouped-value and grouped-array gaps are covered. Parentheses recurse only along immediate parenthesized-expression ancestors to the export value and immediate parenthesized-type children to the written array type. Nested functions, including nested generators in a grouped default export, remain excluded.
+
+The focused TypeScript and TSX native fixtures now have 15 positive and 14 negative snippets each. The integration regression checks unique findings, full UTF-8 parameter byte spans, hint severity, default-off behavior and excluded test paths. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-312-01.yml) · [TSX cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-312-01-tsx.yml)
 
 ## Original independent review
 
@@ -93,8 +101,8 @@ This check supplies no `rewrite`, `transform` or `fix`.
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-312-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-312-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-312-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-312-01-snapshot.yml) | 8 | 6 |
-| TSX · [`ts-refinement-312-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-312-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-312-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-312-01-tsx-snapshot.yml) | 8 | 6 |
+| TypeScript · [`ts-refinement-312-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-312-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-312-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-312-01-snapshot.yml) | 14 | 15 |
+| TSX · [`ts-refinement-312-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-312-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-312-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-312-01-tsx-snapshot.yml) | 14 | 15 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

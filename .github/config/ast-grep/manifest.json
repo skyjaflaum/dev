@@ -1416,7 +1416,7 @@
         "TypeScript": "ts-refinement-312-01",
         "Tsx": "ts-refinement-312-01-tsx"
       },
-      "utilities": []
+      "utilities": ["at-default-export-value", "mutable-array"]
     },
     {
       "family": "partial",

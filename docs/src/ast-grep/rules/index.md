@@ -30,7 +30,7 @@ The earlier catalog evaluation approved 19 checks outright and 78 with limitatio
 
 The current catalog records 16 approved, 81 approved with limitations, and 0 changes required.
 
-[TS-066.03](lint/ts-refinement-066-03.md#pr-candidate-verification) now excludes asynchronous loop headers in TypeScript and TSX. The ordinary loop regressions assert the full diagnostic range and hint severity. The optional [TS-312.01 expansion](lint/ts-refinement-312-01.md#limitation-review) remains a follow-up.
+[TS-066.03](lint/ts-refinement-066-03.md#pr-candidate-verification) now excludes asynchronous loop headers in TypeScript and TSX. The ordinary loop regressions assert the full diagnostic range and hint severity. The [TS-312.01 grouped parameter repair](lint/ts-refinement-312-01.md#current-verification) now covers parenthesized default exports and array types with nested-function exclusions in both parsers.
 
 The Strong and Partial scans each checked 54 eligible files on the PR base. They reported 143 and 81 advisory findings respectively. The rule validation job checks the rule inventory and tests.
 
@@ -57,7 +57,7 @@ SKILL decisions propose checks for the [TypeScript Worker refinement skill](../.
 | AST-Grep follow-up | Classification | Regression |
 | --- | --- | --- |
 | [`ts-refinement-066-03`](lint/ts-refinement-066-03.md#limitation-review) | Defect | Exclude the loop header’s `await` token. Test full ranges for ordinary loops, including a destructured binding, `await` in the body and an identifier named `await`. Cover a comment before the asynchronous header token, nested owners and excluded paths in both parsers. |
-| [`ts-refinement-312-01`](lint/ts-refinement-312-01.md#limitation-review) | Expansion | Unwrap only parentheses on direct function or generator exports and on written mutable array types. Snapshot the full parameter and preserve the exclusions for readonly types, unions, rest parameters, arrows, nested methods and call wrappers in both parsers. |
+| [`ts-refinement-312-01`](lint/ts-refinement-312-01.md#limitation-review) | Historical expansion | Unwrap only parentheses on direct function or generator exports and on written mutable array types. Snapshot the full parameter and preserve the exclusions for readonly types, unions, rest parameters, arrows, nested methods and call wrappers in both parsers. |
 
 Verified 190 native suites, 59 integration tests, 255 published examples, 17 stored limitation cases, 224 fresh configured cases and all 85 activation variants.
 
