@@ -6,18 +6,18 @@ The Backup Worker remains deferred in Deja PoC. The fixture uses in-memory R2 an
 
 ## Local replay
 
-From this fixture directory, use Node.js 26.14.0 to run the eight selected tests. The [permission guard](no-network.mjs) checks environment and capability restrictions before loading the tests.
+Run from the checkout root.
 
 ```sh
-fixture=$(pwd -P)
-test "$(node --version)" = v26.14.0
-env -i "$(command -v node)" --permission \
-  --allow-fs-read="$fixture/no-network.mjs" \
-  --allow-fs-read="$fixture/apps/backup/src/core.ts" \
-  --allow-fs-read="$fixture/apps/backup/test/backup.fixture.ts" \
-  --import "$fixture/no-network.mjs" \
-  --test-skip-pattern='^a populated application SQL export survives backup verification and isolated restore$' \
-  "$fixture/apps/backup/test/backup.fixture.ts"
+tests/deja/fixtures/backup-core/run.sh
 ```
 
-Expect eight passes and zero ambient fetch calls. These are local core tests. The authenticated disabled caller, effective grants, automatic redaction and full restore checks have separate evidence. The fixture does not exercise a Worker invocation or start a real Workflow.
+Run from the fixture directory.
+
+```sh
+./run.sh
+```
+
+Both commands require Node.js v26.14.0 on `PATH`. The runner resolves the physical fixture directory, checks the Node executable and version, and clears the inherited environment. It grants read access only to the selector, [permission guard](no-network.mjs), core implementation, and fixture test. The guard loads before the tests and verifies the empty environment and denied network, write, child process, worker, addon, and FFI permissions.
+
+The selector matches eight exact test names, emits TAP through completion, and requires exactly one pass for each name. It rejects failures, skips, todos, and missing, duplicate, or unexpected results. Expect eight passes, zero skips or todos, and `Ambient fetch calls: 0`. The full application restore and Worker runtime checks have separate qualification.
