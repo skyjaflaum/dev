@@ -23,11 +23,11 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Destructuring and loop destinations and wrapped callees are excluded. Computed keys, defaults, indexes and call arguments still report the exact evaluated indexed access.
 
-10 original reproducer checks passed. 12 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-091-02.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-091-02-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/read-access-repairs.test.mjs)
+10 original reproducer checks passed. 12 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-091-02.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-091-02-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/read-access-repairs.test.mjs)
 
 ## Compiler evidence: narrowing and key symbols
 
-A synthetic isolated TypeScript 5.9.3 fixture compiled with `strict` and `noEmit`. Guarded access on a finite object and unguarded access on `Record<string, number>` compiled; unguarded access on the finite object produced exactly TS7053. In a nested shadowing case, the guard referenced the parameter declaration while the indexed access referenced the inner `const key`. This demonstrates why spelling alone cannot establish binding identity. [Compiler fixture](../../../../../.github/config/type-refinement/tests/compiler.test.mjs).
+A synthetic isolated TypeScript 5.9.3 fixture compiled with `strict` and `noEmit`. Guarded access on a finite object and unguarded access on `Record<string, number>` compiled; unguarded access on the finite object produced exactly TS7053. In a nested shadowing case, the guard referenced the parameter declaration while the indexed access referenced the inner `const key`. This demonstrates why spelling alone cannot establish binding identity. [Compiler fixture](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/compiler.test.mjs).
 
 ## Original independent review
 
@@ -104,9 +104,9 @@ Shared predicates · [`callable-boundary`](../utilities.md#callable-boundary) ·
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-091-02`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-091-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-091-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-091-02-snapshot.yml) | 7 | 12 |
-| TSX · [`ts-refinement-091-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-091-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-091-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-091-02-tsx-snapshot.yml) | 7 | 12 |
+| TypeScript · [`ts-refinement-091-02`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-091-02.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-091-02.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-091-02-snapshot.yml) | 7 | 12 |
+| TSX · [`ts-refinement-091-02-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-091-02-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-091-02-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-091-02-tsx-snapshot.yml) | 7 | 12 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

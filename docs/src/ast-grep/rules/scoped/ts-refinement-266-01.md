@@ -12,7 +12,7 @@ Review named nondefault direct exports with no immediately leading JSDoc block, 
 
 Named nondefault declarations are checked using the runner's owning leading comment. An unrelated trailing comment or intervening non-doc comment does not suppress the finding. TypeScript classifies a comment after a Unicode line separator following a statement as trailing.
 
-16 original reproducer checks passed. 12 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-266-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-266-01-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/verifier.test.mjs)
+16 original reproducer checks passed. 12 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-266-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-266-01-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/verifier.test.mjs)
 
 Use the npm command for verified results. Its native YAML and snapshots show candidates.
 
@@ -45,7 +45,7 @@ An adjacent comment can be detached in meaning. Re-exports and overload document
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Add documentation for this direct export.
 
@@ -92,9 +92,9 @@ Reusable profiles are tracked in [#41 · Project path enrollment profiles](https
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-266-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-266-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-266-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-266-01-snapshot.yml) | 6 | 4 |
-| TSX · [`ts-refinement-266-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-266-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-266-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-266-01-tsx-snapshot.yml) | 6 | 4 |
+| TypeScript · [`ts-refinement-266-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-266-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-266-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-266-01-snapshot.yml) | 6 | 4 |
+| TSX · [`ts-refinement-266-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-266-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-266-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-266-01-tsx-snapshot.yml) | 6 | 4 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

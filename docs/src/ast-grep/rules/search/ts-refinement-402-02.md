@@ -25,7 +25,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 The switch belongs to the nearest named function declaration body. The direct string parameter and at least two written string cases remain mandatory. Parameter initializers and nested callable inheritance are excluded.
 
-16 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-402-02.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-402-02-tsx.yml)
+16 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-402-02.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-402-02-tsx.yml)
 
 ## Original independent review
 
@@ -111,9 +111,9 @@ Local predicates · `literal-switch-parameter`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-402-02`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-402-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-402-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-402-02-snapshot.yml) | 7 | 11 |
-| TSX · [`ts-refinement-402-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-402-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-402-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-402-02-tsx-snapshot.yml) | 7 | 11 |
+| TypeScript · [`ts-refinement-402-02`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/search/ts-refinement-402-02.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-402-02.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-402-02-snapshot.yml) | 7 | 11 |
+| TSX · [`ts-refinement-402-02-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/search/ts-refinement-402-02-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-402-02-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-402-02-tsx-snapshot.yml) | 7 | 11 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

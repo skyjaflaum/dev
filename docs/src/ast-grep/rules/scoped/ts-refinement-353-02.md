@@ -35,7 +35,7 @@ An external template may guarantee the element, but the assertion itself cannot 
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `hint`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `hint`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Keep selector nullability and narrow the element before subtype-specific use.
 
@@ -85,9 +85,9 @@ Local predicates · [`element-type`](../utilities.md#ts-refinement-353-02-elemen
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-353-02`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-353-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-353-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-353-02-snapshot.yml) | 3 | 4 |
-| TSX · [`ts-refinement-353-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-353-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-353-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-353-02-tsx-snapshot.yml) | 2 | 4 |
+| TypeScript · [`ts-refinement-353-02`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-353-02.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-353-02.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-353-02-snapshot.yml) | 3 | 4 |
+| TSX · [`ts-refinement-353-02-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-353-02-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-353-02-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-353-02-tsx-snapshot.yml) | 2 | 4 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

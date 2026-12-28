@@ -38,7 +38,7 @@ The implementation may preserve absence intentionally, and an alias can hide opt
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Review broad written return annotations on configured normalizers.
 
@@ -88,9 +88,9 @@ Local predicates · [`broad-return`](../utilities.md#ts-refinement-066-01-broad-
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-066-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-066-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-066-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-066-01-snapshot.yml) | 5 | 7 |
-| TSX · [`ts-refinement-066-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-066-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-066-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-066-01-tsx-snapshot.yml) | 5 | 7 |
+| TypeScript · [`ts-refinement-066-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-066-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-066-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-066-01-snapshot.yml) | 5 | 7 |
+| TSX · [`ts-refinement-066-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-066-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-066-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-066-01-tsx-snapshot.yml) | 5 | 7 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

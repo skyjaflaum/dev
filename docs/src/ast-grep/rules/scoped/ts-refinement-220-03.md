@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Both parsers reported the supported two-return body in a generic export. Written predicates and assertions and unexported functions stayed quiet. Other return shapes remain outside the inventory.
 
-2 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-220-03.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-220-03-tsx.yml)
+2 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-220-03.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-220-03-tsx.yml)
 
 ## Original independent review
 
@@ -53,7 +53,7 @@ Other branch shapes can hide incomplete handling. A broad annotation may still a
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `hint`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `hint`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Declare the public return contract.
 
@@ -81,9 +81,9 @@ function local(ok: boolean) { if (ok) { return 200; } return 503; }
 export function isText(value: unknown): value is string { if (typeof value === "string") { return true; } return false; }
 ````
 
-[Configured boundary tests](../../../../../.github/config/ast-grep/integration/milestone-boundaries.test.mjs).
+[Configured boundary tests](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/milestone-boundaries.test.mjs).
 
-Compiler evidence uses the synthetic `strict`, `noEmit` fixture project with TypeScript 5.9.3; see [Compiler fixtures](../../../../../.github/config/type-refinement/tests/milestone-boundaries.test.mjs) for exact checker observations and diagnostics. The broad `number` fallback accepts `504` while an exhaustive caller rejects the broad result with TS2345; the `200 | 503` contract rejects `504` at the return with TS2322 and permits the exhaustive caller. This does not establish behavior for an enrolled project configuration.
+Compiler evidence uses the synthetic `strict`, `noEmit` fixture project with TypeScript 5.9.3; see [Compiler fixtures](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/milestone-boundaries.test.mjs) for exact checker observations and diagnostics. The broad `number` fallback accepts `504` while an exhaustive caller rejects the broad result with TS2345; the `200 | 503` contract rejects `504` at the return with TS2322 and permits the exhaustive caller. This does not establish behavior for an enrolled project configuration.
 
 ## Examples
 
@@ -123,9 +123,9 @@ Shared predicates · [`direct-export`](../utilities.md#direct-export)
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-220-03`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-220-03.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-220-03.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-220-03-snapshot.yml) | 5 | 9 |
-| TSX · [`ts-refinement-220-03-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-220-03-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-220-03-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-220-03-tsx-snapshot.yml) | 5 | 9 |
+| TypeScript · [`ts-refinement-220-03`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-220-03.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-220-03.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-220-03-snapshot.yml) | 5 | 9 |
+| TSX · [`ts-refinement-220-03-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-220-03-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-220-03-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-220-03-tsx-snapshot.yml) | 5 | 9 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

@@ -24,7 +24,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Recognizes leading self-closing reference spellings, including mixed case and empty targets. This is a lexical inventory and does not apply compiler precedence when several directives share an element or accept otherwise malformed attributes.
 
-4 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-335-03.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-335-03-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/compiler-regressions.test.mjs)
+4 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-335-03.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-335-03-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/compiler-regressions.test.mjs)
 
 ## Original independent review
 
@@ -110,7 +110,7 @@ The malformed trailing-attribute form is recognized by TypeScript and TSX Source
 export {};
 ```
 
-Both following forms are lexical matches. Compiler precedence differs: the mixed form sets `hasNoDefaultLib` and has no type-reference directives; the types-only form records `node` and leaves `hasNoDefaultLib` false. These fields describe compiler recognition, not package resolution. See the [TS/TSX compiler regression](../../../../../.github/config/ast-grep/integration/compiler-regressions.test.mjs) and the [Array.at library-need recipe](../references/compiler-and-types.md#triple-slash-reference-need-ts-33503).
+Both following forms are lexical matches. Compiler precedence differs: the mixed form sets `hasNoDefaultLib` and has no type-reference directives; the types-only form records `node` and leaves `hasNoDefaultLib` false. These fields describe compiler recognition, not package resolution. See the [TS/TSX compiler regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/compiler-regressions.test.mjs) and the [Array.at library-need recipe](../references/compiler-and-types.md#triple-slash-reference-need-ts-33503).
 
 ```ts
 /// <reference no-default-lib="true" types="node" />
@@ -134,9 +134,9 @@ This check supplies no `rewrite`, `transform` or `fix`.
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-335-03`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-335-03.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-335-03.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-03-snapshot.yml) | 12 | 8 |
-| TSX · [`ts-refinement-335-03-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-335-03-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-335-03-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-03-tsx-snapshot.yml) | 12 | 8 |
+| TypeScript · [`ts-refinement-335-03`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/search/ts-refinement-335-03.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-335-03.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-03-snapshot.yml) | 12 | 8 |
+| TSX · [`ts-refinement-335-03-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/search/ts-refinement-335-03-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-335-03-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-03-tsx-snapshot.yml) | 12 | 8 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

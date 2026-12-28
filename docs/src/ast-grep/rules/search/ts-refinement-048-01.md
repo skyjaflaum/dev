@@ -23,12 +23,12 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 The adjacent empty accumulator and one nonspread push are required. Standalone comments break adjacency, as do asynchronous iteration and a shadowing binder.
 
-8 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-048-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-048-01-tsx.yml)
+8 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-048-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-048-01-tsx.yml)
 
 
 ## Follow-up evidence · adjacency and loop boundary
 
-Both an inline comment and a standalone sibling comment between the empty array declaration and loop are nonmatches in TS and TSX. Existing statement, await, spread and same-name binder exclusions remain covered. The runtime loop and map comparison is recorded in [control-flow evidence](../../../../../.agents/skills/typescript-worker-refinement/references/control-flow.md#ts-04801--loop-versus-map).
+Both an inline comment and a standalone sibling comment between the empty array declaration and loop are nonmatches in TS and TSX. Existing statement, await, spread and same-name binder exclusions remain covered. The runtime loop and map comparison is recorded in [control-flow evidence](https://github.com/skyjaflaum/dev/blob/main/.agents/skills/typescript-worker-refinement/references/control-flow.md#ts-04801--loop-versus-map).
 
 ## Original independent review
 
@@ -105,9 +105,9 @@ Shared predicates · [`empty-array`](../utilities.md#empty-array)
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-048-01`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-048-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-048-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-048-01-snapshot.yml) | 3 | 12 |
-| TSX · [`ts-refinement-048-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-048-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-048-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-048-01-tsx-snapshot.yml) | 3 | 12 |
+| TypeScript · [`ts-refinement-048-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/search/ts-refinement-048-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-048-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-048-01-snapshot.yml) | 3 | 12 |
+| TSX · [`ts-refinement-048-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/search/ts-refinement-048-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-048-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-048-01-tsx-snapshot.yml) | 3 | 12 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

@@ -12,7 +12,7 @@ Report parameter properties in nonambient instance constructors, including ordin
 
 The configured advisory reports whole constructor parameter properties for ordinary and escaped quoted constructor names. Computed names, readonly nested in the parameter type, and unrelated methods are excluded.
 
-10 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-335-02.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-335-02-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/verifier.test.mjs) · [Integration regression](../../../../../.github/config/ast-grep/integration/compiler-regressions.test.mjs)
+10 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-335-02.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-335-02-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/verifier.test.mjs) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/compiler-regressions.test.mjs)
 
 Use the npm command for verified results. Its native YAML and snapshots show candidates.
 
@@ -89,9 +89,9 @@ Shared predicates · [`written-instance-constructor`](../utilities.md#written-in
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-335-02`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-335-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-335-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-02-snapshot.yml) | 9 | 9 |
-| TSX · [`ts-refinement-335-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-335-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-335-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-02-tsx-snapshot.yml) | 9 | 9 |
+| TypeScript · [`ts-refinement-335-02`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-335-02.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-335-02.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-02-snapshot.yml) | 9 | 9 |
+| TSX · [`ts-refinement-335-02-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-335-02-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-335-02-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-335-02-tsx-snapshot.yml) | 9 | 9 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

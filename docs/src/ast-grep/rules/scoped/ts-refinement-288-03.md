@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 The configured runner verifies leading comments on the owning statement or export and retains the statement range. Its presence check leaves the sufficiency of the reason to review. TypeScript classifies a comment after a Unicode line separator following a statement as trailing.
 
-14 original reproducer checks passed. 14 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-288-03.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-288-03-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/verifier.test.mjs)
+14 original reproducer checks passed. 14 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-288-03.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-288-03-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/verifier.test.mjs)
 
 Use the npm command for verified results. Its native YAML and snapshots show candidates.
 
@@ -57,7 +57,7 @@ A comment cannot establish that the asserted condition is true.
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Document the reason for this assertion.
 
@@ -73,7 +73,7 @@ To preview this policy in the configured paths, run the following from the repos
 
 ### Matches
 
-The configured verifier treats a rationale comment after U+2028 as trailing to the preceding statement, so the following exported assertion is reported. An LF makes the same comment leading and suppresses the finding. The published example reports the declaration span `const value = input!`. The configured fixtures report `const unicodeSeparated = input!;` for the exported case and `const unicodeLocal = input!;` for the local case. Nested callable ownership and `as const` controls remain separate. [Configured TypeScript and TSX comparisons](../../../../../.github/config/ast-grep/integration/verifier.test.mjs).
+The configured verifier treats a rationale comment after U+2028 as trailing to the preceding statement, so the following exported assertion is reported. An LF makes the same comment leading and suppresses the finding. The published example reports the declaration span `const value = input!`. The configured fixtures report `const unicodeSeparated = input!;` for the exported case and `const unicodeLocal = input!;` for the local case. Nested callable ownership and `as const` controls remain separate. [Configured TypeScript and TSX comparisons](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/verifier.test.mjs).
 
 ````ts
 const target = registry.get(id)!
@@ -124,9 +124,9 @@ Shared predicates · [`callable-boundary`](../utilities.md#callable-boundary)
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-288-03`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-288-03.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-288-03.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-288-03-snapshot.yml) | 7 | 2 |
-| TSX · [`ts-refinement-288-03-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-288-03-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-288-03-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-288-03-tsx-snapshot.yml) | 6 | 2 |
+| TypeScript · [`ts-refinement-288-03`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-288-03.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-288-03.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-288-03-snapshot.yml) | 7 | 2 |
+| TSX · [`ts-refinement-288-03-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-288-03-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-288-03-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-288-03-tsx-snapshot.yml) | 6 | 2 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

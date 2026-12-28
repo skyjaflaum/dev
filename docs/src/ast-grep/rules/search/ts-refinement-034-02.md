@@ -23,12 +23,12 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Ordered calls with direct receiver and property arguments, direct returns, and direct local initializers produce an if-level finding. Reversed order and nested callable uses remain excluded.
 
-10 original reproducer checks passed. 14 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-034-02.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-034-02-tsx.yml)
+10 original reproducer checks passed. 14 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-034-02.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-034-02-tsx.yml)
 
 
 ## Follow-up evidence · ordered direct shapes
 
-The direct ordered `touch(obj); return obj.p.length` shape reports in both parsers. Reversed order, a different receiver, a nested callable, `touch((obj))`, and `touch(obj); var x = obj.p.length` are recorded as nonmatches. These observations describe current parser behavior; the rule remains structural and cannot prove callee purity. See [control-flow evidence](../../../../../.agents/skills/typescript-worker-refinement/references/control-flow.md#ts-03402--callee-effects).
+The direct ordered `touch(obj); return obj.p.length` shape reports in both parsers. Reversed order, a different receiver, a nested callable, `touch((obj))`, and `touch(obj); var x = obj.p.length` are recorded as nonmatches. These observations describe current parser behavior; the rule remains structural and cannot prove callee purity. See [control-flow evidence](https://github.com/skyjaflaum/dev/blob/main/.agents/skills/typescript-worker-refinement/references/control-flow.md#ts-03402--callee-effects).
 
 ## Original independent review
 
@@ -100,9 +100,9 @@ Local predicates · `later-use` · `refined-access`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-034-02`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-034-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-034-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-034-02-snapshot.yml) | 10 | 5 |
-| TSX · [`ts-refinement-034-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-034-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-034-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-034-02-tsx-snapshot.yml) | 10 | 5 |
+| TypeScript · [`ts-refinement-034-02`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/search/ts-refinement-034-02.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-034-02.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-034-02-snapshot.yml) | 10 | 5 |
+| TSX · [`ts-refinement-034-02-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/search/ts-refinement-034-02-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-034-02-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-034-02-tsx-snapshot.yml) | 10 | 5 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

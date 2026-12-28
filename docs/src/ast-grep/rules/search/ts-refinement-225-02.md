@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 The required read starts the first non-comment const declaration, including a type annotation and later declarators. Earlier statements and later first-statement declarators do not qualify, and asynchronous iteration is excluded.
 
-10 original reproducer checks passed. 12 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-225-02.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-225-02-tsx.yml)
+10 original reproducer checks passed. 12 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-225-02.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-225-02-tsx.yml)
 
 ## Original independent review
 
@@ -65,7 +65,7 @@ Eager reads can change behavior for getters, proxies and mutation during iterati
 
 The [authored-source filters](../index.md#file-scope) apply under `workers/` and `packages/`.
 
-The paired early-exit trace is executable in the synthetic repository Node fixture: [Enumeration fixtures](../../../../../.github/config/type-refinement/tests/enumeration-effects.test.mjs).
+The paired early-exit trace is executable in the synthetic repository Node fixture: [Enumeration fixtures](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/enumeration-effects.test.mjs).
 
 ## Examples
 
@@ -99,9 +99,9 @@ No automatic edit is available. The design considered `rewrite`, `fix` under add
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-225-02`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-225-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-225-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-225-02-snapshot.yml) | 5 | 12 |
-| TSX · [`ts-refinement-225-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-225-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-225-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-225-02-tsx-snapshot.yml) | 5 | 12 |
+| TypeScript · [`ts-refinement-225-02`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/search/ts-refinement-225-02.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-225-02.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-225-02-snapshot.yml) | 5 | 12 |
+| TSX · [`ts-refinement-225-02-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/search/ts-refinement-225-02-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-225-02-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-225-02-tsx-snapshot.yml) | 5 | 12 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

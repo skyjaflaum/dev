@@ -79,9 +79,9 @@ Shared predicates · [`direct-union-top-type`](../utilities.md#direct-union-top-
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-402-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-402-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-402-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-402-01-snapshot.yml) | 6 | 8 |
-| TSX · [`ts-refinement-402-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-402-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-402-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-402-01-tsx-snapshot.yml) | 6 | 8 |
+| TypeScript · [`ts-refinement-402-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-402-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-402-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-402-01-snapshot.yml) | 6 | 8 |
+| TSX · [`ts-refinement-402-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-402-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-402-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-402-01-tsx-snapshot.yml) | 6 | 8 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs) · [Diagnostic ownership](../../../../../.github/config/ast-grep/integration/diagnostic-ownership.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs) · [Diagnostic ownership](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/diagnostic-ownership.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

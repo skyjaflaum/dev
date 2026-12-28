@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Nested patterned and loop destinations and wrapped callees are excluded. Computed keys and initializer defaults are evaluated reads and retain the outer loop finding.
 
-8 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-225-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-225-01-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/read-access-repairs.test.mjs)
+8 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-225-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-225-01-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/read-access-repairs.test.mjs)
 
 ## Original independent review
 
@@ -78,9 +78,9 @@ for (const k in o) { report(other[k]); }
 for (const k in o) { ({ value: o[k] } = source); }
 ````
 
-[TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-225-01.yml) · [TSX cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-225-01-tsx.yml).
+[TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-225-01.yml) · [TSX cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-225-01-tsx.yml).
 
-The paired enumeration trace is executable in the synthetic repository Node fixture: [Enumeration fixtures](../../../../../.github/config/type-refinement/tests/enumeration-effects.test.mjs).
+The paired enumeration trace is executable in the synthetic repository Node fixture: [Enumeration fixtures](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/enumeration-effects.test.mjs).
 
 ## Examples
 
@@ -116,9 +116,9 @@ Shared predicates · [`callable-boundary`](../utilities.md#callable-boundary) ·
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-225-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-225-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-225-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-225-01-snapshot.yml) | 6 | 12 |
-| TSX · [`ts-refinement-225-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-225-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-225-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-225-01-tsx-snapshot.yml) | 6 | 12 |
+| TypeScript · [`ts-refinement-225-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-225-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-225-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-225-01-snapshot.yml) | 6 | 12 |
+| TSX · [`ts-refinement-225-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-225-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-225-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-225-01-tsx-snapshot.yml) | 6 | 12 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

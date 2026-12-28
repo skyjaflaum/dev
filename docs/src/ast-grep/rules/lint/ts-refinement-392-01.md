@@ -12,7 +12,7 @@ Report an assertion function with a whitespace-only body, including U+FEFF. Comm
 
 An assertion declaration is reported for whitespace-only bodies across CRLF, LS, and U+FEFF. Comments, empty statements, and ordinary void returns are excluded.
 
-2 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-392-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-392-01-tsx.yml)
+2 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-392-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-392-01-tsx.yml)
 
 ## Original independent review
 
@@ -80,9 +80,9 @@ This check supplies no `rewrite`, `transform` or `fix`.
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-392-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-392-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-392-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-392-01-snapshot.yml) | 4 | 1 |
-| TSX · [`ts-refinement-392-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-392-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-392-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-392-01-tsx-snapshot.yml) | 4 | 1 |
+| TypeScript · [`ts-refinement-392-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-392-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-392-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-392-01-snapshot.yml) | 4 | 1 |
+| TSX · [`ts-refinement-392-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-392-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-392-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-392-01-tsx-snapshot.yml) | 4 | 1 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

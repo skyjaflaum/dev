@@ -23,7 +23,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Both parsers reported intersection aliases with complex generic headers, nested grouping and comment trivia. A third operand, a single leading operand, and qualified or generic operand names stayed quiet. Compiler traces determine cost.
 
-6 original reproducer checks passed. 14 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-370-05.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-370-05-tsx.yml)
+6 original reproducer checks passed. 14 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-370-05.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-370-05-tsx.yml)
 
 ## Original independent review
 
@@ -51,7 +51,7 @@ Only a compiler trace can establish whether a type is costly. Interface extensio
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Review this named intersection if compiler traces identify it.
 
@@ -103,9 +103,9 @@ Local predicates · `leading-name` · `named-intersection`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-370-05`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-370-05.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-370-05.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-370-05-snapshot.yml) | 5 | 4 |
-| TSX · [`ts-refinement-370-05-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-370-05-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-370-05-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-370-05-tsx-snapshot.yml) | 5 | 4 |
+| TypeScript · [`ts-refinement-370-05`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-370-05.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-370-05.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-370-05-snapshot.yml) | 5 | 4 |
+| TSX · [`ts-refinement-370-05-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-370-05-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-370-05-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-370-05-tsx-snapshot.yml) | 5 | 4 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

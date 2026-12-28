@@ -72,9 +72,9 @@ This check supplies no `rewrite`, `transform` or `fix`.
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-294`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-294.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-294.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-294-snapshot.yml) | 3 | 1 |
-| TSX · [`ts-refinement-294-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-294-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-294-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-294-tsx-snapshot.yml) | 3 | 1 |
+| TypeScript · [`ts-refinement-294`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-294.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-294.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-294-snapshot.yml) | 3 | 1 |
+| TSX · [`ts-refinement-294-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-294-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-294-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-294-tsx-snapshot.yml) | 3 | 1 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

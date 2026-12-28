@@ -24,7 +24,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 | `const direct = (value as any).name` | The direct whole-object assertion is the access receiver and the rule reports `(value as any).name`. |
 | `const alias = value as any; const hidden = alias.name` | The earlier assertion is outside the member read; the rule stays quiet. |
 
-This is direct syntax matching, not alias or data-flow analysis. See the [alias tracing recipe](../../../../../.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#trace-decoded-values-through-aliases).
+This is direct syntax matching, not alias or data-flow analysis. See the [alias tracing recipe](https://github.com/skyjaflaum/dev/blob/main/.agents/skills/typescript-worker-refinement/references/ingress-and-inference.md#trace-decoded-values-through-aliases).
 
 ## Repair verification
 
@@ -32,7 +32,7 @@ This is direct syntax matching, not alias or data-flow analysis. See the [alias 
 
 Whole-object assertions report evaluated access in computed keys, nested receivers and call arguments. Destructuring destinations and transparent wrapped invocation targets are excluded.
 
-8 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-133-03.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-133-03-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/read-access-repairs.test.mjs)
+8 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-133-03.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-133-03-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/read-access-repairs.test.mjs)
 
 ## Original independent review
 
@@ -109,9 +109,9 @@ Shared predicates · [`any-assertion`](../utilities.md#any-assertion) · [`expli
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-133-03`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-133-03.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-133-03.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-133-03-snapshot.yml) | 8 | 16 |
-| TSX · [`ts-refinement-133-03-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-133-03-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-133-03-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-133-03-tsx-snapshot.yml) | 6 | 16 |
+| TypeScript · [`ts-refinement-133-03`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-133-03.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-133-03.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-133-03-snapshot.yml) | 8 | 16 |
+| TSX · [`ts-refinement-133-03-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-133-03-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-133-03-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-133-03-tsx-snapshot.yml) | 6 | 16 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

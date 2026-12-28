@@ -22,7 +22,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Both parsers recognized a typed never declarator in the middle of a declaration in the direct default or immediate following statement. Deep grouping around job.kind preserved the candidate, and another variable did not satisfy the marker. The matcher uses the written name.
 
-8 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-220-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-220-01-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/compiler-regressions.test.mjs)
+8 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-220-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-220-01-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/compiler-regressions.test.mjs)
 
 ## Original independent review
 
@@ -56,7 +56,7 @@ A helper can have the expected name without accepting only `never`.
 
 ## Running the check
 
-The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](../../../../../.github/config/ast-grep/README.md#partial-checks).
+The YAML defaults to `off`. Run `npm run ast-grep:partial:scoped` after enrollment or preview the example at `info`. See the [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks).
 
 > Check that every job kind is handled.
 
@@ -104,9 +104,9 @@ Local predicates · `exhaustiveness-marker` · `job-kind`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-220-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-220-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-220-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-220-01-snapshot.yml) | 11 | 15 |
-| TSX · [`ts-refinement-220-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-220-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-220-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-220-01-tsx-snapshot.yml) | 11 | 15 |
+| TypeScript · [`ts-refinement-220-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-220-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-220-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-220-01-snapshot.yml) | 11 | 15 |
+| TSX · [`ts-refinement-220-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-220-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-220-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-220-01-tsx-snapshot.yml) | 11 | 15 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

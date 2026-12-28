@@ -24,7 +24,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 The npm runner verifies the exact comparison range and primary label for both orders, grouped and asserted operands, and logical chains. Direct typeof placement and exact quoted null remain required. Targeted ignores on the corrected range work for the checked forms. Native suppression at an earlier raw candidate anchor can still suppress the corrected diagnostic.
 
-10 original reproducer checks passed. 29 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-403-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-403-01-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/verifier.test.mjs)
+10 original reproducer checks passed. 29 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-403-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-403-01-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/verifier.test.mjs)
 
 Use the npm command for verified results. Its native YAML and snapshots show candidates.
 
@@ -97,7 +97,7 @@ npm run ast-grep:lint -- --json=compact
 npm run ast-grep:test:integration
 ```
 
-[Paired TypeScript and TSX replay](../../../../../.github/config/ast-grep/integration/typeof-ignore-placement.test.mjs)
+[Paired TypeScript and TSX replay](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/typeof-ignore-placement.test.mjs)
 
 ## Examples
 
@@ -133,9 +133,9 @@ Local predicates · `null-string` · `typeof-operand`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-403-01`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-403-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-403-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-403-01-snapshot.yml) | 19 | 8 |
-| TSX · [`ts-refinement-403-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-403-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-403-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-403-01-tsx-snapshot.yml) | 19 | 8 |
+| TypeScript · [`ts-refinement-403-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-403-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-403-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-403-01-snapshot.yml) | 19 | 8 |
+| TSX · [`ts-refinement-403-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-403-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-403-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-403-01-tsx-snapshot.yml) | 19 | 8 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

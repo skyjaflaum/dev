@@ -18,7 +18,7 @@ Review conventional non-mutation phrases alongside directly written mutable arra
 
 The structured review records fixtures, diagnostic ranges and the decisions from both review passes. [Review evidence](../review-results.json)
 
-The shallow-readonly follow-up is checked with a pinned synthetic compiler fixture covering index reassignment, `push`, element-property mutation, and passing a mutable caller array: [`compiler.test.mjs`](../../../../../.github/config/type-refinement/tests/compiler.test.mjs).
+The shallow-readonly follow-up is checked with a pinned synthetic compiler fixture covering index reassignment, `push`, element-property mutation, and passing a mutable caller array: [`compiler.test.mjs`](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/compiler.test.mjs).
 
 ## Repair verification
 
@@ -26,7 +26,7 @@ The shallow-readonly follow-up is checked with a pinned synthetic compiler fixtu
 
 An adjacent conventional phrase and direct written mutable array produce a search clue. Phrase and quotation handling are lexical. Typographic curly quotes do not shield the phrase, and array mutation remains a manual review.
 
-12 original reproducer checks passed. 12 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-072-02.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-072-02-tsx.yml)
+12 original reproducer checks passed. 12 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-072-02.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-072-02-tsx.yml)
 
 ## Original independent review
 
@@ -101,9 +101,9 @@ Local predicates · `declaration` · `mutable-array`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-072-02`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-072-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-072-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-072-02-snapshot.yml) | 11 | 12 |
-| TSX · [`ts-refinement-072-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-072-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-072-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-072-02-tsx-snapshot.yml) | 11 | 12 |
+| TypeScript · [`ts-refinement-072-02`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/search/ts-refinement-072-02.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-072-02.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-072-02-snapshot.yml) | 11 | 12 |
+| TSX · [`ts-refinement-072-02-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/search/ts-refinement-072-02-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-072-02-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-072-02-tsx-snapshot.yml) | 11 | 12 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

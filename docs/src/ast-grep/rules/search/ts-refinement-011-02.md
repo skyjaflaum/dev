@@ -12,7 +12,7 @@ Find the written Pick and Exclude expansion of Omit across comment trivia while 
 
 Both parsers reported the complete outer Pick across comments between arguments and inside keyof. A different source or Exclude arity stayed quiet.
 
-2 original reproducer checks passed. 6 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-011-02.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-011-02-tsx.yml)
+2 original reproducer checks passed. 6 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-011-02.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-011-02-tsx.yml)
 
 ## Original independent review
 
@@ -85,9 +85,9 @@ Local predicates · `exclusion` · `two-arguments`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-011-02`](../../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-011-02.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-011-02.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-011-02-snapshot.yml) | 4 | 7 |
-| TSX · [`ts-refinement-011-02-tsx`](../../../../../.github/config/ast-grep/rules/tsx/search/ts-refinement-011-02-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-011-02-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-011-02-tsx-snapshot.yml) | 4 | 7 |
+| TypeScript · [`ts-refinement-011-02`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/search/ts-refinement-011-02.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-011-02.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-011-02-snapshot.yml) | 4 | 7 |
+| TSX · [`ts-refinement-011-02-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/search/ts-refinement-011-02-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-011-02-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-011-02-tsx-snapshot.yml) | 4 | 7 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

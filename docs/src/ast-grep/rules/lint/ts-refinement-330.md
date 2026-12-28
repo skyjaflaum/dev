@@ -73,9 +73,9 @@ Shared predicates · [`simple-index-key`](../utilities.md#simple-index-key)
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-330`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-330.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-330.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-330-snapshot.yml) | 3 | 5 |
-| TSX · [`ts-refinement-330-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-330-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-330-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-330-tsx-snapshot.yml) | 3 | 5 |
+| TypeScript · [`ts-refinement-330`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-330.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-330.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-330-snapshot.yml) | 3 | 5 |
+| TSX · [`ts-refinement-330-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-330-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-330-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-330-tsx-snapshot.yml) | 3 | 5 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

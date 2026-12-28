@@ -6,7 +6,7 @@
 
 Start with the diagnostic ID from a scan. A TSX ID ending in `-tsx` shares a page with the corresponding TypeScript check. The two assessments for [primitive annotations on mutable locals](lint/ts-refinement-015-01.md) share one diagnostic.
 
-The [design review](../typescript/index.md) evaluates the guidance. The [rule manifest](../../../../.github/config/ast-grep/manifest.json) lists implemented checks. This catalog records reviewed behavior, evidence and known limits. The [operating guide](../../../../.github/config/ast-grep/README.md) explains setup and command options.
+The [design review](../typescript/index.md) evaluates the guidance. The [rule manifest](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/manifest.json) lists implemented checks. This catalog records reviewed behavior, evidence and known limits. The [operating guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md) explains setup and command options.
 
 | Reviewed family | Advisory | Scoped | Search | Checks | Parser variants |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -40,7 +40,7 @@ The [portable review export](review-results.json) retains the individual votes, 
 
 Ordinary scans, inventories, and CI remain diagnostic-only. Of the seven reviewed edit candidates, only TS-335.04 is eligible for a narrowly scoped CLI rewrite. TS-005.01 / TS-015.01, TS-147.01, TS-011.02, TS-188.01, TS-294.01, and TS-310.01 remain manual review because their safety depends on inference, symbol identity, assignability, or author intent. None is eligible for a YAML `fix` or transform.
 
-Preview one supported candidate with `npm run ast-grep:fix -- --project <tsconfig> --rule ts-refinement-335-04 --file <authored.ts|tsx>`. Review the changed line and digest; pass that digest with `--apply <digest>` to request an atomic single-file replacement. The command revalidates the project and target, runs the locked TypeScript compiler, and requires identical JavaScript and declaration output. Ordinary scans never invoke the fixer. CI exercises the command in a temporary Git repository with synthetic TypeScript and TSX. Review the six manual decisions with the [paired compiler fixture](../../../../.github/config/type-refinement/fixtures/manual-edit-eligibility.ts).
+Preview one supported candidate with `npm run ast-grep:fix -- --project <tsconfig> --rule ts-refinement-335-04 --file <authored.ts|tsx>`. Review the changed line and digest; pass that digest with `--apply <digest>` to request an atomic single-file replacement. The command revalidates the project and target, runs the locked TypeScript compiler, and requires identical JavaScript and declaration output. Ordinary scans never invoke the fixer. CI exercises the command in a temporary Git repository with synthetic TypeScript and TSX. Review the six manual decisions with the [paired compiler fixture](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/fixtures/manual-edit-eligibility.ts).
 
 ## Limitation review
 
@@ -58,7 +58,7 @@ The review resolved 23 differences between Luna and Sol and recorded 24 adjudica
 | Document | 48 |
 | Open | 0 |
 
-SKILL decisions propose checks for the [TypeScript Worker refinement skill](../../../../.agents/skills/typescript-worker-refinement/SKILL.md).
+SKILL decisions propose checks for the [TypeScript Worker refinement skill](https://github.com/skyjaflaum/dev/blob/main/.agents/skills/typescript-worker-refinement/SKILL.md).
 
 | AST-Grep follow-up | Classification | Regression |
 | --- | --- | --- |
@@ -202,9 +202,9 @@ Run `npm run ast-grep:partial` for Partial advisories and enrolled Partial polic
 
 30 checks · 57 parser variants
 
-Strong policy YAML is off by default. The [active enrollment list](../../../../.github/config/ast-grep/enrollments.json) starts empty. The values below show [example severities](../../../../.github/config/ast-grep/examples/enrollments.json). Use `npm run ast-grep:lint:scoped` for enrolled Strong checks. See the [profile adoption, preview and removal guide](../../../../.github/config/ast-grep/README.md#reusable-project-profiles).
+Strong policy YAML is off by default. The [active enrollment list](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/enrollments.json) starts empty. The values below show [example severities](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/examples/enrollments.json). Use `npm run ast-grep:lint:scoped` for enrolled Strong checks. See the [profile adoption, preview and removal guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#reusable-project-profiles).
 
-Use the same enrollment list for the 25 scoped Partial policies. Run `npm run ast-grep:partial:scoped` for those policies alone. The [Partial policy guide](../../../../.github/config/ast-grep/README.md#partial-checks) covers persistent paths and severity, and each page includes a one-time preview.
+Use the same enrollment list for the 25 scoped Partial policies. Run `npm run ast-grep:partial:scoped` for those policies alone. The [Partial policy guide](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/README.md#partial-checks) covers persistent paths and severity, and each page includes a one-time preview.
 
 | Assessment and check | Classification | Severity | Language | Current verdict | Edits |
 | --- | --- | --- | --- | --- | --- |

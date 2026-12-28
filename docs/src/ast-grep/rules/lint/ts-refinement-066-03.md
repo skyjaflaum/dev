@@ -10,7 +10,7 @@ Inventory a direct ordinary for-of loop over the owning function's written array
 
 **Latest verdict** · Approved with limitations
 
-The matcher excludes the loop header’s `await` token. Ordinary loops still match when their body uses `await` or their binding is named `await`. Paired [native TypeScript fixtures](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-066-03.yml), [native TSX fixtures](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-066-03-tsx.yml), and [configured scan regressions](../../../../../.github/config/ast-grep/integration/matcher-regressions.test.mjs) cover asynchronous headers with and without comments, the full range of the ordinary loop, nested loops, and excluded test files.
+The matcher excludes the loop header’s `await` token. Ordinary loops still match when their body uses `await` or their binding is named `await`. Paired [native TypeScript fixtures](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-066-03.yml), [native TSX fixtures](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-066-03-tsx.yml), and [configured scan regressions](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/matcher-regressions.test.mjs) cover asynchronous headers with and without comments, the full range of the ordinary loop, nested loops, and excluded test files.
 
 ## Limitation review
 
@@ -30,14 +30,14 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Direct loops over the written array parameter accept let, var, destructuring, existing targets and guarded optional parameters. Grouped iterable, array unions, and loops outside the immediate owner body remain outside the rule.
 
-14 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-066-03.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-066-03-tsx.yml)
+14 original reproducer checks passed. 8 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-066-03.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-066-03-tsx.yml)
 
 
 ## Follow-up evidence · direct owner array shapes
 
 The ordinary loop must appear directly in the owning function body, with a direct identifier for the array parameter in the iterable position. The covered written annotations are `T[]`, `readonly T[]`, `Array<T>` and `ReadonlyArray<T>`. A guarded optional array and `Entry[][]` both report in the TypeScript and TSX fixtures.
 
-Parenthesized types, unions, grouped iterable expressions such as `of (values)`, and nested-body loops stay quiet. Use the [control-flow evidence](../../../../../.agents/skills/typescript-worker-refinement/references/control-flow.md#ts-06603--iteration-does-not-establish-an-iterable-contract) to check repeated traversal and caller operations before widening to `Iterable<T>`.
+Parenthesized types, unions, grouped iterable expressions such as `of (values)`, and nested-body loops stay quiet. Use the [control-flow evidence](https://github.com/skyjaflaum/dev/blob/main/.agents/skills/typescript-worker-refinement/references/control-flow.md#ts-06603--iteration-does-not-establish-an-iterable-contract) to check repeated traversal and caller operations before widening to `Iterable<T>`.
 
 ## Original independent review
 
@@ -108,9 +108,9 @@ This check supplies no `rewrite`, `transform` or `fix`.
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-066-03`](../../../../../.github/config/ast-grep/rules/typescript/lint/ts-refinement-066-03.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-066-03.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-066-03-snapshot.yml) | 9 | 7 |
-| TSX · [`ts-refinement-066-03-tsx`](../../../../../.github/config/ast-grep/rules/tsx/lint/ts-refinement-066-03-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-066-03-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-066-03-tsx-snapshot.yml) | 9 | 7 |
+| TypeScript · [`ts-refinement-066-03`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/lint/ts-refinement-066-03.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-066-03.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-066-03-snapshot.yml) | 9 | 7 |
+| TSX · [`ts-refinement-066-03-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/lint/ts-refinement-066-03-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-066-03-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-066-03-tsx-snapshot.yml) | 9 | 7 |
 
-Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
+Integration tests · [Partial](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/partial.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.

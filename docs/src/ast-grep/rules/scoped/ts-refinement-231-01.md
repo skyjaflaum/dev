@@ -24,7 +24,7 @@ The structured review records fixtures, diagnostic ranges and the decisions from
 
 Both parsers honored the enrolled registry name and named Record key. The enrollment validator rejected primitive open key types and accepted Season. A named alias can still resolve to an open type, which requires TypeScript verification.
 
-2 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-231-01.yml) · [Tsx cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-231-01-tsx.yml) · [Integration regression](../../../../../.github/config/ast-grep/integration/compiler-regressions.test.mjs)
+2 original reproducer checks passed. 10 fresh Sol probes. [TypeScript cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-231-01.yml) · [Tsx cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-231-01-tsx.yml) · [Integration regression](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/compiler-regressions.test.mjs)
 
 ## Original independent review
 
@@ -54,7 +54,7 @@ Enrollment rejects the primitive spelling `string`. Verify that an accepted name
 
 ## Running the check
 
-The YAML defaults to `off`. The [sample enrollment](../../../../../.github/config/ast-grep/examples/enrollments.json) uses `warning`. Select the project files and severity in the [enrollment configuration](../../../../../.github/config/ast-grep/enrollments.json), then run `npm run ast-grep:lint:scoped`.
+The YAML defaults to `off`. The [sample enrollment](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/examples/enrollments.json) uses `warning`. Select the project files and severity in the [enrollment configuration](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/enrollments.json), then run `npm run ast-grep:lint:scoped`.
 
 > Declare the finite Outcome key contract on this registry.
 
@@ -98,10 +98,10 @@ Local predicates · `registry-contract` · `registry-name`
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-231-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-231-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-231-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-231-01-snapshot.yml) | 6 | 6 |
-| TSX · [`ts-refinement-231-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-231-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-231-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-231-01-tsx-snapshot.yml) | 6 | 6 |
+| TypeScript · [`ts-refinement-231-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/typescript/scoped/ts-refinement-231-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/typescript/ts-refinement-231-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-231-01-snapshot.yml) | 6 | 6 |
+| TSX · [`ts-refinement-231-01-tsx`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/tsx/scoped/ts-refinement-231-01-tsx.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/tsx/ts-refinement-231-01-tsx.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-231-01-tsx-snapshot.yml) | 6 | 6 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs) · [Enrollments](../../../../../.github/config/ast-grep/integration/enrollments.test.mjs) · [Enrollment validation](../../../../../.github/config/ast-grep/integration/enrollment-validation.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs) · [Enrollments](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollments.test.mjs) · [Enrollment validation](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollment-validation.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.
 
@@ -120,7 +120,7 @@ const outcomes: Record<Outcome, number> = { ok: 200 };
 function f() { const outcomes = {} satisfies Record<Outcome, number>; }
 ```
 
-[Configured replay](../../../../../.github/config/ast-grep/integration/enrollments.test.mjs)
+[Configured replay](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollments.test.mjs)
 
 The TypeScript 5.9.3 fixture checks fixed keys and index signatures on finite, open string and template-literal domains. It separately resolves the built-in and a shadowing local `Record`.
-[Compiler fixture](../../../../../.github/config/type-refinement/tests/milestone-public-contracts.test.mjs)
+[Compiler fixture](https://github.com/skyjaflaum/dev/blob/main/.github/config/type-refinement/tests/milestone-public-contracts.test.mjs)

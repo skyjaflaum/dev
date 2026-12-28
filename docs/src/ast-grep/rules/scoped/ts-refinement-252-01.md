@@ -31,7 +31,7 @@ Published declarations may expose a dependency to consumers. Escaped key spellin
 
 ## Running the check
 
-The YAML defaults to `off`. The [sample enrollment](../../../../../.github/config/ast-grep/examples/enrollments.json) uses `info`. Select the project files and severity in the [enrollment configuration](../../../../../.github/config/ast-grep/enrollments.json), then run `npm run ast-grep:lint:scoped`.
+The YAML defaults to `off`. The [sample enrollment](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/examples/enrollments.json) uses `info`. Select the project files and severity in the [enrollment configuration](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/enrollments.json), then run `npm run ast-grep:lint:scoped`.
 
 > Check whether the package is needed at runtime before moving it to devDependencies.
 
@@ -73,8 +73,8 @@ Reusable profiles are tracked in [#41 · Project path enrollment profiles](https
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| JSON · [`ts-refinement-252-01`](../../../../../.github/config/ast-grep/rules/json/ts-refinement-252-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/json/ts-refinement-252-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-252-01-snapshot.yml) | 3 | 6 |
+| JSON · [`ts-refinement-252-01`](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/rules/json/ts-refinement-252-01.yml) | [Cases](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/json/ts-refinement-252-01.yml) | [Ranges](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/tests/__snapshots__/ts-refinement-252-01-snapshot.yml) | 3 | 6 |
 
-Integration tests · [Scans](../../../../../.github/config/ast-grep/integration/scans.test.mjs) · [Enrollments](../../../../../.github/config/ast-grep/integration/enrollments.test.mjs) · [Enrollment validation](../../../../../.github/config/ast-grep/integration/enrollment-validation.test.mjs)
+Integration tests · [Scans](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/scans.test.mjs) · [Enrollments](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollments.test.mjs) · [Enrollment validation](https://github.com/skyjaflaum/dev/blob/main/.github/config/ast-grep/integration/enrollment-validation.test.mjs)
 
 Counts refer to snippets, which can contain several matches. The [verification record](../index.md#verification) separates local tests from the historical batch results.
