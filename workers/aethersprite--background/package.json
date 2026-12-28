@@ -11,6 +11,7 @@
   },
   "scripts": {
     "check": "node --permission --allow-fs-read=. --experimental-vm-modules --disable-warning=ExperimentalWarning ./tests/check-syntax.mjs",
-    "test": "node --permission --allow-fs-read=. ./tests/run-helpers.mjs"
+    "test": "node --permission --allow-fs-read=. ./tests/run-helpers.mjs",
+    "test:dispatch": "node --permission --allow-fs-read=. ./tests/run-helpers.mjs --dispatch"
   }
 }
