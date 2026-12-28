@@ -44,3 +44,13 @@ node --test --test-timeout=40000 test/migration-upgrade.test.mjs
 The cases cover migration 0016 compatibility for queued runs and old-style inserts, and preservation of populated 0004-era data through every later migration. They use only in-memory SQLite and close each database after its assertions. They create no persistent fixture data and need no loopback listener or external service. The full Worker suite command above already discovers this test.
 
 The test is copied byte-for-byte from Hestia's `cloudflare-poc/test/migration-upgrade.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` under the [MPL-2.0 license](../LICENSE).
+
+## Scheduled drift checks
+
+Run this focused case from the Worker directory with Node 26.14.0 and the repository lockfile dependencies installed:
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/drift.test.mjs
+```
+
+The three cases are adapted from Hestia's `cloudflare-poc/test/drift.test.mjs` at donor revision `45257031c7e3a568147af6ff154d0b0cb689fdac`, under the [MPL-2.0 license](../LICENSE). They keep the donor case names and assertions. The first case bounds the SQLite clock window around overlapping calls and checks the stored deadline against the configured 300-second interval. Its batch adapter preserves the sequential SQLite statement effects and returns ordered `{ meta: { changes } }` results in the D1 response shape. Each case applies the Worker's migration SQL to in-memory SQLite and closes the database after its assertions. These cases exercise synthetic scheduling and SQL effects; the existing `test/*.test.mjs` selector includes this file.
