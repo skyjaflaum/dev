@@ -32,20 +32,20 @@ flowchart LR
 
 ## Design notes
 
-The [initial architecture and seam inventory](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/design/initial-seams.md) records current authority, evidence scope, the independent slice, and open integration gates. The [decision register](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/design/phase-12-adr-register.md) records scoped dispositions and unresolved approvals.
+The [initial architecture and seam inventory](design/initial-seams.md) records current authority, evidence scope, the independent slice, and open integration gates. The [decision register](design/phase-12-adr-register.md) records scoped dispositions and unresolved approvals.
 
 | Note | Scope |
 |---|---|
-| [Implementation spec](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/implementation-spec.md) | First slice for Flagship A/B, SQLite event capture, and on-demand and Cron reporting |
+| [Implementation spec](implementation-spec.md) | First slice for Flagship A/B, SQLite event capture, and on-demand and Cron reporting |
 | [cflag features](features/README.md) | What the first slice delivers and how to use its contracts |
-| [GrowthBook parity inventory](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/parity/README.md) | Per-feature feasibility, dependencies, estimates, phases, frontend, Workers, and data impact |
-| [GrowthBook backend architecture](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/reference/growthbook/architecture.md) | Control and data flow, with walkthroughs of Express, MongoDB, query runners, and the Python statistics engine |
-| [Worker boundaries](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/src/workers/README.md) | HTTP and RPC, operators, bindings, jobs, authority, and failure handling |
-| [Data stores](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/src/data/stores.md) and [capacity estimates](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/src/data/estimates.md) | Storage alternatives, warehouse decision, and sizing model |
-| [Data schemas](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/src/data/contracts/schemas.md) and [flows](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/src/data/contracts/flows.md) | Application records, facts, snapshots, sharding, and exports |
-| [Collection](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/src/capabilities/collection.md) | Worker SDK equivalent, event contract, and why each field is needed |
-| [Experiments and steering](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/src/capabilities/experiments-steering.md) | API, revisions, fixed and adaptive routing, holdouts, interleaving, and offline modes |
-| [Analytics and statistics](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/src/capabilities/analytics-statistics.md) | Query interface, job flow, engines, Wasm tradeoffs, and estimator input requirements |
+| [GrowthBook parity inventory](parity/README.md) | Per-feature feasibility, dependencies, estimates, phases, frontend, Workers, and data impact |
+| [GrowthBook backend architecture](reference/growthbook/architecture.md) | Control and data flow, with walkthroughs of Express, MongoDB, query runners, and the Python statistics engine |
+| [Worker boundaries](workers/README.md) | HTTP and RPC, operators, bindings, jobs, authority, and failure handling |
+| [Data stores](data/stores.md) and [capacity estimates](data/estimates.md) | Storage alternatives, warehouse decision, and sizing model |
+| [Data schemas](data/contracts/schemas.md) and [flows](data/contracts/flows.md) | Application records, facts, snapshots, sharding, and exports |
+| [Collection](capabilities/collection.md) | Worker SDK equivalent, event contract, and why each field is needed |
+| [Experiments and steering](capabilities/experiments-steering.md) | API, revisions, fixed and adaptive routing, holdouts, interleaving, and offline modes |
+| [Analytics and statistics](capabilities/analytics-statistics.md) | Query interface, job flow, engines, Wasm tradeoffs, and estimator input requirements |
 
 ## Initial delivery slice
 

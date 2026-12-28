@@ -11,7 +11,7 @@ The command seeds the local Flagship app (use `FLAGSHIP_APP_ID` to override the 
 
 Run the acceptance checks with `npm run typecheck` and `npm run smoke:topology`. The smoke test uses temporary state directories and port 18787. It restarts the Workers to verify SQLite persistence and checks a second state directory for isolation.
 
-The [implementation specification](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/implementation-spec.md) describes the planned experiment and reporting behavior.
+The [implementation specification](implementation-spec.md) describes the planned experiment and reporting behavior.
 
 Run `npm run smoke:assignment` to verify local Flagship assignment, rollout coverage, and restart stability. The fixture uses synthetic identities and an HMAC key intended for local testing.
 

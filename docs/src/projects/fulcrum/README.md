@@ -9,3 +9,20 @@ Reports can be requested through the API or scheduled by Cron. The design record
 The imported docs describe design and local behavior; this chapter makes no claim of hosted qualification or production readiness. No application path or Worker was exercised during the documentation migration.
 
 See the [design overview](../../../fulcrum/README.md), [feature index](../../../fulcrum/features/README.md), [Flagship-managed A/B](../../../fulcrum/features/flagship-managed-ab.md), [report generation](../../../fulcrum/features/report-generation.md), [report results](../../../fulcrum/features/report-results.md), and [source README](../../../fulcrum/source-README.md). These files were staged from public commit `515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53`; the import result records source and output hashes and link rewrites.
+
+
+## Engineering design
+
+- [Implementation specification](../../../fulcrum/implementation-spec.md) and [Worker boundaries](../../../fulcrum/workers/README.md)
+- [Data stores](../../../fulcrum/data/stores.md), [schema contracts](../../../fulcrum/data/contracts/schemas.md), and [flow contracts](../../../fulcrum/data/contracts/flows.md)
+- [Decomposition](../../../fulcrum/design/phase-03-decomposition.md), [Worker specifications](../../../fulcrum/design/phase-04-worker-specs.md), and [runtime analysis](../../../fulcrum/design/phase-06-runtime-analysis.md)
+- [Stage plan](../../../fulcrum/design/phase-09-stage-plan.md), [task register](../../../fulcrum/design/phase-10-task-register.md), and [roadmap](../../../fulcrum/design/phase-11-roadmap.md)
+- [GrowthBook parity inventory](../../../fulcrum/parity/README.md) and [backend architecture comparison](../../../fulcrum/reference/growthbook/architecture.md)
+
+## Report flow
+
+Catalog fixes the report phase and cutoff when it grants a lease. The runner obtains a Facts watermark on the first attempt and Catalog pins it under that lease. Retries reuse the pinned watermark. Catalog rejects stale attempts and settles the report only after accepting an aggregate for the current lease.
+
+![Report jobs pin an input watermark, aggregate facts and settle under the current lease.](diagrams/report-flow.png)
+
+The [Graphviz source](diagrams/report-flow.dot) and design pages come from [the cflag source revision](https://github.com/aRustyDev/cflag/tree/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53) under the [MIT license](../../../fulcrum/LICENSE).
