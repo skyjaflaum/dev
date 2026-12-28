@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { compileFixtureProject } from '../../../../scripts/type-refinement/compiler.mjs';
+import { materializeFixtureProject } from './fixture-project.mjs';
 
 const exactTypes = `
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
@@ -189,3 +190,41 @@ type UnknownDiffers = Expect<Equal<Equal<unknown, string>, false>>;
     assert.deepEqual(result.diagnostics.map(d => d.code), [2322, 2344]);
   });
 }
+
+test('[readonly-parameters] implementation aliases, callees and downstream callers are compiler checked', async t => {
+  async function check(files) {
+    const fixture = await materializeFixtureProject({ files });
+    t.after(fixture.cleanup);
+    return compileFixtureProject({ project: fixture.project, fixtureRoot: fixture.fixtureRoot });
+  }
+
+  const reader = await check({
+    'api.ts': 'export function count(ids: readonly string[]) { const alias = ids; return alias.length }\n',
+    'consumer.ts': 'import { count } from "./api"; const values: string[] = ["a"]; count(values);\n',
+  });
+  assert.ok(reader.ok, JSON.stringify(reader.diagnostics));
+
+  const mutableCallee = await check({
+    'api.ts': 'function normalize(ids: string[]) { ids.sort(); }\nexport function count(ids: readonly string[]) { const alias = ids; normalize(/* @expect-error TS2345:start */alias/* @expect-error TS2345:end */); return alias.length }\n',
+  });
+  assert.ok(mutableCallee.ok, JSON.stringify(mutableCallee.diagnostics));
+  assert.deepEqual(mutableCallee.diagnostics.map(d => d.code), [2345]);
+
+  const aliasMutation = await check({
+    'api.ts': 'export function count(ids: readonly string[]) { const alias = ids; alias./* @expect-error TS2339:start */push/* @expect-error TS2339:end */("x"); return alias.length }\n',
+  });
+  assert.ok(aliasMutation.ok, JSON.stringify(aliasMutation.diagnostics));
+  assert.deepEqual(aliasMutation.diagnostics.map(d => d.code), [2339]);
+
+  const downstreamCaller = await check({
+    'api.ts': 'export function count(ids: readonly string[]) { return ids.length }\n',
+    'consumer.ts': 'import { count } from "./api"; function consume(values: string[]) { return values.length } export function use(values: readonly string[]) { count(values); return consume(/* @expect-error TS2345:start */values/* @expect-error TS2345:end */); }\n',
+  });
+  assert.ok(downstreamCaller.ok, JSON.stringify(downstreamCaller.diagnostics));
+  assert.deepEqual(downstreamCaller.diagnostics.map(d => d.code), [2345]);
+
+  const assertionEscape = await check({
+    'api.ts': 'export function count(ids: readonly string[]) { (ids as string[]).push("x"); return ids.length }\n',
+  });
+  assert.ok(assertionEscape.ok, JSON.stringify(assertionEscape.diagnostics));
+});

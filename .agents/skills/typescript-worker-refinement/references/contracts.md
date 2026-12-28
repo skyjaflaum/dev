@@ -42,6 +42,16 @@ Compare an untyped indexed access with a known numeric property. With `noImplici
 - For TS-158.05, compile with `noImplicitOverride` to catch missing markers. Call the override via the base type with every accepted input category. A narrowed method can still type-check. Verify the runtime behavior or a stricter function-property assignability test.
 - For TS-158.06 and TS-241.01, compile the same consumers using `strictNullChecks` and both settings of `exactOptionalPropertyTypes`. Cover absent keys, present values, and explicit `undefined`. Verify whether a supported consumer can write a forbidden optional `never` key as `undefined`. Use a runtime own-property check if the contract requires absence.
 
+<a id="readonly-parameter-aliases-and-callers"></a>
+
+## Readonly parameter aliases and callers
+
+For TS-312.01, start in the owning TypeScript project and include every implementation and downstream caller in the review. In an isolated copy of the project, change only the candidate parameter to `readonly T[]` and compile with the same locked compiler and effective options. Follow local aliases, indexed values and typed callee calls: a read-only callee should accept the value, while a mutating callee that requires `T[]` should produce TS2345. Check writes through aliases such as `alias.push(...)`, which should produce TS2339 after the parameter becomes readonly. Compile downstream callers too: mutable arrays remain valid arguments to a readonly parameter, so confirm those call sites still compile and check whether caller behavior depended on the implementation mutating its input. Follow caller-side flows to mutable-only consumers separately; those can produce TS2345. Keep at least one positive read-only consumer and the original mutable form as controls, and inspect the exact diagnostics and source spans.
+
+Compiler acceptance does not prove that a value stays unmodified at runtime. Assertions or casts can erase readonly restrictions, and JavaScript, `any`, external declarations or other unchecked boundaries can still mutate the array. Trace those boundaries and use runtime tests where the contract requires mutation prevention. If the owning project, its callers or relevant external code cannot be checked, record the remaining gap instead of treating the hint as a verified readonly recommendation.
+
+Run the synthetic multi-file examples with `node --test .github/config/type-refinement/tests/contracts.test.mjs`; the fixture compiles a clean reader, a mutable callee, local alias mutation, a downstream mutable caller and an assertion escape. These fixtures validate the compiler behavior, while the owning project remains the evidence for an application change.
+
 <a id="coverage-and-display"></a>
 
 ## Coverage and editor display
