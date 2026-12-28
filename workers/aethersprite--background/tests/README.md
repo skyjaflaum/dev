@@ -63,13 +63,13 @@ The native-verifier case remains outside this five-case selection even if `HOOK0
 
 ## CI test selection
 
-The global migration check calls the workspace `test` script and runs the six default cases. Worker CI selects `test:unit`, which runs those six cases followed by the receipt observer safety case. Run the same seven-case command from the monorepo root:
+The global migration check calls the workspace `test` script and runs the six default cases. Worker CI selects `test:unit`, which runs those six cases followed by the receipt observer safety case and the queue completion case. Run all eight cases from the monorepo root.
 
 ```sh
 npm run test:unit --workspace workers/aethersprite--background
 ```
 
-Queue, dispatch, and outbound fixture modes remain opt-in.
+Dispatch and outbound fixture modes remain opt-in.
 
 ## Receipt observer safety case
 
