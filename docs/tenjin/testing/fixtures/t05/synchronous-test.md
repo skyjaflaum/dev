@@ -18,8 +18,8 @@ can move page boundaries. Public names and descriptions reject embedded
 copies of the calling credential or synthetic key.
 Reconfiguration or withdrawal before this decision prevents the effect.
 The fixture covers a lost acknowledgement and a receiver that holds its reply past the deadline. Each records one ambiguous attempt without automatic retry. Withholding the synthetic key from an already configured signed webhook returns 503 without contacting the receiver. It
-compares signed and unsigned request bodies to the pinned registered-model
-example, checks the signature independently and returns a receiver 503 as
+compares signed and unsigned request bodies to the [pinned registered-model
+example](../p01/webhooks.json), checks the signature independently and returns a receiver 503 as
 a test result. The receiver and D1 are disposed on exit.
 
 The only destination is the private Worker bound to the literal fixture

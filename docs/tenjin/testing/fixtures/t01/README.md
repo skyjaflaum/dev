@@ -5,7 +5,7 @@ It lists all 65 selected method/path combinations plus discovery, request and
 success fields, retry classes, and applicable P01 error receipts. Entries marked
 pending need upstream error captures or candidate comparisons. Listing a route
 does not mean it was tested. The three named P01 cases are recorded in
-[`../p01/oracle.json`](https://github.com/aRustyDev/tenjin/blob/fdf5afc0ed755a925680283030ae3af04acc052a/docs/fixtures/p01/oracle.json). The route contract's linked pinned
+[`../p01/oracle.json`](../p01/oracle.json). The route contract's linked pinned
 protocol definitions provide field-level sources.
 
 Install the hash-locked P01 requirements into Python 3.12. Run
@@ -15,7 +15,7 @@ database and removes them after the run. Dataset input, run output, source run
 and Registry source-run reads are asserted using fresh IDs. The output uses
 stable labels so independent allocations can be compared.
 
-The [normalized result](https://github.com/aRustyDev/tenjin/blob/fdf5afc0ed755a925680283030ae3af04acc052a/docs/fixtures/t01/lineage.json) records the pinned upstream response.
+The [normalized result](lineage.json) records the pinned upstream response.
 The Registry accepts `model_id`, but the SQL version constructor and the
 version protobuf conversions omit it from raw and SDK readback. Preserve that
 observation as a compatibility constraint. The artifact-location source is
