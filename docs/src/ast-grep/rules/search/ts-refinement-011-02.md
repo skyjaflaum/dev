@@ -75,7 +75,7 @@ type Alias<T, U> = Pick<T, Exclude<keyof U, "x">>
 
 Resolve all three names and check the key argument before simplifying to `Omit<T, K>`. Type-check the consumer afterward.
 
-No automatic edit is available. The design considered `rewrite`, `fix` under additional safeguards. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
+**Automatic edit decision** · No CLI rewrite, YAML `fix`, or transform. Utility identity and key constraints require checker-backed semantic review; keep this as manual review. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
 
 ## Implementation and evidence
 
