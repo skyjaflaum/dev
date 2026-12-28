@@ -66,13 +66,27 @@ To preview this policy in the configured paths, run the following from the repos
 ./node_modules/.bin/ast-grep scan --filter '^(ts-refinement-378-01|ts-refinement-378-01-tsx)$' --info=ts-refinement-378-01 --info=ts-refinement-378-01-tsx
 ````
 
+## Verified declaration and export spans
+
+In both parsers, `const a = require("a"), b = require("b");` reports the full lexical declaration including its semicolon. Direct `module.exports = a` and `exports.run = b` report their assignment expressions without semicolons. Computed `exports["x"] = b` is quiet. These fixtures use the enrolled legacy-adapter path; they make no claim about JavaScript file scope or runtime module behavior.
+
 ## Examples
 
 ### Matches
 
-````ts
-const top = require('foo');
-````
+Both files report the lexical declaration containing the same call. TypeScript 5.9.3, using separate strict projects with no ambient type packages, resolves the first call to the ambient function declaration and the second to the implemented local function. Both compile cleanly.
+
+```ts
+declare function require(name: string): unknown;
+const local = require("foo");
+```
+
+```ts
+function require(name: string): unknown { return name; }
+const local = require("foo");
+```
+
+Check module interoperability separately before migrating a resolved loader call.
 
 ### Alternative
 
@@ -100,8 +114,8 @@ Reusable profiles are tracked in [#41 · Project path enrollment profiles](https
 
 | Parser and rule | Native test | Snapshot | Matches | Nonmatches |
 | --- | --- | --- | ---: | ---: |
-| TypeScript · [`ts-refinement-378-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-378-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-378-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-378-01-snapshot.yml) | 6 | 4 |
-| TSX · [`ts-refinement-378-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-378-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-378-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-378-01-tsx-snapshot.yml) | 6 | 4 |
+| TypeScript · [`ts-refinement-378-01`](../../../../../.github/config/ast-grep/rules/typescript/scoped/ts-refinement-378-01.yml) | [Cases](../../../../../.github/config/ast-grep/tests/typescript/ts-refinement-378-01.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-378-01-snapshot.yml) | 7 | 5 |
+| TSX · [`ts-refinement-378-01-tsx`](../../../../../.github/config/ast-grep/rules/tsx/scoped/ts-refinement-378-01-tsx.yml) | [Cases](../../../../../.github/config/ast-grep/tests/tsx/ts-refinement-378-01-tsx.yml) | [Ranges](../../../../../.github/config/ast-grep/tests/__snapshots__/ts-refinement-378-01-tsx-snapshot.yml) | 7 | 5 |
 
 Integration tests · [Partial](../../../../../.github/config/ast-grep/integration/partial.test.mjs)
 

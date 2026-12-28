@@ -12,6 +12,7 @@ Look up the assessment ID in the [routing inventory](../../../docs/src/ast-grep/
 - Use [Comments and contract evidence](references/comments-and-contracts.md) to verify JSDoc correspondence, non-mutation claims, sentinel values, and error boundaries.
 - Use [type-contract recipes](references/contracts.md) for inferred returns, generics, optional and indexed access, overrides, overload selection, type coverage, and editor behavior.
 - Use [environment and consumer recipes](references/environment.md) for effective configuration, package entry points, declaration or binding changes, runtime checks, generated files, and source maps.
+- Use [DOM and domain recipes](references/dom-modules-and-domains.md) for event retargeting, module migration semantics, payload correlation, finite-domain completeness, open-domain fallback, and runtime identifier availability.
 - Use [compiler tooling and performance recipes](references/performance.md) for file membership, separating checking from bundling, cache invalidation, and changes driven by profiling.
 
 Run `npm run type-refinement:check` after a locked install. It verifies the routing decisions, helper IDs, recipe anchors and named test results against the [reviewed obligations](../../../scripts/type-refinement/obligations.mjs). Each required test must pass exactly once in its assigned file. Use paired diagnostic markers in synthetic fixtures. Native suppression directives invalidate the fixture. Run `npm run ast-grep:check` separately for generation, rule and integration checks.

@@ -7,7 +7,11 @@ valid:
   - "type Phase = ('a' | 'b'); const Phase = ({ a: 'a', b: 'b' }) as const"
   - "export type Phase = 0 | 1; const Phase = {a: 0} as const;"
   - "type Phase = 0 | 1; export const Phase = {a: 0} as const;"
+  - |-
+    function f() { type Phase = 0 | 1; }
+    function g() { const Phase = { a: 0 } as const; }
 invalid:
+  - "type Phase = 0 | 1; const Phase = { a: 0 } as const;"
   - "type Phase = (0) | 1; const Phase = {a: 0} as const;"
   - "type Phase = 0 | 1; const Phase = ({a: 0}) as const;"
   - "type Phase = 0 | 1; const Phase = (({a: 0} as const));"

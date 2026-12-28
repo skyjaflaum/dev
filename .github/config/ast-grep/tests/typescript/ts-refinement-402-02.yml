@@ -8,7 +8,12 @@ valid:
   - 'function run(mode: string) { switch (mode) { case "full": switch (other) { case "delta": break } } }'
   - 'function run(mode: string) { const nested = () => { switch (mode) { case "full": case "delta": break } } }'
   - 'function run(mode: string) { function nested(mode: number) { switch (mode) { case "full": case "delta": break } } }'
+  - 'function f(mode: string) { const run = () => { switch (mode) { case "a": break; case "b": break; } }; }'
+  - 'function grouped(mode: string) { switch ((mode)) { case "a": break; case "b": break; } }'
+  - 'function template(mode: string) { switch (mode) { case `a`: break; case "b": break; } }'
 invalid:
+  - 'function f(mode: string = "a") { switch (mode) { case "a": break; case "b": break; } }'
+  - 'function f(mode: string) { switch (mode) { case "a": break; case "a": break; } }'
   - 'function run(mode: string) { class Helper { static { switch (mode) { case "a": break; case "b": break } } } }'
   - 'function run(other: number, mode: string) { switch (mode) { case "a": break; case "b": break } }'
   - 'function run(mode: string) { switch (mode) { case "full": return 1; case "delta": return 2 } }'
