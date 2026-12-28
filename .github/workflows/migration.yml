@@ -38,6 +38,7 @@ jobs:
           BASE_SHA=$(git ls-remote --exit-code --refs origin "refs/heads/$BASE_REF" | cut -f1)
           node scripts/check-migration.mjs candidate "$BASE_SHA" "$HEAD_SHA"
           npm run ast-grep:check
+          npm run ast-grep:fix:test
       - name: Verify TypeScript refinement pilot
         run: npm run type-refinement:check
 

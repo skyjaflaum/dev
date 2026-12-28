@@ -68,7 +68,7 @@ function f() { let a: number = 1, b: number = 2 }
 
 Remove only the annotation when the intended type stays the same. Preserve comments and check inference with the project compiler.
 
-No automatic edit is available. The design considered `fix` under additional safeguards. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
+**Automatic edit decision** · No CLI rewrite, YAML `fix`, or transform. TS-005.01 and TS-015.01 share one check; preserving local inference can depend on contextual types and later assignments, so this remains manual review. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
 
 ## Implementation and evidence
 

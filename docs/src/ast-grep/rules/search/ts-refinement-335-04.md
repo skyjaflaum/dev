@@ -81,7 +81,7 @@ class C { constructor(private x: number) {} }
 
 Consider dropping redundant `public` from a simple undecorated instance method. Preserve other modifiers, comments and subclass contracts.
 
-No automatic edit is available. The design considered `rewrite`, `fix` under additional safeguards. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
+**Automatic edit decision** · CLI rewrite only, for one authored file and one candidate at a time. YAML `fix` and source-wide transforms remain unavailable. The command accepts an explicit project, rule and file, prints a digest-bound preview, and requires that digest to apply. It accepts only an undecorated, concrete class with no heritage and one simple public instance method; compiler checks must pass and JavaScript plus declaration output must remain byte-identical. Constructor encodings, overloads, comments at the edit boundary, extra modifiers, and uncertain cases are skipped. For example, run `npm run ast-grep:fix -- --project workers/example/tsconfig.json --rule ts-refinement-335-04 --file workers/example/src/file.ts`. A preview writes nothing. The target must be a regular, authored file in the project. Ignored or generated files, links, and paths with parent traversal are skipped. Finish any concurrent edits before applying a reviewed preview. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
 
 ## Implementation and evidence
 

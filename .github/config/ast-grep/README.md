@@ -186,3 +186,9 @@ The pilot intentionally covers a finite set of written forms.
 Keep TypeScript angle assertions in their own `any` branches that require an explicit `kind: type_assertion` through a direct match or a required relationship. The generator removes those branches from the TSX rule and utility definitions. To tailor a TSX test, add a top-level `tsx` mapping in the canonical TypeScript suite with `omitValid` or `omitInvalid` for exact canonical snippets and `addValid` or `addInvalid` for JSX-specific cases. Test every parser variant before updating snapshots.
 
 See the upstream [project configuration](https://ast-grep.github.io/reference/sgconfig.html), [utility rules](https://ast-grep.github.io/guide/rule-config/utility-rule.html) and [test command](https://ast-grep.github.io/reference/cli/test.html).
+
+## Explicit single-file source edit
+
+Run `npm run ast-grep:fix -- --project <tsconfig> --rule ts-refinement-335-04 --file <authored.ts|tsx>` to see the proposed line change and digest. Repeat the command with `--apply <digest>` to apply that exact edit. The TypeScript project must resolve to the locked compiler, check successfully, and produce identical JavaScript and declaration output. A change to the project inputs invalidates the preview.
+
+The edit removes redundant `public` from one ordinary instance method. Keep the compiler and tool versions pinned, and finish other edits to the selected source before applying. The regular scan commands only report diagnostics. CI runs `npm run ast-grep:fix:test` in an isolated synthetic repository. [Automatic source edit decisions](../../../docs/src/ast-grep/rules/index.md#automatic-source-edits)

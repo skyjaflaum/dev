@@ -27,6 +27,8 @@
     "ast-grep:check": "node scripts/ast-grep.mjs check && npm run ast-grep:test:integration",
     "type-refinement:check": "node scripts/type-refinement/check.mjs",
     "type-refinement:review": "node scripts/type-refinement/review.mjs",
+    "ast-grep:fix": "node scripts/type-refinement/fix.mjs",
+    "ast-grep:fix:test": "node --test scripts/type-refinement/fix.test.mjs",
     "check:product": "node scripts/check-migration.mjs product",
     "check:global": "node scripts/check-migration.mjs global"
   },

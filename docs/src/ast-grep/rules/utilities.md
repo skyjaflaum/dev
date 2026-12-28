@@ -434,6 +434,8 @@ Recognize instance constructors by name, including quoted spellings. The static 
 
 [Consumer and tests](search/ts-refinement-335-04.md) · [Definition](../../../../.github/config/ast-grep/rules/typescript/search/ts-refinement-335-04.yml)
 
+This predicate supports a diagnostic search only. The separately invoked [explicit fix CLI](index.md#automatic-source-edits) limits TS-335.04 to one verified method in one selected file and skips uncertain syntax.
+
 <a id="ts-refinement-353-02-element-type"></a>
 
 ### element-type · TS-353.02

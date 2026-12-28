@@ -69,7 +69,7 @@ try {} catch (e) { const x: any = e }
 
 Prefer `unknown` and narrow before reading properties. A rethrow of the same value needs no property access.
 
-No automatic edit is available. The design considered `fix` under additional safeguards. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
+**Automatic edit decision** · No CLI rewrite, YAML `fix`, or transform. Whether catch-variable uses accept `unknown` depends on the checker and surrounding control flow; keep this as manual review. See [#40 · Automatic source changes](https://github.com/skyjaflaum/dev/issues/40).
 
 ## Implementation and evidence
 

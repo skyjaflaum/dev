@@ -36,6 +36,12 @@ The Strong and Partial scans each checked 54 eligible files on the PR base. They
 
 The [portable review export](review-results.json) retains the individual votes, adjudications, and reproducible examples. The review archive holds raw process logs and machine-specific fixture locations.
 
+## Automatic source edits
+
+Ordinary scans, inventories, and CI remain diagnostic-only. Of the seven reviewed edit candidates, only TS-335.04 is eligible for a narrowly scoped CLI rewrite. TS-005.01 / TS-015.01, TS-147.01, TS-011.02, TS-188.01, TS-294.01, and TS-310.01 remain manual review because their safety depends on inference, symbol identity, assignability, or author intent. None is eligible for a YAML `fix` or transform.
+
+Preview one supported candidate with `npm run ast-grep:fix -- --project <tsconfig> --rule ts-refinement-335-04 --file <authored.ts|tsx>`. Review the changed line and digest; pass that digest with `--apply <digest>` to request an atomic single-file replacement. The command revalidates the project and target, runs the locked TypeScript compiler, and requires identical JavaScript and declaration output. Ordinary scans never invoke the fixer. CI exercises the command in a temporary Git repository with synthetic TypeScript and TSX. Review the six manual decisions with the [paired compiler fixture](../../../../.github/config/type-refinement/fixtures/manual-edit-eligibility.ts).
+
 ## Limitation review
 
 **43 rules · 85 parser variants** · Reviewed 27 December 2026
