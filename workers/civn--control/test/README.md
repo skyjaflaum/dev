@@ -92,3 +92,27 @@ node --test --test-concurrency=1 --test-timeout=40000 test/listener-run-wire.tes
 The synthetic plan/apply run attribute case checks working directory, plan-only, target and replacement addresses, destroy, refresh-only and refresh flags. It does not start a listener process or service and needs no loopback. The existing default `test/*.test.mjs` selector includes this case.
 
 Copied byte-for-byte from Hestia's `cloudflare-poc/test/listener-run-wire.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `f9b1d2ab6a59a36105565dcb92a5435f1692bad6`) under the [MPL-2.0 license](../LICENSE).
+
+## VCS provider fixtures
+
+Run the focused suite from `workers/civn--control` with Node 26.14.0 and the repository lockfile dependencies installed, including esbuild 0.27.7 and jose 6.2.1.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/vcs-providers.test.mjs
+```
+
+The four cases cover normal repository URL parsing and the repository allowlist, synthetic provider transport with unknown fork provenance rejected, exact synthetic webhook verification and normalized provenance, and nested GitLab group paths. The tests use only synthetic inputs and a fixture transport. No external network or real credentials are required. The existing default `test/*.test.mjs` selector includes this file.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/vcs-providers.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `5aad3c8a5282d3f740888194717e7d4e9969d31d`) under the [MPL-2.0 license](../LICENSE).
+
+## TFE log-open framing fixture
+
+Run the focused suite from `workers/civn--control` with Node 26.14.0 and the repository lockfile dependencies installed, including esbuild 0.27.7 and jose 6.2.1.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/tfe-log-open.test.mjs
+```
+
+The synthetic in-memory fixtures verify that a missing first artifact range and a broker 503 each reject before response headers are returned. The donor success case checks the complete framed log response bytes. No live TFE service, broker, storage, external request, or real project data is used. The existing default `test/*.test.mjs` selector includes this fixture.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/tfe-log-open.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `0773dd6cc64bdd1ba8960f467ee8495d1195f561`) under the [MPL-2.0 license](../LICENSE).
