@@ -1,0 +1,94 @@
+# CIV n control maintenance mode test
+
+Run the focused case from this Worker directory with Node 26.14.0 and the repository lockfile installed with npm 11.21.3.
+
+```sh
+node --test --test-timeout=40000 test/maintenance-mode.test.mjs
+```
+
+The [maintenance case](maintenance-mode.test.mjs) bundles the real control entrypoint with esbuild and runs it in Miniflare. Miniflare supplies the local loopback origin. No database, storage binding, external service or real project data is needed. The test disposes each Miniflare instance in `finally`.
+
+The active configuration expects `/healthz` to return 200. The paused configuration expects 503 and `Retry-After: 60`, and rejects the runner claim, transfer commit and TFE run POST routes. The scheduled wrapper must complete while paused. The queue wrapper must retry its synthetic event once and must not acknowledge it. Hosted telemetry and production queue drain need separate fixtures.
+
+For the full Worker suite, run separately from the monorepo root.
+
+```sh
+npm test --workspace workers/civn--control
+```
+
+Allow the local loopback listener before starting either command. A sandbox that denies the bind reports `EPERM`. After a run, confirm the test process exited and no test-owned Miniflare process remains. No persistent fixture data is created.
+
+## Configuration transfer fixture
+
+For this local CIV n control test, set `CIVN_ESBUILD` to the installed platform-native binary for the lockfile's esbuild 0.27.7 package. On macOS arm64, for example, run:
+
+```sh
+export CIVN_ESBUILD="$PWD/../../node_modules/@esbuild/darwin-arm64/bin/esbuild"
+test/run-configuration-transfer.sh
+```
+
+Use `@esbuild/linux-x64/bin/esbuild`, `@esbuild/linux-arm64/bin/esbuild`, or the matching locked Node platform and architecture package on other systems. The wrapper checks Node 26.14.0 and esbuild 0.27.7. It compiles only `src/configuration-transfer.ts` in an environment-clean build invocation, then exits that compiler before starting Node with an empty environment and permissions limited to the selector, fixture, compiled bundle and seven named SQL files. The wrapper removes the private bundle directory on success, failure or handled signal.
+
+The selector runs the three exact cases in one process. They verify ciphertext transfer commit and wrapped-key recording, commit rejection after grant revocation, and commit rejection after workspace deletion. They use in-memory SQLite and local R2 bucket and Broker doubles. The selector checks denied capabilities before fixture import and prints `Ambient fetch calls: 0` only after confirming exactly three passes.
+
+The fixture is adapted from Hestia's `cloudflare-poc/test/configuration-transfer.test.mjs` in donor revision `45257031c7e3a568147af6ff154d0b0cb689fdac` under MPL-2.0. Its test bodies and values are retained, and its esbuild preamble is replaced by loading the wrapper's compiled bundle.
+
+## SQL migration upgrade fixture
+
+Run the focused SQL migration cases from this Worker directory with Node 26.14.0. No dependency install is required for this test.
+
+```sh
+node --test --test-timeout=40000 test/migration-upgrade.test.mjs
+```
+
+The cases cover migration 0016 compatibility for queued runs and old-style inserts, and preservation of populated 0004-era data through every later migration. They use only in-memory SQLite and close each database after its assertions. They create no persistent fixture data and need no loopback listener or external service. The full Worker suite command above already discovers this test.
+
+The test is copied byte-for-byte from Hestia's `cloudflare-poc/test/migration-upgrade.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` under the [MPL-2.0 license](../LICENSE).
+
+## Scheduled drift checks
+
+Run this focused case from the Worker directory with Node 26.14.0 and the repository lockfile dependencies installed:
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/drift.test.mjs
+```
+
+The three cases are adapted from Hestia's `cloudflare-poc/test/drift.test.mjs` at donor revision `45257031c7e3a568147af6ff154d0b0cb689fdac`, under the [MPL-2.0 license](../LICENSE). They keep the donor case names and assertions. The first case bounds the SQLite clock window around overlapping calls and checks the stored deadline against the configured 300-second interval. Its batch adapter preserves the sequential SQLite statement effects and returns ordered `{ meta: { changes } }` results in the D1 response shape. Each case applies the Worker's migration SQL to in-memory SQLite and closes the database after its assertions. These cases exercise synthetic scheduling and SQL effects; the existing `test/*.test.mjs` selector includes this file.
+
+## Operator-state local replay
+
+From `workers/civn--control`, run the focused selector with Node 26.14.0 and the repository lockfile dependencies installed using npm 11.21.3 (including esbuild 0.27.7).
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/operator-state.test.mjs
+```
+
+The seven cases cover rollback history, stale-plan invalidation, retry convergence, and rejection of competing proposals or stale fences. They check current grants and tokens when reserving, state-read authorization for rollback and receipt lookup, and receipt visibility for current authorized input. An expired reservation case verifies lock release and fence advance.
+
+Each case uses sequential calls and in-memory SQLite in one synthetic workspace. The default Worker selector, `node --test --test-concurrency=1 --test-timeout=40000 test/*.test.mjs`, includes this file.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/operator-state.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `f1bcb88e5c39f8b2d6c348d7df88b16e4bf6aaa7`) under the [MPL-2.0 license](../LICENSE).
+
+## State lifecycle fixture
+
+Run the focused suite from the Worker directory with Node 26.14.0 and the repository lockfile dependencies installed, including esbuild 0.27.7.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/state-lifecycle.test.mjs
+```
+
+The fixture bundles the real `src/state-lifecycle.ts` entrypoints and uses synthetic in-memory SQLite and `STATE` doubles. It verifies that deletion rejects current and pending state, records a durable deletion audit before reaping the object, marks cleanup complete, returns 404 on repeat deletion, and rejects deletion of a baseline referenced by a queued run. The existing default `test/*.test.mjs` selector includes this fixture. This focused case needs no hosted environment or loopback listener and creates no persistent fixture data.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/state-lifecycle.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `273c7d388e0d63a7105fbf62986efe6b5a837e77`) under the [MPL-2.0 license](../LICENSE).
+
+## Listener run options
+
+Run the focused case from `workers/civn--control` with Node 26.14.0, esbuild 0.27.7, and locked jose 6.2.1:
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/listener-run-wire.test.mjs
+```
+
+The synthetic plan/apply run attribute case checks working directory, plan-only, target and replacement addresses, destroy, refresh-only and refresh flags. It does not start a listener process or service and needs no loopback. The existing default `test/*.test.mjs` selector includes this case.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/listener-run-wire.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `f9b1d2ab6a59a36105565dcb92a5435f1692bad6`) under the [MPL-2.0 license](../LICENSE).
