@@ -1,0 +1,7 @@
+# Counts for the local T02 lost-reply witness
+
+This optional fixture extends the original SDK/D1 lost-reply witness from Tenjin revision `fdf5afc0ed755a925680283030ae3af04acc052a`. The original test and its MIT license remain in scope through this Worker package. The ordinary package test continues to run the four Fault unit cases.
+
+To use the supplemental witness, verify the original `tests/t02-d1/caller-fault.mjs` in the approved offline donor-layout SDK and D1 fixture. Its SHA-256 is `922e4f01761ede4c1c301cf277528f298adc00e590159fb3194a7c4b929346cf`. In disposable scratch, copy `caller-fault.mjs` from this directory over that one path. Verify the resulting SHA-256 is `3116e258fdc4a389622ec50fa984a6a3f908bda57a1bef0165833fc699e7e60e`. The witness imports the original credential and binding helpers and uses the unchanged neighboring Python SDK case. Use the existing reviewed offline SDK procedure with guest-local loopback and delivery disabled.
+
+The selected create must reach the fault boundary once. The SDK recovers with a read and issues zero create retries. The independent D1 readback must find one durable version and zero deliveries. The fixed terminal marker contains only those four counts. Opaque-reference correlation remains open until an approved reference exists in the exact fixture. First hosted use and Prototype exit retain their Logs, Traces and Metrics readback requirements.
