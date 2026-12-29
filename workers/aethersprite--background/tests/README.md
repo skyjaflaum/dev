@@ -101,6 +101,16 @@ node --permission --allow-fs-read=. ./tests/run-helpers.mjs --outbound-response-
 
 The runner selects `signs original bytes with the exact version and bounds the response` from [`dispatch.test.mjs`](../experiments/outbound-hosted/dispatch.test.mjs#L50-L73). The fixture checks that dispatch signs the original payload with the requested key version, captures 32 bytes of the receiver response, and cancels the stream. The runner prints `Completed 1 pinned outbound-response-bound cases with zero fetch attempts` after the case passes.
 
+## Outbound HTTP 400 settlement case
+
+From `workers/aethersprite--background`, run the focused case with the pinned Node.js runtime.
+
+```sh
+node --permission --allow-fs-read=. ./tests/run-helpers.mjs --outbound-http-400
+```
+
+The runner selects `HTTP 400 settles as failed and retains the failed telemetry outcome` from [`dispatch.test.mjs`](../experiments/outbound-hosted/dispatch.test.mjs#L75-L82). The receiver double returns HTTP 400. The fixture verifies that dispatch settles the delivery as failed and reports `failed` in telemetry. The runner prints `Completed 1 pinned outbound-http-400 cases with zero fetch attempts` after the case passes.
+
 ## Outbound fixture cases
 
 Run the outbound fixture cases from `workers/aethersprite--background` (the Background package directory) with Node.js 26.14.0.
@@ -123,7 +133,7 @@ The native-verifier case remains outside this five-case selection even if `HOOK0
 
 ## CI test selection
 
-The global migration check calls the workspace `test` script and runs the six default cases. Worker CI selects `test:unit`, which runs those six cases followed by the receipt observer safety case, the queue completion case, the fenced dispatch retry case, the ambiguous dispatch retry case, the dispatch permit and fence case, the ambiguous settlement case, the MLflow dispatch wire bytes case, and the outbound response bound case. Run all fourteen cases from the monorepo root.
+The global migration check calls the workspace `test` script and runs the six default cases. Worker CI selects `test:unit`, which runs those six cases followed by the receipt observer safety case, the queue completion case, the fenced dispatch retry case, the ambiguous dispatch retry case, the dispatch permit and fence case, the ambiguous settlement case, the MLflow dispatch wire bytes case, the outbound response bound case, and the outbound HTTP 400 settlement case. Run all fifteen cases from the monorepo root.
 
 ```sh
 npm run test:unit --workspace workers/aethersprite--background
