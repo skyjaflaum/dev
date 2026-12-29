@@ -140,3 +140,15 @@ node --test --test-concurrency=1 --test-timeout=40000 test/vcs-connections.test.
 This test uses the locked `esbuild` 0.27.7 and `jose` 6.2.1 dependencies. It applies `migrations/0034_vcs_connections.sql` to synthetic in-memory SQLite and checks credential write-only responses, credential rotation, rejection with the wrong encryption key, and denial of invalid or non-origin server URLs. It uses synthetic values only. No external network or real credentials are required. The existing `test/*.test.mjs` glob includes this file.
 
 Copied byte-for-byte from Hestia `cloudflare-poc/test/vcs-connections.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `d26c879c32688b04bb918c2fcfa6fc09c28c9c4c`) under the [MPL-2.0 license](../LICENSE).
+
+## Configured-run regression fixtures
+
+Run the focused suite from `workers/civn--control` with Node 26.14.0 and the repository lockfile dependencies installed, including esbuild 0.27.7, jose 6.2.1 and aws4fetch 1.0.20.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/configured-runs.test.mjs
+```
+
+The ten cases use synthetic identities and requests, an in-process artifact store double, and in-memory SQLite with the Worker's 40 SQL migrations applied in filename order. They cover archive upload gating, workspace and option validation, plan-only and no-change settlement, OpenTofu runner assignment options, saved-plan approval and locking, token revocation, deleted workspaces, and SQL parameter ordering for linked VCS configure options. The fixture runs locally without OpenTofu, hosted bindings, real credentials or external network access. The existing `test/*.test.mjs` selector includes this suite.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/configured-runs.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `f3de927ce8c90aea4c9bc6774e48608329886fe1`) under the [MPL-2.0 license](../LICENSE).
