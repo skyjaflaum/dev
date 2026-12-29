@@ -1,5 +1,7 @@
 # Tenjin Export local fixture
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 This workspace preserves the [pinned Tenjin T06 Export source and tests](https://github.com/aRustyDev/tenjin/tree/fdf5afc0ed755a925680283030ae3af04acc052a/tests/t06) under the [MIT license](LICENSE). It covers the local Workflow, private export access, object writes, and recovery. The synthetic Worker hosts and D1/R2 bindings are defined by the tests. The package carries no serving configuration.
 
 Core owns admission, the privilege checks, export state, and the production schema. The Core schema files in this workspace are exact copies used by the original fixture. Production Export remains deferred.
