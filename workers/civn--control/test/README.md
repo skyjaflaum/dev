@@ -152,3 +152,15 @@ node --test --test-concurrency=1 --test-timeout=40000 test/configured-runs.test.
 The ten cases use synthetic identities and requests, an in-process artifact store double, and in-memory SQLite with the Worker's 40 SQL migrations applied in filename order. They cover archive upload gating, workspace and option validation, plan-only and no-change settlement, OpenTofu runner assignment options, saved-plan approval and locking, token revocation, deleted workspaces, and SQL parameter ordering for linked VCS configure options. The fixture runs locally without OpenTofu, hosted bindings, real credentials or external network access. The existing `test/*.test.mjs` selector includes this suite.
 
 Copied byte-for-byte from Hestia's `cloudflare-poc/test/configured-runs.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `f3de927ce8c90aea4c9bc6774e48608329886fe1`) under the [MPL-2.0 license](../LICENSE).
+
+## Staging upload session credentials
+
+Run the focused suite from `workers/civn--control` with Node 26.14.0 and the repository lockfile dependencies installed, including esbuild 0.27.7, aws4fetch 1.0.20, and jose 6.2.1.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/staging-session-token.test.mjs
+```
+
+One case exercises three staging upload callers with synthetic temporary credentials. It checks the token’s round trip through the signed URL, the expected hostname and bucket path prefix, the signature format, and the signed conditional-write header. With the token omitted, it verifies the token parameter is absent and the signature changes. The test constructs URLs in memory and requires no running service or R2 access. The existing `test/*.test.mjs` selector includes it.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/staging-session-token.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `5af9ab08b0954aecc2171b54fcafe92a8d7c0224`) under the [MPL-2.0 license](../LICENSE).
