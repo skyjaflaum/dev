@@ -116,3 +116,15 @@ node --test --test-concurrency=1 --test-timeout=40000 test/tfe-log-open.test.mjs
 The synthetic in-memory fixtures verify that a missing first artifact range and a broker 503 each reject before response headers are returned. The donor success case checks the complete framed log response bytes. No live TFE service, broker, storage, external request, or real project data is used. The existing default `test/*.test.mjs` selector includes this fixture.
 
 Copied byte-for-byte from Hestia's `cloudflare-poc/test/tfe-log-open.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `0773dd6cc64bdd1ba8960f467ee8495d1195f561`) under the [MPL-2.0 license](../LICENSE).
+
+## VCS configure status handoff
+
+Run the focused case from `workers/civn--control` with Node 26.14.0 and the existing locked dependencies installed, including esbuild 0.27.7 and jose 6.2.1.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/vcs-configure-status.test.mjs
+```
+
+The single case uses in-memory SQLite with the Worker's existing SQL migrations and a synthetic fixture transport. It verifies that the VCS status remains `running` through the configure handoff, then publishes `failed` after the configure run fails. The generation assertion checks that the terminal status change creates a new status generation before publication. No external network, real credentials or persistent fixture data are used. The inherited Worker selector, `node --test --test-concurrency=1 --test-timeout=40000 test/*.test.mjs`, includes this file.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/vcs-configure-status.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `ab9faeedf6fb888de279ad01a51e48a9c583717c`) under the [MPL-2.0 license](../LICENSE).
