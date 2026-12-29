@@ -80,3 +80,15 @@ node --test --test-concurrency=1 --test-timeout=40000 test/state-lifecycle.test.
 The fixture bundles the real `src/state-lifecycle.ts` entrypoints and uses synthetic in-memory SQLite and `STATE` doubles. It verifies that deletion rejects current and pending state, records a durable deletion audit before reaping the object, marks cleanup complete, returns 404 on repeat deletion, and rejects deletion of a baseline referenced by a queued run. The existing default `test/*.test.mjs` selector includes this fixture. This focused case needs no hosted environment or loopback listener and creates no persistent fixture data.
 
 Copied byte-for-byte from Hestia's `cloudflare-poc/test/state-lifecycle.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `273c7d388e0d63a7105fbf62986efe6b5a837e77`) under the [MPL-2.0 license](../LICENSE).
+
+## Listener run options
+
+Run the focused case from `workers/civn--control` with Node 26.14.0, esbuild 0.27.7, and locked jose 6.2.1:
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/listener-run-wire.test.mjs
+```
+
+The synthetic plan/apply run attribute case checks working directory, plan-only, target and replacement addresses, destroy, refresh-only and refresh flags. It does not start a listener process or service and needs no loopback. The existing default `test/*.test.mjs` selector includes this case.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/listener-run-wire.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `f9b1d2ab6a59a36105565dcb92a5435f1692bad6`) under the [MPL-2.0 license](../LICENSE).
