@@ -61,6 +61,16 @@ node --permission --allow-fs-read=. ./tests/run-helpers.mjs --dispatch-permit-fe
 
 The runner selects `private permit and live fence are required before every synthetic send` from [`mlflow-retry.test.mjs`](../experiments/outbound-hosted/mlflow-retry.test.mjs#L49-L66). The case uses in-process doubles to verify that the receiver is never called across seven scenarios covering unavailable or invalid permits, stale attempts, and a lease too short to send. The runner prints `Completed 1 pinned dispatch-permit-fence cases with zero fetch attempts` after the case passes.
 
+## Ambiguous settlement case
+
+From `workers/aethersprite--background`, run the focused case with the pinned Node.js runtime.
+
+```sh
+node --permission --allow-fs-read=. ./tests/run-helpers.mjs --dispatch-settlement-once
+```
+
+The runner selects `permit denial and outage never repeat an ambiguous settlement` from [`mlflow-retry.test.mjs`](../experiments/outbound-hosted/mlflow-retry.test.mjs#L68-L83). For both permit denial and permit outage, the store double records a commit and then throws to simulate a lost response. The case expects the original error to propagate, one settlement call, and zero receiver calls. The runner prints `Completed 1 pinned dispatch-settlement-once cases with zero fetch attempts` after the case passes.
+
 ## Queue completion case
 
 From `workers/aethersprite--background` (the Background package directory), run the queue completion case with the pinned Node.js 26.14.0 runtime:
@@ -93,7 +103,7 @@ The native-verifier case remains outside this five-case selection even if `HOOK0
 
 ## CI test selection
 
-The global migration check calls the workspace `test` script and runs the six default cases. Worker CI selects `test:unit`, which runs those six cases followed by the receipt observer safety case, the queue completion case, the fenced dispatch retry case, the ambiguous dispatch retry case, and the dispatch permit and fence case. Run all eleven cases from the monorepo root.
+The global migration check calls the workspace `test` script and runs the six default cases. Worker CI selects `test:unit`, which runs those six cases followed by the receipt observer safety case, the queue completion case, the fenced dispatch retry case, the ambiguous dispatch retry case, the dispatch permit and fence case, and the ambiguous settlement case. Run all twelve cases from the monorepo root.
 
 ```sh
 npm run test:unit --workspace workers/aethersprite--background
