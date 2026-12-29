@@ -1,0 +1,14 @@
+{
+  "name": "@skyaflaum/deja-cas",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json",
+    "test": "node --permission --allow-fs-read=. --allow-fs-read=../../node_modules/typescript --allow-fs-read=./node_modules/typescript --import ./test-support/resolve-typescript.mjs ./upstream/apps/probe/test/cas.integration.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261123.1",
+    "typescript": "5.9.3"
+  }
+}
