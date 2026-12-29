@@ -4,8 +4,8 @@ import { tap } from 'node:test/reporters';
 import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
-const mode = args.length === 0 ? 'helper' : args.length === 1 && ['--dispatch', '--dispatch-ambiguous', '--dispatch-permit-fence', '--dispatch-retry', '--queue', '--outbound', '--safety'].includes(args[0]) ? args[0].slice(2) : null;
-assert.ok(mode, 'Usage: run-helpers.mjs [--dispatch|--dispatch-ambiguous|--dispatch-permit-fence|--dispatch-retry|--queue|--outbound|--safety]');
+const mode = args.length === 0 ? 'helper' : args.length === 1 && ['--dispatch', '--dispatch-ambiguous', '--dispatch-permit-fence', '--dispatch-retry', '--dispatch-settlement-once', '--queue', '--outbound', '--safety'].includes(args[0]) ? args[0].slice(2) : null;
+assert.ok(mode, 'Usage: run-helpers.mjs [--dispatch|--dispatch-ambiguous|--dispatch-permit-fence|--dispatch-retry|--dispatch-settlement-once|--queue|--outbound|--safety]');
 
 for (const permission of ['net', 'fs.write', 'child']) {
   assert.equal(process.permission.has(permission), false);
@@ -28,11 +28,12 @@ const expected = [
 const dispatchRetryCase = 'the Worker sender persists the chosen delay with the current fenced attempt';
 const dispatchAmbiguousCase = 'a lost response persists an ambiguous fenced retry with the same delivery identity';
 const dispatchPermitFenceCase = 'private permit and live fence are required before every synthetic send';
+const dispatchSettlementOnceCase = 'permit denial and outage never repeat an ambiguous settlement';
 const dispatchExpected = [
   dispatchRetryCase,
   dispatchAmbiguousCase,
   dispatchPermitFenceCase,
-  'permit denial and outage never repeat an ambiguous settlement',
+  dispatchSettlementOnceCase,
   'signed and unsigned synthetic deliveries preserve MLflow wire bytes; an unreadable key suppresses sending',
 ];
 const queueExpected = [
@@ -67,6 +68,10 @@ const modes = {
   },
   'dispatch-retry': {
     selected: [dispatchRetryCase],
+    files: ['mlflow-retry.test.mjs'],
+  },
+  'dispatch-settlement-once': {
+    selected: [dispatchSettlementOnceCase],
     files: ['mlflow-retry.test.mjs'],
   },
   queue: {
