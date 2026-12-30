@@ -1,0 +1,6 @@
+# Tenjin Metadata Core
+
+- Keep resource authorization and expected-state predicates inside the D1 write boundary. A stale version, failed authorization, or lost conditional claim must prevent its dependent writes. Preserve unique version allocation, commit-time alias target checks, and exclusion between source pins and purge claims.
+- For Registry operations that produce an outbox entry, commit metadata, indexes, and the revision-pinned event together. Preserve one delivery per event, hook, and replay generation where that path is present. Queue publication happens after the D1 commit. Use stable delivery IDs across uncertain publication and keep dispatch state separate from delivery outcome. Read the pinned Core plan linked from the [workspace overview](README.md) before changing that contract.
+- If a commit response is lost, use an authorized read of a stable operation receipt when the contract supplies one. Preserve the ambiguous result for a run or model-version create without such a receipt.
+- Use the [Registry tests](tests/t04/external-registry.test.mjs) for local reference and purge-claim checks. For a guarded D1, outbox, or lost-create change, follow the [Tenjin evidence workflow](../../.agents/skills/skyaflaum-tenjin/SKILL.md#choose-evidence-for-the-operation).

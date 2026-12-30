@@ -1,0 +1,6 @@
+# Aethersprite Producer Worker
+
+- Keep both ingest POST aliases on the same handler without a redirect. Authenticate the application before admission or lookup. Preserve the distinction between a same-application duplicate and a foreign event ID collision without disclosing the owner. Use the [Producer plan](../../.agents/plans/aethersprite/producer/worker-producer-api.md) to review retry and compatibility behavior.
+- Return an admission receipt only after PostgreSQL commits the original payload, match results, initial attempts, and outbox intents in one transaction. Keep the match snapshot consistent with the write. A zero-match event still commits. Denied requests and failed transactions leave no partial work.
+- Keep the MLflow replay endpoints inside the guarded local fixture. Preserve the legacy direct replay refusal, the separate activation authorization, and the hold on a prepared replay. The scoped public replay in the Producer plan has its own acceptance and retention requirements.
+- Use the [replay containment cases](experiments/outbound-hosted/mlflow-replay-containment.test.mjs) for the route controls and the [Aethersprite evidence workflow](../../.agents/skills/skyaflaum-aethersprite/SKILL.md#choose-evidence-for-admission-and-delivery) for durable admission and joined behavior.
