@@ -1,0 +1,15 @@
+# Configured Registry Runner local fixture inputs
+
+Packet `SF-MIG-CIVN-REGISTRY-CONFIGURED-RUNNER-20261229-01`, owner `/root/woven_queue_projection`, coordinator `/root`. OBS-v1 handoff applies to Civ n Transfer and Runner at PoC; the S5 Runner role is explicitly held in the project matrix.
+
+This directory is an opt-in source fixture from the exact Hestia `.forked` donor `16764bea8ac9b93dc679db61132f80e4332e3da9`. `original/LICENSE` is the donor root MPL-2.0 notice. `original/cloudflare-registry/runner-fixture/worker.ts` is the actual TypeScript Worker and `RunnerContainer` Durable Object. `check.ts`, `src/*.ts`, ordered `migrations/*.sql`, the original `test/worker.mjs`, `test/container-runner-worker.ts`, and `test/container-runner.test.fixture.mjs` are retained byte-for-byte except the test filename suffix, which keeps ordinary product discovery unchanged. `smoke.mjs` is retained for source custody only and must not be run.
+
+The original `runner-fixture/cloudflare.config.ts` is intentionally not copied or loaded. It describes hosted Worker and Container resources. The local harness instead creates two direct Miniflare Workers: the exact original Registry entrypoint with local synthetic D1/R2 and the exact original Runner entrypoint with its real Container-backed Durable Object. The Registry defaults sealed, uses `CACHE_ONLY=true` and `BLOCK_UPSTREAM=true`, and provides one synthetic `.invalid` upstream value so a final independent D1 readback can confirm no upstream attempt. The Runner uses synthetic in-memory Reader and check credentials only. Nothing starts in the original hosted path.
+
+The integration harness is `run-configured.mjs`; it is authored but has not been executed. It requires a separate reviewer-approved guest custody manifest. The runner image must be AMD64; the sealed Linux guest and Workerd are native to the guest platform, and the sidecar child must be verified for that same platform. Use the exact sidecar index and selected child digests from the preflight. The manifest must prove a Docker socket proxy blocks image pulls and builds and admits only the verified local runner and sidecar. A 401 response alone does not prove no Container started; the guest launcher must independently compare Docker events and image/container state before and after that denial.
+
+The donor locked Linux toolchain and vendor bytes must be installed or copied inside the sealed guest from a read-only custody manifest. The original Python source, Dockerfile, OCI image, Debian packages and vendor archive bytes remain outside this TypeScript fixture. The build agent owns reproducible image construction separately. The old historical OCI digest is not a local image proof. See the packet preflight for media custody and remaining requirements.
+
+The Miniflare harness config uses the original Registry compatibility date `2026-11-25` and configured Runner date `2026-12-03`; it explicitly disables the dev registry when the exact locked converter supports that option. It does not load the original serving config.
+
+No build, npm command, Worker, OCI operation, Docker operation, deployment or hosted access has occurred.
