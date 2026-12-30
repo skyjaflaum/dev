@@ -1,5 +1,7 @@
 # Tenjin local Webhook fixtures
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 This workspace preserves the pinned JavaScript SDK-administration and transport-permit fixtures. The private synthetic receiver verifies the local test path. The product Webhook Delivery Worker remains deferred, and no serving routes, production receiver or live delivery bindings are configured here.
 
 The fixtures come from [the pinned Tenjin source](https://github.com/aRustyDev/tenjin/tree/fdf5afc0ed755a925680283030ae3af04acc052a/tests/t05) under the [MIT license](LICENSE). Snapshots under `upstream/workers/core` and `upstream/workers/gateway` belong to their original services. They provide the local database and binding contracts used by the tests.
