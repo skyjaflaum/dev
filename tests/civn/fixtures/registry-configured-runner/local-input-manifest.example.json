@@ -1,0 +1,46 @@
+{
+  "schema": "civn-registry-runner-local-runtime-v1",
+  "status": "blocked-unfilled",
+  "scope": "offline-local",
+  "guest": {
+    "platform": "",
+    "workerd_platform": ""
+  },
+  "runner": {
+    "platform": "linux/amd64",
+    "image_id": "",
+    "manifest_digest": "",
+    "local_image_name": ""
+  },
+  "sidecar": {
+    "platform": "",
+    "image_id": "",
+    "manifest_digest": "",
+    "parent_index_digest": "sha256:0ef6716c52430096900b150d84a3302057d6cd2319dae7987128c85d0733e3c8",
+    "local_image_name": ""
+  },
+  "docker_socket_path": "",
+  "docker_socket_proxy": {
+    "image_pull_routes_rejected": false,
+    "build_routes_rejected": false,
+    "allowed_local_images_verified": false,
+    "readback_sha256": ""
+  },
+  "vendor_media": {
+    "guest_path": "",
+    "custody_manifest_sha256": "fe8a308053b044820094f12d29f329bb21a12fe44ca5fd975154de9866efdd7a"
+  },
+  "network": {
+    "public_route": false,
+    "public_dns": false,
+    "docker_pull_allowed": false
+  },
+  "remaining_required_proofs": [
+    "exact local OCI image build and two-build reproducibility",
+    "Docker engine/socket local image-only allowlist",
+    "Cloudflare sidecar local image identity and no-pull readback",
+    "AMD64 donor-lock Workerd and esbuild closure installed offline",
+    "no-public-route/DNS guest boundary and independent probe",
+    "container health/TCP bridge and cleanup receipt"
+  ]
+}
