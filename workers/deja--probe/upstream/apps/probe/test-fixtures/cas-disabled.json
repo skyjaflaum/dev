@@ -1,0 +1,28 @@
+{
+  "observability": {
+    "enabled": false,
+    "logs": {
+      "enabled": false
+    },
+    "traces": {
+      "enabled": false
+    }
+  },
+  "preview_urls": false,
+  "workers_dev": false,
+  "env": {
+    "staging": {
+      "observability": {
+        "enabled": false,
+        "logs": {
+          "enabled": false
+        },
+        "traces": {
+          "enabled": false
+        }
+      },
+      "preview_urls": false,
+      "workers_dev": false
+    }
+  }
+}
