@@ -195,6 +195,18 @@ The exact `--safety` argument selects only `a failed receipt observer does not r
 
 The donor file also contains a separate child-process URL-validation case. That case is excluded from this mode. Use the focused runner with `--safety` to run that single case locally. This local test result makes no deployment or hosted evidence claim.
 
+## Loopback sender denial case
+
+From `workers/aethersprite--background`, run the original focused helper case with Node.js 26.14.0.
+
+```sh
+node --permission --allow-fs-read=. ./tests/run-helpers.mjs --local-sender
+```
+
+The exact `--local-sender` flag selects only `disabled or missing signing key holds without sending` from [the original test](../experiments/outbound-hosted/mlflow-local-sender.test.mjs). The case covers a missing key, a refused start, and a non-loopback URL. The fixture uses in-process store and key doubles. The runner asserts that network, write and child-process permissions are disabled and requires zero fetch attempts.
+
+The [sender source](../experiments/outbound-hosted/mlflow-local-sender.mjs) and its test match donor commit `3d203b4b9dc1435ff72830118588cab55b270a32` byte for byte under the [MIT license](../LICENSE). This case stays opt-in and verifies the denial behavior with synthetic values.
+
 ## Fixture and enforcement boundary
 
 These are local helper tests with synthetic values. Signing uses an in-memory fixture key and byte buffers. Retry tests use a fixed clock and deterministic randomness to verify the backoff calculation. The selected dispatch case verifies outcome labels. Observability tests replace `console.info` with an in-memory collector and use synthetic `Response` objects. They do not contact MLflow, a permit service, a signer, a database, or a deployed Worker.

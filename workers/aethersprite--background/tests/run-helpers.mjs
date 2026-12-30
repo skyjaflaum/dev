@@ -4,8 +4,8 @@ import { tap } from 'node:test/reporters';
 import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
-const mode = args.length === 0 ? 'helper' : args.length === 1 && ['--dispatch', '--dispatch-ambiguous', '--dispatch-permit-fence', '--dispatch-retry', '--dispatch-settlement-once', '--dispatch-wire-bytes', '--queue', '--outbound', '--outbound-http-400', '--outbound-lease-ambiguity', '--outbound-preflight-hold', '--outbound-response-bound', '--outbound-signer-hold', '--safety'].includes(args[0]) ? args[0].slice(2) : null;
-assert.ok(mode, 'Usage: run-helpers.mjs [--dispatch|--dispatch-ambiguous|--dispatch-permit-fence|--dispatch-retry|--dispatch-settlement-once|--dispatch-wire-bytes|--queue|--outbound|--outbound-http-400|--outbound-lease-ambiguity|--outbound-preflight-hold|--outbound-response-bound|--outbound-signer-hold|--safety]');
+const mode = args.length === 0 ? 'helper' : args.length === 1 && ['--dispatch', '--dispatch-ambiguous', '--dispatch-permit-fence', '--dispatch-retry', '--dispatch-settlement-once', '--dispatch-wire-bytes', '--queue', '--outbound', '--outbound-http-400', '--outbound-lease-ambiguity', '--outbound-preflight-hold', '--outbound-response-bound', '--outbound-signer-hold', '--safety', '--local-sender'].includes(args[0]) ? args[0].slice(2) : null;
+assert.ok(mode, 'Usage: run-helpers.mjs [--dispatch|--dispatch-ambiguous|--dispatch-permit-fence|--dispatch-retry|--dispatch-settlement-once|--dispatch-wire-bytes|--queue|--outbound|--outbound-http-400|--outbound-lease-ambiguity|--outbound-preflight-hold|--outbound-response-bound|--outbound-signer-hold|--safety|--local-sender]');
 
 for (const permission of ['net', 'fs.write', 'child']) {
   assert.equal(process.permission.has(permission), false);
@@ -55,7 +55,12 @@ const outboundExpected = [
 const safetyExpected = [
   'a failed receipt observer does not retry an acknowledged message',
 ];
+const localSenderExpected = ['disabled or missing signing key holds without sending'];
 const modes = {
+  'local-sender': {
+    selected: localSenderExpected,
+    files: ['mlflow-local-sender.test.mjs'],
+  },
   helper: {
     selected: expected,
     files: ['mlflow-profile.test.mjs', 'mlflow-retry.test.mjs', 'observability.test.mjs'],
