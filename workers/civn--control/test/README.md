@@ -176,3 +176,20 @@ node --test --test-concurrency=1 --test-timeout=40000 test/qualification-challen
 The synthetic case uses an in-process database double. It checks the selected pool and nonce, the expected proof, the `no-store` response header, key non-disclosure, and rejection of missing configuration, an invalid nonce, the wrong method, and an unknown pool. The existing `test/*.test.mjs` selector includes it. Keep the qualification endpoint disabled in serving configurations.
 
 Copied byte-for-byte from Hestia's `cloudflare-poc/test/qualification-challenge.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `6eaa45971c08259e30549260b8391a30cdc62e1a`) under the [MPL-2.0 license](../LICENSE).
+
+## Configure runner and apply handoff
+
+Run the two integration cases from `workers/civn--control` with Node 26.14.0 and the repository lockfile dependencies installed, including esbuild 0.27.7 and Miniflare 5.20261118.0-beta.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/configure.test.mjs test/configure-handoff.test.mjs
+```
+
+The standalone case checks runner claims, lease and fence handling, artifact upload and readback, cancellation, expiry, and retries. The handoff case drives upstream apply into Configure, checks fence and archive transfer, and verifies state retention on Configure failure. It also checks the disabled route on a separate local fixture instance.
+
+Both cases use local Workerd with temporary D1 and R2. The handoff also uses SQLite-backed Durable Objects and a synthetic Broker binding. Run with loopback access and external egress denied. The cases require no hosted bindings, real credentials, or native runner. The existing `test/*.test.mjs` selector includes both files.
+
+Copied byte-for-byte from Hestia at commit `45257031c7e3a568147af6ff154d0b0cb689fdac` under the [MPL-2.0 license](../LICENSE).
+
+- `cloudflare-poc/test/configure.test.mjs` (blob `9aab3d83eb4be79126a25f1845648a48d26ba84f`)
+- `cloudflare-poc/test/configure-handoff.test.mjs` (blob `276dba832a51e8643c652ab3b13ae342354907a7`)
