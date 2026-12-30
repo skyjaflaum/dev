@@ -116,3 +116,68 @@ node --test --test-concurrency=1 --test-timeout=40000 test/tfe-log-open.test.mjs
 The synthetic in-memory fixtures verify that a missing first artifact range and a broker 503 each reject before response headers are returned. The donor success case checks the complete framed log response bytes. No live TFE service, broker, storage, external request, or real project data is used. The existing default `test/*.test.mjs` selector includes this fixture.
 
 Copied byte-for-byte from Hestia's `cloudflare-poc/test/tfe-log-open.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `0773dd6cc64bdd1ba8960f467ee8495d1195f561`) under the [MPL-2.0 license](../LICENSE).
+
+## Configured-run regression fixtures
+
+Run the focused suite from `workers/civn--control` with Node 26.14.0 and the repository lockfile dependencies installed, including esbuild 0.27.7, jose 6.2.1 and aws4fetch 1.0.20.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/configured-runs.test.mjs
+```
+
+The ten cases use synthetic identities and requests, an in-process artifact store double, and in-memory SQLite with the Worker's 40 SQL migrations applied in filename order. They cover archive upload gating, workspace and option validation, plan-only and no-change settlement, OpenTofu runner assignment options, saved-plan approval and locking, token revocation, deleted workspaces, and SQL parameter ordering for linked VCS configure options. The fixture runs locally without OpenTofu, hosted bindings, real credentials or external network access. The existing `test/*.test.mjs` selector includes this suite.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/configured-runs.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `f3de927ce8c90aea4c9bc6774e48608329886fe1`) under the [MPL-2.0 license](../LICENSE).
+
+## Staging upload session credentials
+
+Run the focused suite from `workers/civn--control` with Node 26.14.0 and the repository lockfile dependencies installed, including esbuild 0.27.7, aws4fetch 1.0.20, and jose 6.2.1.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/staging-session-token.test.mjs
+```
+
+One case exercises three staging upload callers with synthetic temporary credentials. It checks the token’s round trip through the signed URL, the expected hostname and bucket path prefix, the signature format, and the signed conditional-write header. With the token omitted, it verifies the token parameter is absent and the signature changes. The test constructs URLs in memory and requires no running service or R2 access. The existing `test/*.test.mjs` selector includes it.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/staging-session-token.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `5af9ab08b0954aecc2171b54fcafe92a8d7c0224`) under the [MPL-2.0 license](../LICENSE).
+
+## Qualification challenge fixture
+
+Run the focused case from `workers/civn--control` with Node 26.14.0 and the repository lockfile dependencies installed, including esbuild 0.27.7.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/qualification-challenge.test.mjs
+```
+
+The synthetic case uses an in-process database double. It checks the selected pool and nonce, the expected proof, the `no-store` response header, key non-disclosure, and rejection of missing configuration, an invalid nonce, the wrong method, and an unknown pool. The existing `test/*.test.mjs` selector includes it. Keep the qualification endpoint disabled in serving configurations.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/qualification-challenge.test.mjs` at donor commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `6eaa45971c08259e30549260b8391a30cdc62e1a`) under the [MPL-2.0 license](../LICENSE).
+
+## Configure runner and apply handoff
+
+Run the two integration cases from `workers/civn--control` with Node 26.14.0 and the repository lockfile dependencies installed, including esbuild 0.27.7 and Miniflare 5.20261118.0-beta.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/configure.test.mjs test/configure-handoff.test.mjs
+```
+
+The standalone case checks runner claims, lease and fence handling, artifact upload and readback, cancellation, expiry, and retries. The handoff case drives upstream apply into Configure, checks fence and archive transfer, and verifies state retention on Configure failure. It also checks the disabled route on a separate local fixture instance.
+
+Both cases use local Workerd with temporary D1 and R2. The handoff also uses SQLite-backed Durable Objects and a synthetic Broker binding. Run with loopback access and external egress denied. The cases require no hosted bindings, real credentials, or native runner. The existing `test/*.test.mjs` selector includes both files.
+
+Copied byte-for-byte from Hestia at commit `45257031c7e3a568147af6ff154d0b0cb689fdac` under the [MPL-2.0 license](../LICENSE).
+
+- `cloudflare-poc/test/configure.test.mjs` (blob `9aab3d83eb4be79126a25f1845648a48d26ba84f`)
+- `cloudflare-poc/test/configure-handoff.test.mjs` (blob `276dba832a51e8643c652ab3b13ae342354907a7`)
+
+## CLI identity and SAML state
+
+Run the four integration cases from `workers/civn--control` with Node 26.14.0 and the repository lockfile dependencies installed, including esbuild 0.27.7 and Miniflare 5.20261118.0-beta.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/identity.test.mjs
+```
+
+The cases cover loopback redirect validation, browser-bound login state, authorization code consumption, token revocation, PKCE rejection, and SAML browser state and assertion replay. They use local Workerd, disposable D1 with the base Control and identity migrations, and a synthetic SAML Helper binding. The fixture disposes Miniflare after the suite. Run with loopback access and external egress denied. The existing `test/*.test.mjs` selector includes this file.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/identity.test.mjs` at commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `5c8043e6bfa14b4ead7396914536f84dfc5fc580`) under the [MPL-2.0 license](../LICENSE).
