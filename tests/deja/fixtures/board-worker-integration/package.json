@@ -1,0 +1,16 @@
+{
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3"
+  },
+  "engines": {
+    "node": ">=26.10.0"
+  },
+  "name": "better-status-page",
+  "private": true,
+  "version": "0.8.3",
+  "workspaces": [
+    "apps/board"
+  ]
+}
