@@ -128,26 +128,58 @@ test('a stale lease cannot send, and receiver ambiguity has no settlement', asyn
 
 const {HOOK0_TS, HOOK0_RUST} = process.env;
 test('both pinned native verifiers accept canonical secret text for exact JSON and binary',
-  {skip: !HOOK0_TS || !HOOK0_RUST ? 'use the pinned verification build' : false}, async () => {
+  {skip: !HOOK0_TS || !HOOK0_RUST ? 'use the pinned verification build' : false}, async (t) => {
+    assert.equal(process.permission?.has('net'), false);
+    assert.equal(process.permission.has('fs.write'), false);
+    const ambientFetch = globalThis.fetch;
+    let fetchAttempts = 0;
+    globalThis.fetch = () => {
+      fetchAttempts += 1;
+      throw new Error('Unexpected ambient fetch in Hook0 interop fixture');
+    };
+    t.after(() => {
+      globalThis.fetch = ambientFetch;
+      assert.equal(fetchAttempts, 0);
+      t.diagnostic('Ambient fetch attempts: 0');
+    });
+
     const {default: sdk} = await import(pathToFileURL(HOOK0_TS));
     const text = Buffer.from(' { "glyph" : "☃" }\n');
-    for (const [payload, contentType] of [
-      [text, 'application/json'],
-      [attempt.payload, attempt.payload_content_type],
+    for (const [label, payload, contentType, alteredFirstByte] of [
+      ['JSON', text, 'application/json', 9],
+      ['binary', attempt.payload, attempt.payload_content_type, 1],
     ]) {
       const {input, requests} = fixture();
       const entry = {...attempt, payload, payload_content_type: contentType};
       input.store.settle = async () => true;
       await dispatch({...input, attempt: entry});
-      const {'x-hook0-signature': signature, ...headers} = requests.receiver.init.headers;
-      assert(sdk.verifyWebhookSignatureWithCurrentTime(
-        signature, payload, new Headers(headers), signingMaterial, 300, new Date(clock())));
-      const verified = spawnSync(HOOK0_RUST, {
-        encoding: 'utf8',
-        input: JSON.stringify({action: 'verify', signature, headers: Object.entries(headers),
-          payload: [...payload], secret: signingMaterial, now: new Date(clock())}),
-      });
-      assert.equal(verified.status, 0);
-      assert.equal(verified.stdout.trim(), 'true');
+      const {body, headers: {'x-hook0-signature': signature, ...headers}} = requests.receiver.init;
+      assert.deepEqual(Buffer.from(body), payload);
+      const verifyTypeScript = bytes => sdk.verifyWebhookSignatureWithCurrentTime(
+        signature, bytes, new Headers(headers), signingMaterial, 300, new Date(clock()));
+      const verifyRust = bytes => {
+        const verified = spawnSync(HOOK0_RUST, {
+          encoding: 'utf8',
+          timeout: 5_000,
+          input: JSON.stringify({action: 'verify', signature, headers: Object.entries(headers),
+            payload: [...bytes], secret: signingMaterial, now: new Date(clock())}),
+        });
+        assert.ifError(verified.error);
+        assert.equal(verified.status, 0);
+        return verified.stdout.trim();
+      };
+
+      assert.equal(verifyTypeScript(body), true);
+      assert.equal(verifyRust(body), 'true');
+      t.diagnostic(`TypeScript and Rust accepted exact synthetic ${label}`);
+
+      const altered = Buffer.from(body);
+      altered[0] = alteredFirstByte;
+      assert.notDeepEqual(altered, body);
+      if (label === 'JSON') assert.deepEqual(JSON.parse(altered), JSON.parse(body));
+      assert.throws(() => verifyTypeScript(altered),
+        error => error instanceof sdk.Hook0ClientError && error.message === 'Invalid signature: ' + signature);
+      assert.equal(verifyRust(altered), 'false');
+      t.diagnostic(`TypeScript and Rust rejected altered synthetic ${label}`);
     }
   });

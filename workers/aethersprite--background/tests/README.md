@@ -161,6 +161,18 @@ The runner compares completed names with this pinned five-case list and prints `
 
 The native-verifier case remains outside this five-case selection even if `HOOK0_TS` and `HOOK0_RUST` are set. This focused fixture command does not build or invoke either native verifier.
 
+## Manual Hook0 interoperability check
+
+In GitHub Actions, run **Aethersprite Hook0 interop (advisory)** from `main`. The workflow runs only on manual dispatch. It builds both Hook0 3.0.0 SDKs from commit `a86915abad97eab05f237788589ec094e7d7f23a` and checks the source archive, Rust driver, Cargo lockfile, and esbuild artifact against recorded digests. The fixture runs in a network-isolated process with synthetic signer, receiver, and store doubles.
+
+Both SDKs must accept exact JSON and binary bodies and reject a one-byte alteration of each body under the original signature and headers. The JSON control changes whitespace and preserves the parsed value. The log records the build digests and each acceptance and rejection result.
+
+To run the same check locally with Node.js 26.14.0 and Rust 1.100.1, run this from the monorepo root on Linux x86-64 with passwordless `sudo` for `unshare`, or Apple Silicon macOS with `sandbox-exec` available.
+
+```sh
+bash workers/aethersprite--background/tests/run-hook0-interop.sh
+```
+
 ## CI test selection
 
 The global migration check calls the workspace `test` script and runs the six default cases. Worker CI selects `test:unit`, which runs those six cases followed by the receipt observer safety case, the queue completion case, the fenced dispatch retry case, the ambiguous dispatch retry case, the dispatch permit and fence case, the ambiguous settlement case, the MLflow dispatch wire bytes case, the outbound response bound case, the outbound HTTP 400 settlement case, the outbound signer hold case, the outbound preflight hold case, and the outbound lease and ambiguity case. Run all eighteen cases from the monorepo root.
