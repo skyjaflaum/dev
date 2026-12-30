@@ -1,0 +1,5 @@
+# Deja Shared API Worker
+
+- Trace the [API selector](upstream/apps/gateway/api.ts) and [scope classifier](upstream/apps/gateway/scope.ts) through to the [Worker handler](upstream/apps/worker/src/index.ts). Check the [Gateway copy](../deja--gateway/scope.ts) when changing route classification. Preserve Status's published read path, the Monitoring boundary, and Operations authorization before any state change.
+- For a change that crosses scopes, check the [Gateway routing cases](upstream/apps/gateway/test/routing.test.mts) and the affected Worker cases. Run the workspace type check for TypeScript changes as well as the tests. Use the [local validation guide](README.md#local-checks) to choose the direct, D1 transaction, or protected-publication fixture that exercises the boundary.
+- Keep Authority on the embedded path and preserve the [Machine Intake plan's](../../.agents/plans/deja/machine/worker-machine-intake.md) draft scope. Check the authorized caller and owner before changing a migration, a publication effect, or delivery behavior.
