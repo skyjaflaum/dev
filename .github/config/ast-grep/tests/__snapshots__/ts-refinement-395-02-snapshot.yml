@@ -1,0 +1,20 @@
+id: ts-refinement-395-02
+snapshots:
+  "declare global { interface Extra {} }":
+    labels:
+    - source: declare global { interface Extra {} }
+      style: primary
+      start: 0
+      end: 37
+  "export {}; declare global { interface Window {} }":
+    labels:
+    - source: declare global { interface Window {} }
+      style: primary
+      start: 11
+      end: 49
+  "import type { Foo } from 'example'; declare global { var foo: Foo }":
+    labels:
+    - source: "declare global { var foo: Foo }"
+      style: primary
+      start: 36
+      end: 67

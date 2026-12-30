@@ -1,0 +1,16 @@
+id: ts-refinement-072-01
+valid:
+  - 'const prose = "@param {number} x"; function list(x: number) {}'
+  - '/** @param {number} limit Maximum entries. */ function list(limit) {}'
+  - '/** @param {number} limit Maximum entries. */ const good = 1; function list(limit: number) {}'
+  - '/** @param {number} limit Maximum entries. */ export function list(limit: number): void;'
+  - '/** @param {number} limit Maximum entries. */ function list(limit: number): void;'
+invalid:
+  - '/** @param {number} row - Entry. */ export default function(row: number) {}'
+  - |-
+    /**
+     * @param {number} limit Maximum entries.
+     */
+    function list(limit: number) {}
+  - '/** @param {number} limit Maximum entries. */ export function list(limit: number) {}'
+  - '/** @param {number} limit Maximum entries. */ function list(limit?: number) {}'

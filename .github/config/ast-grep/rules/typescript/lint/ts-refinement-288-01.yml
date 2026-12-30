@@ -1,0 +1,43 @@
+id: ts-refinement-288-01
+language: TypeScript
+severity: off
+message: "Check whether an annotation can express this binding contract."
+files:
+  - 'workers/**/*.{ts,tsx,mts,cts}'
+  - 'packages/**/*.{ts,tsx,mts,cts}'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: variable_declarator
+  all:
+    - has: { field: name, kind: identifier, stopBy: neighbor }
+    - has:
+        field: value
+        matches: single-assertion
+        stopBy: neighbor
+    - not: { has: { field: type, kind: type_annotation, stopBy: neighbor } }
+utils:
+  single-assertion:
+    all:
+      - any:
+          - matches: unadorned-object-assertion
+          - kind: as_expression
+            not: { has: { regex: '^const$', stopBy: neighbor } }
+          - kind: type_assertion
+            not:
+              has:
+                kind: type_arguments
+                has: { regex: '^const$', stopBy: neighbor }
+                stopBy: neighbor
+      - not:
+          has:
+            matches: nested-assertion
+            stopBy: neighbor
+  nested-assertion:
+    any:
+      - kind: as_expression
+      - kind: type_assertion
+      - kind: parenthesized_expression
+        has: { matches: nested-assertion, stopBy: neighbor }

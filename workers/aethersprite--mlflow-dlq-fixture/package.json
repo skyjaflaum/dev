@@ -1,0 +1,13 @@
+{
+  "name": "@skyaflaum/aethersprite-mlflow-dlq-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check upstream/mlflow-dlq-provider-fixture.mjs",
+    "test": "node --import ./test-support/local-queue-runtime.mjs ./upstream/mlflow-dlq-provider-fixture.mjs"
+  },
+  "devDependencies": {
+    "miniflare": "5.20261129.0-beta"
+  }
+}

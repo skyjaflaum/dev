@@ -1,0 +1,2793 @@
+{
+  "rules": [
+    {
+      "family": "strong",
+      "id": "ts-refinement-007-01",
+      "assessments": [
+        "TS-007.01"
+      ],
+      "title": "Suppression in negative type tests",
+      "mode": "scoped",
+      "severity": "off",
+      "scope": "negative type tests",
+      "variants": {
+        "TypeScript": "ts-refinement-007-01",
+        "Tsx": "ts-refinement-007-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-011-02",
+      "assessments": [
+        "TS-011.02"
+      ],
+      "title": "Expanded Omit expression",
+      "mode": "search",
+      "severity": "off",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-011-02",
+        "Tsx": "ts-refinement-011-02-tsx"
+      },
+      "utilities": [
+        "two-arguments",
+        "exclusion"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-015-01",
+      "assessments": [
+        "TS-005.01",
+        "TS-015.01"
+      ],
+      "title": "Primitive annotations on mutable locals",
+      "mode": "lint",
+      "severity": "info",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-015-01",
+        "Tsx": "ts-refinement-015-01-tsx"
+      },
+      "utilities": [
+        "scalar-local"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-051-02",
+      "assessments": [
+        "TS-051.02"
+      ],
+      "title": "Explicit Promise return on a plain function",
+      "mode": "lint",
+      "severity": "warning",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-051-02",
+        "Tsx": "ts-refinement-051-02-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-077-01",
+      "assessments": [
+        "TS-077.01"
+      ],
+      "title": "Explicit outer nullable alias",
+      "mode": "lint",
+      "severity": "warning",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-077-01",
+        "Tsx": "ts-refinement-077-01-tsx"
+      },
+      "utilities": [
+        "explicit-nullish-type"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-107-01",
+      "assessments": [
+        "TS-107.01"
+      ],
+      "title": "Adjacent parameters with identical annotations",
+      "mode": "lint",
+      "severity": "warning",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-107-01",
+        "Tsx": "ts-refinement-107-01-tsx"
+      },
+      "utilities": [
+        "plain-parameter"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-133-01",
+      "assessments": [
+        "TS-133.01"
+      ],
+      "title": "Explicit bare any returns",
+      "mode": "lint",
+      "severity": "warning",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-133-01",
+        "Tsx": "ts-refinement-133-01-tsx"
+      },
+      "utilities": [
+        "direct-any-return"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-147-01",
+      "assessments": [
+        "TS-147.01"
+      ],
+      "title": "Explicit any catch binding",
+      "mode": "lint",
+      "severity": "warning",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-147-01",
+        "Tsx": "ts-refinement-147-01-tsx"
+      },
+      "utilities": [
+        "direct-any-catch"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-158-01",
+      "assessments": [
+        "TS-158.01"
+      ],
+      "title": "Explicit any type",
+      "mode": "lint",
+      "severity": "warning",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-158-01",
+        "Tsx": "ts-refinement-158-01-tsx"
+      },
+      "utilities": [
+        "explicit-any",
+        "direct-any-return",
+        "direct-any-catch",
+        "direct-union-top-type"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-188-01",
+      "assessments": [
+        "TS-188.01"
+      ],
+      "title": "Naked type-parameter checks",
+      "mode": "search",
+      "severity": "off",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-188-01",
+        "Tsx": "ts-refinement-188-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-231-01",
+      "assessments": [
+        "TS-231.01"
+      ],
+      "title": "Explicit contract on a named registry",
+      "mode": "scoped",
+      "severity": "off",
+      "scope": "named registry",
+      "variants": {
+        "TypeScript": "ts-refinement-231-01",
+        "Tsx": "ts-refinement-231-01-tsx"
+      },
+      "utilities": [
+        "registry-name",
+        "registry-contract"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-236-02",
+      "assessments": [
+        "TS-236.02"
+      ],
+      "title": "Label inline rest tuple elements",
+      "mode": "lint",
+      "severity": "hint",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-236-02",
+        "Tsx": "ts-refinement-236-02-tsx"
+      },
+      "utilities": [
+        "explicit-any"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-252-01",
+      "assessments": [
+        "TS-252.01"
+      ],
+      "title": "Check manifest placement for build-only packages",
+      "mode": "scoped",
+      "severity": "off",
+      "scope": "build-only Worker manifests",
+      "variants": {
+        "Json": "ts-refinement-252-01"
+      },
+      "utilities": []
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-277-02",
+      "assessments": [
+        "TS-277.02"
+      ],
+      "title": "Explicit Node imports in browser declarations",
+      "mode": "scoped",
+      "severity": "off",
+      "scope": "published browser declarations",
+      "variants": {
+        "TypeScript": "ts-refinement-277-02"
+      },
+      "utilities": []
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-294-01",
+      "assessments": [
+        "TS-294.01"
+      ],
+      "title": "Wrapper spellings in type references",
+      "mode": "lint",
+      "severity": "warning",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-294-01",
+        "Tsx": "ts-refinement-294-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-310-01",
+      "assessments": [
+        "TS-310.01"
+      ],
+      "title": "Plain object aliases under an interface convention",
+      "mode": "lint",
+      "severity": "info",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-310-01",
+        "Tsx": "ts-refinement-310-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-330",
+      "assessments": [
+        "TS-330"
+      ],
+      "title": "Avoid Numeric Index Signatures",
+      "mode": "lint",
+      "severity": "warning",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-330",
+        "Tsx": "ts-refinement-330-tsx"
+      },
+      "utilities": [
+        "simple-index-key"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-335-01",
+      "assessments": [
+        "TS-335.01"
+      ],
+      "title": "Enum declarations",
+      "mode": "lint",
+      "severity": "warning",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-335-01",
+        "Tsx": "ts-refinement-335-01-tsx"
+      },
+      "utilities": [
+        "nonambient-declaration"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-335-02",
+      "assessments": [
+        "TS-335.02"
+      ],
+      "title": "Constructor parameter properties",
+      "mode": "lint",
+      "severity": "warning",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-335-02",
+        "Tsx": "ts-refinement-335-02-tsx"
+      },
+      "utilities": [
+        "written-instance-constructor"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-335-03",
+      "assessments": [
+        "TS-335.03"
+      ],
+      "title": "Triple-slash reference directives",
+      "mode": "search",
+      "severity": "off",
+      "scope": "authored source and declarations",
+      "variants": {
+        "TypeScript": "ts-refinement-335-03",
+        "Tsx": "ts-refinement-335-03-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-335-04",
+      "assessments": [
+        "TS-335.04"
+      ],
+      "title": "Class member accessibility modifiers",
+      "mode": "search",
+      "severity": "off",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-335-04",
+        "Tsx": "ts-refinement-335-04-tsx"
+      },
+      "utilities": [
+        "written-instance-constructor"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-386-02",
+      "assessments": [
+        "TS-386.02"
+      ],
+      "title": "Inline object-style Worker contract",
+      "mode": "scoped",
+      "severity": "off",
+      "scope": "inline Worker entrypoints",
+      "variants": {
+        "TypeScript": "ts-refinement-386-02",
+        "Tsx": "ts-refinement-386-02-tsx"
+      },
+      "utilities": [
+        "handler-contract",
+        "unchecked-object"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-390-01",
+      "assessments": [
+        "TS-390.01"
+      ],
+      "title": "Find explicit any constraints",
+      "mode": "search",
+      "severity": "off",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-390-01",
+        "Tsx": "ts-refinement-390-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-391-01",
+      "assessments": [
+        "TS-391.01"
+      ],
+      "title": "Flag authored namespace declarations",
+      "mode": "lint",
+      "severity": "warning",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-391-01",
+        "Tsx": "ts-refinement-391-01-tsx"
+      },
+      "utilities": [
+        "nonambient-declaration"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-394-01",
+      "assessments": [
+        "TS-394.01"
+      ],
+      "title": "Catch-all ambient package shims",
+      "mode": "search",
+      "severity": "off",
+      "scope": "authored declarations",
+      "variants": {
+        "TypeScript": "ts-refinement-394-01"
+      },
+      "utilities": []
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-395-02",
+      "assessments": [
+        "TS-395.02"
+      ],
+      "title": "Locate explicit global augmentations",
+      "mode": "search",
+      "severity": "off",
+      "scope": "authored source and declarations",
+      "variants": {
+        "TypeScript": "ts-refinement-395-02",
+        "Tsx": "ts-refinement-395-02-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-402-01",
+      "assessments": [
+        "TS-402.01"
+      ],
+      "title": "Top types in explicit unions",
+      "mode": "lint",
+      "severity": "hint",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-402-01",
+        "Tsx": "ts-refinement-402-01-tsx"
+      },
+      "utilities": [
+        "direct-union-top-type"
+      ]
+    },
+    {
+      "family": "strong",
+      "id": "ts-refinement-403-01",
+      "assessments": [
+        "TS-403.01"
+      ],
+      "title": "Literal null tag in typeof comparisons",
+      "mode": "lint",
+      "severity": "warning",
+      "scope": "authored source",
+      "variants": {
+        "TypeScript": "ts-refinement-403-01",
+        "Tsx": "ts-refinement-403-01-tsx"
+      },
+      "utilities": [
+        "typeof-operand",
+        "null-string"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-008-01",
+      "assessments": [
+        "TS-008.01",
+        "TS-346.01",
+        "TS-385.01"
+      ],
+      "title": "Assertions on raw JSON results",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "warning",
+      "scope": "workers/example--api/src/index.{ts,tsx,mts,cts}, workers/example--api/src/request-adapter.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-008-01",
+        "Tsx": "ts-refinement-008-01-tsx"
+      },
+      "utilities": [
+        "awaited-request",
+        "callable-boundary",
+        "direct-export",
+        "grouped-await",
+        "json-parse",
+        "request-json",
+        "request-owner",
+        "unknown-type",
+        "belongs-to-default",
+        "runtime-parameter"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-009-01",
+      "assessments": [
+        "TS-009.01"
+      ],
+      "title": "Worker entrypoint handler assertions",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/index.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-009-01",
+        "Tsx": "ts-refinement-009-01-tsx"
+      },
+      "utilities": [
+        "asserted-handler",
+        "handler-target",
+        "unadorned-object-assertion"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-010-01",
+      "assessments": [
+        "TS-010.01"
+      ],
+      "title": "Directly exported Promise<any> return",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-010-01",
+        "Tsx": "ts-refinement-010-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-010-02",
+      "assessments": [
+        "TS-010.02"
+      ],
+      "title": "Broad function annotations",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-010-02",
+        "Tsx": "ts-refinement-010-02-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-011-01",
+      "assessments": [
+        "TS-011.01"
+      ],
+      "title": "Repeated sibling object type literals",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-011-01",
+        "Tsx": "ts-refinement-011-01-tsx"
+      },
+      "utilities": [
+        "alias-container",
+        "local-export"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-021-01",
+      "assessments": [
+        "TS-021.01"
+      ],
+      "title": "Widening of named discriminants",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/jobs.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-021-01",
+        "Tsx": "ts-refinement-021-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-029-01",
+      "assessments": [
+        "TS-029.01"
+      ],
+      "title": "Adjacent property assignment",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-029-01",
+        "Tsx": "ts-refinement-029-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-034-01",
+      "assessments": [
+        "TS-034.01"
+      ],
+      "title": "Narrowed alias followed by property read",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-034-01",
+        "Tsx": "ts-refinement-034-01-tsx"
+      },
+      "utilities": [
+        "initializer-before"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-034-02",
+      "assessments": [
+        "TS-034.02"
+      ],
+      "title": "Refined property read after a call",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-034-02",
+        "Tsx": "ts-refinement-034-02-tsx"
+      },
+      "utilities": [
+        "later-use",
+        "refined-access"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-043-01",
+      "assessments": [
+        "TS-043.01"
+      ],
+      "title": "Untyped empty local initializers",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-043-01",
+        "Tsx": "ts-refinement-043-01-tsx"
+      },
+      "utilities": [
+        "callable-boundary",
+        "empty-array"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-048-01",
+      "assessments": [
+        "TS-048.01"
+      ],
+      "title": "Append-only mapping loops",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-048-01",
+        "Tsx": "ts-refinement-048-01-tsx"
+      },
+      "utilities": [
+        "empty-array"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-051-01",
+      "assessments": [
+        "TS-051.01"
+      ],
+      "title": "Fulfillment-only then chains",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-051-01",
+        "Tsx": "ts-refinement-051-01-tsx"
+      },
+      "utilities": [
+        "callable-boundary"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-066-01",
+      "assessments": [
+        "TS-066.01"
+      ],
+      "title": "Broad written return annotations",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/options.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-066-01",
+        "Tsx": "ts-refinement-066-01-tsx"
+      },
+      "utilities": [
+        "broad-return",
+        "nullable-branch",
+        "optional-property"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-066-03",
+      "assessments": [
+        "TS-066.03"
+      ],
+      "title": "Iteration-only parameters",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-066-03",
+        "Tsx": "ts-refinement-066-03-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-072-01",
+      "assessments": [
+        "TS-072.01"
+      ],
+      "title": "Typed JSDoc parameter tags",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-072-01",
+        "Tsx": "ts-refinement-072-01-tsx"
+      },
+      "utilities": [
+        "declaration"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-072-02",
+      "assessments": [
+        "TS-072.02"
+      ],
+      "title": "Documented non-mutation",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-072-02",
+        "Tsx": "ts-refinement-072-02-tsx"
+      },
+      "utilities": [
+        "declaration",
+        "mutable-array"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-085-01",
+      "assessments": [
+        "TS-085.01"
+      ],
+      "title": "Parallel property unions",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-085-01",
+        "Tsx": "ts-refinement-085-01-tsx"
+      },
+      "utilities": [
+        "singleton-union",
+        "union-property"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-085-02",
+      "assessments": [
+        "TS-085.02"
+      ],
+      "title": "Co-occurring optional fields",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-085-02",
+        "Tsx": "ts-refinement-085-02-tsx"
+      },
+      "utilities": [
+        "optional-property"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-091-02",
+      "assessments": [
+        "TS-091.02"
+      ],
+      "title": "Parameters used as object keys",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-091-02",
+        "Tsx": "ts-refinement-091-02-tsx"
+      },
+      "utilities": [
+        "callable-boundary",
+        "read-access"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-096-01",
+      "assessments": [
+        "TS-096.01"
+      ],
+      "title": "Scalar sentinel returns",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/lookup.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-096-01",
+        "Tsx": "ts-refinement-096-01-tsx"
+      },
+      "utilities": [
+        "callable-boundary",
+        "configured-lookup",
+        "numeric-sentinel",
+        "number-return-type",
+        "string-sentinel",
+        "string-return-type"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-101-02",
+      "assessments": [
+        "TS-101.02"
+      ],
+      "title": "Clusters of optional properties",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-101-02",
+        "Tsx": "ts-refinement-101-02-tsx"
+      },
+      "utilities": [
+        "optional-property"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-123-01",
+      "assessments": [
+        "TS-123.01"
+      ],
+      "title": "Vague standalone declaration names",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "workers/example--api/src/domain.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-123-01",
+        "Tsx": "ts-refinement-123-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-133-03",
+      "assessments": [
+        "TS-133.03"
+      ],
+      "title": "Whole-object cast for a property read",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "warning",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-133-03",
+        "Tsx": "ts-refinement-133-03-tsx"
+      },
+      "utilities": [
+        "read-access",
+        "untyped-receiver-access"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-138-01",
+      "assessments": [
+        "TS-138.01"
+      ],
+      "title": "Bare any in a parameter annotation",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "workers/example--api/src/api.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-138-01",
+        "Tsx": "ts-refinement-138-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-142-01",
+      "assessments": [
+        "TS-142.01"
+      ],
+      "title": "Unchecked double assertion in an exported initializer",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "warning",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-142-01",
+        "Tsx": "ts-refinement-142-01-tsx"
+      },
+      "utilities": [
+        "double-assertion",
+        "exported-initializer"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-147-02",
+      "assessments": [
+        "TS-147.02"
+      ],
+      "title": "Explicit any on a JSON body boundary",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "workers/example--api/src/request-adapter.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-147-02",
+        "Tsx": "ts-refinement-147-02-tsx"
+      },
+      "utilities": [
+        "explicit-any"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-153-01",
+      "assessments": [
+        "TS-153.01"
+      ],
+      "title": "Built-in property write through any",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "warning",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-153-01",
+        "Tsx": "ts-refinement-153-01-tsx"
+      },
+      "utilities": [
+        "asserted-global",
+        "global-name",
+        "untyped-receiver-access",
+        "write-target"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-153-02",
+      "assessments": [
+        "TS-153.02"
+      ],
+      "title": "Direct global data storage",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-153-02",
+        "Tsx": "ts-refinement-153-02-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-158-02",
+      "assessments": [
+        "TS-158.02"
+      ],
+      "title": "Double assertions",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "warning",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-158-02",
+        "Tsx": "ts-refinement-158-02-tsx"
+      },
+      "utilities": [
+        "double-assertion",
+        "exported-initializer"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-158-03",
+      "assessments": [
+        "TS-158.03"
+      ],
+      "title": "Direct parameter property mutation",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "warning",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-158-03",
+        "Tsx": "ts-refinement-158-03-tsx"
+      },
+      "utilities": [
+        "callable-boundary",
+        "named-target",
+        "named-root"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-170-01",
+      "assessments": [
+        "TS-170.01"
+      ],
+      "title": "Type parameter names and documentation",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/public-api.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-170-01",
+        "Tsx": "ts-refinement-170-01-tsx"
+      },
+      "utilities": [
+        "generic-declaration"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-176-01",
+      "assessments": [
+        "TS-176.01"
+      ],
+      "title": "Bare return-only generic",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-176-01",
+        "Tsx": "ts-refinement-176-01-tsx"
+      },
+      "utilities": [
+        "return-only-generic"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-183-01",
+      "assessments": [
+        "TS-183.01"
+      ],
+      "title": "Overload sets for union review",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-183-01",
+        "Tsx": "ts-refinement-183-01-tsx"
+      },
+      "utilities": [
+        "non-comment",
+        "overload-name"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-210-01",
+      "assessments": [
+        "TS-210.01"
+      ],
+      "title": "Wrapped self-calls in conditional branches",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-210-01",
+        "Tsx": "ts-refinement-210-01-tsx"
+      },
+      "utilities": [
+        "recursive-child",
+        "wrapped-branch",
+        "wrapped-self",
+        "conditional-root",
+        "singleton-union",
+        "singleton-intersection"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-220-01",
+      "assessments": [
+        "TS-220.01"
+      ],
+      "title": "Exhaustiveness marker in a designated switch",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/jobs.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-220-01",
+        "Tsx": "ts-refinement-220-01-tsx"
+      },
+      "utilities": [
+        "exhaustiveness-marker",
+        "job-kind"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-220-02",
+      "assessments": [
+        "TS-220.02"
+      ],
+      "title": "Throw-only switch default",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/jobs.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-220-02",
+        "Tsx": "ts-refinement-220-02-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-220-03",
+      "assessments": [
+        "TS-220.03"
+      ],
+      "title": "Explicit branch return type",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "workers/example--api/src/status.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-220-03",
+        "Tsx": "ts-refinement-220-03-tsx"
+      },
+      "utilities": [
+        "direct-export"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-225-01",
+      "assessments": [
+        "TS-225.01"
+      ],
+      "title": "Review loops that pair keys with values",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-225-01",
+        "Tsx": "ts-refinement-225-01-tsx"
+      },
+      "utilities": [
+        "callable-boundary",
+        "read-access"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-225-02",
+      "assessments": [
+        "TS-225.02"
+      ],
+      "title": "Repeated indexed reads",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-225-02",
+        "Tsx": "ts-refinement-225-02-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-263-01",
+      "assessments": [
+        "TS-263.01"
+      ],
+      "title": "Local named signature types",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/public-api.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-263-01",
+        "Tsx": "ts-refinement-263-01-tsx"
+      },
+      "utilities": [
+        "exported-name",
+        "local-type-annotation",
+        "signature-export",
+        "uses-local-type"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-266-01",
+      "assessments": [
+        "TS-266.01"
+      ],
+      "title": "Missing docs on direct exports",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/public-api.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-266-01",
+        "Tsx": "ts-refinement-266-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-266-02",
+      "assessments": [
+        "TS-266.02"
+      ],
+      "title": "Type syntax in documentation tags",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/public-api.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-266-02",
+        "Tsx": "ts-refinement-266-02-tsx"
+      },
+      "utilities": [
+        "typed-doc-tag"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-272-01",
+      "assessments": [
+        "TS-272.01"
+      ],
+      "title": "Declared receiver for known callback types",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/visitors.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-272-01",
+        "Tsx": "ts-refinement-272-01-tsx"
+      },
+      "utilities": [
+        "visitor-without-receiver"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-288-01",
+      "assessments": [
+        "TS-288.01"
+      ],
+      "title": "Assertions used as simple initializers",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-288-01",
+        "Tsx": "ts-refinement-288-01-tsx"
+      },
+      "utilities": [
+        "nested-assertion",
+        "single-assertion",
+        "unadorned-object-assertion"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-288-03",
+      "assessments": [
+        "TS-288.03"
+      ],
+      "title": "Written rationale for assertions",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/registry.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-288-03",
+        "Tsx": "ts-refinement-288-03-tsx"
+      },
+      "utilities": [
+        "callable-boundary"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-294",
+      "assessments": [
+        "TS-294"
+      ],
+      "title": "Boxed primitive constructors",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "warning",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-294",
+        "Tsx": "ts-refinement-294-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-304-01",
+      "assessments": [
+        "TS-304.01"
+      ],
+      "title": "Inline signature candidates",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-304-01",
+        "Tsx": "ts-refinement-304-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-312-01",
+      "assessments": [
+        "TS-312.01"
+      ],
+      "title": "Mutable array parameter candidate",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-312-01",
+        "Tsx": "ts-refinement-312-01-tsx"
+      },
+      "utilities": ["at-default-export-value", "mutable-array"]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-318-01",
+      "assessments": [
+        "TS-318.01"
+      ],
+      "title": "Repeated inline types",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-318-01",
+        "Tsx": "ts-refinement-318-01-tsx"
+      },
+      "utilities": [
+        "inline-object"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-326-01",
+      "assessments": [
+        "TS-326.01"
+      ],
+      "title": "Unconstrained string index signatures",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-326-01",
+        "Tsx": "ts-refinement-326-01-tsx"
+      },
+      "utilities": [
+        "simple-index-key"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-353-01",
+      "assessments": [
+        "TS-353.01"
+      ],
+      "title": "Assertions on event targets",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "packages/example-browser/src/events.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-353-01",
+        "Tsx": "ts-refinement-353-01-tsx"
+      },
+      "utilities": [
+        "supported-type",
+        "target-operand"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-353-02",
+      "assessments": [
+        "TS-353.02"
+      ],
+      "title": "DOM selector result assertions",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "packages/example-browser/src/forms.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-353-02",
+        "Tsx": "ts-refinement-353-02-tsx"
+      },
+      "utilities": [
+        "element-type",
+        "selector-result"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-370-05",
+      "assessments": [
+        "TS-370.05"
+      ],
+      "title": "Find named intersections for review",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/options.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-370-05",
+        "Tsx": "ts-refinement-370-05-tsx"
+      },
+      "utilities": [
+        "named-intersection",
+        "leading-name"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-378-01",
+      "assessments": [
+        "TS-378.01"
+      ],
+      "title": "Find CommonJS in ESM migration scope",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/legacy-adapter.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-378-01",
+        "Tsx": "ts-refinement-378-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-386-01",
+      "assessments": [
+        "TS-386.01"
+      ],
+      "title": "Review assertions on authored registry literals",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "workers/example--api/src/registry.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-386-01",
+        "Tsx": "ts-refinement-386-01-tsx"
+      },
+      "utilities": [
+        "unadorned-object-assertion"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-387-01",
+      "assessments": [
+        "TS-387.01"
+      ],
+      "title": "Unconditional affirmative type guards",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "warning",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-387-01",
+        "Tsx": "ts-refinement-387-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-387-02",
+      "assessments": [
+        "TS-387.02"
+      ],
+      "title": "Review truthiness filters used for narrowing",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-387-02",
+        "Tsx": "ts-refinement-387-02-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-392-01",
+      "assessments": [
+        "TS-392.01"
+      ],
+      "title": "Review empty assertion functions",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-392-01",
+        "Tsx": "ts-refinement-392-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-393-01",
+      "assessments": [
+        "TS-393.01"
+      ],
+      "title": "Review adjacent primitive overloads",
+      "mode": "lint",
+      "severity": "off",
+      "activationSeverity": "hint",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-393-01",
+        "Tsx": "ts-refinement-393-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-395-01",
+      "assessments": [
+        "TS-395.01"
+      ],
+      "title": "Same-name sibling interfaces",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-395-01",
+        "Tsx": "ts-refinement-395-01-tsx"
+      },
+      "utilities": [
+        "named-interface"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-396-01",
+      "assessments": [
+        "TS-396.01"
+      ],
+      "title": "Review direct throws in Result implementations",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/results.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-396-01",
+        "Tsx": "ts-refinement-396-01-tsx"
+      },
+      "utilities": [
+        "result-contract"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-396-02",
+      "assessments": [
+        "TS-396.02"
+      ],
+      "title": "Bare Error values in result paths",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/src/results.{ts,tsx,mts,cts}",
+      "variants": {
+        "TypeScript": "ts-refinement-396-02",
+        "Tsx": "ts-refinement-396-02-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-397-01",
+      "assessments": [
+        "TS-397.01"
+      ],
+      "title": "Repeated literal domains",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-397-01",
+        "Tsx": "ts-refinement-397-01-tsx"
+      },
+      "utilities": [
+        "companion",
+        "literal-union",
+        "const-object-assertion",
+        "object-operand"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-398-01",
+      "assessments": [
+        "TS-398.01"
+      ],
+      "title": "Ambient variables in runtime sources",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-398-01",
+        "Tsx": "ts-refinement-398-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-399-01",
+      "assessments": [
+        "TS-399.01"
+      ],
+      "title": "Imports in global-script declarations",
+      "mode": "scoped",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "workers/example--api/types/globals.d.ts",
+      "variants": {
+        "TypeScript": "ts-refinement-399-01"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-400-01",
+      "assessments": [
+        "TS-400.01"
+      ],
+      "title": "Optional data coupled to a state",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-400-01",
+        "Tsx": "ts-refinement-400-01-tsx"
+      },
+      "utilities": [
+        "literal-union",
+        "optional-property"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-401-01",
+      "assessments": [
+        "TS-401.01"
+      ],
+      "title": "Correlation of generic indexed arguments",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-401-01",
+        "Tsx": "ts-refinement-401-01-tsx"
+      },
+      "utilities": []
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-402-02",
+      "assessments": [
+        "TS-402.02",
+        "TS-091.01"
+      ],
+      "title": "Broad string parameter in a literal switch",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-402-02",
+        "Tsx": "ts-refinement-402-02-tsx"
+      },
+      "utilities": [
+        "callable-boundary",
+        "literal-switch-parameter"
+      ]
+    },
+    {
+      "family": "partial",
+      "id": "ts-refinement-405-01",
+      "assessments": [
+        "TS-405.01"
+      ],
+      "title": "Constrained type parameter in a single parameter",
+      "mode": "search",
+      "severity": "off",
+      "activationSeverity": "info",
+      "scope": "authored Worker and shared package source",
+      "variants": {
+        "TypeScript": "ts-refinement-405-01",
+        "Tsx": "ts-refinement-405-01-tsx"
+      },
+      "utilities": []
+    }
+  ],
+  "coverage": {
+    "TS-005": {
+      "diagnostics": [
+        "ts-refinement-015-01"
+      ],
+      "limitations": "An annotation can intentionally widen, constrain, or contextually type an initializer, even when the declaration looks obvious.",
+      "followUp": "const total = prices.reduce((sum, price) => sum + price, 0)\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-008": {
+      "diagnostics": [
+        "ts-refinement-008-01"
+      ],
+      "limitations": "A parser-shaped call can be a no-op or test the wrong shape. AST matches cannot establish parser behavior or that every relevant path validates.",
+      "followUp": "const job = JobSchema.parse(await request.json())\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-008.01": {
+      "diagnostics": [
+        "ts-refinement-008-01"
+      ],
+      "limitations": "A local mock or a shadowed receiver can look like a request. Aliases and intermediate variables can hide direct use. A replacement requires choosing the schema and failure response.",
+      "followUp": "const raw: unknown = await request.json()\nconst payload = PayloadSchema.parse(raw)"
+    },
+    "TS-009": {
+      "diagnostics": [
+        "ts-refinement-009-01"
+      ],
+      "limitations": "A satisfies expression only establishes assignability with the types in scope. Broad types and any can hide drift even when the syntax is present.",
+      "followUp": "The publisher checks its event with satisfies QueueEvent and the fixture imports that same contract.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-009.01": {
+      "diagnostics": [
+        "ts-refinement-009-01"
+      ],
+      "limitations": "The matcher recognizes a name and a literal shape, not the binding. Switching to satisfies can change inference and expose invalid fields, so review the contract and compile the entrypoint.",
+      "followUp": "export default { fetch: () => new Response('ok') } satisfies ExportedHandler<Env>"
+    },
+    "TS-010": {
+      "diagnostics": [
+        "ts-refinement-010-01",
+        "ts-refinement-133-01",
+        "ts-refinement-010-02"
+      ],
+      "limitations": "A broad type can be intentional at a validation boundary. The AST cannot infer the domain's legal states.",
+      "followUp": "type Result = { ok: true, value: Job } | { ok: false, error: string }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-010.01": {
+      "diagnostics": [
+        "ts-refinement-010-01",
+        "ts-refinement-133-01"
+      ],
+      "limitations": "A checked migration adapter may need an intentional escape hatch. Aliased types, re-exports, inferred any, and arrow functions are outside this check.",
+      "followUp": "export async function loadJob(): Promise<Job> { return JobSchema.parse(await readJob()) }"
+    },
+    "TS-010.02": {
+      "diagnostics": [
+        "ts-refinement-010-02"
+      ],
+      "limitations": "This only finds the bare spelling and cannot resolve a shadowed local Function type. The expected signature requires call-site and API review.",
+      "followUp": "function format(n: number, transform: (n: number) => string) { return transform(n) }"
+    },
+    "TS-011": {
+      "diagnostics": [
+        "ts-refinement-011-01",
+        "ts-refinement-011-02"
+      ],
+      "limitations": "Equal shapes can be independently owned. Deriving a versioned payload from mutable storage fields can couple release cycles.",
+      "followUp": "type JobUpdate = Pick<Job, 'id'> & Partial<Pick<Job, 'status'>>\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-011.01": {
+      "diagnostics": [
+        "ts-refinement-011-01"
+      ],
+      "limitations": "Reused metavariables compare syntax, so reordered fields, imported definitions, and equivalent computed types can escape the check. Identical shapes can serve different contracts.",
+      "followUp": "type StoredJob = { id: string }\ntype JobSummary = Pick<StoredJob, 'id'>\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-015": {
+      "diagnostics": [
+        "ts-refinement-015-01"
+      ],
+      "limitations": "An annotation changes inference for literals, widening, callbacks and object members. The annotation alone cannot establish redundancy.",
+      "followUp": "function isRetry(status: number) { const retry = status === 503; return retry }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-021": {
+      "diagnostics": [
+        "ts-refinement-021-01"
+      ],
+      "limitations": "A const binding permits mutable object properties. A const assertion also adds readonly treatment to literal fields and tuple entries. satisfies can provide contextual typing.",
+      "followUp": "const job = { kind: 'retry', retryAt: 0 } satisfies Job\nqueue(job)\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-021.01": {
+      "diagnostics": [
+        "ts-refinement-021-01"
+      ],
+      "limitations": "The match establishes only a syntax shape. A mutable field may appropriately widen, and similarly named properties may be descriptive fields.",
+      "followUp": "const command = { kind: 'flush' } satisfies FlushCommand\ndispatch(command)\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-029": {
+      "diagnostics": [
+        "ts-refinement-029-01"
+      ],
+      "limitations": "Incremental mutation can be essential for streaming, identity, or APIs whose purpose is mutation. Spreads copy enumerable own properties and can change behavior.",
+      "followUp": "const headers = { 'content-type': contentType, ...(token ? { authorization: token } : {}) }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-029.01": {
+      "diagnostics": [
+        "ts-refinement-029-01"
+      ],
+      "limitations": "The syntax indicates adjacency only. Value evaluation order, self-references, listeners and alias-visible writes require review. Computed keys and intervening statements are outside scope.",
+      "followUp": "const item: Item = { id, kind: 'job' }"
+    },
+    "TS-034": {
+      "diagnostics": [
+        "ts-refinement-034-01",
+        "ts-refinement-034-02"
+      ],
+      "limitations": "TypeScript may keep a property refinement across an arbitrary call even when that call mutates the property at runtime.",
+      "followUp": "const job = state.job\nif (job) { reset(state)\nreturn job.id }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-034.01": {
+      "diagnostics": [
+        "ts-refinement-034-01"
+      ],
+      "limitations": "Spelling does not establish binding identity or prove stable property reads. Other guards and branch shapes need review.",
+      "followUp": "const job = state.job\nif (job != null) { return job }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-034.02": {
+      "diagnostics": [
+        "ts-refinement-034-02"
+      ],
+      "limitations": "TypeScript can retain a property refinement across a call that mutates it. Syntax cannot establish effects through closures, callbacks, getters or aliases.",
+      "followUp": "const user = state.user\nif (user) { refresh(state); use(user.id) } when the snapshot is intended.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-043": {
+      "diagnostics": [
+        "ts-refinement-043-01"
+      ],
+      "limitations": "Evolution varies with declaration kind, initializer, flow and compiler settings. An untyped array may accumulate writes into a union rather than report the wrong arrival.",
+      "followUp": "const ids: string[] = []\nids.push(\"first\")\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-043.01": {
+      "diagnostics": [
+        "ts-refinement-043-01"
+      ],
+      "limitations": "The matcher says nothing about later writes, use sites, declaration options, or an identifier named undefined that is shadowed.",
+      "followUp": "const jobs: Job[] = []\njobs.push(readJob())\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-048": {
+      "diagnostics": [
+        "ts-refinement-048-01"
+      ],
+      "limitations": "Syntax gives no evidence that a loop and library call have equivalent effects. A native operation often preserves inference without adding a Worker dependency.",
+      "followUp": "const ids = records.map(record => record.id)\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-048.01": {
+      "diagnostics": [
+        "ts-refinement-048-01"
+      ],
+      "limitations": "Require a dense array and verify result identity, mutation and callback semantics before editing. The AST cannot establish the input type. An iterator or custom array can behave differently.",
+      "followUp": "const ids = records.map(record => record.id) for a dense array of records.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-051": {
+      "diagnostics": [
+        "ts-refinement-051-01",
+        "ts-refinement-051-02"
+      ],
+      "limitations": "Callback syntax does not identify which contract the callback serves. Async wrapping can change identity and convert a synchronous throw to rejection.",
+      "followUp": "Expose a Promise adapter at the storage boundary and await it in the handler while preserving error propagation.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-051.01": {
+      "diagnostics": [
+        "ts-refinement-051-01"
+      ],
+      "limitations": "The syntax does not prove native Promise behavior, thenable semantics or equal error timing. Preserve any deliberately returned chain or rejection boundary.",
+      "followUp": "async function run() { const value = await load(); return encode(value) }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-066": {
+      "diagnostics": [
+        "ts-refinement-066-01",
+        "ts-refinement-066-03"
+      ],
+      "limitations": "A syntax rule cannot know what callers may supply or what the domain can promise on success.",
+      "followUp": "The parser accepts an omitted timeout, applies its default, and returns a required timeout.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-066.01": {
+      "diagnostics": [
+        "ts-refinement-066-01"
+      ],
+      "limitations": "Aliases, inferred returns, and wrappers such as Promise require separate coverage. A local match cannot prove the implementation supplies the missing value.",
+      "followUp": "function normalize(o: RawOptions): { timeoutMs: number } { return { timeoutMs: o.timeoutMs ?? 500 } }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-066.03": {
+      "diagnostics": [
+        "ts-refinement-066-03"
+      ],
+      "limitations": "One loop cannot establish exclusive use. Check additional references, repeatability, array semantics and signature compatibility before changing it.",
+      "followUp": "function emit(values: Iterable<Entry>) { for (const value of values) publish(value) }"
+    },
+    "TS-072": {
+      "diagnostics": [
+        "ts-refinement-072-01",
+        "ts-refinement-072-02"
+      ],
+      "limitations": "A comment can legitimately document wire encoding or type narrowing behavior. Word similarity alone cannot establish redundancy.",
+      "followUp": "/** Maximum attempts per delivery. */ const maxAttempts = 3\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-072.01": {
+      "diagnostics": [
+        "ts-refinement-072-01"
+      ],
+      "limitations": "Comment regex cannot parse nested JSDoc type expressions or resolve type aliases, and adjacency does not prove attachment. Preserve descriptive text and tooling metadata.",
+      "followUp": "/** @param limit Maximum entries per page. */ attaches to function list(limit: number) {}\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-072.02": {
+      "diagnostics": [
+        "ts-refinement-072-02"
+      ],
+      "limitations": "The comment may describe nested values or give a runtime guarantee. A readonly array type is shallow and may be incompatible with the implementation, overloads or callback assignment.",
+      "followUp": "function summarize(records: readonly RecordRow[]) {}\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-077": {
+      "diagnostics": [
+        "ts-refinement-077-01"
+      ],
+      "limitations": "The structural inventory sees written syntax. Resolved type inspection is needed for re-exported aliases, conditional types, and instantiated type arguments. An explicit nullable alias may itself document a meaningful contract.",
+      "followUp": "type SessionResult = Session\ndeclare function lookup(): SessionResult | null\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-085": {
+      "diagnostics": [
+        "ts-refinement-085-01",
+        "ts-refinement-085-02"
+      ],
+      "limitations": "A lone interface may be accurate when its unions and optionals vary independently. TypeScript structural assignability permits extra properties in some assignments.",
+      "followUp": "type Result = { status: 'ok', payload: Data } | { status: 'error', payload: Error }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-085.01": {
+      "diagnostics": [
+        "ts-refinement-085-01"
+      ],
+      "limitations": "Multiple unions can be valid independent choices. Aliases, inherited members and runtime constraints require separate review.",
+      "followUp": "type Result = { kind: 'ok', value: Item } | { kind: 'error', value: string }"
+    },
+    "TS-085.02": {
+      "diagnostics": [
+        "ts-refinement-085-02"
+      ],
+      "limitations": "Syntax cannot establish that all properties must be present together. Inherited or mapped optional members do not appear as direct siblings.",
+      "followUp": "interface Metadata { dimensions?: { width: number, height: number } }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-091": {
+      "diagnostics": [
+        "ts-refinement-402-02",
+        "ts-refinement-091-02"
+      ],
+      "limitations": "Some vocabularies are deliberately open, including forward-compatible wire protocols and user-provided strings.",
+      "followUp": "Decode the raw region string to a Region union at the boundary.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-091.01": {
+      "diagnostics": [
+        "ts-refinement-402-02"
+      ],
+      "limitations": "Same spelling does not prove symbol identity. A default case may intentionally accept unknown inputs, and lookup-table dispatch is outside the matcher.",
+      "followUp": "format(mode: 'json' | 'text') exposes the supported modes to callers.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-091.02": {
+      "diagnostics": [
+        "ts-refinement-091-02"
+      ],
+      "limitations": "Binding identity, index signatures and prior control-flow narrowing need type-aware review. Narrowing the argument can change callers and overload contracts.",
+      "followUp": "function get<K extends keyof RecordInfo>(o: RecordInfo, k: K): RecordInfo[K] { return o[k] }"
+    },
+    "TS-096": {
+      "diagnostics": [
+        "ts-refinement-096-01"
+      ],
+      "limitations": "A protocol may mandate a same-type sentinel on the wire. Convert it at the adapter when its meaning is well defined.",
+      "followUp": "Return number | null and reserve null for no observation.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-096.01": {
+      "diagnostics": [
+        "ts-refinement-096-01"
+      ],
+      "limitations": "A matched literal may be valid data. Aliases such as NOT_FOUND, inferred results and call-site sentinel checks are outside the matcher.",
+      "followUp": "parseCount returns number | undefined and uses undefined for invalid input.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-101": {
+      "diagnostics": [
+        "ts-refinement-101-02"
+      ],
+      "limitations": "Patch inputs and independently configurable options naturally contain optional properties. Requiring a value can erase a meaningful distinction between omission and an explicit setting.",
+      "followUp": "Normalize once into a contract with required retries and backoffMs. Give retry-disabled its own case when it uses neither.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-101.02": {
+      "diagnostics": [
+        "ts-refinement-101-02"
+      ],
+      "limitations": "The check sees written optional markers only. Independent options, inherited members and mapped types need manual review.",
+      "followUp": "A tagged auth union requires token in one branch and user and password in the other.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-107": {
+      "diagnostics": [
+        "ts-refinement-107-01"
+      ],
+      "limitations": "Repeated types can be intentional when a pair is symmetric or follows a familiar coordinate convention. A signature edit can change a public contract.",
+      "followUp": "transfer({ fromId, toId }: TransferOptions)\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-123": {
+      "diagnostics": [
+        "ts-refinement-123-01"
+      ],
+      "limitations": "The domain meaning of a name and synonymy across services require context.",
+      "followUp": "Use Customer for the shared concept and CustomerDraft for the pre-persistence state.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-123.01": {
+      "diagnostics": [
+        "ts-refinement-123-01"
+      ],
+      "limitations": "A name match provides a review cue. These can be established domain terms, and suffix matching would also catch useful names such as InvoiceInfo. Renaming requires symbol resolution.",
+      "followUp": "type InvoiceReminder = { invoiceId: string, dueAt: Date }"
+    },
+    "TS-133": {
+      "diagnostics": [
+        "ts-refinement-133-01",
+        "ts-refinement-133-03"
+      ],
+      "limitations": "Scope depends on inference, aliases, method calls and propagation through containers.",
+      "followUp": "Keep the configuration typed and isolate an unchecked plugin field at its boundary.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-133.03": {
+      "diagnostics": [
+        "ts-refinement-133-03"
+      ],
+      "limitations": "The member may be missing from the static receiver type. Whole-object values that flow through a local alias are missed.",
+      "followUp": "const key = settings.tag as any"
+    },
+    "TS-138": {
+      "diagnostics": [
+        "ts-refinement-138-01"
+      ],
+      "limitations": "The use of array methods or property access does not establish what external data can contain. The collection or callable shape should come from its contract or validation.",
+      "followUp": "function forwardBatch(items: any[]) { return transport.forward(items) }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-138.01": {
+      "diagnostics": [
+        "ts-refinement-138-01"
+      ],
+      "limitations": "The direct annotation is visible. An array, dictionary or callback contract has to come from real inputs. Check whether narrowing unknown serves the callers.",
+      "followUp": "function count(items: readonly unknown[]) { return items.length }"
+    },
+    "TS-142": {
+      "diagnostics": [
+        "ts-refinement-142-01"
+      ],
+      "limitations": "An annotation gives callers an apparent guarantee. Only the implementation and the preceding validation can justify that guarantee.",
+      "followUp": "function readTenant(raw: unknown): Tenant {\n  if (!legacyTenantValidator(raw)) throw new Error('Invalid tenant')\n  return raw as Tenant\n}\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-142.01": {
+      "diagnostics": [
+        "ts-refinement-142-01"
+      ],
+      "limitations": "This is a proxy for an unchecked exported value. It misses indirect flows and single assertions, and cannot prove the underlying invariant.",
+      "followUp": "export const event = decodeEvent(payload)"
+    },
+    "TS-147": {
+      "diagnostics": [
+        "ts-refinement-147-01",
+        "ts-refinement-147-02"
+      ],
+      "limitations": "The decision depends on what data and contract the implementation already has. A blanket token replacement risks breaking deliberate unchecked interoperability.",
+      "followUp": "const payload: unknown = JSON.parse(body)\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-147.02": {
+      "diagnostics": [
+        "ts-refinement-147-02"
+      ],
+      "limitations": "Confirm the receiver is the request API and payload is unvalidated. Apply an annotation-only edit when consumers already narrow independently, and type-check them afterward. The pattern misses inferred any and wrappers.",
+      "followUp": "const body: unknown = await request.json()\nconst command = parseCommand(body)"
+    },
+    "TS-153": {
+      "diagnostics": [
+        "ts-refinement-153-01",
+        "ts-refinement-153-02"
+      ],
+      "limitations": "Syntax cannot establish host ownership, initialization order or whether globals are shared across unrelated requests.",
+      "followUp": "Create a per-request context and pass it to the handlers that need the ID.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-153.01": {
+      "diagnostics": [
+        "ts-refinement-153-01"
+      ],
+      "limitations": "These are syntactic names and can be shadowed. This misses aliases, Object.assign and unmodeled platform objects. A type declaration cannot verify that the extension is appropriate.",
+      "followUp": "const host = globalThis as typeof globalThis & { debugHook?: DebugHook }; host.debugHook = hook"
+    },
+    "TS-153.02": {
+      "diagnostics": [
+        "ts-refinement-153-02"
+      ],
+      "limitations": "An isolate-wide cache initialized intentionally may be legitimate. Review payload lifetime and concurrency before moving a value. Aliased receivers and indirect setters escape a spelling-based search.",
+      "followUp": "const requestId = request.headers.get('x-request-id')\nawait processRequest(request, { requestId })\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-158": {
+      "diagnostics": [
+        "ts-refinement-158-01",
+        "ts-refinement-158-02",
+        "ts-refinement-158-03"
+      ],
+      "limitations": "Valid TypeScript can still encode a false predicate, bad ambient declaration, out-of-range lookup, or unchecked assertion. A syntax match cannot show a runtime mismatch.",
+      "followUp": "const region = regions[id]; return region?.toUpperCase() ?? 'unknown'\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-158.02": {
+      "diagnostics": [
+        "ts-refinement-158-02"
+      ],
+      "limitations": "A double assertion can be deliberate in an adapter. Single assertions and user-defined predicates can also lie, so the check covers one recognizable escape hatch.",
+      "followUp": "const event = parseQueueEvent(payload)"
+    },
+    "TS-158.03": {
+      "diagnostics": [
+        "ts-refinement-158-03"
+      ],
+      "limitations": "Spelling equality cannot prove binding identity. Aliases, destructuring, mutations through calls and intentional in-place APIs require separate assessment. Readonly views are shallow unless modeled otherwise.",
+      "followUp": "function next(job: Readonly<Job>) { return { ...job, attempts: job.attempts + 1 } }"
+    },
+    "TS-170.01": {
+      "diagnostics": [
+        "ts-refinement-170-01"
+      ],
+      "limitations": "Tag presence gives no information about name quality, description quality or whether every parameter has a matching tag. Re-exported APIs need separate review.",
+      "followUp": "/** @typeParam Input - Input accepted by the decoder.\n * @typeParam Value - Parsed value returned to the caller.\n */\nexport type Decoder<Input, Value> = (input: Input) => Value"
+    },
+    "TS-176": {
+      "diagnostics": [
+        "ts-refinement-176-01"
+      ],
+      "limitations": "Counting written references misses inference and can overcount repeated occurrences that establish no useful relationship. Classes can relate input and output across instance members.",
+      "followUp": "function note(value: unknown) { console.log(value) }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-176.01": {
+      "diagnostics": [
+        "ts-refinement-176-01"
+      ],
+      "limitations": "This intentionally narrow scan misses return types wrapped in Promise or linked to contextual callbacks. Throwing helpers and typed test doubles can be deliberate.",
+      "followUp": "declare function getEvent(): unknown\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-183": {
+      "diagnostics": [
+        "ts-refinement-183-01"
+      ],
+      "limitations": "Overloads can express differences in arity, callback context and argument correlation that a simple conditional result cannot preserve.",
+      "followUp": "Use a generic source parameter and a distributive result when both branches genuinely return their corresponding result types.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-183.01": {
+      "diagnostics": [
+        "ts-refinement-183-01"
+      ],
+      "limitations": "A matched pair says nothing about semantic equivalence. It misses method overloads, merged declarations and signatures separated across files.",
+      "followUp": "declare function code<T extends 'a' | 'b'>(x: T): T extends 'a' ? 1 : 2\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-188": {
+      "diagnostics": [
+        "ts-refinement-188-01"
+      ],
+      "limitations": "boolean can distribute over true and false. A distributive conditional applied to never has no members to evaluate.",
+      "followUp": "type AllText<T> = [T] extends [string] ? true : false\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-210": {
+      "diagnostics": [
+        "ts-refinement-210-01"
+      ],
+      "limitations": "Tail-recursive optimization applies to eligible conditional types and still has compiler limits. Nested or mutually recursive structures may need a different design.",
+      "followUp": "Carry the union as an accumulator and return it at the base case, then verify equivalent results.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-210.01": {
+      "diagnostics": [
+        "ts-refinement-210-01"
+      ],
+      "limitations": "Matching names misses mutually recursive and re-exported aliases and can be confused by shadowing. Some candidates are cheap or cannot be converted without changing order or inference.",
+      "followUp": "type Chars<S> = CharsAcc<S>\ntype CharsAcc<S, Acc = never> = S extends `${infer H}${infer R}` ? CharsAcc<R, Acc | H> : Acc\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-220": {
+      "diagnostics": [
+        "ts-refinement-220-01",
+        "ts-refinement-220-02",
+        "ts-refinement-220-03"
+      ],
+      "limitations": "The compiler establishes reachability and narrowing. An as never assertion bypasses that proof.",
+      "followUp": "In the final branch write const unhandled: never = kind and then throw.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-220.01": {
+      "diagnostics": [
+        "ts-refinement-220-01"
+      ],
+      "limitations": "The spelling cannot establish that the checked expression is the narrowed discriminator or that a helper accepts only never. Check that a new union member produces a compiler error.",
+      "followUp": "switch (job.kind) { case \"run\": return run(job)\ndefault: return assertNever(job) }"
+    },
+    "TS-220.02": {
+      "diagnostics": [
+        "ts-refinement-220-02"
+      ],
+      "limitations": "A default that throws may already pass its argument through a never-typed helper. Open sets and unvalidated inputs often need a runtime fallback. Keep this a search in designated closed-union dispatch code.",
+      "followUp": "default: { const missing: never = job; throw new Error(String(missing)) }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-220.03": {
+      "diagnostics": [
+        "ts-refinement-220-03"
+      ],
+      "limitations": "This shape misses other branching forms and cannot infer the intended return type. An annotation alone may permit an exhaustive-looking fallback.",
+      "followUp": "export function status(ok: boolean): 200 | 503 { if (ok) { return 200 } return 503 }"
+    },
+    "TS-225": {
+      "diagnostics": [
+        "ts-refinement-225-01",
+        "ts-refinement-225-02"
+      ],
+      "limitations": "A structural object type permits extra keys and Object.entries omits inherited, non-enumerable and symbol properties.",
+      "followUp": "Read Object.entries(input) and narrow the key when applying setting-specific behavior.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-225.01": {
+      "diagnostics": [
+        "ts-refinement-225-01"
+      ],
+      "limitations": "for...in can see inherited keys and reads values as the body runs. Object.entries reads values before iteration. Matching names cannot prove either binding.",
+      "followUp": "for (const [k, value] of Object.entries(settings)) { report(k, value) }"
+    },
+    "TS-225.02": {
+      "diagnostics": [
+        "ts-refinement-225-02"
+      ],
+      "limitations": "Apply only to stable plain records with ordinary data properties and the built-in Object methods. Reject getters, proxies and mutation. Verify eager reads, preserved comments, scoping and the inferred value type before accepting an edit.",
+      "followUp": "for (const [key, value] of Object.entries(config)) { emit(key, value) }"
+    },
+    "TS-231": {
+      "diagnostics": [
+        "ts-refinement-231-01"
+      ],
+      "limitations": "Record syntax alone does not establish which keys must be synchronized. An open index signature defeats finite completeness.",
+      "followUp": "const visible = { region: true, plan: false } satisfies Record<keyof Settings, boolean>\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-236": {
+      "diagnostics": [
+        "ts-refinement-236-02"
+      ],
+      "limitations": "Recognizing a rest annotation cannot establish which combinations the API permits. Overloads may express the same contract.",
+      "followUp": "function set(...args: [kind: 'flag', value: boolean] | [kind: 'quota', value: number]) {}\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-252": {
+      "diagnostics": [
+        "ts-refinement-252-01"
+      ],
+      "limitations": "Manifest keys cannot show every runtime import, emitted declaration reference or shell command actually used.",
+      "followUp": "The build installs compiler tools from devDependencies and production consumes the already built Worker.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-263": {
+      "diagnostics": [
+        "ts-refinement-263-01"
+      ],
+      "limitations": "Aliases, nested type references, re-exports and package export conditions require resolution. External and platform types may already have their own public entry points.",
+      "followUp": "The package entry point exports PublishResult alongside publish, and a consumer imports it by name.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-263.01": {
+      "diagnostics": [
+        "ts-refinement-263-01"
+      ],
+      "limitations": "This finds a textual pairing. Export lists, barrel exports and declaration merging can make the type public. Indirect references and imported types need declaration analysis.",
+      "followUp": "export interface Query { key: string } export function find(q: Query) { return q.key }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-266": {
+      "diagnostics": [
+        "ts-refinement-266-01",
+        "ts-refinement-266-02"
+      ],
+      "limitations": "Syntax checks cannot establish that a description tells callers what they need to know. A re-export can inherit useful documentation from its source declaration.",
+      "followUp": "/** Queues the request for processing.\n * @param request - Request with a JSON body.\n * @returns HTTP 202 after the queue accepts the message.\n */\nexport function accept(request: Request): Response { /* ... */ }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-266.01": {
+      "diagnostics": [
+        "ts-refinement-266-01"
+      ],
+      "limitations": "Use neighbor to keep the check on the immediately preceding sibling. Overloads, re-exports and default exports need separate attachment handling. Adjacent comments can still be detached by documentation tooling.",
+      "followUp": "/** Read the currently cached response. */\nexport function readCache() {}"
+    },
+    "TS-266.02": {
+      "diagnostics": [
+        "ts-refinement-266-02"
+      ],
+      "limitations": "This detects conventional line spellings. A fenced example can produce a match. JavaScript files that rely on JSDoc types need separate handling.",
+      "followUp": "/** @param ttl - Lifetime in seconds. */"
+    },
+    "TS-272": {
+      "diagnostics": [
+        "ts-refinement-272-01"
+      ],
+      "limitations": "The TypeScript this parameter is erased. A declaration alone cannot make a plain callback call supply a receiver.",
+      "followUp": "The API calls visit(record, context) and callers read the explicit context.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-272.01": {
+      "diagnostics": [
+        "ts-refinement-272-01"
+      ],
+      "limitations": "The callback list must come from confirmed API contracts. Contextual typing can already supply a this type to implementation expressions.",
+      "followUp": "type Visitor = (this: VisitContext, record: RecordValue) => void"
+    },
+    "TS-288": {
+      "diagnostics": [
+        "ts-refinement-288-01",
+        "ts-refinement-288-03"
+      ],
+      "limitations": "An annotation can change contextual typing or fail because an assertion was masking a mismatch. Literal preservation and intentional assertion functions are separate cases.",
+      "followUp": "Decode the raw payload, then bind the decoded result to `record: CacheRecord`.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-288.01": {
+      "diagnostics": [
+        "ts-refinement-288-01"
+      ],
+      "limitations": "Offer YAML fix on reviewed simple identifier declarators only. Confirm the initializer satisfies the target, the type and diagnostics stay appropriate, and comments survive. Leave destructuring and chained assertions for review.",
+      "followUp": "const response: Reply = { status: 200 }"
+    },
+    "TS-288.03": {
+      "diagnostics": [
+        "ts-refinement-288-03"
+      ],
+      "limitations": "Comment presence establishes neither correctness nor relevance. A guard or inline comment can supply a rationale a leading-comment rule misses.",
+      "followUp": "// Startup registers this ID before requests are accepted.\nconst target = registry.get(id)!"
+    },
+    "TS-294": {
+      "diagnostics": [
+        "ts-refinement-294",
+        "ts-refinement-294-01"
+      ],
+      "limitations": "Constructor text cannot resolve shadowing or aliases. Removing boxing can change truthiness, identity and downstream behavior.",
+      "followUp": "const enabled = Boolean(flag)"
+    },
+    "TS-304": {
+      "diagnostics": [
+        "ts-refinement-304-01"
+      ],
+      "limitations": "Typed argument positions often provide the whole signature through contextual typing. A stand-alone expression can intentionally infer a narrower result.",
+      "followUp": "export const status: StatusHandler = (request, env) => respond(request, env)\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-304.01": {
+      "diagnostics": [
+        "ts-refinement-304-01"
+      ],
+      "limitations": "Contextual parameter types and overloads can change under a proposed replacement. The search cannot know whether a useful shared type exists.",
+      "followUp": "const relay: RequestHandler = request => relayRequest(request)\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-310": {
+      "diagnostics": [
+        "ts-refinement-310-01"
+      ],
+      "limitations": "The preference depends on the project and the declaration's public contract.",
+      "followUp": "The package adopts interfaces for plain options contracts and consistently uses interface RequestOptions.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-312": {
+      "diagnostics": [
+        "ts-refinement-312-01"
+      ],
+      "limitations": "Readonly<T> is shallow and leaves methods callable. Aliases can still mutate the object.",
+      "followUp": "function count(items: readonly number[]) { return items.length }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-312.01": {
+      "diagnostics": [
+        "ts-refinement-312-01"
+      ],
+      "limitations": "A matcher cannot establish whether the array is mutated through a callee or alias. Some exported functions intentionally mutate inputs.",
+      "followUp": "export function count(ids: readonly string[]) { return ids.length }"
+    },
+    "TS-318": {
+      "diagnostics": [
+        "ts-refinement-318-01"
+      ],
+      "limitations": "A structural match cannot establish shared ownership or decide what should change together. `ReturnType` over overloaded declarations reflects the last signature.",
+      "followUp": "`type DispatchResult = ReturnType<typeof buildDispatch>` when consumers track that function's output.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-318.01": {
+      "diagnostics": [
+        "ts-refinement-318-01"
+      ],
+      "limitations": "This search catches a narrow same-scope spelling. Renamed, reordered or inherited equivalents can be missed, and textual matches may describe unrelated concepts.",
+      "followUp": "`type Entry = { id: string }; type Pair = { first: Entry, second: Entry }` when both positions hold entries.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-326": {
+      "diagnostics": [
+        "ts-refinement-326-01"
+      ],
+      "limitations": "Index signatures can blur declared names and missing values. Open dictionaries are sometimes the actual contract, and `Record<string, T>` alone does not make arbitrary lookups present.",
+      "followUp": "`type Limits = Record<'trial' | 'basic' | 'pro', number>`\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-326.01": {
+      "diagnostics": [
+        "ts-refinement-326-01"
+      ],
+      "limitations": "Aliases to string and mapped types can express the same key space. Some dictionaries need arbitrary keys.",
+      "followUp": "type Headers = Record<'x-tenant' | 'x-region', string>\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-335": {
+      "diagnostics": [
+        "ts-refinement-335-01",
+        "ts-refinement-335-02",
+        "ts-refinement-335-03",
+        "ts-refinement-335-04"
+      ],
+      "limitations": "A full syntax inventory cannot establish toolchain compatibility or safe semantic equivalence. Access modifiers can erase cleanly, and decorator spelling alone does not identify legacy semantics.",
+      "followUp": "Worker builds use ordinary fields plus explicit constructor assignment.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-346": {
+      "diagnostics": [
+        "ts-refinement-008-01"
+      ],
+      "limitations": "Declaring or asserting a type changes static checking. Runtime validation requires an actual representation and an executed check.",
+      "followUp": "`const event = EventSchema.parse(JSON.parse(body))` with `EventRecord` inferred from the schema.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-346.01": {
+      "diagnostics": [
+        "ts-refinement-008-01"
+      ],
+      "limitations": "Textual name equality cannot establish binding, prior body verification or trusted provenance. Intermediate variables and helper wrappers are outside this pattern.",
+      "followUp": "const job = JobSchema.parse(await request.json())"
+    },
+    "TS-353": {
+      "diagnostics": [
+        "ts-refinement-353-01",
+        "ts-refinement-353-02"
+      ],
+      "limitations": "Selection can return null and SVG elements are not HTMLElements. Event propagation can make an event’s target differ from the listener’s element.",
+      "followUp": "Check event.target instanceof HTMLButtonElement before reading button-specific properties.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-353.01": {
+      "diagnostics": [
+        "ts-refinement-353-01"
+      ],
+      "limitations": "The receiver and asserted type may be shadowed or custom. Earlier narrowing and aliases are outside this local check.",
+      "followUp": "`if (event.target instanceof HTMLButtonElement) event.target.disabled = true`"
+    },
+    "TS-353.02": {
+      "diagnostics": [
+        "ts-refinement-353-02"
+      ],
+      "limitations": "A cast can be justified by an external template invariant. Aliased receivers and typed querySelector generics can express the same assumption outside this check.",
+      "followUp": "const input = document.querySelector('#email'); if (input instanceof HTMLInputElement) update(input.value)"
+    },
+    "TS-370.05": {
+      "diagnostics": [
+        "ts-refinement-370-05"
+      ],
+      "limitations": "Two identifiers can refer to unions, branded primitives, or types with incompatible fields. Interface extension can also affect declaration merging and public behavior.",
+      "followUp": "interface Options extends CoreOptions, QueueOptions {}\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-378": {
+      "diagnostics": [
+        "ts-refinement-378-01"
+      ],
+      "limitations": "Downlevel syntax emission and runtime API availability are separate. Choosing classes, destructuring, or async functions depends on the design.",
+      "followUp": "Use supported async functions for asynchronous I/O and verify any newly adopted built-in in the target Worker.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-378.01": {
+      "diagnostics": [
+        "ts-refinement-378-01"
+      ],
+      "limitations": "A local require can shadow CommonJS. Package format, interop, side effects, live exports, and consumers need review before editing.",
+      "followUp": "export default handler\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-385": {
+      "diagnostics": [
+        "ts-refinement-008-01"
+      ],
+      "limitations": "A parse call cannot show that the checked value reaches the consumer, that the schema is sufficiently strict, or that failures are handled appropriately.",
+      "followUp": "A handler passes safeParse data to business logic and maps failures to its invalid-input response.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-385.01": {
+      "diagnostics": [
+        "ts-refinement-008-01"
+      ],
+      "limitations": "The matcher uses the declared receiver spelling. Aliases, intermediate variables, and helper wrappers need review, and syntax cannot synthesize the intended schema or error handling.",
+      "followUp": "const payload = CreateJobSchema.parse(await request.json())"
+    },
+    "TS-386": {
+      "diagnostics": [
+        "ts-refinement-386-01",
+        "ts-refinement-386-02"
+      ],
+      "limitations": "Contextual typing from satisfies can influence inference. The operator is erased and does not validate runtime input.",
+      "followUp": "Use const routes = { health: healthHandler } satisfies Record<string, Handler> when callers should see the health key.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-386.01": {
+      "diagnostics": [
+        "ts-refinement-386-01"
+      ],
+      "limitations": "A cast may intentionally widen an exported API or use otherwise unavailable type information. A fix can change inference, so run the compiler and inspect consumers after manual edits.",
+      "followUp": "const registry = { health: healthHandler } satisfies Record<string, Handler>"
+    },
+    "TS-387": {
+      "diagnostics": [
+        "ts-refinement-387-01",
+        "ts-refinement-387-02"
+      ],
+      "limitations": "An explicitly declared predicate can overstate what the implementation proves. Mixed shape-and-value tests can make the false branch unsafe.",
+      "followUp": "function isString(x: string | number): x is string { return typeof x === 'string' }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-387.01": {
+      "diagnostics": [
+        "ts-refinement-387-01"
+      ],
+      "limitations": "A guard can legitimately encode an invariant established elsewhere. Checking the actual runtime contract requires both positive and negative inputs.",
+      "followUp": "function isText(x: unknown): x is string { return typeof x === \"string\" }"
+    },
+    "TS-387.02": {
+      "diagnostics": [
+        "ts-refinement-387-02"
+      ],
+      "limitations": "The receiver may define a custom filter and Boolean may be shadowed. Some callers intentionally remove all falsy values.",
+      "followUp": "values.filter((value): value is string => value !== null)"
+    },
+    "TS-390": {
+      "diagnostics": [
+        "ts-refinement-390-01"
+      ],
+      "limitations": "The syntax cannot show that a constraint captures the intended domain or that a generic is needed.",
+      "followUp": "function idOf<T extends { id: string }>(item: T) { return item.id }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-391": {
+      "diagnostics": [
+        "ts-refinement-391-01"
+      ],
+      "limitations": "Moving namespace members can change binding visibility, runtime initialization, or a public API. The proper migration depends on consumers.",
+      "followUp": "Export handlers from a module and import the individual functions where needed.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-392": {
+      "diagnostics": [
+        "ts-refinement-392-01"
+      ],
+      "limitations": "TypeScript trusts the assertion signature. Even a body that does validate something can check the wrong property or skip a branch.",
+      "followUp": "assertRequestBody checks the required fields before allowing the handler to continue.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-392.01": {
+      "diagnostics": [
+        "ts-refinement-392-01"
+      ],
+      "limitations": "This detects empty bodies on function declarations. A nonempty or unrelated body may still narrow unsafely, and a trivial assertion such as asserts x is unknown can be harmless.",
+      "followUp": "function assertText(x: unknown): asserts x is string { if (typeof x !== 'string') throw new TypeError('Expected a string') }"
+    },
+    "TS-393": {
+      "diagnostics": [
+        "ts-refinement-393-01"
+      ],
+      "limitations": "Equal declared arity can hide optional parameters or correlated positions. A union return can discard the precise return type promised by an overload.",
+      "followUp": "A single size(value: string | Uint8Array): number accepts either input and permits a union-typed caller.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-393.01": {
+      "diagnostics": [
+        "ts-refinement-393-01"
+      ],
+      "limitations": "The return annotation is matched structurally. The sketch excludes exported wrappers, methods, optional parameters, generic signatures, and nonadjacent candidates. Review the full overload set before editing.",
+      "followUp": "function size(v: string | number): number { return String(v).length }"
+    },
+    "TS-395": {
+      "diagnostics": [
+        "ts-refinement-395-01",
+        "ts-refinement-395-02"
+      ],
+      "limitations": "Source patterns cannot establish the merged symbol across files or prove a member added by augmentation exists at runtime.",
+      "followUp": "Keep the shared request type in one exported type alias. Use module augmentation for a library interface explicitly designed to accept extension.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-395.01": {
+      "diagnostics": [
+        "ts-refinement-395-01"
+      ],
+      "limitations": "The matcher sees local syntax. It misses cross-file merges and wrapped interface declarations, and sanctioned interface extensions can match.",
+      "followUp": "interface QueueOptions { queue: Queue }\ninterface RetryOptions { timeoutMs: number }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-396": {
+      "diagnostics": [
+        "ts-refinement-396-01",
+        "ts-refinement-396-02"
+      ],
+      "limitations": "Throw syntax cannot distinguish business outcomes from unexpected faults, or determine whether a surrounding boundary handles an exception.",
+      "followUp": "Return { ok: false, code: 'missing' } for routine absence and handle the tag explicitly at the handler boundary.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-396.01": {
+      "diagnostics": [
+        "ts-refinement-396-01"
+      ],
+      "limitations": "A Result contract can intentionally reserve thrown exceptions for unexpected faults. A direct body search skips branches and nested callables. Confirm the behavior expected by callers before changing control flow.",
+      "followUp": "function getUser(): Result<User, 'missing'> { return { ok: false, code: 'missing' } }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-396.02": {
+      "diagnostics": [
+        "ts-refinement-396-02"
+      ],
+      "limitations": "A lexical match can find a shadowed Error. It misses aliases, wrapped results and other error classes.",
+      "followUp": "return { ok: false, code: 'missing' } as const\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-397": {
+      "diagnostics": [
+        "ts-refinement-397-01"
+      ],
+      "limitations": "Name matching cannot show that the runtime value implements the same contract, or whether grouping the two improves this API.",
+      "followUp": "Export const Job = z.object({ id: z.string() }) and export type Job = z.infer<typeof Job>.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-397.01": {
+      "diagnostics": [
+        "ts-refinement-397-01"
+      ],
+      "limitations": "The search can also find unions of aliases or object types. Check the actual domains and their consumers before deriving either declaration.",
+      "followUp": "const Phase = { Queued: 'queued', Ready: 'ready' } as const\ntype Phase = typeof Phase[keyof typeof Phase]\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-398": {
+      "diagnostics": [
+        "ts-refinement-398-01"
+      ],
+      "limitations": "A declaration produces no implementation and may compile even when the named value is absent at runtime.",
+      "followUp": "Read env.API_ORIGIN in the handler using the type generated from the configured binding.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-398.01": {
+      "diagnostics": [
+        "ts-refinement-398-01"
+      ],
+      "limitations": "The syntax identifies declared variables. The matcher cannot determine whether tooling actually supplies the value.",
+      "followUp": "The fetch handler reads env.CACHE.get('stamp') from its typed Env argument.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-399": {
+      "diagnostics": [
+        "ts-refinement-399-01"
+      ],
+      "limitations": "Type checking validates the declaration's consistency with the consumer. A handwritten declaration can still misstate what JavaScript exports or returns.",
+      "followUp": "Align the declaration and package entry points with the actual default export, then check a consumer import.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-399.01": {
+      "diagnostics": [
+        "ts-refinement-399-01"
+      ],
+      "limitations": "A top-level import makes the file a module. Check whether the compiler already treats it as a module, and whether a deliberate declare global block provides the required globals. Confirm how consumers load it before changing anything.",
+      "followUp": "interface AppEnv { schema: import('schema-lib').Schema }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-400.01": {
+      "diagnostics": [
+        "ts-refinement-400-01"
+      ],
+      "limitations": "The matcher identifies a candidate syntax. Some optional fields are independent of state, and aliased tags may be missed.",
+      "followUp": "type Poll = { status: 'pending' } | { status: 'ready', value: Payload }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-401.01": {
+      "diagnostics": [
+        "ts-refinement-401-01"
+      ],
+      "limitations": "This is a candidate search for ordinary function declarations. A union key can make the indexed type a union, while a caller that narrows the key beforehand can be sound.",
+      "followUp": "type JobArgs = { [K in keyof Jobs]: [kind: K, payload: Jobs[K]] }[keyof Jobs]\nThe enqueue function accepts ...args: JobArgs.\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-402": {
+      "diagnostics": [
+        "ts-refinement-402-01",
+        "ts-refinement-402-02"
+      ],
+      "limitations": "The producer's contract determines whether the set is closed. Incoming JSON still needs runtime validation.",
+      "followUp": "type Job = { kind: 'put', key: string, value: string } | { kind: 'delete', key: string }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-402.02": {
+      "diagnostics": [
+        "ts-refinement-402-02"
+      ],
+      "limitations": "The search compares identifier spelling. A nested binding or an open fallback can make a hit irrelevant, and alias-based dispatch can be missed.",
+      "followUp": "function run(mode: 'full' | 'delta') { switch (mode) { case 'full': return 1; case 'delta': return 2; default: throw new RangeError() } }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-403": {
+      "diagnostics": [
+        "ts-refinement-403-01"
+      ],
+      "limitations": "TypeScript follows control flow through assignments, early returns and discriminants. A syntax search for nearby checks cannot establish the type at the use site, and the compiler trusts user-written type predicates.",
+      "followUp": "const traceId = request.headers.get('trace-id'); return traceId === null ? '' : traceId.trim()\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-405": {
+      "diagnostics": [
+        "ts-refinement-405-01"
+      ],
+      "limitations": "A compiler can verify the inferred relationship. Choosing which relationships to expose is an API decision.",
+      "followUp": "function first<T>(values: readonly T[]): T | undefined { return values[0] }\nReview against the actual compiler, runtime, or API contract."
+    },
+    "TS-405.01": {
+      "diagnostics": [
+        "ts-refinement-405-01"
+      ],
+      "limitations": "A bound can refer back to the type parameter. Replacing the type parameter with its bound can also change acceptance of object literals with extra properties or break explicit type arguments.",
+      "followUp": "function record(item: HasId): void { recordId(item.id) }\nReview against the actual compiler, runtime, or API contract."
+    }
+  }
+}

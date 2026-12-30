@@ -1,0 +1,13 @@
+id: ts-refinement-153-02
+tsx:
+  omitValid: []
+  omitInvalid: []
+  addValid: []
+  addInvalid: []
+valid:
+- globalThis.currentRequestId
+- const currentRequestId = globalThis.currentRequestId
+- state.currentRequestId = value
+invalid:
+- globalThis[key] = value
+- globalThis.currentRequestId = value

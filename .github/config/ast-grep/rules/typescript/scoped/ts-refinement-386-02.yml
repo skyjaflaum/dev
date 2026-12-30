@@ -1,0 +1,30 @@
+id: ts-refinement-386-02
+language: TypeScript
+severity: off
+message: "Check this inline handler with satisfies ExportedHandler<Env>."
+files:
+  - 'workers/example--api/src/index.{ts,tsx,mts,cts}'
+rule:
+  kind: export_statement
+  has:
+    field: value
+    any:
+      - matches: unchecked-object
+      - kind: parenthesized_expression
+        has: { matches: unchecked-object }
+utils:
+  handler-contract:
+    pattern:
+      context: 'type T = ExportedHandler<Env>'
+      selector: generic_type
+  unchecked-object:
+    any:
+      - kind: object
+      - kind: satisfies_expression
+        has:
+          any:
+            - kind: object
+            - kind: parenthesized_expression
+              has: { kind: object }
+        not:
+          has: { matches: handler-contract }

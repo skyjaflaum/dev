@@ -1,0 +1,104 @@
+id: ts-refinement-009-01-tsx
+snapshots:
+  "export default (((({})) as ExportedHandler))":
+    labels:
+    - source: export default (((({})) as ExportedHandler))
+      style: primary
+      start: 0
+      end: 44
+    - source: ExportedHandler
+      style: secondary
+      start: 27
+      end: 42
+    - source: (({})) as ExportedHandler
+      style: secondary
+      start: 17
+      end: 42
+    - source: ((({})) as ExportedHandler)
+      style: secondary
+      start: 16
+      end: 43
+    - source: (((({})) as ExportedHandler))
+      style: secondary
+      start: 15
+      end: 44
+  "export default (({} as ExportedHandler))":
+    labels:
+    - source: export default (({} as ExportedHandler))
+      style: primary
+      start: 0
+      end: 40
+    - source: ExportedHandler
+      style: secondary
+      start: 23
+      end: 38
+    - source: "{} as ExportedHandler"
+      style: secondary
+      start: 17
+      end: 38
+    - source: ({} as ExportedHandler)
+      style: secondary
+      start: 16
+      end: 39
+    - source: (({} as ExportedHandler))
+      style: secondary
+      start: 15
+      end: 40
+  "export default ({ fetch() { return new Response() } }) as ExportedHandler<Env>":
+    labels:
+    - source: export default ({ fetch() { return new Response() } }) as ExportedHandler<Env>
+      style: primary
+      start: 0
+      end: 78
+    - source: ExportedHandler
+      style: secondary
+      start: 58
+      end: 73
+    - source: ExportedHandler<Env>
+      style: secondary
+      start: 58
+      end: 78
+    - source: ({ fetch() { return new Response() } }) as ExportedHandler<Env>
+      style: secondary
+      start: 15
+      end: 78
+  "export default ({}) as (ExportedHandler<Env>)":
+    labels:
+    - source: export default ({}) as (ExportedHandler<Env>)
+      style: primary
+      start: 0
+      end: 45
+    - source: ExportedHandler
+      style: secondary
+      start: 24
+      end: 39
+    - source: ExportedHandler<Env>
+      style: secondary
+      start: 24
+      end: 44
+    - source: (ExportedHandler<Env>)
+      style: secondary
+      start: 23
+      end: 45
+    - source: ({}) as (ExportedHandler<Env>)
+      style: secondary
+      start: 15
+      end: 45
+  "export default { fetch() { return new Response() } } as ExportedHandler<Env>":
+    labels:
+    - source: export default { fetch() { return new Response() } } as ExportedHandler<Env>
+      style: primary
+      start: 0
+      end: 76
+    - source: ExportedHandler
+      style: secondary
+      start: 56
+      end: 71
+    - source: ExportedHandler<Env>
+      style: secondary
+      start: 56
+      end: 76
+    - source: "{ fetch() { return new Response() } } as ExportedHandler<Env>"
+      style: secondary
+      start: 15
+      end: 76

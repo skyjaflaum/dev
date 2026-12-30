@@ -1,0 +1,11 @@
+id: ts-refinement-310-01
+valid:
+  - "interface Options { timeoutMs: number }"
+  - "type Flags<T> = { [K in keyof T]: boolean }"
+  - "type Combined = { name: string } & Extra"
+  - "type Grouped = ({ simple: string })"
+invalid:
+  - "type Options = { timeoutMs: number }"
+  - "export type ResponseBody<T> = { data: T }"
+  - "type Options = { [key: string]: number }"
+  - "type Outer<T> = { keys: { [K in keyof T]: boolean } }"

@@ -1,0 +1,14 @@
+id: ts-refinement-133-01
+language: TypeScript
+severity: warning
+message: "Give this function a checked result type or return unknown for callers to narrow."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: predefined_type
+  matches: direct-any-return

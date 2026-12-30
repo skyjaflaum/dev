@@ -14,7 +14,28 @@
     "tests/*"
   ],
   "scripts": {
+    "ast-grep:sync": "node scripts/ast-grep.mjs sync",
+    "ast-grep:lint": "node scripts/ast-grep.mjs lint",
+    "ast-grep:lint:scoped": "node scripts/ast-grep.mjs scoped",
+    "ast-grep:enrollments:check": "node scripts/ast-grep.mjs enrollments",
+    "ast-grep:search": "node scripts/ast-grep.mjs search",
+    "ast-grep:partial": "node scripts/ast-grep.mjs partial",
+    "ast-grep:partial:scoped": "node scripts/ast-grep.mjs partial-scoped",
+    "ast-grep:partial:search": "node scripts/ast-grep.mjs partial-search",
+    "ast-grep:test": "node scripts/ast-grep.mjs test",
+    "ast-grep:test:integration": "node --test .github/config/ast-grep/integration/*.test.mjs",
+    "ast-grep:check": "node scripts/ast-grep.mjs check && npm run ast-grep:test:integration",
+    "type-refinement:check": "node scripts/type-refinement/check.mjs",
+    "type-refinement:review": "node scripts/type-refinement/review.mjs",
+    "ast-grep:fix": "node scripts/type-refinement/fix.mjs",
+    "ast-grep:fix:test": "node --test scripts/type-refinement/fix.test.mjs",
     "check:product": "node scripts/check-migration.mjs product",
     "check:global": "node scripts/check-migration.mjs global"
+  },
+  "devDependencies": {
+    "@ast-grep/cli": "0.51.3",
+    "ajv": "8.20.0",
+    "typescript": "5.9.3",
+    "yaml": "2.8.1"
   }
 }

@@ -1,0 +1,9 @@
+id: ts-refinement-220-02
+valid:
+  - 'switch (job.kind) { default: { throw new Error() } }'
+  - 'switch (job.kind) { default: report(job); throw new Error() }'
+  - 'switch (other.kind) { default: throw new Error() }'
+  - 'switch (job.kind) { default: return assertNever(job) }'
+invalid:
+  - 'switch (job.kind) { case "run": return; default: throw new Error("unknown job") }'
+  - 'switch (job.kind) { default: /* gap */ throw new Error("unknown job") }'

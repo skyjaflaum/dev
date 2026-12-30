@@ -1,0 +1,34 @@
+id: ts-refinement-133-03
+tsx:
+  omitValid: []
+  omitInvalid:
+    - "const v = ((<any>raw)).value"
+    - const n = (<any>settings).tag
+  addValid: []
+  addInvalid: []
+valid:
+  - const n = settings.tag as any
+  - const n = settings.tag
+  - const f = (settings as any).tag()
+  - (settings as any).tag += 1
+  - "const v = (sanitize(raw as any)).value"
+  - "const v = (raw as any as Safe).value"
+  - "const v = (fallback ?? (raw as any)).value"
+  - "const v = ((raw as any).method)()"
+  - "const v = new (((raw as any).Type))()"
+  - "delete ((raw as any).value)"
+  - "((raw as any)[key])++"
+  - "((raw as any).value) = 1"
+  - "const v = (raw as Array<any>).value"
+  - "const x = raw[(key as any)].value"
+  - "const x = ((raw as any).tag) = value"
+  - "const x = ((raw as any).tag)++"
+invalid:
+  - const n = (settings as any).tag
+  - const n = (<any>settings).tag
+  - const value = (settings as any)[key]
+  - "const v = ((raw as any)).value"
+  - "const v = (raw as (any)).value"
+  - "const v = ((raw as any).value) + 1"
+  - "const v = ((<any>raw)).value"
+  - "const x = ((raw as any).tag).value"

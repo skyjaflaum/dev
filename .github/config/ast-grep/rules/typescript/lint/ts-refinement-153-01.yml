@@ -1,0 +1,47 @@
+id: ts-refinement-153-01
+language: TypeScript
+severity: off
+message: "Review a write to a built-in global through any."
+files:
+  - 'workers/**/*.{ts,tsx,mts,cts}'
+  - 'packages/**/*.{ts,tsx,mts,cts}'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: assignment_expression
+  has: {field: left, matches: write-target}
+utils:
+  write-target:
+    any:
+      - kind: parenthesized_expression
+        has: {matches: write-target}
+      - all:
+          - matches: untyped-receiver-access
+          - has: {field: object, matches: asserted-global}
+          - any:
+              - kind: member_expression
+              - kind: subscript_expression
+                has:
+                  field: index
+                  any:
+                    - kind: string
+                    - kind: number
+                    - kind: template_string
+                      not:
+                        has: {kind: template_substitution}
+  asserted-global:
+    any:
+      - kind: parenthesized_expression
+        has: { matches: asserted-global }
+      - kind: as_expression
+        has: { matches: global-name }
+      - kind: type_assertion
+        has: { matches: global-name }
+  global-name:
+    any:
+      - kind: identifier
+        regex: '^(globalThis|self|window)$'
+      - kind: parenthesized_expression
+        has: { matches: global-name }

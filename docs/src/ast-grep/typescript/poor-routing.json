@@ -1,0 +1,511 @@
+[
+  {
+    "id": "TS-007",
+    "route": "compiler",
+    "delivery": [
+      "fixture"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/contracts.test.mjs",
+      ".github/config/type-refinement/tests/compiler.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#contract-fixtures"
+    ],
+    "limitation": "Synthetic fixtures require exact diagnostic spans and reject native suppression directives. Real projects need their own type tests.",
+    "helpers": [
+      "ts-refinement-007-01"
+    ]
+  },
+  {
+    "id": "TS-012",
+    "route": "compiler+project",
+    "delivery": [
+      "fixture",
+      "recipe"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/environment.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-012"
+    ],
+    "limitation": "Fixture host types show ambient isolation. The real target supplies its effective config and build."
+  },
+  {
+    "id": "TS-025",
+    "route": "skill",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#review-bindings-and-generics"
+    ],
+    "limitation": "A union-typed binding can represent intentional state transitions."
+  },
+  {
+    "id": "TS-118.01",
+    "route": "compiler",
+    "delivery": [
+      "fixture",
+      "recipe"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/contracts.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#contract-fixtures"
+    ],
+    "limitation": "Compiler inference, editor usability, and runtime input validity require separate evidence."
+  },
+  {
+    "id": "TS-133.02",
+    "route": "compiler",
+    "delivery": [
+      "advisory"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/advisory.test.mjs",
+      "scripts/type-refinement/review.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#resolved-any-returns"
+    ],
+    "limitation": "The advisory uses resolved implementation signatures and one native Promise fulfillment level. Syntax rules cover written any.",
+    "helpers": [
+      "ts-refinement-133-01",
+      "ts-refinement-158-01",
+      "ts-refinement-010-01"
+    ]
+  },
+  {
+    "id": "TS-147.03",
+    "route": "skill",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#review-bindings-and-generics"
+    ],
+    "limitation": "The optional search finds zero-argument candidates only. Review resolved signatures and caller-supplied evidence, including unrelated parameters.",
+    "helpers": [
+      "ts-refinement-176-01"
+    ]
+  },
+  {
+    "id": "TS-153.03",
+    "route": "project",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-153-03"
+    ],
+    "limitation": "Declaration merging cannot establish runtime installation or load order.",
+    "helpers": [
+      "ts-refinement-395-02"
+    ]
+  },
+  {
+    "id": "TS-158.04",
+    "route": "compiler",
+    "delivery": [
+      "fixture"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/contracts.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#compiler-options"
+    ],
+    "limitation": "Indexed access diagnostics depend on project options, declared bounds, and key type."
+  },
+  {
+    "id": "TS-158.05",
+    "route": "compiler",
+    "delivery": [
+      "fixture",
+      "recipe"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/contracts.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#compiler-options"
+    ],
+    "limitation": "TypeScript can accept a narrower method parameter. Verify base-typed calls independently."
+  },
+  {
+    "id": "TS-158.06",
+    "route": "compiler",
+    "delivery": [
+      "fixture",
+      "recipe"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/contracts.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#compiler-options"
+    ],
+    "limitation": "Compiler optionality depends on consumer settings. Runtime inputs can violate a declared contract."
+  },
+  {
+    "id": "TS-165",
+    "route": "compiler",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#coverage-and-display"
+    ],
+    "limitation": "Stable compiler inputs and exclusions make coverage comparable. Runtime safety requires separate evidence."
+  },
+  {
+    "id": "TS-198",
+    "route": "compiler",
+    "delivery": [
+      "fixture"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/contracts.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#contract-fixtures"
+    ],
+    "limitation": "One-way assignability can pass after inference loses precision."
+  },
+  {
+    "id": "TS-198.01",
+    "route": "compiler",
+    "delivery": [
+      "fixture"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/contracts.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#contract-fixtures"
+    ],
+    "limitation": "Explicit callbacks can hide lost contextual inference. Arrows use lexical this."
+  },
+  {
+    "id": "TS-204.02",
+    "route": "compiler",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#coverage-and-display"
+    ],
+    "limitation": "QuickInfo presentation can change on a compiler upgrade while the semantic type remains equal."
+  },
+  {
+    "id": "TS-214.01",
+    "route": "project",
+    "delivery": [
+      "existing",
+      "recipe"
+    ],
+    "verification": [
+      "scripts/ast-grep.mjs",
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-214-01"
+    ],
+    "limitation": "The existing drift check covers ast-grep generation. Other generators need their own output inventory."
+  },
+  {
+    "id": "TS-220.04",
+    "route": "compiler",
+    "delivery": [
+      "fixture"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/contracts.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#type-combinations-and-callers"
+    ],
+    "limitation": "A Cartesian product is useful only when all dimension combinations are valid."
+  },
+  {
+    "id": "TS-236.01",
+    "route": "compiler",
+    "delivery": [
+      "fixture"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/contracts.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#type-combinations-and-callers"
+    ],
+    "limitation": "Distributivity and union inputs can lose the relation between argument positions."
+  },
+  {
+    "id": "TS-241.01",
+    "route": "compiler",
+    "delivery": [
+      "fixture",
+      "recipe"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/contracts.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#compiler-options"
+    ],
+    "limitation": "A non-exact consumer can accept explicit undefined. Runtime absence requires a presence check."
+  },
+  {
+    "id": "TS-252.02",
+    "route": "project",
+    "delivery": [
+      "fixture",
+      "recipe"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/environment.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-252-02"
+    ],
+    "limitation": "The command spelling cannot establish which compiler the package script resolves.",
+    "helpers": [
+      "ts-refinement-252-01"
+    ]
+  },
+  {
+    "id": "TS-257",
+    "route": "project",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-257"
+    ],
+    "limitation": "Version strings alone do not identify the declarations selected for each import condition."
+  },
+  {
+    "id": "TS-257.01",
+    "route": "skill",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-257-01"
+    ],
+    "limitation": "Version numbers can differ between declarations and runtime. Verify the supported consumers."
+  },
+  {
+    "id": "TS-277.01",
+    "route": "project",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-277-01"
+    ],
+    "limitation": "Emitted declarations can pick up Node types through inference, re-exports, or ambient inputs.",
+    "helpers": [
+      "ts-refinement-277-02"
+    ]
+  },
+  {
+    "id": "TS-282.02",
+    "route": "project",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-282-02"
+    ],
+    "limitation": "TypeScript can accept an overload that disagrees with the deployed implementation."
+  },
+  {
+    "id": "TS-298",
+    "route": "compiler",
+    "delivery": [
+      "fixture"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/contracts.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#type-combinations-and-callers"
+    ],
+    "limitation": "Freshness and contextual type affect excess-property checks. Intermediate values use structural assignability."
+  },
+  {
+    "id": "TS-298.01",
+    "route": "compiler",
+    "delivery": [
+      "fixture"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/contracts.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#type-combinations-and-callers"
+    ],
+    "limitation": "Weak-type compatibility depends on effective members and the types of shared properties."
+  },
+  {
+    "id": "TS-335.05",
+    "route": "compiler+project",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-335-05"
+    ],
+    "limitation": "Decorator syntax cannot distinguish standard from legacy compilation or verify bundler behavior."
+  },
+  {
+    "id": "TS-340",
+    "route": "skill",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-340"
+    ],
+    "limitation": "Development maps and composed maps for a served artifact can differ."
+  },
+  {
+    "id": "TS-340.01",
+    "route": "skill",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-340-01"
+    ],
+    "limitation": "Mapped stack frames and breakpoints require separate evidence from the launched Node artifact."
+  },
+  {
+    "id": "TS-340.02",
+    "route": "skill",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-340-02"
+    ],
+    "limitation": "Removing sourcesContent can still expose source paths. Artifact inspection cannot establish access."
+  },
+  {
+    "id": "TS-358",
+    "route": "compiler+project",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-358"
+    ],
+    "limitation": "Bindings and ambient declarations need to reflect the effective host and compatibility settings."
+  },
+  {
+    "id": "TS-358.01",
+    "route": "project",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-358-01"
+    ],
+    "limitation": "Ambient declarations cannot establish script loading or runtime availability."
+  },
+  {
+    "id": "TS-358.02",
+    "route": "project",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-358-02"
+    ],
+    "limitation": "Matching dependency names cannot establish aligned declarations, bindings, flags, or deployed versions."
+  },
+  {
+    "id": "TS-358.03",
+    "route": "compiler",
+    "delivery": [
+      "fixture",
+      "recipe"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/environment.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-358-03"
+    ],
+    "limitation": "A config filename does not establish its effective inputs or that CI invokes it."
+  },
+  {
+    "id": "TS-370",
+    "route": "compiler+project",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/performance.md#inputs-to-pin"
+    ],
+    "limitation": "Compiler duration and editor responsiveness require separate measurements.",
+    "helpers": [
+      "ts-refinement-370-05"
+    ]
+  },
+  {
+    "id": "TS-370.01",
+    "route": "project",
+    "delivery": [
+      "fixture",
+      "recipe"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/tooling.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/performance.md#ts-37001-prove-transpilation-and-checking-are-separate"
+    ],
+    "limitation": "A synthetic transpile/check split cannot establish that a project CI runs the real checker."
+  },
+  {
+    "id": "TS-370.02",
+    "route": "compiler",
+    "delivery": [
+      "fixture",
+      "recipe"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/tooling.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/performance.md#ts-37002-establish-compiler-membership"
+    ],
+    "limitation": "File sizes measure included footprint. Costs and reachability require further evidence."
+  },
+  {
+    "id": "TS-370.03",
+    "route": "compiler",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/performance.md#ts-37003-verify-incremental-cache-correctness"
+    ],
+    "limitation": "An incremental flag alone cannot establish cache reuse, correct invalidation, or improved speed."
+  },
+  {
+    "id": "TS-370.04",
+    "route": "skill",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/performance.md#ts-37004-and-ts-37006-trace-before-changing-types"
+    ],
+    "limitation": "Written member count is a weak proxy for cost. A discriminant can encode necessary relationships."
+  },
+  {
+    "id": "TS-370.06",
+    "route": "skill",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/performance.md#ts-37004-and-ts-37006-trace-before-changing-types"
+    ],
+    "limitation": "An omitted annotation alone cannot establish expensive inference or justify a public contract change."
+  },
+  {
+    "id": "TS-388",
+    "route": "compiler",
+    "delivery": [
+      "fixture"
+    ],
+    "verification": [
+      ".github/config/type-refinement/tests/contracts.test.mjs",
+      ".agents/skills/typescript-worker-refinement/references/contracts.md#type-combinations-and-callers"
+    ],
+    "limitation": "Type argument counts miss overload selection, defaults, contextual inference, and symbol resolution."
+  },
+  {
+    "id": "TS-394",
+    "route": "project",
+    "delivery": [
+      "recipe"
+    ],
+    "verification": [
+      ".agents/skills/typescript-worker-refinement/references/environment.md#ts-394"
+    ],
+    "limitation": "The selected declaration depends on the packed consumer’s resolver. Runtime exports need separate verification.",
+    "helpers": [
+      "ts-refinement-394-01"
+    ]
+  }
+]

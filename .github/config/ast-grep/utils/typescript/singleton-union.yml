@@ -1,0 +1,10 @@
+id: singleton-union
+language: TypeScript
+rule:
+  kind: union_type
+  # A leading pipe creates a union node even for one type. Count named operands only.
+  not:
+    has:
+      nthChild:
+        position: 2
+        ofRule: { not: { kind: comment } }

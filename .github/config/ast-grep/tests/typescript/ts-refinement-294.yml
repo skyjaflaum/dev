@@ -1,0 +1,7 @@
+id: ts-refinement-294
+valid:
+  - 'const x = Boolean(flag); const y = Number(raw); const z = new Date()'
+invalid:
+  - 'const x = new Boolean(flag)'
+  - "const y = new String('x')"
+  - 'const z = new Number(1)'

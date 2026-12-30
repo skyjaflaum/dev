@@ -1,0 +1,58 @@
+id: ts-refinement-392-01
+snapshots:
+  "function yes(x: unknown): asserts x is string {\n\t\r\n}":
+    labels:
+    - source: "function yes(x: unknown): asserts x is string {\n\t\r\n}"
+      style: primary
+      start: 0
+      end: 52
+    - source: ": asserts x is string"
+      style: secondary
+      start: 24
+      end: 45
+    - source: "{\n\t\r\n}"
+      style: secondary
+      start: 46
+      end: 52
+  "function yes(x: unknown): asserts x is string {  }":
+    labels:
+    - source: "function yes(x: unknown): asserts x is string {  }"
+      style: primary
+      start: 0
+      end: 50
+    - source: ": asserts x is string"
+      style: secondary
+      start: 24
+      end: 45
+    - source: "{  }"
+      style: secondary
+      start: 46
+      end: 50
+  "function yes(x: unknown): asserts x is string {\L\P}":
+    labels:
+    - source: "function yes(x: unknown): asserts x is string {\L\P}"
+      style: primary
+      start: 0
+      end: 54
+    - source: ": asserts x is string"
+      style: secondary
+      start: 24
+      end: 45
+    - source: "{\L\P}"
+      style: secondary
+      start: 46
+      end: 54
+  "function yes(x: unknown): asserts x is string {\uFEFF}":
+    labels:
+    - source: "function yes(x: unknown): asserts x is string {\uFEFF}"
+      style: primary
+      start: 0
+      end: 51
+    - source: ": asserts x is string"
+      style: secondary
+      start: 24
+      end: 45
+    - source: "{\uFEFF}"
+      style: secondary
+      start: 46
+      end: 51

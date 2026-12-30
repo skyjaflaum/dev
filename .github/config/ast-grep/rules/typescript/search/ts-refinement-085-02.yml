@@ -1,0 +1,27 @@
+id: ts-refinement-085-02
+language: TypeScript
+severity: off
+message: "Review co-occurring optional interface properties."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - kind: property_signature
+    - matches: optional-property
+    - nthChild:
+        position: 1
+        ofRule:
+          matches: optional-property
+    - inside:
+        kind: interface_body
+        stopBy: neighbor
+        has:
+          nthChild:
+            position: 2
+            ofRule:
+              matches: optional-property

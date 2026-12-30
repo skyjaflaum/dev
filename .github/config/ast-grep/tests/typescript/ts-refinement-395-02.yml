@@ -1,0 +1,10 @@
+id: ts-refinement-395-02
+valid:
+  - "export {}; declare module 'global' {}"
+  - "export {}; declare const globalThis: unknown"
+  - "interface Window {}"
+  - "declare namespace Globals {}"
+invalid:
+  - "export {}; declare global { interface Window {} }"
+  - "import type { Foo } from 'example'; declare global { var foo: Foo }"
+  - "declare global { interface Extra {} }"

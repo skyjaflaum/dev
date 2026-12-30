@@ -1,0 +1,19 @@
+id: ts-refinement-294
+language: TypeScript
+severity: off
+message: 'Use a primitive value here unless the code explicitly needs a boxed object.'
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: new_expression
+  has:
+    field: constructor
+    any:
+      - pattern: String
+      - pattern: Number
+      - pattern: Boolean

@@ -1,0 +1,39 @@
+id: double-assertion
+language: TypeScript
+rule:
+  # Report the outermost cast when an earlier cast in this chain uses a bridge.
+  all:
+    - matches: assertion
+    - has: { matches: bridge-expression, stopBy: neighbor }
+    - not: { matches: inner-cast }
+utils:
+  assertion:
+    any:
+      - kind: as_expression
+        not: { has: { regex: '^const$', stopBy: neighbor } }
+      - kind: type_assertion
+  inner-cast:
+    any:
+      - inside: { matches: assertion, stopBy: neighbor }
+      - inside:
+          kind: parenthesized_expression
+          matches: inner-cast
+          stopBy: neighbor
+  bridge-expression:
+    any:
+      - kind: parenthesized_expression
+        has: { matches: bridge-expression, stopBy: neighbor }
+      - matches: assertion
+        has:
+          any:
+            - matches: bridge-type
+            - kind: type_arguments
+              has: { matches: bridge-type }
+            - matches: bridge-expression
+          stopBy: neighbor
+  bridge-type:
+    any:
+      - kind: predefined_type
+        regex: '^(any|unknown)$'
+      - kind: parenthesized_type
+        has: { matches: bridge-type, stopBy: neighbor }

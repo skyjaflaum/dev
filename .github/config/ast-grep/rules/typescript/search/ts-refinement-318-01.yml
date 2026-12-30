@@ -1,0 +1,26 @@
+id: ts-refinement-318-01
+language: TypeScript
+severity: off
+message: Review repeated sibling inline object types for a shared named type.
+files:
+- workers/**/*
+- packages/**/*
+ignores:
+- '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+- '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+- '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+  - matches: inline-object
+  - follows:
+      matches: inline-object
+      stopBy: end
+utils:
+  inline-object:
+    kind: property_signature
+    has:
+      field: type
+      kind: type_annotation
+      has:
+        kind: object_type
+        pattern: $SHAPE

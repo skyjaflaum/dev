@@ -1,0 +1,18 @@
+id: ts-refinement-330
+language: TypeScript
+severity: warning
+message: Consider an array, tuple, ArrayLike or Iterable if callers use this as a sequence.
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: index_signature
+  has:
+    field: index_type
+    stopBy: neighbor
+    matches: simple-index-key
+    regex: '^number$'

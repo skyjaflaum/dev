@@ -1,0 +1,51 @@
+id: ts-refinement-236-02
+language: TypeScript
+severity: hint
+message: "Label this tuple element with the argument name callers should see."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  # TS-158.01 owns a bare any. Keep the label hint on wrappers like Promise<any>.
+  not: { matches: explicit-any }
+  any:
+    - kind: predefined_type
+    - kind: type_identifier
+    - kind: nested_type_identifier
+    - kind: generic_type
+    - kind: array_type
+    - kind: union_type
+    - kind: intersection_type
+    - kind: object_type
+    - kind: literal_type
+    - kind: parenthesized_type
+    - kind: tuple_type
+    - kind: optional_type
+    - kind: rest_type
+    - kind: function_type
+    - kind: constructor_type
+    - kind: conditional_type
+    - kind: lookup_type
+    - kind: type_query
+    - kind: index_type_query
+    - kind: infer_type
+    - kind: readonly_type
+    - kind: template_literal_type
+    - kind: this_type
+    - kind: existential_type
+    - kind: flow_maybe_type
+    - kind: call_expression
+    - kind: member_expression
+  inside:
+    kind: tuple_type
+    inside:
+      kind: type_annotation
+      inside:
+        field: type
+        kind: required_parameter
+        has: { field: pattern, kind: rest_pattern }
+        inside: { kind: formal_parameters }

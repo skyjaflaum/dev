@@ -1,0 +1,84 @@
+id: ts-refinement-158-03
+language: TypeScript
+severity: off
+message: "Check whether this parameter write should use an immutable update."
+files:
+  - 'workers/**/*.{ts,tsx,mts,cts}'
+  - 'packages/**/*.{ts,tsx,mts,cts}'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - any:
+        - any:
+            - kind: assignment_expression
+            - kind: augmented_assignment_expression
+          has:
+            field: left
+            matches: named-target
+            stopBy: neighbor
+        - kind: update_expression
+          has:
+            field: argument
+            matches: named-target
+            stopBy: neighbor
+        - kind: unary_expression
+          all:
+            - has:
+                field: operator
+                regex: '^delete$'
+                stopBy: neighbor
+            - has:
+                field: argument
+                matches: named-target
+                stopBy: neighbor
+    - inside:
+        kind: statement_block
+        inside: { field: body, kind: function_declaration, stopBy: neighbor }
+        stopBy:
+          any:
+            - matches: callable-boundary
+            - kind: class_body
+            - kind: class_static_block
+    - inside:
+        kind: function_declaration
+        has:
+          field: parameters
+          has:
+            any:
+              - kind: required_parameter
+              - kind: optional_parameter
+            has:
+              field: pattern
+              kind: identifier
+              pattern: $ROOT
+              stopBy: neighbor
+            not:
+              has:
+                field: value
+                regex: '(?s).+'
+                stopBy: neighbor
+            stopBy: neighbor
+          stopBy: neighbor
+        stopBy:
+          matches: callable-boundary
+utils:
+  named-target:
+    any:
+      - any:
+          - kind: member_expression
+          - kind: subscript_expression
+        has:
+          field: object
+          matches: named-root
+          stopBy: neighbor
+      - kind: parenthesized_expression
+        has: { matches: named-target, stopBy: neighbor }
+  named-root:
+    any:
+      - kind: identifier
+        pattern: $ROOT
+      - kind: parenthesized_expression
+        has: { matches: named-root, stopBy: neighbor }
