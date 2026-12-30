@@ -1,14 +1,27 @@
 # Civ n Control Worker
 
-S2 Control is the planned TypeScript command authority for Civ n. The design gives it exclusive responsibility for workspace and run state, phase leases, durable receipts, state heads, and the transactional outbox. Authenticated Gateway, runner, and Transfer callers use scoped commands.
+The pinned Terrapod implementation hosts Control, the HTTP Gateway, and the fixture Transfer paths in one TypeScript Worker. Control owns workspace and run state, phase leases, receipts, state heads, and outbox transitions. The entrypoint also exports the `StateEvents` and `WorkspaceLists` Durable Objects.
 
-The observation plan records the S2 role as embedded in PoC and assigns hosted qualification from Prototype. The pinned design repository contains the specification without a standalone Control package, entrypoint, or test command. The separate reference fork is documented in the source evidence register.
+The D1 schema is preserved in migration order. The Worker expects D1, R2, Durable Object, queue and scoped service bindings. Broker, Compute, VCS Fixture and native Go Transfer keep their own configuration and owners.
 
-Qualification covers transactional guards, stale leases, lost replies, and receipt readback. Binding and route names remain pending.
+## Local checks
 
+Use Node 26.14.0 and the root npm lockfile. From the monorepo root, run the same commands as Product CI.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run check:product -- civn
+```
+
+The workspace typecheck covers the selected TypeScript source. The exact upstream tests use synthetic credentials and disposable Miniflare D1 and R2. They cover bounded identity errors, maintenance, scoped admission and claims, receipt replay, interrupted writes, and signed configuration transfer. Run them in a local or CI environment with external networking disabled.
+
+## Deployment
+
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-awaiting%20platform%20configuration-lightgrey)
+
+Deployments are owned by `aRustyDev/platform`. The exact Control, Gateway and Transfer OBS-v1 gates and approved binding configuration are required before enabling a serving target.
+
+- [Worker entrypoint](src/index.ts)
 - [Worker specification](../../.agents/plans/civn/control/worker-control.md)
-- [Runtime assessment](https://github.com/aRustyDev/hestia/blob/3a28131b75153c5c9e9e19ab2530cf62bb84d5da/docs/src/civ-n/runtime/index.md)
-- [PoC observer role](https://github.com/aRustyDev/hestia/blob/3a28131b75153c5c9e9e19ab2530cf62bb84d5da/docs/src/civ-n/observability.md#obs-control-poc)
-- [Source license](../../.agents/plans/civn/control/LICENSE)
-
-Deployment is managed through `aRustyDev/platform` when an approved deployment target exists.
+- [Pinned Terrapod source](https://github.com/aRustyDev/terrapod/tree/45257031c7e3a568147af6ff154d0b0cb689fdac/cloudflare-poc)
+- [Implementation license](LICENSE)

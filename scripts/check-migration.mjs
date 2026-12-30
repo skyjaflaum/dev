@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const products = new Set([
-  'aethersprite', 'civn', 'cygnus', 'deja', 'fulcrum', 'mapi', 'melange',
+  'aethersprite', 'civn', 'cygnus', 'deja', 'flarebase', 'fulcrum', 'gud', 'mapi', 'melange',
   'pande', 'tenjin', 'thrust',
 ]);
 
@@ -16,7 +16,7 @@ if (process.argv[2] === 'candidate') {
     encoding: 'utf8',
   }).trim().split('\n');
   if (parents !== `${base} ${head}`) {
-    throw new Error('The checked-out merge parents do not match the PR event. Revalidate the current candidate.');
+    throw new Error('The checked-out merge parents do not match the live base and PR head. Revalidate the current candidate.');
   }
   console.log(`Candidate ${commit}\nBase ${base}\nHead ${head}\nTree ${tree}`);
   process.exit(0);
@@ -127,6 +127,11 @@ for (const script of ['build', 'check', 'typecheck', 'test']) {
 }
 
 const testsDirectory = join(root, 'tests');
+const catalog = JSON.parse(readFileSync(join(root, 'ci/catalog.json'), 'utf8'));
+const harnessSpecs = new Set(
+  [...Object.values(catalog.integration), ...Object.values(catalog.e2e)]
+    .map(suite => join(root, suite.spec)),
+);
 const rootTests = entries(testsDirectory)
   .filter(entry => entry.isFile() && testFile.test(entry.name))
   .map(entry => join(testsDirectory, entry.name));
@@ -134,7 +139,10 @@ const standaloneTests = integration
   .filter(path => !existsSync(join(path, 'package.json')))
   .flatMap(files)
   .filter(path => testFile.test(path));
-const tests = [...rootTests, ...standaloneTests].map(path => relative(root, path));
+// Worker CI runs cataloged specs with their built artifacts and runtime harnesses.
+const tests = [...rootTests, ...standaloneTests]
+  .filter(path => !harnessSpecs.has(path))
+  .map(path => relative(root, path));
 if (tests.length) run(process.execPath, ['--test', ...tests]);
 
 console.log(`Validated ${mode}${product ? ` ${product}` : ''}: ${workers.length} Worker directories, ${markdownFiles.length} Markdown files.`);

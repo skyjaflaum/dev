@@ -1,0 +1,18 @@
+id: ts-refinement-170-01
+valid:
+  - 'function local<T>(x: T) { return x }'
+  - 'export function plain(x: string): string;'
+invalid:
+  - 'export default function<T>(value: T) { return value; }'
+  - 'export type Decoder<T> = (input: T) => T'
+  - |-
+    /** @typeParam T Input value */
+    export type Decoder<T> = T
+  - 'export function unwrap<T>(value: T): T { return value }'
+  - 'export abstract class Provider<T> { abstract read(): T; }'
+  - 'export function pick<T>(x: T): T;'
+  - 'export declare function pick<T>(x: T): T;'
+  - 'export function* iterate<T>(item: T) { yield item; }'
+  - '/** @typeParam Missing unrelated. */ export function wrong<T>(x: T) { return x; }'
+  - '/** @typeParam U documented. */ export function partial<T, U>(x: T, y: U) { return x; }'
+  - 'export function untagged<T>(x: T) { return x; }'

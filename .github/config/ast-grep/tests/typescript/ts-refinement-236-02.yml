@@ -1,0 +1,18 @@
+id: ts-refinement-236-02
+valid:
+  - "type T = [string, number]"
+  - "function f(...args: T) {}"
+  - "function f(p: [string, number]) {}"
+  - "function f(...args: [x:string, y?: number, ...z:boolean[]]) {}"
+  - "function f(...args: [p:[string, number], /* note */ flag?: boolean]) {}"
+  - "function f(...args: [any]) {}"
+  - "function f(...args: [any, any]) {}"
+  - "function f(...args: [value: any]) {}"
+invalid:
+  - "function f(...args: [string, number]) {}"
+  - "function f(...args: [id: string, boolean?]) {}"
+  - "type F = (...args: [id: string, ...string[]]) => void"
+  - "function f(...args: [[number, number], Flags<T>]) {}"
+  - "function f(...args: [any, string]) {}"
+  - "function f(...args: [unknown]) {}"
+  - "function f(...args: [Promise<any>]) {}"

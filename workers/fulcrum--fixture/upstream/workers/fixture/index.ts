@@ -1,0 +1,111 @@
+import type { Capture } from "../api";
+import { assign } from "./assignment";
+import { fixtureAction } from "./actions";
+import { managedAction, FixtureOperations } from "./managed";
+import { pilotRequest } from "./pilot";
+import { evaluate, type RunConfig } from "../../packages/sdk";
+export { FixtureOperations };
+
+interface Env {
+  FLAGS: Flagship;
+  FIXTURE_OPERATIONS: DurableObjectNamespace<FixtureOperations>;
+  CFLAG_MANAGED_RUN: RunConfig | null;
+  CFLAG_SUBJECT_SECRET: string;
+  CFLAG_LOCAL_ADMIN: boolean;
+  CFLAG_POC_FIXTURES: boolean;
+  CFLAG_ADMIN: Fetcher;
+  CFLAG_CAPTURE_SECOND: Service<Capture>;
+  CFLAG_CAPTURE_UNAUTHORIZED: Service<Capture>;
+  CFLAG_TEST_FAULTS: boolean;
+  CFLAG_CAPTURE: Service<Capture>;
+  CFLAG_BENCHMARK?: Service<Capture>;
+  CFLAG_BENCHMARK_RUN_ID: string;
+  CFLAG_BENCHMARK_ISSUER: string;
+  CFLAG_BENCHMARK_AUDIENCE: string;
+  CFLAG_BENCHMARK_ACTOR: string;
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/__poc/") && !env.CFLAG_POC_FIXTURES && !env.CFLAG_TEST_FAULTS) {
+      return new Response("Not found", { status: 404 });
+    }
+    if (url.pathname.startsWith("/__pilot/")) return pilotRequest(request, env);
+    if (env.CFLAG_TEST_FAULTS && url.pathname === "/__poc/report-test" && request.method === "POST") {
+      const body = await request.json() as { action: string; id: string; token?: string; value?: number };
+      return Response.json(await env.CFLAG_CAPTURE.testReport(body.action, body.id, body.token, body.value));
+    }
+    if (env.CFLAG_TEST_FAULTS && url.pathname === "/__poc/setup-ledger" && request.method === "POST") {
+      const body = await request.json() as { runId: string };
+      await env.CFLAG_CAPTURE.setupFixture(body.runId);
+      return Response.json({ ok: true });
+    }
+    if (env.CFLAG_TEST_FAULTS && url.pathname === "/__poc/capture-second" && request.method === "POST") {
+      const body = await request.json() as { runId: string; events: unknown };
+      return Response.json(await env.CFLAG_CAPTURE_SECOND.append(body.runId, body.events));
+    }
+    if (env.CFLAG_TEST_FAULTS && url.pathname === "/__poc/capture-unauthorized" && request.method === "POST") {
+      const body = await request.json() as { runId: string; events: unknown };
+      return Response.json(await env.CFLAG_CAPTURE_UNAUTHORIZED.append(body.runId, body.events));
+    }
+    if (env.CFLAG_LOCAL_ADMIN && url.pathname.startsWith("/v1/")) {
+      const response = await env.CFLAG_ADMIN.fetch(request);
+      if (env.CFLAG_TEST_FAULTS && request.headers.get("X-Cflag-Test-Fault") === "lost-reply" && response.status === 201) return new Response("Injected lost reply", { status: 503 });
+      return response;
+    }
+    if (env.CFLAG_TEST_FAULTS && request.method === "POST" && url.pathname === "/__managed/evaluate" && env.CFLAG_MANAGED_RUN) {
+      const body = await request.json() as { userId?: string };
+      return Response.json(await evaluate(env.FLAGS, env.CFLAG_MANAGED_RUN, env.CFLAG_SUBJECT_SECRET, body.userId));
+    }
+    if (request.method === "POST" && url.pathname === "/__managed/experience") return managedAction(request, env, "experience");
+    if (request.method === "POST" && url.pathname === "/__managed/conversion") return managedAction(request, env, "conversion");
+    if (request.method === "POST" && url.pathname === "/__poc/experience") return fixtureAction(request, env, "experience");
+    if (request.method === "POST" && url.pathname === "/__poc/conversion") return fixtureAction(request, env, "conversion");
+    const managedAggregate = env.CFLAG_TEST_FAULTS && url.pathname === "/__poc/managed-aggregate";
+    if ((url.pathname === "/__poc/aggregate" || managedAggregate) && request.method === "POST") {
+      let input: unknown;
+      try { input = await request.json(); } catch { return new Response("Invalid JSON", { status: 400 }); }
+      if (typeof input !== "object" || input === null || !("runId" in input) || typeof input.runId !== "string" || !("asOfMs" in input) || typeof input.asOfMs !== "number" || !("maxSequence" in input) || typeof input.maxSequence !== "number") return new Response("Invalid request", { status: 400 });
+      const result = await (managedAggregate
+        ? env.CFLAG_CAPTURE.testManagedAggregate(input.runId, input.asOfMs, input.maxSequence)
+        : env.CFLAG_CAPTURE.aggregateSmoke(input.runId, input.asOfMs, input.maxSequence));
+      return Response.json(result, { status: result.ok ? 200 : result.error === "unknown_run" ? 404 : 400 });
+    }
+    if (env.CFLAG_TEST_FAULTS && url.pathname === "/__poc/capture" && request.method === "POST") {
+      let input: unknown;
+      try { input = await request.json(); } catch { return new Response("Invalid JSON", { status: 400 }); }
+      if (typeof input !== "object" || input === null || !("runId" in input) || typeof input.runId !== "string" || !("events" in input)) return new Response("Invalid request", { status: 400 });
+      const fault = "fault" in input ? input.fault : undefined;
+      try {
+        const testTime = "testReceiptTime" in input && typeof input.testReceiptTime === "number" ? input.testReceiptTime : undefined;
+        const result = await env.CFLAG_CAPTURE.append(input.runId, input.events, fault === "before_commit", testTime);
+        if (fault === "lost_reply") return new Response("Injected lost reply", { status: 503 });
+        const status = result.ok ? 200 : result.error === "unknown_run" ? 404 : result.error === "conflict" ? 409 : 400;
+        return Response.json(result, { status });
+      } catch {
+        return new Response("Capture failed", { status: 503 });
+      }
+    }
+    if (url.pathname === "/__poc/assignment" && request.method === "POST") {
+      const input: unknown = await request.json();
+      if (typeof input !== "object" || input === null || !("coveragePct" in input) || (input.coveragePct !== 100 && input.coveragePct !== 40)) {
+        return new Response("Invalid coverage", { status: 400 });
+      }
+      const userId = "userId" in input && typeof input.userId === "string" ? input.userId : undefined;
+      return Response.json(await assign(env.FLAGS, userId, input.coveragePct));
+    }
+    if (url.pathname !== "/__poc/smoke") return new Response("Not found", { status: 404 });
+    if (request.method === "POST") {
+      const body: unknown = await request.json();
+      if (typeof body !== "object" || body === null || !("marker" in body) || typeof body.marker !== "string") {
+        return new Response("Invalid marker", { status: 400 });
+      }
+      await env.CFLAG_CAPTURE.writeSmoke(body.marker);
+      return Response.json({ ok: true });
+    }
+    if (request.method !== "GET") return new Response("Method not allowed", { status: 405 });
+    const flag = await env.FLAGS.getObjectDetails("cflag-bootstrap", { state: "missing" });
+    return Response.json({ flag, storage: await env.CFLAG_CAPTURE.readSmoke() });
+  },
+} satisfies ExportedHandler<Env>;

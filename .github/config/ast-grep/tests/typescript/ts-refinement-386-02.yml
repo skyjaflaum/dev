@@ -1,0 +1,15 @@
+id: ts-refinement-386-02
+valid:
+  - "export default handler"
+  - "export default class A {}"
+  - "export default {} satisfies ExportedHandler<Env>"
+  - "export default ({ fetch() {} } satisfies ExportedHandler<Env>)"
+  - "export default ({}) satisfies ExportedHandler<Env>"
+  - "export default handler satisfies Other"
+  - "export default function f() {}"
+invalid:
+  - "export default { fetch() {} }"
+  - "export default ({})"
+  - "export default {} satisfies ExportedHandler<Other>"
+  - "export default {} satisfies Other"
+  - "export default { nested: {} satisfies ExportedHandler<Env> }"

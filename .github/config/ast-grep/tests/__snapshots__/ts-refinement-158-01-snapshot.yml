@@ -1,0 +1,74 @@
+id: ts-refinement-158-01
+snapshots:
+  const a = x as any:
+    labels:
+    - source: any
+      style: primary
+      start: 15
+      end: 18
+  "function f(): Promise<any> { return job }":
+    labels:
+    - source: any
+      style: primary
+      start: 22
+      end: 25
+  "function f(...args: [Promise<any>]) {}":
+    labels:
+    - source: any
+      style: primary
+      start: 29
+      end: 32
+  "function f(...args: [any, any]) {}":
+    labels:
+    - source: any
+      style: primary
+      start: 21
+      end: 24
+  "function f(a: any): void {}":
+    labels:
+    - source: any
+      style: primary
+      start: 14
+      end: 17
+  "interface C { new(): any }":
+    labels:
+    - source: any
+      style: primary
+      start: 21
+      end: 24
+  "let x: any":
+    labels:
+    - source: any
+      style: primary
+      start: 7
+      end: 10
+  "try {} catch (e) { const x: any = e }":
+    labels:
+    - source: any
+      style: primary
+      start: 28
+      end: 31
+  type T = | /* note */ any:
+    labels:
+    - source: any
+      style: primary
+      start: 22
+      end: 25
+  type T = | any:
+    labels:
+    - source: any
+      style: primary
+      start: 11
+      end: 14
+  type U = string | (any):
+    labels:
+    - source: any
+      style: primary
+      start: 19
+      end: 22
+  type Wrap<T extends any> = T:
+    labels:
+    - source: any
+      style: primary
+      start: 20
+      end: 23

@@ -1,5 +1,7 @@
 # Deja shared API Worker
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-awaiting%20platform%20configuration-lightgrey)
+
 The API selector applies the existing Status, Monitoring and Operations scopes before the shared TypeScript handler processes a request. Status reads the published projection. Operations handles authorized mutations with the shared D1 storage adapter. Authority is embedded in this path. Machine Intake and the separate Authority cutover remain held.
 
 - [API selector](upstream/apps/gateway/api.ts) and [shared Worker](upstream/apps/worker/src/index.ts)

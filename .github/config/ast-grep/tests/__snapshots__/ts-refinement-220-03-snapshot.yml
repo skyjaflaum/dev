@@ -1,0 +1,72 @@
+id: ts-refinement-220-03
+snapshots:
+  "export function f<T>(ok: boolean, x: T) { if (ok) { return x } return null }":
+    labels:
+    - source: "function f<T>(ok: boolean, x: T) { if (ok) { return x } return null }"
+      style: primary
+      start: 7
+      end: 76
+    - source: "export function f<T>(ok: boolean, x: T) { if (ok) { return x } return null }"
+      style: secondary
+      start: 0
+      end: 76
+    - source: "{ if (ok) { return x } return null }"
+      style: secondary
+      start: 40
+      end: 76
+  "export function state(ok: boolean) { if (ok) { return \"ok\" } return \"no\" }":
+    labels:
+    - source: "function state(ok: boolean) { if (ok) { return \"ok\" } return \"no\" }"
+      style: primary
+      start: 7
+      end: 74
+    - source: "export function state(ok: boolean) { if (ok) { return \"ok\" } return \"no\" }"
+      style: secondary
+      start: 0
+      end: 74
+    - source: "{ if (ok) { return \"ok\" } return \"no\" }"
+      style: secondary
+      start: 35
+      end: 74
+  "export function status(ok: boolean) { if (ok) { return 200 } return 503 }":
+    labels:
+    - source: "function status(ok: boolean) { if (ok) { return 200 } return 503 }"
+      style: primary
+      start: 7
+      end: 73
+    - source: "export function status(ok: boolean) { if (ok) { return 200 } return 503 }"
+      style: secondary
+      start: 0
+      end: 73
+    - source: "{ if (ok) { return 200 } return 503 }"
+      style: secondary
+      start: 36
+      end: 73
+  "export function status(ok: boolean) { if (ok) { return 200; } return 503; }":
+    labels:
+    - source: "function status(ok: boolean) { if (ok) { return 200; } return 503; }"
+      style: primary
+      start: 7
+      end: 75
+    - source: "export function status(ok: boolean) { if (ok) { return 200; } return 503; }"
+      style: secondary
+      start: 0
+      end: 75
+    - source: "{ if (ok) { return 200; } return 503; }"
+      style: secondary
+      start: 36
+      end: 75
+  "export function status<T>(ok: T) { if (ok) { return 200 } return 503 }":
+    labels:
+    - source: "function status<T>(ok: T) { if (ok) { return 200 } return 503 }"
+      style: primary
+      start: 7
+      end: 70
+    - source: "export function status<T>(ok: T) { if (ok) { return 200 } return 503 }"
+      style: secondary
+      start: 0
+      end: 70
+    - source: "{ if (ok) { return 200 } return 503 }"
+      style: secondary
+      start: 33
+      end: 70

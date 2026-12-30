@@ -1,0 +1,296 @@
+id: ts-refinement-107-01
+snapshots:
+  "function f(a: /* A */ string, b: /* B */ string) {}":
+    labels:
+    - source: "a: /* A */ string"
+      style: primary
+      start: 11
+      end: 28
+    - source: "(a: /* A */ string, b: /* B */ string)"
+      style: secondary
+      start: 10
+      end: 48
+    - source: a
+      style: secondary
+      start: 11
+      end: 12
+    - source: string
+      style: secondary
+      start: 22
+      end: 28
+    - source: string
+      style: secondary
+      start: 22
+      end: 28
+    - source: "(a: /* A */ string, b: /* B */ string)"
+      style: secondary
+      start: 10
+      end: 48
+    - source: b
+      style: secondary
+      start: 30
+      end: 31
+    - source: string
+      style: secondary
+      start: 41
+      end: 47
+    - source: string
+      style: secondary
+      start: 41
+      end: 47
+    - source: "b: /* B */ string"
+      style: secondary
+      start: 30
+      end: 47
+  "function f(a: /* left */ T, b: T) {}":
+    labels:
+    - source: "a: /* left */ T"
+      style: primary
+      start: 11
+      end: 26
+    - source: "(a: /* left */ T, b: T)"
+      style: secondary
+      start: 10
+      end: 33
+    - source: a
+      style: secondary
+      start: 11
+      end: 12
+    - source: T
+      style: secondary
+      start: 25
+      end: 26
+    - source: T
+      style: secondary
+      start: 25
+      end: 26
+    - source: "(a: /* left */ T, b: T)"
+      style: secondary
+      start: 10
+      end: 33
+    - source: b
+      style: secondary
+      start: 28
+      end: 29
+    - source: T
+      style: secondary
+      start: 31
+      end: 32
+    - source: T
+      style: secondary
+      start: 31
+      end: 32
+    - source: "b: T"
+      style: secondary
+      start: 28
+      end: 32
+  "function f(a: Map<K, V>, b: /* hint */ Map<K,V>) {}":
+    labels:
+    - source: "a: Map<K, V>"
+      style: primary
+      start: 11
+      end: 23
+    - source: "(a: Map<K, V>, b: /* hint */ Map<K,V>)"
+      style: secondary
+      start: 10
+      end: 48
+    - source: a
+      style: secondary
+      start: 11
+      end: 12
+    - source: Map<K, V>
+      style: secondary
+      start: 14
+      end: 23
+    - source: Map<K, V>
+      style: secondary
+      start: 14
+      end: 23
+    - source: "(a: Map<K, V>, b: /* hint */ Map<K,V>)"
+      style: secondary
+      start: 10
+      end: 48
+    - source: b
+      style: secondary
+      start: 25
+      end: 26
+    - source: Map<K,V>
+      style: secondary
+      start: 39
+      end: 47
+    - source: Map<K,V>
+      style: secondary
+      start: 39
+      end: 47
+    - source: "b: /* hint */ Map<K,V>"
+      style: secondary
+      start: 25
+      end: 47
+  "function f(a: X, /* note */ b: X, c: X) {}":
+    labels:
+    - source: "a: X"
+      style: primary
+      start: 11
+      end: 15
+    - source: "(a: X, /* note */ b: X, c: X)"
+      style: secondary
+      start: 10
+      end: 39
+    - source: a
+      style: secondary
+      start: 11
+      end: 12
+    - source: X
+      style: secondary
+      start: 14
+      end: 15
+    - source: X
+      style: secondary
+      start: 14
+      end: 15
+    - source: "(a: X, /* note */ b: X, c: X)"
+      style: secondary
+      start: 10
+      end: 39
+    - source: b
+      style: secondary
+      start: 28
+      end: 29
+    - source: X
+      style: secondary
+      start: 31
+      end: 32
+    - source: X
+      style: secondary
+      start: 31
+      end: 32
+    - source: "b: X"
+      style: secondary
+      start: 28
+      end: 32
+  "function f(a: string, b: /* note */ string) {}":
+    labels:
+    - source: "a: string"
+      style: primary
+      start: 11
+      end: 20
+    - source: "(a: string, b: /* note */ string)"
+      style: secondary
+      start: 10
+      end: 43
+    - source: a
+      style: secondary
+      start: 11
+      end: 12
+    - source: string
+      style: secondary
+      start: 14
+      end: 20
+    - source: string
+      style: secondary
+      start: 14
+      end: 20
+    - source: "(a: string, b: /* note */ string)"
+      style: secondary
+      start: 10
+      end: 43
+    - source: b
+      style: secondary
+      start: 22
+      end: 23
+    - source: string
+      style: secondary
+      start: 36
+      end: 42
+    - source: string
+      style: secondary
+      start: 36
+      end: 42
+    - source: "b: /* note */ string"
+      style: secondary
+      start: 22
+      end: 42
+  "function f(from: string, to: string) {}":
+    labels:
+    - source: "from: string"
+      style: primary
+      start: 11
+      end: 23
+    - source: "(from: string, to: string)"
+      style: secondary
+      start: 10
+      end: 36
+    - source: from
+      style: secondary
+      start: 11
+      end: 15
+    - source: string
+      style: secondary
+      start: 17
+      end: 23
+    - source: string
+      style: secondary
+      start: 17
+      end: 23
+    - source: "(from: string, to: string)"
+      style: secondary
+      start: 10
+      end: 36
+    - source: to
+      style: secondary
+      start: 25
+      end: 27
+    - source: string
+      style: secondary
+      start: 29
+      end: 35
+    - source: string
+      style: secondary
+      start: 29
+      end: 35
+    - source: "to: string"
+      style: secondary
+      start: 25
+      end: 35
+  "type F = (a: Map<K, V>, b: Map<K, V>) => void":
+    labels:
+    - source: "a: Map<K, V>"
+      style: primary
+      start: 10
+      end: 22
+    - source: "(a: Map<K, V>, b: Map<K, V>)"
+      style: secondary
+      start: 9
+      end: 37
+    - source: a
+      style: secondary
+      start: 10
+      end: 11
+    - source: Map<K, V>
+      style: secondary
+      start: 13
+      end: 22
+    - source: Map<K, V>
+      style: secondary
+      start: 13
+      end: 22
+    - source: "(a: Map<K, V>, b: Map<K, V>)"
+      style: secondary
+      start: 9
+      end: 37
+    - source: b
+      style: secondary
+      start: 24
+      end: 25
+    - source: Map<K, V>
+      style: secondary
+      start: 27
+      end: 36
+    - source: Map<K, V>
+      style: secondary
+      start: 27
+      end: 36
+    - source: "b: Map<K, V>"
+      style: secondary
+      start: 24
+      end: 36

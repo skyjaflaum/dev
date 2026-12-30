@@ -1,0 +1,25 @@
+id: direct-any-return
+language: TypeScript
+rule:
+  kind: predefined_type
+  all:
+    - matches: explicit-any
+    - matches: at-return
+utils:
+  at-return:
+    any:
+      - inside:
+          field: return_type
+          kind: function_type
+      - inside:
+          kind: type_annotation
+          inside:
+            field: return_type
+            regex: '(?s).+'
+      - inside:
+          kind: parenthesized_type
+          matches: at-return
+      - inside:
+          all:
+            - matches: singleton-union
+            - matches: at-return

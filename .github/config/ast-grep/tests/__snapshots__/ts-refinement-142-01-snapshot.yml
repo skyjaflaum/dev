@@ -1,0 +1,44 @@
+id: ts-refinement-142-01
+snapshots:
+  export const event = ((payload as unknown) as Event):
+    labels:
+    - source: (payload as unknown) as Event
+      style: primary
+      start: 22
+      end: 51
+  export const event = (<unknown>payload) as Event:
+    labels:
+    - source: (<unknown>payload) as Event
+      style: primary
+      start: 21
+      end: 48
+  export const event = payload as unknown as Event:
+    labels:
+    - source: payload as unknown as Event
+      style: primary
+      start: 21
+      end: 48
+  export const item = ((data as unknown as A) as B):
+    labels:
+    - source: (data as unknown as A) as B
+      style: primary
+      start: 21
+      end: 48
+  export const item = <B>(<A><unknown>data):
+    labels:
+    - source: <B>(<A><unknown>data)
+      style: primary
+      start: 20
+      end: 41
+  export const item = data as unknown as A as any as B:
+    labels:
+    - source: data as unknown as A as any as B
+      style: primary
+      start: 20
+      end: 52
+  export let output = <Event><unknown>payload:
+    labels:
+    - source: <Event><unknown>payload
+      style: primary
+      start: 20
+      end: 43

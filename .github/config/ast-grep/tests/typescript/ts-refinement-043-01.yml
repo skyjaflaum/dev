@@ -1,0 +1,19 @@
+id: ts-refinement-043-01
+valid:
+  - 'const values = []'
+  - 'function f() { const values: Job[] = [] }'
+  - 'function f() { const x = null; const y = undefined }'
+  - 'function f() { let values = [1]; const sparse = [,,] }'
+  - 'function f() { let value: Job | null = null }'
+  - 'function f() { const x = factory([]) }'
+  - "function f() { const a = [/*L*/ 1 /*R*/] }"
+  - "function f() { const a = [/*hole*/, /*hole*/] }"
+  - "function f() { class C { static { const a = [] } } }"
+  - "function f() { class C { static { let token = null } } }"
+invalid:
+  - 'function f() { const jobs = []; jobs.push(readJob()) }'
+  - 'function f() { let job = null }'
+  - 'function f() { var job = undefined }'
+  - 'const f = () => { const jobs = [/* initially empty */] }'
+  - "function f() { const a = [/* one */ /* two */] }"
+  - "class C { static { function nested() { const list = [] } } }"

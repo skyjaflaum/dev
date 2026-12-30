@@ -1,0 +1,15 @@
+{
+  "name": "mapi-keto-race-loopback-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261118.0-beta"
+  },
+  "scripts": {
+    "test": "npm run test:original && npm run test:workerd",
+    "test:original": "node src/workers/keto-admin/test-smoke-proxy.mjs && node src/workers/keto-admin/test-race-proxy.mjs",
+    "test:workerd": "node --test --test-reporter=tap workerd.fixture.mjs"
+  }
+}

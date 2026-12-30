@@ -1,0 +1,28 @@
+id: ts-refinement-387-01
+language: TypeScript
+severity: off
+message: 'Confirm that the predicate rejects invalid input before callers rely on narrowing.'
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - kind: function_declaration
+    - has:
+        field: return_type
+        kind: type_predicate_annotation
+    - has:
+        field: body
+        kind: statement_block
+        has:
+          kind: return_statement
+          has: { kind: 'true', stopBy: neighbor }
+        not:
+          has:
+            nthChild:
+              position: 2
+              ofRule: { not: { kind: comment } }

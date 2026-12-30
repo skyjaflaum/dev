@@ -1,0 +1,22 @@
+id: ts-refinement-392-01
+language: TypeScript
+severity: off
+message: Verify the assertion checks its invariant before returning, and add the missing
+  runtime check if needed.
+files:
+- workers/**/*
+- packages/**/*
+ignores:
+- '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+- '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+- '**/*.d.{ts,mts,cts}'
+rule:
+  kind: function_declaration
+  all:
+  - has:
+      field: return_type
+      kind: asserts_annotation
+  - has:
+      field: body
+      kind: statement_block
+      regex: '^\{[\t\v\f\r\n\u0020\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]*\}$'

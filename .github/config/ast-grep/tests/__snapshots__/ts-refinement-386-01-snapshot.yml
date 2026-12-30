@@ -1,0 +1,44 @@
+id: ts-refinement-386-01
+snapshots:
+  "const registry = ({ health: healthHandler }) as Registry":
+    labels:
+    - source: "({ health: healthHandler }) as Registry"
+      style: primary
+      start: 17
+      end: 56
+    - source: registry
+      style: secondary
+      start: 6
+      end: 14
+    - source: "registry = ({ health: healthHandler }) as Registry"
+      style: secondary
+      start: 6
+      end: 56
+  "const registry = <Registry>{ health: healthHandler }":
+    labels:
+    - source: "<Registry>{ health: healthHandler }"
+      style: primary
+      start: 17
+      end: 52
+    - source: registry
+      style: secondary
+      start: 6
+      end: 14
+    - source: "registry = <Registry>{ health: healthHandler }"
+      style: secondary
+      start: 6
+      end: 52
+  "const registry = { health: healthHandler } as Record<string, Handler>":
+    labels:
+    - source: "{ health: healthHandler } as Record<string, Handler>"
+      style: primary
+      start: 17
+      end: 69
+    - source: registry
+      style: secondary
+      start: 6
+      end: 14
+    - source: "registry = { health: healthHandler } as Record<string, Handler>"
+      style: secondary
+      start: 6
+      end: 69

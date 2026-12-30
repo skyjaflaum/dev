@@ -1,0 +1,25 @@
+id: ts-refinement-225-02
+tsx:
+  omitValid: []
+  omitInvalid: []
+  addValid: []
+  addInvalid: []
+valid:
+  - 'for (const code of Object.keys(items)) { { consume(code); } const value = items[code]; }'
+  - 'for (const code of Object.keys(items)) { for (let i = 0; i < 1; i++) consume(code); const value = items[code]; }'
+  - 'for (const code of Object.keys(items)) { const before = consume(code), value = items[code]; }'
+  - 'for (const code of Object.keys(items)) { let selected: string = items[code]; }'
+  - 'async function f() { for await (const key of Object.keys(config)) { const value = config[key]; emit(value) } }'
+  - 'for (const key of Object.keys(config)) { log(key); const value = config[key]; emit(value) }'
+  - 'for (const key of Object.keys(config)) { for (const value of config[key]) emit(value) }'
+  - 'for (const key in config) { const value = config[key]; emit(key, value) }'
+  - 'for (const key of keys) { const value = config[key]; emit(key, value) }'
+  - "for (const k of Object.keys(data)) { const v = data[other]\n use(v) }"
+  - "for (const k of Object.keys(data)) { const v = other[k]\n use(v) }"
+  - "for (const k of Object.keys(data)) { log(k)\n const v = data[k] }"
+invalid:
+  - 'for (const key of Object.keys(config)) { /* opening comment */ const value: unknown = config[key]; emit(key, value) }'
+  - 'for (const key of Object.keys(config)) { const value = config[key]; emit(key, value) }'
+  - 'for (const key of Object.keys(config)) { const value = config[key]; emit(key, value); audit(value) }'
+  - "for (const k of Object.keys(data)) { const v = data[k]\n use(v) }"
+  - "for (const k of Object.keys(data)) { const v = data[k] }"

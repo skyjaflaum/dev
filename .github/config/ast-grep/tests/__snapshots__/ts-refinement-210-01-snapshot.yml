@@ -1,0 +1,618 @@
+id: ts-refinement-210-01
+snapshots:
+  "type Build<S> = S extends [infer H, ...infer R] ? [H, Build<R>] : []":
+    labels:
+    - source: "type Build<S> = S extends [infer H, ...infer R] ? [H, Build<R>] : []"
+      style: primary
+      start: 0
+      end: 68
+    - source: Build
+      style: secondary
+      start: 5
+      end: 10
+    - source: Build
+      style: secondary
+      start: 54
+      end: 59
+    - source: Build<R>
+      style: secondary
+      start: 54
+      end: 62
+    - source: "[H, Build<R>]"
+      style: secondary
+      start: 50
+      end: 63
+    - source: "S extends [infer H, ...infer R] ? [H, Build<R>] : []"
+      style: secondary
+      start: 16
+      end: 68
+  "type Chain<T extends unknown[]> = T extends [infer H, ...infer R] ? [H, ...Chain<R>] : [];":
+    labels:
+    - source: "type Chain<T extends unknown[]> = T extends [infer H, ...infer R] ? [H, ...Chain<R>] : [];"
+      style: primary
+      start: 0
+      end: 90
+    - source: Chain
+      style: secondary
+      start: 5
+      end: 10
+    - source: Chain
+      style: secondary
+      start: 75
+      end: 80
+    - source: Chain<R>
+      style: secondary
+      start: 75
+      end: 83
+    - source: ...Chain<R>
+      style: secondary
+      start: 72
+      end: 83
+    - source: "[H, ...Chain<R>]"
+      style: secondary
+      start: 68
+      end: 84
+    - source: "T extends [infer H, ...infer R] ? [H, ...Chain<R>] : []"
+      style: secondary
+      start: 34
+      end: 89
+  "type Chars<S> = S extends [infer H, ...infer R] ? H | Chars<R> : never":
+    labels:
+    - source: "type Chars<S> = S extends [infer H, ...infer R] ? H | Chars<R> : never"
+      style: primary
+      start: 0
+      end: 70
+    - source: Chars
+      style: secondary
+      start: 5
+      end: 10
+    - source: Chars
+      style: secondary
+      start: 54
+      end: 59
+    - source: Chars<R>
+      style: secondary
+      start: 54
+      end: 62
+    - source: H | Chars<R>
+      style: secondary
+      start: 50
+      end: 62
+    - source: "S extends [infer H, ...infer R] ? H | Chars<R> : never"
+      style: secondary
+      start: 16
+      end: 70
+  "type Join<S> = S extends string ? Base : (Extra & Join<Path<S>>)":
+    labels:
+    - source: "type Join<S> = S extends string ? Base : (Extra & Join<Path<S>>)"
+      style: primary
+      start: 0
+      end: 64
+    - source: Join
+      style: secondary
+      start: 5
+      end: 9
+    - source: Join
+      style: secondary
+      start: 50
+      end: 54
+    - source: Join<Path<S>>
+      style: secondary
+      start: 50
+      end: 63
+    - source: Extra & Join<Path<S>>
+      style: secondary
+      start: 42
+      end: 63
+    - source: (Extra & Join<Path<S>>)
+      style: secondary
+      start: 41
+      end: 64
+    - source: "S extends string ? Base : (Extra & Join<Path<S>>)"
+      style: secondary
+      start: 15
+      end: 64
+  "type Join<S> = S extends string ? First | Join<Path<S>> | Last : never":
+    labels:
+    - source: "type Join<S> = S extends string ? First | Join<Path<S>> | Last : never"
+      style: primary
+      start: 0
+      end: 70
+    - source: Join
+      style: secondary
+      start: 5
+      end: 9
+    - source: Join
+      style: secondary
+      start: 42
+      end: 46
+    - source: Join<Path<S>>
+      style: secondary
+      start: 42
+      end: 55
+    - source: First | Join<Path<S>>
+      style: secondary
+      start: 34
+      end: 55
+    - source: First | Join<Path<S>> | Last
+      style: secondary
+      start: 34
+      end: 62
+    - source: "S extends string ? First | Join<Path<S>> | Last : never"
+      style: secondary
+      start: 15
+      end: 70
+  "type Join<T> = (T extends [] ? [] : [Join<T>]);":
+    labels:
+    - source: "type Join<T> = (T extends [] ? [] : [Join<T>]);"
+      style: primary
+      start: 0
+      end: 47
+    - source: Join
+      style: secondary
+      start: 5
+      end: 9
+    - source: Join
+      style: secondary
+      start: 37
+      end: 41
+    - source: Join<T>
+      style: secondary
+      start: 37
+      end: 44
+    - source: "[Join<T>]"
+      style: secondary
+      start: 36
+      end: 45
+    - source: "T extends [] ? [] : [Join<T>]"
+      style: secondary
+      start: 16
+      end: 45
+    - source: "(T extends [] ? [] : [Join<T>])"
+      style: secondary
+      start: 15
+      end: 46
+  "type Lift<T> = T extends [] ? & [Lift<T>] : [];":
+    labels:
+    - source: "type Lift<T> = T extends [] ? & [Lift<T>] : [];"
+      style: primary
+      start: 0
+      end: 47
+    - source: Lift
+      style: secondary
+      start: 5
+      end: 9
+    - source: Lift
+      style: secondary
+      start: 33
+      end: 37
+    - source: Lift<T>
+      style: secondary
+      start: 33
+      end: 40
+    - source: "[Lift<T>]"
+      style: secondary
+      start: 32
+      end: 41
+    - source: "& [Lift<T>]"
+      style: secondary
+      start: 30
+      end: 41
+    - source: "T extends [] ? & [Lift<T>] : []"
+      style: secondary
+      start: 15
+      end: 46
+  "type Lift<T> = T extends [] ? [] : [next: Lift<T>];":
+    labels:
+    - source: "type Lift<T> = T extends [] ? [] : [next: Lift<T>];"
+      style: primary
+      start: 0
+      end: 51
+    - source: Lift
+      style: secondary
+      start: 5
+      end: 9
+    - source: Lift
+      style: secondary
+      start: 42
+      end: 46
+    - source: Lift<T>
+      style: secondary
+      start: 42
+      end: 49
+    - source: ": Lift<T>"
+      style: secondary
+      start: 40
+      end: 49
+    - source: "next: Lift<T>"
+      style: secondary
+      start: 36
+      end: 49
+    - source: "[next: Lift<T>]"
+      style: secondary
+      start: 35
+      end: 50
+    - source: "T extends [] ? [] : [next: Lift<T>]"
+      style: secondary
+      start: 15
+      end: 50
+  "type Lift<T> = T extends [] ? | [Lift<T>] : [];":
+    labels:
+    - source: "type Lift<T> = T extends [] ? | [Lift<T>] : [];"
+      style: primary
+      start: 0
+      end: 47
+    - source: Lift
+      style: secondary
+      start: 5
+      end: 9
+    - source: Lift
+      style: secondary
+      start: 33
+      end: 37
+    - source: Lift<T>
+      style: secondary
+      start: 33
+      end: 40
+    - source: "[Lift<T>]"
+      style: secondary
+      start: 32
+      end: 41
+    - source: "| [Lift<T>]"
+      style: secondary
+      start: 30
+      end: 41
+    - source: "T extends [] ? | [Lift<T>] : []"
+      style: secondary
+      start: 15
+      end: 46
+  "type Tail<T> = T extends [] ? never : [...rest: Tail<T>]":
+    labels:
+    - source: "type Tail<T> = T extends [] ? never : [...rest: Tail<T>]"
+      style: primary
+      start: 0
+      end: 56
+    - source: Tail
+      style: secondary
+      start: 5
+      end: 9
+    - source: Tail
+      style: secondary
+      start: 48
+      end: 52
+    - source: Tail<T>
+      style: secondary
+      start: 48
+      end: 55
+    - source: ": Tail<T>"
+      style: secondary
+      start: 46
+      end: 55
+    - source: "...rest: Tail<T>"
+      style: secondary
+      start: 39
+      end: 55
+    - source: "[...rest: Tail<T>]"
+      style: secondary
+      start: 38
+      end: 56
+    - source: "T extends [] ? never : [...rest: Tail<T>]"
+      style: secondary
+      start: 15
+      end: 56
+  "type Tail<T> = T extends [unknown, ...infer R] ? & Tail<R> & T : never":
+    labels:
+    - source: "type Tail<T> = T extends [unknown, ...infer R] ? & Tail<R> & T : never"
+      style: primary
+      start: 0
+      end: 70
+    - source: Tail
+      style: secondary
+      start: 5
+      end: 9
+    - source: Tail
+      style: secondary
+      start: 51
+      end: 55
+    - source: Tail<R>
+      style: secondary
+      start: 51
+      end: 58
+    - source: "& Tail<R>"
+      style: secondary
+      start: 49
+      end: 58
+    - source: "& Tail<R> & T"
+      style: secondary
+      start: 49
+      end: 62
+    - source: "T extends [unknown, ...infer R] ? & Tail<R> & T : never"
+      style: secondary
+      start: 15
+      end: 70
+  "type Tail<T> = T extends [unknown, ...infer R] ? [Tail<R>] : never":
+    labels:
+    - source: "type Tail<T> = T extends [unknown, ...infer R] ? [Tail<R>] : never"
+      style: primary
+      start: 0
+      end: 66
+    - source: Tail
+      style: secondary
+      start: 5
+      end: 9
+    - source: Tail
+      style: secondary
+      start: 50
+      end: 54
+    - source: Tail<R>
+      style: secondary
+      start: 50
+      end: 57
+    - source: "[Tail<R>]"
+      style: secondary
+      start: 49
+      end: 58
+    - source: "T extends [unknown, ...infer R] ? [Tail<R>] : never"
+      style: secondary
+      start: 15
+      end: 66
+  "type Tail<T> = T extends [unknown, ...infer R] ? | Tail<R> | T : never":
+    labels:
+    - source: "type Tail<T> = T extends [unknown, ...infer R] ? | Tail<R> | T : never"
+      style: primary
+      start: 0
+      end: 70
+    - source: Tail
+      style: secondary
+      start: 5
+      end: 9
+    - source: Tail
+      style: secondary
+      start: 51
+      end: 55
+    - source: Tail<R>
+      style: secondary
+      start: 51
+      end: 58
+    - source: "| Tail<R>"
+      style: secondary
+      start: 49
+      end: 58
+    - source: "| Tail<R> | T"
+      style: secondary
+      start: 49
+      end: 62
+    - source: "T extends [unknown, ...infer R] ? | Tail<R> | T : never"
+      style: secondary
+      start: 15
+      end: 70
+  "type Trail<S> = (S extends [unknown, ...infer R] ? 0 | Trail<R> : never);":
+    labels:
+    - source: "type Trail<S> = (S extends [unknown, ...infer R] ? 0 | Trail<R> : never);"
+      style: primary
+      start: 0
+      end: 73
+    - source: Trail
+      style: secondary
+      start: 5
+      end: 10
+    - source: Trail
+      style: secondary
+      start: 55
+      end: 60
+    - source: Trail<R>
+      style: secondary
+      start: 55
+      end: 63
+    - source: 0 | Trail<R>
+      style: secondary
+      start: 51
+      end: 63
+    - source: "S extends [unknown, ...infer R] ? 0 | Trail<R> : never"
+      style: secondary
+      start: 17
+      end: 71
+    - source: "(S extends [unknown, ...infer R] ? 0 | Trail<R> : never)"
+      style: secondary
+      start: 16
+      end: 72
+  "type Trail<S> = S extends [infer H, ...infer R] ? [head: H, next: Trail<R>] : [];":
+    labels:
+    - source: "type Trail<S> = S extends [infer H, ...infer R] ? [head: H, next: Trail<R>] : [];"
+      style: primary
+      start: 0
+      end: 81
+    - source: Trail
+      style: secondary
+      start: 5
+      end: 10
+    - source: Trail
+      style: secondary
+      start: 66
+      end: 71
+    - source: Trail<R>
+      style: secondary
+      start: 66
+      end: 74
+    - source: ": Trail<R>"
+      style: secondary
+      start: 64
+      end: 74
+    - source: "next: Trail<R>"
+      style: secondary
+      start: 60
+      end: 74
+    - source: "[head: H, next: Trail<R>]"
+      style: secondary
+      start: 50
+      end: 75
+    - source: "S extends [infer H, ...infer R] ? [head: H, next: Trail<R>] : []"
+      style: secondary
+      start: 16
+      end: 80
+  "type Trail<S> = S extends [unknown, ...infer R] ? [...Trail<R>] : [];":
+    labels:
+    - source: "type Trail<S> = S extends [unknown, ...infer R] ? [...Trail<R>] : [];"
+      style: primary
+      start: 0
+      end: 69
+    - source: Trail
+      style: secondary
+      start: 5
+      end: 10
+    - source: Trail
+      style: secondary
+      start: 54
+      end: 59
+    - source: Trail<R>
+      style: secondary
+      start: 54
+      end: 62
+    - source: ...Trail<R>
+      style: secondary
+      start: 51
+      end: 62
+    - source: "[...Trail<R>]"
+      style: secondary
+      start: 50
+      end: 63
+    - source: "S extends [unknown, ...infer R] ? [...Trail<R>] : []"
+      style: secondary
+      start: 16
+      end: 68
+  "type Trail<S> = S extends [unknown, ...infer R] ? [next: Trail<R>] : [];":
+    labels:
+    - source: "type Trail<S> = S extends [unknown, ...infer R] ? [next: Trail<R>] : [];"
+      style: primary
+      start: 0
+      end: 72
+    - source: Trail
+      style: secondary
+      start: 5
+      end: 10
+    - source: Trail
+      style: secondary
+      start: 57
+      end: 62
+    - source: Trail<R>
+      style: secondary
+      start: 57
+      end: 65
+    - source: ": Trail<R>"
+      style: secondary
+      start: 55
+      end: 65
+    - source: "next: Trail<R>"
+      style: secondary
+      start: 51
+      end: 65
+    - source: "[next: Trail<R>]"
+      style: secondary
+      start: 50
+      end: 66
+    - source: "S extends [unknown, ...infer R] ? [next: Trail<R>] : []"
+      style: secondary
+      start: 16
+      end: 71
+  "type Walk<T> = T extends [] ? | ([Walk<T>]) : [];":
+    labels:
+    - source: "type Walk<T> = T extends [] ? | ([Walk<T>]) : [];"
+      style: primary
+      start: 0
+      end: 49
+    - source: Walk
+      style: secondary
+      start: 5
+      end: 9
+    - source: Walk
+      style: secondary
+      start: 34
+      end: 38
+    - source: Walk<T>
+      style: secondary
+      start: 34
+      end: 41
+    - source: "[Walk<T>]"
+      style: secondary
+      start: 33
+      end: 42
+    - source: ([Walk<T>])
+      style: secondary
+      start: 32
+      end: 43
+    - source: "| ([Walk<T>])"
+      style: secondary
+      start: 30
+      end: 43
+    - source: "T extends [] ? | ([Walk<T>]) : []"
+      style: secondary
+      start: 15
+      end: 48
+  "type Walk<T> = T extends never ? & (Walk<T> & {count: 1}) : never;":
+    labels:
+    - source: "type Walk<T> = T extends never ? & (Walk<T> & {count: 1}) : never;"
+      style: primary
+      start: 0
+      end: 66
+    - source: Walk
+      style: secondary
+      start: 5
+      end: 9
+    - source: Walk
+      style: secondary
+      start: 36
+      end: 40
+    - source: Walk<T>
+      style: secondary
+      start: 36
+      end: 43
+    - source: "Walk<T> & {count: 1}"
+      style: secondary
+      start: 36
+      end: 56
+    - source: "(Walk<T> & {count: 1})"
+      style: secondary
+      start: 35
+      end: 57
+    - source: "& (Walk<T> & {count: 1})"
+      style: secondary
+      start: 33
+      end: 57
+    - source: "T extends never ? & (Walk<T> & {count: 1}) : never"
+      style: secondary
+      start: 15
+      end: 65
+  "type Walk<T> = T extends string ? [next: Walk<T>] : never":
+    labels:
+    - source: "type Walk<T> = T extends string ? [next: Walk<T>] : never"
+      style: primary
+      start: 0
+      end: 57
+    - source: Walk
+      style: secondary
+      start: 5
+      end: 9
+    - source: Walk
+      style: secondary
+      start: 41
+      end: 45
+    - source: Walk<T>
+      style: secondary
+      start: 41
+      end: 48
+    - source: ": Walk<T>"
+      style: secondary
+      start: 39
+      end: 48
+    - source: "next: Walk<T>"
+      style: secondary
+      start: 35
+      end: 48
+    - source: "[next: Walk<T>]"
+      style: secondary
+      start: 34
+      end: 49
+    - source: "T extends string ? [next: Walk<T>] : never"
+      style: secondary
+      start: 15
+      end: 57

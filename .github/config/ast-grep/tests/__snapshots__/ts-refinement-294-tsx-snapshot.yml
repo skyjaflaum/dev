@@ -1,0 +1,32 @@
+id: ts-refinement-294-tsx
+snapshots:
+  const x = new Boolean(flag):
+    labels:
+    - source: new Boolean(flag)
+      style: primary
+      start: 10
+      end: 27
+    - source: Boolean
+      style: secondary
+      start: 14
+      end: 21
+  const y = new String('x'):
+    labels:
+    - source: new String('x')
+      style: primary
+      start: 10
+      end: 25
+    - source: String
+      style: secondary
+      start: 14
+      end: 20
+  const z = new Number(1):
+    labels:
+    - source: new Number(1)
+      style: primary
+      start: 10
+      end: 23
+    - source: Number
+      style: secondary
+      start: 14
+      end: 20

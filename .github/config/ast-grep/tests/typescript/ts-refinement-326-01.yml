@@ -1,0 +1,5 @@
+id: ts-refinement-326-01
+valid:
+  - "interface Fixed { [key: 'a' | 'b']: string }"
+invalid:
+  - 'interface Open { [key: string]: string }'
