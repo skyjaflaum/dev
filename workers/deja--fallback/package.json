@@ -1,0 +1,18 @@
+{
+  "name": "@skyaflaum/deja-fallback",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --project upstream/apps/fallback/tsconfig.json",
+    "test": "node --permission --allow-fs-read=. --allow-fs-read=../../node_modules upstream/apps/fallback/test/fallback.test.mts && node -e \"console.log('PASS Deja Fallback Access, preview isolation and live recovery')\""
+  },
+  "dependencies": {
+    "jose": "6.2.12"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261123.1",
+    "typescript": "5.9.3"
+  }
+}
