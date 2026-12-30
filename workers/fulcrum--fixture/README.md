@@ -1,5 +1,7 @@
 # Fulcrum Fixture
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 This package keeps the pinned Fulcrum Fixture Worker source available for local checks. It follows upstream commit [`515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53`](https://github.com/aRustyDev/cflag/tree/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/workers/fixture) under the MIT license in [LICENSE](LICENSE).
 
 The Worker entrypoint is `upstream/workers/fixture/index.ts`. It exports the `FixtureOperations` Durable Object class from `upstream/workers/fixture/managed.ts`. Flagship owns the `FLAGS` binding and assignment evaluation. Capture owns the private RPCs used for exposure and outcome capture.

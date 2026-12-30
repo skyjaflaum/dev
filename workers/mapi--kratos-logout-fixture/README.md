@@ -1,5 +1,7 @@
 # Kratos Synthetic Logout Fixture
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 This JavaScript fixture exercises scoped local session closure and logout cleanup using synthetic callbacks and a SQLite Durable Object. Its source is pinned to MaPi commit `45afa4f7c7f115bb88be002035e4c7be387645aa` and carries the MIT license. The fixture exposes test-only actions and belongs in an isolated test environment.
 
 From the repository root, run the package check:

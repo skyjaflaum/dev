@@ -1,5 +1,7 @@
 # Fulcrum Catalog inference fixture
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 Catalog job settlement uses this binary inference helper to build report snapshots. The fixture preserves the exact upstream helper and the original independent test vectors. The upstream Fulcrum Catalog owner maintains the canonical source.
 
 ## Local validation

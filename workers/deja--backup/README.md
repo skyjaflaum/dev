@@ -1,5 +1,7 @@
 # Deja Backup Worker
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-awaiting%20platform%20configuration-lightgrey)
+
 The private Backup Worker manages D1 export jobs. `D1BackupWorkflow` starts the export, stores the SQL and manifest in R2, and verifies the stored bytes before completion.
 
 - [Worker and Workflow entrypoints](upstream/apps/backup/src/index.ts)
