@@ -1,0 +1,60 @@
+{
+  "name": "cflag",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.22.0 || >=26.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "tsc --noEmit",
+    "smoke:topology": "node scripts/smoke.mjs",
+    "smoke:assignment": "node scripts/assignment-smoke.mjs",
+    "smoke:capture": "node scripts/capture-smoke.mjs",
+    "smoke:aggregate": "node scripts/aggregate-smoke.mjs",
+    "smoke:e2e": "node scripts/e2e-smoke.mjs",
+    "smoke:authority": "node scripts/authority-smoke.mjs",
+    "smoke:catalog": "node scripts/catalog-smoke.mjs",
+    "smoke:lifecycle-control": "node scripts/lifecycle-control-smoke.mjs",
+    "smoke:lifecycle-gate": "node scripts/lifecycle-gate-smoke.mjs",
+    "smoke:ledger": "node scripts/ledger-smoke.mjs",
+    "smoke:publication": "node scripts/publication-smoke.mjs",
+    "smoke:managed-aggregate": "node scripts/managed-aggregate-smoke.mjs",
+    "smoke:managed-sdk": "node scripts/managed-sdk-smoke.mjs",
+    "smoke:diagnostics": "node scripts/diagnostics-smoke.mjs",
+    "smoke:report-jobs": "node scripts/report-jobs-smoke.mjs",
+    "smoke:report-budget": "node scripts/report-budget-smoke.mjs",
+    "smoke:recovery-admission": "node scripts/recovery-admission-smoke.mjs",
+    "smoke:recovery-evidence": "node scripts/recovery-evidence-smoke.mjs",
+    "smoke:recovery-decision": "node scripts/recovery-decision-smoke.mjs",
+    "smoke:recovery-admin-gate": "node scripts/recovery-admin-gate-smoke.mjs",
+    "smoke:recovery-fixture-gate": "node scripts/recovery-fixture-gate-smoke.mjs",
+    "smoke:recovery-capture-gate": "node scripts/recovery-capture-gate-smoke.mjs",
+    "smoke:recovery-report-gate": "node scripts/recovery-report-gate-smoke.mjs",
+    "smoke:recovery": "node scripts/recovery-smoke.mjs",
+    "smoke:release-rollback": "node scripts/release-rollback-smoke.mjs",
+    "smoke:release-canary": "node scripts/release-canary-smoke.mjs",
+    "smoke:retention-policy": "node scripts/retention-policy-smoke.mjs",
+    "smoke:retention": "node scripts/retention-smoke.mjs",
+    "smoke:production-profile": "node scripts/production-profile-smoke.mjs",
+    "smoke:app-access": "node scripts/app-access-smoke.mjs",
+    "smoke:app-access-production": "node scripts/app-access-production-smoke.mjs",
+    "smoke:app-access-live-keys": "node scripts/app-access-live-keys-smoke.mjs",
+    "smoke:inference": "node scripts/inference-smoke.mjs",
+    "smoke:staging-capacity": "node scripts/staging-capacity.mjs",
+    "smoke:pilot": "node scripts/pilot-smoke.mjs",
+    "smoke:capacity-harness": "node scripts/staging-capacity-smoke.mjs",
+    "smoke:staging": "node scripts/staging-qualification.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0-rc.7",
+    "@cloudflare/workers-types": "5.20261128.1",
+    "@types/node": "^24.0.0",
+    "cf": "1.0.0-rc.7",
+    "typescript": "5.9.3",
+    "vite": "8.4.0"
+  },
+  "dependencies": {
+    "jose": "^6.2.19"
+  }
+}
