@@ -1,0 +1,13 @@
+{
+  "name": "@skyaflaum/deja-preview-mailer-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "26.14.0"
+  },
+  "scripts": {
+    "test:mock": "node --permission --allow-fs-read=. --test --test-isolation=none runtime/preview-mailer.test.fixture.mjs runtime/preview-mailer-boundary.test.fixture.mjs"
+  }
+}
