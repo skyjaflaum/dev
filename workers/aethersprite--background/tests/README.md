@@ -121,6 +121,16 @@ node --permission --allow-fs-read=. ./tests/run-helpers.mjs --outbound-signer-ho
 
 The runner selects `denied, unavailable, malformed and wrong-version signer results are held before send` from [`dispatch.test.mjs`](../experiments/outbound-hosted/dispatch.test.mjs#L84-L97). The signer double returns denials, outages, malformed responses, and wrong-version keys. The fixture expects a held outcome and a timeline containing only the key request. The runner prints `Completed 1 pinned outbound-signer-hold cases with zero fetch attempts` after the case passes.
 
+## Outbound preflight hold case
+
+Run the focused case from `workers/aethersprite--background` with Node.js 26.14.0.
+
+```sh
+node --permission --allow-fs-read=. ./tests/run-helpers.mjs --outbound-preflight-hold
+```
+
+The runner selects `foreign scope, changed route, wrong leaf and missing bindings hold without I/O` from [`dispatch.test.mjs`](../experiments/outbound-hosted/dispatch.test.mjs#L99-L115). The fixture checks held outcomes with an empty I/O timeline for a foreign scope, a changed receiver route, the wrong key leaf, a missing key version, and a missing receiver binding. It also checks that a non-HTTPS receiver URL is rejected. The runner prints `Completed 1 pinned outbound-preflight-hold cases with zero fetch attempts` after the case passes.
+
 ## Outbound fixture cases
 
 Run the outbound fixture cases from `workers/aethersprite--background` (the Background package directory) with Node.js 26.14.0.
@@ -143,7 +153,7 @@ The native-verifier case remains outside this five-case selection even if `HOOK0
 
 ## CI test selection
 
-The global migration check calls the workspace `test` script and runs the six default cases. Worker CI selects `test:unit`, which runs those six cases followed by the receipt observer safety case, the queue completion case, the fenced dispatch retry case, the ambiguous dispatch retry case, the dispatch permit and fence case, the ambiguous settlement case, the MLflow dispatch wire bytes case, the outbound response bound case, the outbound HTTP 400 settlement case, and the outbound signer hold case. Run all sixteen cases from the monorepo root.
+The global migration check calls the workspace `test` script and runs the six default cases. Worker CI selects `test:unit`, which runs those six cases followed by the receipt observer safety case, the queue completion case, the fenced dispatch retry case, the ambiguous dispatch retry case, the dispatch permit and fence case, the ambiguous settlement case, the MLflow dispatch wire bytes case, the outbound response bound case, the outbound HTTP 400 settlement case, the outbound signer hold case, and the outbound preflight hold case. Run all seventeen cases from the monorepo root.
 
 ```sh
 npm run test:unit --workspace workers/aethersprite--background
