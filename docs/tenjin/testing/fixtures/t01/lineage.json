@@ -1,0 +1,46 @@
+{
+  "artifact_source_control": {
+    "raw_model_id_present": false,
+    "sdk_model_id_present": false,
+    "source_matches": true
+  },
+  "dataset": {
+    "digest": "12345678",
+    "label": "dataset",
+    "name": "t01-dataset"
+  },
+  "empty_experiment_search": {
+    "count": 0,
+    "has_next_page": false
+  },
+  "logged_model": {
+    "label": "logged-model",
+    "name": "t01-logged-model",
+    "source_run": "run"
+  },
+  "mismatched_model_control": {
+    "error_code": "INVALID_PARAMETER_VALUE",
+    "status": 400,
+    "version_count_unchanged": true,
+    "wrong_model_backlink_absent": true
+  },
+  "registry_version": {
+    "expected_model": "logged-model",
+    "label": "registry-version",
+    "model_link_passed": true,
+    "name": "t01-registry",
+    "observed_model": "logged-model",
+    "raw_model_id_matches": false,
+    "raw_model_id_present": false,
+    "reverse_tag_matches": true,
+    "sdk_model_id_present": false,
+    "source_kind": "models-uri",
+    "source_run": "run"
+  },
+  "run": {
+    "dataset_input": "dataset",
+    "label": "run",
+    "model_output": "logged-model"
+  },
+  "sdk": "3.18.0"
+}
