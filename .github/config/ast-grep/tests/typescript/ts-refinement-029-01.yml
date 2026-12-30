@@ -1,0 +1,18 @@
+id: ts-refinement-029-01
+valid:
+  - 'function f() { const item = {id}; other.kind = "job"; }'
+  - 'function f() { const item = {id}; trace(); item.kind = "job"; }'
+  - 'function f() { const item = initialize(); item.kind = "job"; }'
+  - 'function f() { const item = {}; item["kind"] = "job"; }'
+  - 'const item = {}; item.kind = "job";'
+  - "function f() { const item = {}\n  consume(item.kind = \"job\")\n}"
+invalid:
+  - 'function f() { const item: Partial<Item> = {id}; item.kind = "job"; }'
+  - |
+    function f() {
+      let item = {};
+      // Status is known after setup.
+      item.kind = "job";
+    }
+  - "function f() { const item: Partial<Item> = {}\n  item.kind = \"job\"\n}"
+  - "function f() { const item = {}; item.kind = \"job\" }"

@@ -1,0 +1,293 @@
+name: Worker CI
+
+on:
+  pull_request:
+    branches: [main, 'migration/*']
+  merge_group:
+    types: [checks_requested]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      worker:
+        description: Cataloged Worker ID
+        type: string
+        required: true
+      run-id:
+        description: Successful pack-only main qualification run
+        type: string
+        required: true
+      attempt:
+        description: Qualification attempt
+        type: string
+        required: true
+      observation:
+        description: Reviewed OBS-v1 packet ID
+        type: string
+        required: true
+      sha256:
+        description: SHA-256 of the reviewed tarball
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  affected:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      base: ${{ steps.event.outputs.base }}
+      unit: ${{ steps.plan.outputs.unit }}
+      build: ${{ steps.plan.outputs.build }}
+      integration: ${{ steps.plan.outputs.integration }}
+      e2e: ${{ steps.plan.outputs.e2e }}
+      publish: ${{ steps.plan.outputs.publish }}
+      rc: ${{ steps.plan.outputs.rc }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - id: event
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ci/event.mjs
+      - id: diff-tree
+        continue-on-error: true
+        if: steps.event.outputs.base != ''
+        env:
+          DIFF_HEAD: ${{ steps.event.outputs.head }}
+        run: |
+          diff_tree="$RUNNER_TEMP/worker-ci-diff"
+          git worktree add --detach "$diff_tree" "$DIFF_HEAD"
+          echo "path=$diff_tree" >> "$GITHUB_OUTPUT"
+      - id: files
+        if: steps.diff-tree.outcome == 'success'
+        continue-on-error: true
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
+        with:
+          working-directory: ${{ steps.diff-tree.outputs.path }}
+          token: ''
+          base: ${{ steps.event.outputs.base }}
+          ref: ${{ steps.event.outputs.head }}
+          list-files: json
+          filters: |
+            everything:
+              - '**'
+      - id: plan
+        env:
+          CI_CHANGED_FILES: ${{ steps.files.outcome == 'success' && (steps.files.outputs.everything_files || (steps.files.outputs.everything_count == '0' && '[]') || '') || '' }}
+          CI_BASE_SHA: ${{ steps.event.outputs.base }}
+          CI_RELEASE_ELIGIBLE: ${{ steps.event.outputs.eligible }}
+          CI_RELEASE_BRANCH: ${{ steps.event.outputs.rc }}
+          CI_DIFF_BRANCH: ${{ steps.event.outputs.diff-branch }}
+          CI_RELEASE_LABELS: ${{ steps.event.outputs.labels }}
+        run: node ci/plan-affected.mjs
+
+  lint:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - name: Verify Tenjin Gateway Metrics offline
+        run: env -i PATH="$PATH" python3 -B -S -m unittest -v ci.tenjin.metrics.test_diagnostics
+      - run: node --test ci/*.test.mjs
+      - name: Lint workflows
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/actionlint.tgz" https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint"
+
+  secret-scan:
+    needs: affected
+    uses: ./.github/workflows/secrets.yml
+    with:
+      base: ${{ needs.affected.outputs.base }}
+
+  unit:
+    needs: affected
+    if: needs.affected.outputs.unit != '[]'
+    uses: ./.github/workflows/unit-testing.yml
+    with:
+      matrix: ${{ needs.affected.outputs.unit }}
+
+  build:
+    needs: affected
+    if: needs.affected.outputs.build != '[]'
+    uses: ./.github/workflows/build.yml
+    with:
+      matrix: ${{ needs.affected.outputs.build }}
+      candidates: ${{ needs.affected.outputs.publish }}
+
+  integration:
+    needs: [affected, build]
+    if: needs.affected.outputs.integration != '[]'
+    uses: ./.github/workflows/integration-testing.yml
+    with:
+      matrix: ${{ needs.affected.outputs.integration }}
+
+  e2e:
+    needs: [affected, build]
+    if: needs.affected.outputs.e2e != '[]'
+    uses: ./.github/workflows/e2e-testing.yml
+    with:
+      matrix: ${{ needs.affected.outputs.e2e }}
+
+  worker-ci:
+    name: Worker CI gate
+    needs: [affected, lint, secret-scan, unit, build, integration, e2e]
+    if: ${{ always() && github.event_name != 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify required job results
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: |
+          jq -e '
+            . as $jobs
+            | $jobs.affected.result == "success"
+              and $jobs.lint.result == "success"
+              and $jobs["secret-scan"].result == "success"
+              and (($jobs.affected.outputs.publish | fromjson | type) == "array")
+              and (($jobs.affected.outputs.rc | fromjson | type) == "array")
+              and all(["unit", "build", "integration", "e2e"][];
+                . as $job
+                | ($jobs.affected.outputs[$job] | fromjson) as $rows
+                | ($rows | type) == "array"
+                  and $jobs[$job].result == (if ($rows | length) == 0 then "skipped" else "success" end)
+              )
+          ' <<< "$JOBS"
+
+  prepare-rc:
+    needs: [affected, worker-ci]
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'skyjaflaum/dev' &&
+      github.ref == 'refs/heads/main' &&
+      vars.WORKER_RC_ENABLED == 'true' &&
+      needs.affected.outputs.rc != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: worker-rc
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: ${{ fromJSON(needs.affected.outputs.rc) }}
+    concurrency:
+      group: rc-${{ matrix.worker }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/node-bootstrap
+        with:
+          install: 'false'
+      - name: Install pinned git-cliff
+        run: cargo install git-cliff --version 2.14.2 --locked
+      - id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.WORKER_RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.WORKER_RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - env:
+          WORKER: ${{ matrix.worker }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: node ci/release.mjs manage-rc "$WORKER"
+
+  qualify:
+    needs: [affected, worker-ci]
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'skyjaflaum/dev' &&
+      github.ref == 'refs/heads/main' &&
+      needs.affected.outputs.publish != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.affected.outputs.publish) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/node-bootstrap
+        with:
+          install: 'false'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: worker-${{ matrix.worker }}-${{ github.run_attempt }}
+          path: worker-output
+      - env:
+          WORKER: ${{ matrix.worker }}
+          CI_INTEGRATION: ${{ needs.affected.outputs.integration }}
+          CI_E2E: ${{ needs.affected.outputs.e2e }}
+        run: node ci/release.mjs qualify "$WORKER" worker-output qualified
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: qualified-${{ matrix.worker }}-${{ github.run_attempt }}
+          path: qualified/
+          if-no-files-found: error
+          retention-days: 7
+
+  tag:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'skyjaflaum/dev' &&
+      github.ref == 'refs/heads/main' &&
+      vars.WORKER_RELEASE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: worker-release
+    permissions:
+      actions: read
+      contents: read
+    concurrency:
+      group: tag-${{ inputs.worker }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/node-bootstrap
+        with:
+          install: 'false'
+      - id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.WORKER_RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.WORKER_RELEASE_APP_PRIVATE_KEY }}
+          permission-actions: read
+          permission-contents: write
+      - env:
+          WORKER: ${{ inputs.worker }}
+          RUN_ID: ${{ inputs.run-id }}
+          ATTEMPT: ${{ inputs.attempt }}
+          OBSERVATION: ${{ inputs.observation }}
+          ARCHIVE_SHA: ${{ inputs.sha256 }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: node ci/release.mjs seal "$WORKER" "$RUN_ID" "$ATTEMPT" "$OBSERVATION" "$ARCHIVE_SHA"

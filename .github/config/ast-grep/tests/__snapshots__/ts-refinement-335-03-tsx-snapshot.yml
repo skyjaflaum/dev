@@ -1,0 +1,127 @@
+id: ts-refinement-335-03-tsx
+snapshots:
+  "/* license */\n/// <reference path=\"./types.d.ts\" />\nconst x = 1":
+    labels:
+    - source: /// <reference path="./types.d.ts" />
+      style: primary
+      start: 14
+      end: 51
+    - source: |-
+        /* license */
+        /// <reference path="./types.d.ts" />
+        const x = 1
+      style: secondary
+      start: 0
+      end: 63
+  "// intro\n/// <reference lib='esnext' />":
+    labels:
+    - source: /// <reference lib='esnext' />
+      style: primary
+      start: 9
+      end: 39
+    - source: |-
+        // intro
+        /// <reference lib='esnext' />
+      style: secondary
+      start: 0
+      end: 39
+  /// <REFERENCE types="node" />:
+    labels:
+    - source: /// <REFERENCE types="node" />
+      style: primary
+      start: 0
+      end: 30
+    - source: /// <REFERENCE types="node" />
+      style: secondary
+      start: 0
+      end: 30
+  /// <Reference LiB="es2020" />:
+    labels:
+    - source: /// <Reference LiB="es2020" />
+      style: primary
+      start: 0
+      end: 30
+    - source: /// <Reference LiB="es2020" />
+      style: secondary
+      start: 0
+      end: 30
+  /// <reference no-default-lib="true" types="node" />:
+    labels:
+    - source: /// <reference no-default-lib="true" types="node" />
+      style: primary
+      start: 0
+      end: 52
+    - source: /// <reference no-default-lib="true" types="node" />
+      style: secondary
+      start: 0
+      end: 52
+  /// <reference path='' />:
+    labels:
+    - source: /// <reference path='' />
+      style: primary
+      start: 0
+      end: 25
+    - source: /// <reference path='' />
+      style: secondary
+      start: 0
+      end: 25
+  /// <reference preserve="true" types="node" />:
+    labels:
+    - source: /// <reference preserve="true" types="node" />
+      style: primary
+      start: 0
+      end: 46
+    - source: /// <reference preserve="true" types="node" />
+      style: secondary
+      start: 0
+      end: 46
+  /// <reference types="" />:
+    labels:
+    - source: /// <reference types="" />
+      style: primary
+      start: 0
+      end: 26
+    - source: /// <reference types="" />
+      style: secondary
+      start: 0
+      end: 26
+  /// <reference types="node" />:
+    labels:
+    - source: /// <reference types="node" />
+      style: primary
+      start: 0
+      end: 30
+    - source: /// <reference types="node" />
+      style: secondary
+      start: 0
+      end: 30
+  /// <reference types="node" /> // reason:
+    labels:
+    - source: /// <reference types="node" /> // reason
+      style: primary
+      start: 0
+      end: 40
+    - source: /// <reference types="node" /> // reason
+      style: secondary
+      start: 0
+      end: 40
+  /// <reference types="node" /> reason:
+    labels:
+    - source: /// <reference types="node" /> reason
+      style: primary
+      start: 0
+      end: 37
+    - source: /// <reference types="node" /> reason
+      style: secondary
+      start: 0
+      end: 37
+  /// <reference types="node" preserve="x>y" />:
+    labels:
+    - source: /// <reference types="node" preserve="x>y" />
+      style: primary
+      start: 0
+      end: 45
+    - source: /// <reference types="node" preserve="x>y" />
+      style: secondary
+      start: 0
+      end: 45

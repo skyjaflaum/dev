@@ -1,0 +1,176 @@
+{
+  "builder": {
+    "blob": "1eb3eedc879f0bb2b88c9613250e5c0236bcf6b0",
+    "bytes": 2754,
+    "path": "experiments/outbound-hosted/build.mjs",
+    "sha256": "05d68883ed001d76b77cea65ddc70c59290f9bf2d6a5c44d70657c43223920f4"
+  },
+  "donor": "3d203b4b9dc1435ff72830118588cab55b270a32",
+  "donor_files": {
+    "LICENSE": {
+      "blob": "39577371b4a9c6d7ba2e056ccf7a89a29d488134",
+      "bytes": 1066,
+      "projected_path": "tests/aethersprite/fixtures/workerd-queue/original/LICENSE",
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92"
+    },
+    "experiments/outbound-hosted/check-readback.mjs": {
+      "blob": "afe60aeb136cb9165f37e9b2ce3be6cc480a6e76",
+      "bytes": 4171,
+      "projected_path": "tests/aethersprite/fixtures/workerd-queue/original/experiments/outbound-hosted/check-readback.mjs",
+      "sha256": "3ee3a673ae032a96ec86140a52ba4c74d83e443f934b89586d0653f2b8c34e89"
+    },
+    "experiments/outbound-hosted/check-readback.test.mjs": {
+      "blob": "a04cee762073fe22b1f2acecbb5412a34f347fc8",
+      "bytes": 4568,
+      "projected_path": "tests/aethersprite/fixtures/workerd-queue/original/experiments/outbound-hosted/check-readback.test.mjs",
+      "sha256": "18a7f22494b36ee11c14a4eb54ff8e388a127d2464a71684b4ac6d3e0b4bcff8"
+    },
+    "experiments/outbound-hosted/config.mjs": {
+      "blob": "fbe39716cc424a10bbb4f754cbee47470907d823",
+      "bytes": 4737,
+      "projected_path": "tests/aethersprite/fixtures/workerd-queue/original/experiments/outbound-hosted/config.mjs",
+      "sha256": "0cde15df47f32c47fd17db2395d43af73182e28edca0e4342e9295a94e0f8b96"
+    },
+    "experiments/outbound-hosted/mlflow-store.sql": {
+      "blob": "95040acf9cd3b08cdff300a68eefbc8dcf01d949",
+      "bytes": 2173,
+      "projected_path": "tests/aethersprite/fixtures/workerd-queue/original/experiments/outbound-hosted/mlflow-store.sql",
+      "sha256": "14b29bf58e49e465f54719e033bc8c8d4f50820ccec26e188a242b26206a7e96"
+    },
+    "experiments/outbound-hosted/mlflow-workerd-fixture.mjs": {
+      "blob": "6a6882a27fb35252ca288f8ed7fe01bf16d9af57",
+      "bytes": 4695,
+      "projected_path": "tests/aethersprite/fixtures/workerd-queue/original/experiments/outbound-hosted/mlflow-workerd-fixture.mjs",
+      "sha256": "3b5c493a0892dc9f3701acc055ef99b20ced5fe894b387dee245b6819c801743"
+    },
+    "experiments/outbound-hosted/package-lock.json": {
+      "blob": "9fd9fa18b01b47597dcf1b04274ab29a42f9df3e",
+      "bytes": 74557,
+      "projected_path": "tests/aethersprite/fixtures/workerd-queue/original/experiments/outbound-hosted/package-lock.json",
+      "sha256": "fca0ee31525233a8146c4a3a529a3dbe734cac0998000998e8b395bfe75d0b93"
+    },
+    "experiments/outbound-hosted/package.json": {
+      "blob": "dda200b25825410abb44c5bd54fceea087a9c118",
+      "bytes": 418,
+      "projected_path": "tests/aethersprite/fixtures/workerd-queue/original/experiments/outbound-hosted/package.json",
+      "sha256": "9d42fdf8013c1542474bab3e7ec377d36ad2b41515cd2518445e1fb10eb42c72"
+    },
+    "experiments/outbound-hosted/readback.example.json": {
+      "blob": "4c00eb702f93edfb1f4f799ceb9e38caac5d2863",
+      "bytes": 1361,
+      "projected_path": "tests/aethersprite/fixtures/workerd-queue/original/experiments/outbound-hosted/readback.example.json",
+      "sha256": "78983625919d7b9006e5ab4713ec1a28fc9f3663fe8822bdbb04894e208bcdb7"
+    }
+  },
+  "off_by_default": true,
+  "runtime_pins": {
+    "@cloudflare/workerd-linux-arm64": "1.20261129.1",
+    "miniflare": "5.20261129.0-beta",
+    "pg": "8.16.3",
+    "workerd": "1.20261129.1",
+    "wrangler": "4.170.0"
+  },
+  "stage_parent": "6e96c958b98047ef39f8e8e160499d6f55f9462f",
+  "staged_worker_closures": {
+    "background": {
+      "experiments/outbound-hosted/background.mjs": {
+        "blob": "f30da06af0626d39a422f652ad495740e2dea8e5",
+        "bytes": 4106,
+        "sha256": "76d8ea9a54993dee9496c180464326c4db6388d6a56f3cf00f2bf1b0b1d79deb",
+        "staged_path": "workers/aethersprite--background/experiments/outbound-hosted/background.mjs"
+      },
+      "experiments/outbound-hosted/database.mjs": {
+        "blob": "969f4e8ac2c39714f3321cd9a0b74d6d3b220d6f",
+        "bytes": 1080,
+        "sha256": "a9c258eea615daed8813745fc254a94cd09e4d60145f2039bf12af7d886eea4e",
+        "staged_path": "workers/aethersprite--background/experiments/outbound-hosted/database.mjs"
+      },
+      "experiments/outbound-hosted/dispatch.mjs": {
+        "blob": "f5523ed35b34c06c148a15ce2ad845ee0a0abecb",
+        "bytes": 4318,
+        "sha256": "91e30cf9f7f8b64a679525cd2862300be553860ad0eab3d584b350e9573efe55",
+        "staged_path": "workers/aethersprite--background/experiments/outbound-hosted/dispatch.mjs"
+      },
+      "experiments/outbound-hosted/mlflow-dispatch.mjs": {
+        "blob": "f8a0a3ad21aecc4471891fbe108e51d336f6d5c4",
+        "bytes": 5404,
+        "sha256": "83971fab8efffcb5f8b1bba46c23587c719a01a29783e7506d0b90d09cb8a3fc",
+        "staged_path": "workers/aethersprite--background/experiments/outbound-hosted/mlflow-dispatch.mjs"
+      },
+      "experiments/outbound-hosted/mlflow-profile.mjs": {
+        "blob": "b24ff0ec07d0b51c6e75a23056ec1c002a283da9",
+        "bytes": 864,
+        "sha256": "0b433f720a33214b88ec420eef4df87258b7f711bc4775b5293f7b1f69408d0d",
+        "staged_path": "workers/aethersprite--background/experiments/outbound-hosted/mlflow-profile.mjs"
+      },
+      "experiments/outbound-hosted/mlflow-retry.mjs": {
+        "blob": "ee983302215f27e9a4873bf6461dd3f6f5ef743f",
+        "bytes": 1278,
+        "sha256": "150a7c6afe681181e925d4a25cd0f24cd1593f63e29cf61ea225237571a65582",
+        "staged_path": "workers/aethersprite--background/experiments/outbound-hosted/mlflow-retry.mjs"
+      },
+      "experiments/outbound-hosted/mlflow-store.mjs": {
+        "blob": "bd50ce8f3610769f652c418631f7c3a260a84c08",
+        "bytes": 16097,
+        "sha256": "b70c2f54864aa28b81b9c47d9e0d49c335620000a40c28c93e5e3fb8eb6a64d4",
+        "staged_path": "workers/aethersprite--background/experiments/outbound-hosted/mlflow-store.mjs"
+      },
+      "experiments/outbound-hosted/observability.mjs": {
+        "blob": "8b9ecb1d889e3044d5da3ae095f1e938a516a1d2",
+        "bytes": 935,
+        "sha256": "2e93337f66e926cbf3bc75caa2dc5aae8116f526012d355540ea9d638f2af658",
+        "staged_path": "workers/aethersprite--background/experiments/outbound-hosted/observability.mjs"
+      },
+      "experiments/outbound-local/origin.mjs": {
+        "blob": "72ce761d27a36b8726738e05d411c9f531a3fa87",
+        "bytes": 9473,
+        "sha256": "12e8305f868531960844c231e281b6c37acf3e34a6227460e507faebe7ebef99",
+        "staged_path": "workers/aethersprite--background/experiments/outbound-local/origin.mjs"
+      },
+      "experiments/outbound-local/signature.mjs": {
+        "blob": "7567c47c54b7ff6db8544b96b89e6368cf0807eb",
+        "bytes": 685,
+        "sha256": "569ea121b731a06c06d7c40e1e46f0ab4357d15163d35f4031bcecbfc2e8f442",
+        "staged_path": "workers/aethersprite--background/experiments/outbound-local/signature.mjs"
+      }
+    },
+    "producer": {
+      "experiments/outbound-hosted/body.mjs": {
+        "blob": "03a52c3fafd6bf611f29773d2fef61383142a81a",
+        "bytes": 475,
+        "sha256": "ba968e4ccbfb1b3ba1a2d47a1296c3041eb589f1aabd629963099202734059a8",
+        "staged_path": "workers/aethersprite--producer/experiments/outbound-hosted/body.mjs"
+      },
+      "experiments/outbound-hosted/database.mjs": {
+        "blob": "969f4e8ac2c39714f3321cd9a0b74d6d3b220d6f",
+        "bytes": 1080,
+        "sha256": "a9c258eea615daed8813745fc254a94cd09e4d60145f2039bf12af7d886eea4e",
+        "staged_path": "workers/aethersprite--producer/experiments/outbound-hosted/database.mjs"
+      },
+      "experiments/outbound-hosted/mlflow-store.mjs": {
+        "blob": "bd50ce8f3610769f652c418631f7c3a260a84c08",
+        "bytes": 16097,
+        "sha256": "b70c2f54864aa28b81b9c47d9e0d49c335620000a40c28c93e5e3fb8eb6a64d4",
+        "staged_path": "workers/aethersprite--producer/experiments/outbound-hosted/mlflow-store.mjs"
+      },
+      "experiments/outbound-hosted/observability.mjs": {
+        "blob": "8b9ecb1d889e3044d5da3ae095f1e938a516a1d2",
+        "bytes": 935,
+        "sha256": "2e93337f66e926cbf3bc75caa2dc5aae8116f526012d355540ea9d638f2af658",
+        "staged_path": "workers/aethersprite--producer/experiments/outbound-hosted/observability.mjs"
+      },
+      "experiments/outbound-hosted/producer.mjs": {
+        "blob": "dca343b745c32980d26c2d6b8069dfed14c57d1f",
+        "bytes": 6084,
+        "sha256": "cb7900bd6d1415bb48d6cf10523e4222edb5b42fb954f336c42923a17a376684",
+        "staged_path": "workers/aethersprite--producer/experiments/outbound-hosted/producer.mjs"
+      },
+      "experiments/outbound-local/origin.mjs": {
+        "blob": "72ce761d27a36b8726738e05d411c9f531a3fa87",
+        "bytes": 9473,
+        "sha256": "12e8305f868531960844c231e281b6c37acf3e34a6227460e507faebe7ebef99",
+        "staged_path": "workers/aethersprite--producer/experiments/outbound-local/origin.mjs"
+      }
+    }
+  }
+}

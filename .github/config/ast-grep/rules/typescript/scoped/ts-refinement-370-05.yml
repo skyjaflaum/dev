@@ -1,0 +1,37 @@
+id: ts-refinement-370-05
+language: TypeScript
+severity: off
+message: Review this named intersection if compiler traces identify it.
+files:
+- workers/example--api/src/options.{ts,tsx,mts,cts}
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: type_alias_declaration
+  has: {field: value, matches: named-intersection}
+utils:
+  named-intersection:
+    any:
+      - kind: parenthesized_type
+        has: {matches: named-intersection}
+      - kind: intersection_type
+        all:
+          - has:
+              nthChild: {position: 1, ofRule: {not: {kind: comment}}}
+              any:
+                - kind: type_identifier
+                - matches: leading-name
+          - has:
+              nthChild: {position: 2, ofRule: {not: {kind: comment}}}
+              kind: type_identifier
+          - not:
+              has:
+                nthChild: {position: 3, ofRule: {not: {kind: comment}}}
+  leading-name:
+    kind: intersection_type
+    has: {kind: type_identifier}
+    not:
+      has:
+        nthChild: {position: 2, ofRule: {not: {kind: comment}}}

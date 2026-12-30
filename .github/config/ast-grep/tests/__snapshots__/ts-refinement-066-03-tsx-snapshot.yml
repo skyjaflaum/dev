@@ -1,0 +1,464 @@
+id: ts-refinement-066-03-tsx
+snapshots:
+  "async function emit(values: Entry[]) { for (const value of values) { await publish(value) } }":
+    labels:
+    - source: for (const value of values) { await publish(value) }
+      style: primary
+      start: 39
+      end: 91
+    - source: values
+      style: secondary
+      start: 20
+      end: 26
+    - source: Entry[]
+      style: secondary
+      start: 28
+      end: 35
+    - source: Entry[]
+      style: secondary
+      start: 28
+      end: 35
+    - source: "values: Entry[]"
+      style: secondary
+      start: 20
+      end: 35
+    - source: "values: Entry[]"
+      style: secondary
+      start: 20
+      end: 35
+    - source: "async function emit(values: Entry[]) { for (const value of values) { await publish(value) } }"
+      style: secondary
+      start: 0
+      end: 93
+    - source: "{ for (const value of values) { await publish(value) } }"
+      style: secondary
+      start: 37
+      end: 93
+  "function emit(title: string, values: Entry[]) { log(title); for (const value of values) { publish(value) } }":
+    labels:
+    - source: for (const value of values) { publish(value) }
+      style: primary
+      start: 60
+      end: 106
+    - source: values
+      style: secondary
+      start: 29
+      end: 35
+    - source: Entry[]
+      style: secondary
+      start: 37
+      end: 44
+    - source: Entry[]
+      style: secondary
+      start: 37
+      end: 44
+    - source: "values: Entry[]"
+      style: secondary
+      start: 29
+      end: 44
+    - source: "values: Entry[]"
+      style: secondary
+      start: 29
+      end: 44
+    - source: "function emit(title: string, values: Entry[]) { log(title); for (const value of values) { publish(value) } }"
+      style: secondary
+      start: 0
+      end: 108
+    - source: "{ log(title); for (const value of values) { publish(value) } }"
+      style: secondary
+      start: 46
+      end: 108
+  "function emit(values: Entry[]) { for (const await of values) publish(await) }":
+    labels:
+    - source: for (const await of values) publish(await)
+      style: primary
+      start: 33
+      end: 75
+    - source: values
+      style: secondary
+      start: 14
+      end: 20
+    - source: Entry[]
+      style: secondary
+      start: 22
+      end: 29
+    - source: Entry[]
+      style: secondary
+      start: 22
+      end: 29
+    - source: "values: Entry[]"
+      style: secondary
+      start: 14
+      end: 29
+    - source: "values: Entry[]"
+      style: secondary
+      start: 14
+      end: 29
+    - source: "function emit(values: Entry[]) { for (const await of values) publish(await) }"
+      style: secondary
+      start: 0
+      end: 77
+    - source: "{ for (const await of values) publish(await) }"
+      style: secondary
+      start: 31
+      end: 77
+  "function emit(values: Entry[]) { for (const value of values) publish(value) }":
+    labels:
+    - source: for (const value of values) publish(value)
+      style: primary
+      start: 33
+      end: 75
+    - source: values
+      style: secondary
+      start: 14
+      end: 20
+    - source: Entry[]
+      style: secondary
+      start: 22
+      end: 29
+    - source: Entry[]
+      style: secondary
+      start: 22
+      end: 29
+    - source: "values: Entry[]"
+      style: secondary
+      start: 14
+      end: 29
+    - source: "values: Entry[]"
+      style: secondary
+      start: 14
+      end: 29
+    - source: "function emit(values: Entry[]) { for (const value of values) publish(value) }"
+      style: secondary
+      start: 0
+      end: 77
+    - source: "{ for (const value of values) publish(value) }"
+      style: secondary
+      start: 31
+      end: 77
+  "function emit(values: Entry[]) { for (const { id } of values) publish(id) }":
+    labels:
+    - source: for (const { id } of values) publish(id)
+      style: primary
+      start: 33
+      end: 73
+    - source: values
+      style: secondary
+      start: 14
+      end: 20
+    - source: Entry[]
+      style: secondary
+      start: 22
+      end: 29
+    - source: Entry[]
+      style: secondary
+      start: 22
+      end: 29
+    - source: "values: Entry[]"
+      style: secondary
+      start: 14
+      end: 29
+    - source: "values: Entry[]"
+      style: secondary
+      start: 14
+      end: 29
+    - source: "function emit(values: Entry[]) { for (const { id } of values) publish(id) }"
+      style: secondary
+      start: 0
+      end: 75
+    - source: "{ for (const { id } of values) publish(id) }"
+      style: secondary
+      start: 31
+      end: 75
+  "function emit(values: Entry[]) { for (let value of values) publish(value) }":
+    labels:
+    - source: for (let value of values) publish(value)
+      style: primary
+      start: 33
+      end: 73
+    - source: values
+      style: secondary
+      start: 14
+      end: 20
+    - source: Entry[]
+      style: secondary
+      start: 22
+      end: 29
+    - source: Entry[]
+      style: secondary
+      start: 22
+      end: 29
+    - source: "values: Entry[]"
+      style: secondary
+      start: 14
+      end: 29
+    - source: "values: Entry[]"
+      style: secondary
+      start: 14
+      end: 29
+    - source: "function emit(values: Entry[]) { for (let value of values) publish(value) }"
+      style: secondary
+      start: 0
+      end: 75
+    - source: "{ for (let value of values) publish(value) }"
+      style: secondary
+      start: 31
+      end: 75
+  "function emit(values: Entry[][]) { for (const value of values) publish(value); }":
+    labels:
+    - source: for (const value of values) publish(value);
+      style: primary
+      start: 35
+      end: 78
+    - source: values
+      style: secondary
+      start: 14
+      end: 20
+    - source: Entry[][]
+      style: secondary
+      start: 22
+      end: 31
+    - source: Entry[][]
+      style: secondary
+      start: 22
+      end: 31
+    - source: "values: Entry[][]"
+      style: secondary
+      start: 14
+      end: 31
+    - source: "values: Entry[][]"
+      style: secondary
+      start: 14
+      end: 31
+    - source: "function emit(values: Entry[][]) { for (const value of values) publish(value); }"
+      style: secondary
+      start: 0
+      end: 80
+    - source: "{ for (const value of values) publish(value); }"
+      style: secondary
+      start: 33
+      end: 80
+  "function emit(values: ReadonlyArray<Entry>, opt: string): void { for (const value of values) publish(value) }":
+    labels:
+    - source: for (const value of values) publish(value)
+      style: primary
+      start: 65
+      end: 107
+    - source: values
+      style: secondary
+      start: 14
+      end: 20
+    - source: ReadonlyArray
+      style: secondary
+      start: 22
+      end: 35
+    - source: ReadonlyArray<Entry>
+      style: secondary
+      start: 22
+      end: 42
+    - source: ReadonlyArray<Entry>
+      style: secondary
+      start: 22
+      end: 42
+    - source: "values: ReadonlyArray<Entry>"
+      style: secondary
+      start: 14
+      end: 42
+    - source: "values: ReadonlyArray<Entry>"
+      style: secondary
+      start: 14
+      end: 42
+    - source: "function emit(values: ReadonlyArray<Entry>, opt: string): void { for (const value of values) publish(value) }"
+      style: secondary
+      start: 0
+      end: 109
+    - source: "{ for (const value of values) publish(value) }"
+      style: secondary
+      start: 63
+      end: 109
+  "function emit(values: readonly Entry[]) { for (const value of values) publish(value) }":
+    labels:
+    - source: for (const value of values) publish(value)
+      style: primary
+      start: 42
+      end: 84
+    - source: values
+      style: secondary
+      start: 14
+      end: 20
+    - source: Entry[]
+      style: secondary
+      start: 31
+      end: 38
+    - source: readonly Entry[]
+      style: secondary
+      start: 22
+      end: 38
+    - source: readonly Entry[]
+      style: secondary
+      start: 22
+      end: 38
+    - source: "values: readonly Entry[]"
+      style: secondary
+      start: 14
+      end: 38
+    - source: "values: readonly Entry[]"
+      style: secondary
+      start: 14
+      end: 38
+    - source: "function emit(values: readonly Entry[]) { for (const value of values) publish(value) }"
+      style: secondary
+      start: 0
+      end: 86
+    - source: "{ for (const value of values) publish(value) }"
+      style: secondary
+      start: 40
+      end: 86
+  "function emit(values: readonly Entry[]) { for (var row of values) void row }":
+    labels:
+    - source: for (var row of values) void row
+      style: primary
+      start: 42
+      end: 74
+    - source: values
+      style: secondary
+      start: 14
+      end: 20
+    - source: Entry[]
+      style: secondary
+      start: 31
+      end: 38
+    - source: readonly Entry[]
+      style: secondary
+      start: 22
+      end: 38
+    - source: readonly Entry[]
+      style: secondary
+      start: 22
+      end: 38
+    - source: "values: readonly Entry[]"
+      style: secondary
+      start: 14
+      end: 38
+    - source: "values: readonly Entry[]"
+      style: secondary
+      start: 14
+      end: 38
+    - source: "function emit(values: readonly Entry[]) { for (var row of values) void row }"
+      style: secondary
+      start: 0
+      end: 76
+    - source: "{ for (var row of values) void row }"
+      style: secondary
+      start: 40
+      end: 76
+  "function emit(values: readonly Entry[]) { let row: Entry; for (row of values) void row }":
+    labels:
+    - source: for (row of values) void row
+      style: primary
+      start: 58
+      end: 86
+    - source: values
+      style: secondary
+      start: 14
+      end: 20
+    - source: Entry[]
+      style: secondary
+      start: 31
+      end: 38
+    - source: readonly Entry[]
+      style: secondary
+      start: 22
+      end: 38
+    - source: readonly Entry[]
+      style: secondary
+      start: 22
+      end: 38
+    - source: "values: readonly Entry[]"
+      style: secondary
+      start: 14
+      end: 38
+    - source: "values: readonly Entry[]"
+      style: secondary
+      start: 14
+      end: 38
+    - source: "function emit(values: readonly Entry[]) { let row: Entry; for (row of values) void row }"
+      style: secondary
+      start: 0
+      end: 88
+    - source: "{ let row: Entry; for (row of values) void row }"
+      style: secondary
+      start: 40
+      end: 88
+  "function emit(values?: Entry[]) { if (!values) return; for (const value of values) publish(value); }":
+    labels:
+    - source: for (const value of values) publish(value);
+      style: primary
+      start: 55
+      end: 98
+    - source: values
+      style: secondary
+      start: 14
+      end: 20
+    - source: Entry[]
+      style: secondary
+      start: 23
+      end: 30
+    - source: Entry[]
+      style: secondary
+      start: 23
+      end: 30
+    - source: "values?: Entry[]"
+      style: secondary
+      start: 14
+      end: 30
+    - source: "values?: Entry[]"
+      style: secondary
+      start: 14
+      end: 30
+    - source: "function emit(values?: Entry[]) { if (!values) return; for (const value of values) publish(value); }"
+      style: secondary
+      start: 0
+      end: 100
+    - source: "{ if (!values) return; for (const value of values) publish(value); }"
+      style: secondary
+      start: 32
+      end: 100
+  "function emit(values?: readonly Entry[]) { for (const value of values) publish(value) }":
+    labels:
+    - source: for (const value of values) publish(value)
+      style: primary
+      start: 43
+      end: 85
+    - source: values
+      style: secondary
+      start: 14
+      end: 20
+    - source: Entry[]
+      style: secondary
+      start: 32
+      end: 39
+    - source: readonly Entry[]
+      style: secondary
+      start: 23
+      end: 39
+    - source: readonly Entry[]
+      style: secondary
+      start: 23
+      end: 39
+    - source: "values?: readonly Entry[]"
+      style: secondary
+      start: 14
+      end: 39
+    - source: "values?: readonly Entry[]"
+      style: secondary
+      start: 14
+      end: 39
+    - source: "function emit(values?: readonly Entry[]) { for (const value of values) publish(value) }"
+      style: secondary
+      start: 0
+      end: 87
+    - source: "{ for (const value of values) publish(value) }"
+      style: secondary
+      start: 41
+      end: 87

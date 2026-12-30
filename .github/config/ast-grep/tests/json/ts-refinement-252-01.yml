@@ -1,0 +1,12 @@
+id: ts-refinement-252-01
+valid:
+  - '{"devDependencies":{"typescript":"5","@types/node":"22"}}'
+  - '{"overrides":{"dependencies":{"typescript":"5"}}}'
+  - '{"dependencies":{"tool":{"@types/node":"22"}}}'
+  - '{"dependencies":{"@types/":"1","typescript-eslint":"8","other":"typescript"}}'
+  - '{"dependencies":{"@types/a/b":"1","@types\/node":"22"}}'
+  - '{"peerDependencies":{"typescript":"5"}}'
+invalid:
+  - '{"dependencies":{"typescript":"^5.9.0"}}'
+  - '{"dependencies":{"@types/node":"^22.0.0"}}'
+  - '{"name":"worker","dependencies":{"@types/scope__pkg":"1.0.0"}}'

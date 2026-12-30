@@ -1,0 +1,22 @@
+id: ts-refinement-386-01
+language: TypeScript
+severity: off
+message: 'Consider satisfies so the registry is checked and authored keys remain visible.'
+files:
+  - 'workers/example--api/src/registry.{ts,tsx,mts,cts}'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - matches: unadorned-object-assertion
+    - inside:
+        kind: variable_declarator
+        field: value
+        has:
+          field: name
+          kind: identifier
+          regex: '^registry$'
+          stopBy: neighbor
+        stopBy: neighbor

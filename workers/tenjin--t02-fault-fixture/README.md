@@ -1,5 +1,7 @@
 # Tenjin T02 Lost-Reply Fault Fixture
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 This synthetic JavaScript Worker exercises a lost reply after a selected Core operation commits. It is pinned to Tenjin commit `fdf5afc0ed755a925680283030ae3af04acc052a`; the donor carries the MIT License, copyright 2026 aRustyDev.
 
 From the repository root, run the four original unit cases with:

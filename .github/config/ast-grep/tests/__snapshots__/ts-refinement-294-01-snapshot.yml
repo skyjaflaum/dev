@@ -1,0 +1,56 @@
+id: ts-refinement-294-01
+snapshots:
+  "function f(value: Symbol): BigInt { throw value }":
+    labels:
+    - source: Symbol
+      style: primary
+      start: 18
+      end: 24
+  "import { String } from 'legacy'; type Name = String":
+    labels:
+    - source: String
+      style: primary
+      start: 45
+      end: 51
+  "interface Box { value: Number }":
+    labels:
+    - source: Number
+      style: primary
+      start: 23
+      end: 29
+  "type B<T> = T extends infer String extends Number ? Boolean : BigInt":
+    labels:
+    - source: Number
+      style: primary
+      start: 43
+      end: 49
+  "type C<T> = { [String in Number as Symbol]: BigInt }":
+    labels:
+    - source: Number
+      style: primary
+      start: 25
+      end: 31
+  "type Flags = Boolean[]":
+    labels:
+    - source: Boolean
+      style: primary
+      start: 13
+      end: 20
+  type Name = String:
+    labels:
+    - source: String
+      style: primary
+      start: 12
+      end: 18
+  type String = Boolean:
+    labels:
+    - source: Boolean
+      style: primary
+      start: 14
+      end: 21
+  type Values = Array<String>:
+    labels:
+    - source: String
+      style: primary
+      start: 20
+      end: 26

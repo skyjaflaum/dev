@@ -1,0 +1,30 @@
+id: ts-refinement-029-01
+language: TypeScript
+severity: off
+message: "Review an adjacent property assignment after an object initializer."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - kind: expression_statement
+    - has: { pattern: '$OBJ.$KEY = $VALUE', stopBy: neighbor }
+    - follows:
+        kind: lexical_declaration
+        has:
+          kind: variable_declarator
+          all:
+            - has: { field: name, kind: identifier, pattern: $OBJ, stopBy: neighbor }
+            - has: { field: value, kind: object, stopBy: neighbor }
+          stopBy: neighbor
+        stopBy:
+          regex: '(?s).+'
+          not: { kind: comment }
+    - inside: { kind: statement_block, stopBy: neighbor }
+constraints:
+  OBJ:
+    kind: identifier

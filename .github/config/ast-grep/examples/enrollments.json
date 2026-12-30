@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "enrollments": [
+    {
+      "rule": "ts-refinement-007-01",
+      "files": ["workers/example--api/type-tests/negative/**/*"],
+      "severity": "warning"
+    },
+    {
+      "rule": "ts-refinement-231-01",
+      "files": ["workers/example--api/src/registry.{ts,tsx,mts,cts}"],
+      "severity": "warning",
+      "options": { "registry": "outcomes", "keyType": "Outcome" }
+    },
+    {
+      "rule": "ts-refinement-252-01",
+      "files": ["workers/example--api/package.json"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-277-02",
+      "files": ["packages/example-browser/dist/**/*.d.{ts,mts,cts}"],
+      "severity": "warning"
+    },
+    {
+      "rule": "ts-refinement-386-02",
+      "files": ["workers/example--api/src/index.{ts,tsx,mts,cts}"],
+      "severity": "hint",
+      "options": { "environmentType": "Env" }
+    },
+    {
+      "rule": "ts-refinement-008-01",
+      "files": ["workers/example--api/src/index.{ts,tsx,mts,cts}", "workers/example--api/src/request-adapter.{ts,tsx,mts,cts}"],
+      "severity": "warning"
+    },
+    {
+      "rule": "ts-refinement-009-01",
+      "files": ["workers/example--api/src/index.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-021-01",
+      "files": ["workers/example--api/src/jobs.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-066-01",
+      "files": ["workers/example--api/src/options.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-096-01",
+      "files": ["workers/example--api/src/lookup.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-123-01",
+      "files": ["workers/example--api/src/domain.{ts,tsx,mts,cts}"],
+      "severity": "hint"
+    },
+    {
+      "rule": "ts-refinement-138-01",
+      "files": ["workers/example--api/src/api.{ts,tsx,mts,cts}"],
+      "severity": "hint"
+    },
+    {
+      "rule": "ts-refinement-147-02",
+      "files": ["workers/example--api/src/request-adapter.{ts,tsx,mts,cts}"],
+      "severity": "hint"
+    },
+    {
+      "rule": "ts-refinement-170-01",
+      "files": ["workers/example--api/src/public-api.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-220-01",
+      "files": ["workers/example--api/src/jobs.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-220-02",
+      "files": ["workers/example--api/src/jobs.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-220-03",
+      "files": ["workers/example--api/src/status.{ts,tsx,mts,cts}"],
+      "severity": "hint"
+    },
+    {
+      "rule": "ts-refinement-263-01",
+      "files": ["workers/example--api/src/public-api.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-266-01",
+      "files": ["workers/example--api/src/public-api.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-266-02",
+      "files": ["workers/example--api/src/public-api.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-272-01",
+      "files": ["workers/example--api/src/visitors.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-288-03",
+      "files": ["workers/example--api/src/registry.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-353-01",
+      "files": ["packages/example-browser/src/events.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-353-02",
+      "files": ["packages/example-browser/src/forms.{ts,tsx,mts,cts}"],
+      "severity": "hint"
+    },
+    {
+      "rule": "ts-refinement-370-05",
+      "files": ["workers/example--api/src/options.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-378-01",
+      "files": ["workers/example--api/src/legacy-adapter.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-386-01",
+      "files": ["workers/example--api/src/registry.{ts,tsx,mts,cts}"],
+      "severity": "hint"
+    },
+    {
+      "rule": "ts-refinement-396-01",
+      "files": ["workers/example--api/src/results.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-396-02",
+      "files": ["workers/example--api/src/results.{ts,tsx,mts,cts}"],
+      "severity": "info"
+    },
+    {
+      "rule": "ts-refinement-399-01",
+      "files": ["workers/example--api/types/globals.d.ts"],
+      "severity": "info"
+    }
+  ]
+}

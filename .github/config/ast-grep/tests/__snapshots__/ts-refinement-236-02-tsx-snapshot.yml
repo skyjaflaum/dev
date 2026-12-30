@@ -1,0 +1,184 @@
+id: ts-refinement-236-02-tsx
+snapshots:
+  "function f(...args: [Promise<any>]) {}":
+    labels:
+    - source: Promise<any>
+      style: primary
+      start: 21
+      end: 33
+    - source: "(...args: [Promise<any>])"
+      style: secondary
+      start: 10
+      end: 35
+    - source: ...args
+      style: secondary
+      start: 11
+      end: 18
+    - source: "...args: [Promise<any>]"
+      style: secondary
+      start: 11
+      end: 34
+    - source: ": [Promise<any>]"
+      style: secondary
+      start: 18
+      end: 34
+    - source: "[Promise<any>]"
+      style: secondary
+      start: 20
+      end: 34
+  "function f(...args: [[number, number], Flags<T>]) {}":
+    labels:
+    - source: "[number, number]"
+      style: primary
+      start: 21
+      end: 37
+    - source: "(...args: [[number, number], Flags<T>])"
+      style: secondary
+      start: 10
+      end: 49
+    - source: ...args
+      style: secondary
+      start: 11
+      end: 18
+    - source: "...args: [[number, number], Flags<T>]"
+      style: secondary
+      start: 11
+      end: 48
+    - source: ": [[number, number], Flags<T>]"
+      style: secondary
+      start: 18
+      end: 48
+    - source: "[[number, number], Flags<T>]"
+      style: secondary
+      start: 20
+      end: 48
+  "function f(...args: [any, string]) {}":
+    labels:
+    - source: string
+      style: primary
+      start: 26
+      end: 32
+    - source: "(...args: [any, string])"
+      style: secondary
+      start: 10
+      end: 34
+    - source: ...args
+      style: secondary
+      start: 11
+      end: 18
+    - source: "...args: [any, string]"
+      style: secondary
+      start: 11
+      end: 33
+    - source: ": [any, string]"
+      style: secondary
+      start: 18
+      end: 33
+    - source: "[any, string]"
+      style: secondary
+      start: 20
+      end: 33
+  "function f(...args: [id: string, boolean?]) {}":
+    labels:
+    - source: boolean?
+      style: primary
+      start: 33
+      end: 41
+    - source: "(...args: [id: string, boolean?])"
+      style: secondary
+      start: 10
+      end: 43
+    - source: ...args
+      style: secondary
+      start: 11
+      end: 18
+    - source: "...args: [id: string, boolean?]"
+      style: secondary
+      start: 11
+      end: 42
+    - source: ": [id: string, boolean?]"
+      style: secondary
+      start: 18
+      end: 42
+    - source: "[id: string, boolean?]"
+      style: secondary
+      start: 20
+      end: 42
+  "function f(...args: [string, number]) {}":
+    labels:
+    - source: string
+      style: primary
+      start: 21
+      end: 27
+    - source: "(...args: [string, number])"
+      style: secondary
+      start: 10
+      end: 37
+    - source: ...args
+      style: secondary
+      start: 11
+      end: 18
+    - source: "...args: [string, number]"
+      style: secondary
+      start: 11
+      end: 36
+    - source: ": [string, number]"
+      style: secondary
+      start: 18
+      end: 36
+    - source: "[string, number]"
+      style: secondary
+      start: 20
+      end: 36
+  "function f(...args: [unknown]) {}":
+    labels:
+    - source: unknown
+      style: primary
+      start: 21
+      end: 28
+    - source: "(...args: [unknown])"
+      style: secondary
+      start: 10
+      end: 30
+    - source: ...args
+      style: secondary
+      start: 11
+      end: 18
+    - source: "...args: [unknown]"
+      style: secondary
+      start: 11
+      end: 29
+    - source: ": [unknown]"
+      style: secondary
+      start: 18
+      end: 29
+    - source: "[unknown]"
+      style: secondary
+      start: 20
+      end: 29
+  "type F = (...args: [id: string, ...string[]]) => void":
+    labels:
+    - source: ...string[]
+      style: primary
+      start: 32
+      end: 43
+    - source: "(...args: [id: string, ...string[]])"
+      style: secondary
+      start: 9
+      end: 45
+    - source: ...args
+      style: secondary
+      start: 10
+      end: 17
+    - source: "...args: [id: string, ...string[]]"
+      style: secondary
+      start: 10
+      end: 44
+    - source: ": [id: string, ...string[]]"
+      style: secondary
+      start: 17
+      end: 44
+    - source: "[id: string, ...string[]]"
+      style: secondary
+      start: 19
+      end: 44

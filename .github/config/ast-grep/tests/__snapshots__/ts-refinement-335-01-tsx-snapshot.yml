@@ -1,0 +1,20 @@
+id: ts-refinement-335-01-tsx
+snapshots:
+  "enum E { A }":
+    labels:
+    - source: enum E { A }
+      style: primary
+      start: 0
+      end: 12
+  "export const enum E { A }":
+    labels:
+    - source: const enum E { A }
+      style: primary
+      start: 7
+      end: 25
+  "namespace N { export enum Mode { Read = 'read' } }":
+    labels:
+    - source: enum Mode { Read = 'read' }
+      style: primary
+      start: 21
+      end: 48

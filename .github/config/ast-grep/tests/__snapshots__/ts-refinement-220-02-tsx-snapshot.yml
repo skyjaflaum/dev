@@ -1,0 +1,46 @@
+id: ts-refinement-220-02-tsx
+snapshots:
+  "switch (job.kind) { case \"run\": return; default: throw new Error(\"unknown job\") }":
+    labels:
+    - source: "default: throw new Error(\"unknown job\")"
+      style: primary
+      start: 40
+      end: 79
+    - source: (job.kind)
+      style: secondary
+      start: 7
+      end: 17
+    - source: "switch (job.kind) { case \"run\": return; default: throw new Error(\"unknown job\") }"
+      style: secondary
+      start: 0
+      end: 81
+    - source: "{ case \"run\": return; default: throw new Error(\"unknown job\") }"
+      style: secondary
+      start: 18
+      end: 81
+    - source: throw new Error("unknown job")
+      style: secondary
+      start: 49
+      end: 79
+  "switch (job.kind) { default: /* gap */ throw new Error(\"unknown job\") }":
+    labels:
+    - source: "default: /* gap */ throw new Error(\"unknown job\")"
+      style: primary
+      start: 20
+      end: 69
+    - source: (job.kind)
+      style: secondary
+      start: 7
+      end: 17
+    - source: "switch (job.kind) { default: /* gap */ throw new Error(\"unknown job\") }"
+      style: secondary
+      start: 0
+      end: 71
+    - source: "{ default: /* gap */ throw new Error(\"unknown job\") }"
+      style: secondary
+      start: 18
+      end: 71
+    - source: throw new Error("unknown job")
+      style: secondary
+      start: 39
+      end: 69

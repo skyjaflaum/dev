@@ -1,0 +1,38 @@
+name: Publish Worker to npm
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'skyjaflaum/dev' &&
+      vars.WORKER_RELEASE_ENABLED == 'true' &&
+      vars.WORKER_NPM_PUBLISH == 'true' &&
+      !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: npm-publish-${{ github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.14.0'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ci/release.mjs publish "$GITHUB_REF_NAME" release-assets

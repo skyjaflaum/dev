@@ -1,5 +1,7 @@
 # Tenjin P07 R2 storage adapter fixture
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 This JavaScript fixture exercises the Tenjin Artifact Transfer storage adapter against an in-memory R2 endpoint. The adapter, test, fixture configuration and npm lock are copied from `aRustyDev/tenjin` at `fdf5afc0ed755a925680283030ae3af04acc052a`. Their relative paths are preserved under `upstream/`. The nested lock belongs to the fixture.
 
 - [Adapter source](upstream/workers/artifacts/r2-storage.mjs)

@@ -1,0 +1,12 @@
+id: ts-refinement-266-02
+language: TypeScript
+severity: off
+message: "Use TypeScript syntax in documentation tags."
+files:
+  - 'workers/example--api/src/public-api.{ts,tsx,mts,cts}'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  matches: typed-doc-tag

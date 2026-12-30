@@ -1,0 +1,205 @@
+import { observeFacts } from "./telemetry";
+import { DurableObject } from "cloudflare:workers";
+import runs from "../fixture/runs.json";
+
+export type Fact = {
+  schemaVersion: 1;
+  eventId: string;
+  occurredAtMs: number;
+  subjectKey: string;
+  policyRevision: number;
+} & ({ kind: "exposure"; arm: "control" | "treatment" } | { kind: "outcome"; conversionEvent: string });
+
+export type CommitReceipt = { producerId: string; eventId: string; sequence: number };
+export type CaptureResult = { ok: true; inserted: number; duplicates: number; receipts: CommitReceipt[]; accounting?: { rowsRead: number; rowsWritten: number } } | { ok: false; error: "invalid" | "unknown_run" | "conflict"; reason?: "outside_outcome_window" | "delivery_closed" };
+export const fixtureRuns = Object.values(runs).map((run) => ({
+  ...run, project: "cflag", environment: "local", conversionEvent: "converted",
+  attributionMs: 86400000, deliveryGraceMs: 3600000,
+}));
+export interface RunContract {
+  runId: string;
+  project: string;
+  environment: string;
+  policyRevision: number;
+  startsAtMs: number;
+  endsAtMs: number;
+  conversionEvent: string;
+  attributionMs: number;
+  deliveryGraceMs: number;
+}
+type Run = RunContract;
+type HashedFact = { fact: Fact; digest: string };
+
+export function normalizeFacts(input: unknown): Fact[] | null {
+  if (!Array.isArray(input) || input.length < 1 || input.length > 50 || new TextEncoder().encode(JSON.stringify(input)).byteLength > 65536) return null;
+  const normalized: Fact[] = [];
+  for (const value of input) {
+    if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+    const event = value as Record<string, unknown>;
+    if (event.schemaVersion !== 1 || typeof event.eventId !== "string" || !event.eventId || typeof event.subjectKey !== "string" || !event.subjectKey || !Number.isSafeInteger(event.occurredAtMs) || !Number.isSafeInteger(event.policyRevision)) return null;
+    const common = { schemaVersion: 1 as const, eventId: event.eventId, occurredAtMs: event.occurredAtMs as number, subjectKey: event.subjectKey, policyRevision: event.policyRevision as number };
+    if (event.kind === "exposure" && (event.arm === "control" || event.arm === "treatment") && Object.keys(event).length === 7) normalized.push({ ...common, kind: "exposure", arm: event.arm });
+    else if (event.kind === "outcome" && typeof event.conversionEvent === "string" && event.conversionEvent && Object.keys(event).length === 7) normalized.push({ ...common, kind: "outcome", conversionEvent: event.conversionEvent });
+    else return null;
+  }
+  return normalized;
+}
+
+export async function hashFacts(facts: Fact[]): Promise<HashedFact[]> {
+  return Promise.all(facts.map(async (fact) => {
+    const bytes = new TextEncoder().encode(JSON.stringify(fact));
+    const hash = await crypto.subtle.digest("SHA-256", bytes);
+    const digest = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    return { fact, digest };
+  }));
+}
+
+export interface BinaryAggregateV1 {
+  schemaVersion: 1;
+  control: { assigned: number; mature: number; converted: number };
+  treatment: { assigned: number; mature: number; converted: number };
+  crossoverSubjects: number;
+}
+
+export class ExperimentFacts extends DurableObject {
+  constructor(ctx: DurableObjectState, env: Cloudflare.Env) {
+    super(ctx, env);
+    ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS topology_smoke (id INTEGER PRIMARY KEY, marker TEXT NOT NULL)");
+    ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS run_contract (id INTEGER PRIMARY KEY CHECK(id = 1), contract TEXT NOT NULL)");
+    ctx.storage.sql.exec(`CREATE TABLE IF NOT EXISTS facts (
+      seq INTEGER PRIMARY KEY AUTOINCREMENT, producer_id TEXT NOT NULL, event_id TEXT NOT NULL,
+      schema_version INTEGER NOT NULL, kind TEXT NOT NULL, subject_key TEXT NOT NULL,
+      occurred_at_ms INTEGER NOT NULL, received_at_ms INTEGER NOT NULL, policy_revision INTEGER NOT NULL,
+      arm TEXT, conversion_event TEXT, digest TEXT NOT NULL, UNIQUE(producer_id, event_id))`);
+    ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS final_receipt_gate (id INTEGER PRIMARY KEY CHECK(id = 1), watermark INTEGER NOT NULL)");
+    ctx.storage.sql.exec("CREATE INDEX IF NOT EXISTS facts_attribution ON facts(kind, subject_key, occurred_at_ms, seq)");
+  }
+  async writeMarker(marker: string): Promise<void> {
+    this.ctx.storage.sql.exec("INSERT OR REPLACE INTO topology_smoke (id, marker) VALUES (1, ?)", marker);
+  }
+  async readMarker(): Promise<string | null> {
+    return this.ctx.storage.sql.exec<{ marker: string }>("SELECT marker FROM topology_smoke WHERE id = 1").toArray()[0]?.marker ?? null;
+  }
+  async aggregate(asOfMs: number, maxSequence: number): Promise<BinaryAggregateV1> {
+    if (!Number.isSafeInteger(asOfMs) || asOfMs < 0 || !Number.isSafeInteger(maxSequence) || maxSequence < 0) throw new Error("Invalid aggregate inputs");
+    const stored = this.ctx.storage.sql.exec<{ contract: string }>("SELECT contract FROM run_contract WHERE id = 1").toArray()[0];
+    const contract = stored ? JSON.parse(stored.contract) as Run : null;
+    const attributionMs = contract?.attributionMs ?? 86400000;
+    const conversionEvent = contract?.conversionEvent ?? "converted";
+    const cursor = this.ctx.storage.sql.exec<{
+      control_assigned: number; control_mature: number; control_converted: number;
+      treatment_assigned: number; treatment_mature: number; treatment_converted: number; crossovers: number;
+    }>(`WITH visible AS (
+      SELECT * FROM facts WHERE seq <= ?1 AND occurred_at_ms <= ?2
+    ), ranked AS (
+      SELECT subject_key, arm, occurred_at_ms,
+        ROW_NUMBER() OVER (PARTITION BY subject_key ORDER BY occurred_at_ms, seq) AS position
+      FROM visible WHERE kind = 'exposure'
+    ), subjects AS (
+      SELECT r.subject_key, r.arm, r.occurred_at_ms,
+        CASE WHEN r.occurred_at_ms + ?3 <= ?2 THEN 1 ELSE 0 END AS mature,
+        CASE WHEN EXISTS (SELECT 1 FROM visible o WHERE o.kind = 'outcome'
+          AND o.subject_key = r.subject_key AND o.conversion_event = ?4
+          AND o.occurred_at_ms >= r.occurred_at_ms AND o.occurred_at_ms < r.occurred_at_ms + ?3) THEN 1 ELSE 0 END AS converted,
+        CASE WHEN EXISTS (SELECT 1 FROM ranked other WHERE other.subject_key = r.subject_key AND other.arm <> r.arm) THEN 1 ELSE 0 END AS crossover
+      FROM ranked r WHERE r.position = 1
+    ) SELECT
+      COALESCE(SUM(arm = 'control'), 0) AS control_assigned,
+      COALESCE(SUM((arm = 'control') * mature), 0) AS control_mature,
+      COALESCE(SUM((arm = 'control') * mature * converted), 0) AS control_converted,
+      COALESCE(SUM(arm = 'treatment'), 0) AS treatment_assigned,
+      COALESCE(SUM((arm = 'treatment') * mature), 0) AS treatment_mature,
+      COALESCE(SUM((arm = 'treatment') * mature * converted), 0) AS treatment_converted,
+      COALESCE(SUM(crossover), 0) AS crossovers FROM subjects`, maxSequence, asOfMs, attributionMs, conversionEvent);
+    const row = cursor.one();
+    console.log(JSON.stringify({ event: "aggregate_completed", runId: contract?.runId, rowsRead: cursor.rowsRead, rowsWritten: cursor.rowsWritten }));
+    return { schemaVersion: 1,
+      control: { assigned: row.control_assigned, mature: row.control_mature, converted: row.control_converted },
+      treatment: { assigned: row.treatment_assigned, mature: row.treatment_mature, converted: row.treatment_converted },
+      crossoverSubjects: row.crossovers };
+  }
+  async benchmarkStats() {
+    const cursor = this.ctx.storage.sql.exec<{ total: number; exposures: number; outcomes: number; watermark: number }>(
+      "SELECT COUNT(*) AS total, COALESCE(SUM(kind = 'exposure'), 0) AS exposures, COALESCE(SUM(kind = 'outcome'), 0) AS outcomes, COALESCE(MAX(seq), 0) AS watermark FROM facts"
+    );
+    const counts = cursor.one();
+    return { ...counts, databaseBytes: this.ctx.storage.sql.databaseSize, rowsRead: cursor.rowsRead };
+  }
+
+  async watermark(final: boolean): Promise<number> {
+    return this.ctx.storage.transactionSync(() => {
+      const row = this.ctx.storage.sql.exec<{ contract: string }>("SELECT contract FROM run_contract WHERE id = 1").toArray()[0];
+      if (!row) throw new Error("Missing contract");
+      const run = JSON.parse(row.contract) as Run;
+      if (final && Date.now() < run.endsAtMs + run.attributionMs + run.deliveryGraceMs) throw new Error("Receipt gate open");
+      if (final) {
+        const closed = this.ctx.storage.sql.exec<{ watermark: number }>("SELECT watermark FROM final_receipt_gate WHERE id = 1").toArray()[0];
+        if (closed) return closed.watermark;
+      }
+      const watermark = this.ctx.storage.sql.exec<{ seq: number }>("SELECT COALESCE(MAX(seq), 0) AS seq FROM facts").one().seq;
+      if (final) this.ctx.storage.sql.exec("INSERT INTO final_receipt_gate(id, watermark) VALUES (1, ?)", watermark);
+      return watermark;
+    });
+  }
+  async initialize(run: Run): Promise<boolean> {
+    const contract = JSON.stringify(run);
+    const result = this.ctx.storage.transactionSync(() => {
+      const existing = this.ctx.storage.sql.exec<{ contract: string }>("SELECT contract FROM run_contract WHERE id = 1").toArray()[0];
+      if (existing) return existing.contract === contract;
+      this.ctx.storage.sql.exec("INSERT INTO run_contract(id, contract) VALUES (1, ?)", contract);
+      return true;
+    });
+    await this.ctx.storage.sync();
+    return result;
+  }
+  async append(run: Run, events: HashedFact[], interruptBeforeCommit = false, producerId = "cflag-fixture", initializeFixture = false, testReceiptTime?: number): Promise<CaptureResult> {
+    return observeFacts(async () => {
+    const contract = JSON.stringify(run);
+    try {
+      const counts = this.ctx.storage.transactionSync(() => {
+        const receiptTime = testReceiptTime ?? Date.now();
+        const stored = this.ctx.storage.sql.exec<{ contract: string }>("SELECT contract FROM run_contract WHERE id = 1").toArray()[0];
+        if (stored && stored.contract !== contract) throw new Error("invalid");
+        if (!stored && !initializeFixture) throw new Error("invalid");
+        if (!stored) this.ctx.storage.sql.exec("INSERT INTO run_contract(id, contract) VALUES (1, ?)", contract);
+        const closed = this.ctx.storage.sql.exec("SELECT id FROM final_receipt_gate WHERE id = 1").toArray().length > 0;
+        let inserted = 0;
+        let duplicates = 0;
+        let rowsRead = 0;
+        let rowsWritten = 0;
+        const receipts: CommitReceipt[] = [];
+        for (const { fact, digest } of events) {
+          const lookup = this.ctx.storage.sql.exec<{ digest: string; seq: number }>("SELECT digest, seq FROM facts WHERE producer_id = ? AND event_id = ?", producerId, fact.eventId);
+          const previous = lookup.toArray()[0];
+          rowsRead += lookup.rowsRead;
+          if (previous) {
+            if (previous.digest !== digest) throw new Error("conflict");
+            duplicates++;
+            receipts.push({ producerId, eventId: fact.eventId, sequence: previous.seq });
+            continue;
+          }
+          const end = fact.kind === "exposure" ? run.endsAtMs : run.endsAtMs + run.attributionMs;
+          if (fact.kind === "outcome" && fact.occurredAtMs >= end) throw new Error("outside_outcome_window");
+          if (closed || receiptTime >= run.endsAtMs + run.attributionMs + run.deliveryGraceMs) throw new Error("delivery_closed");
+          if (fact.policyRevision !== run.policyRevision || fact.occurredAtMs < run.startsAtMs || fact.occurredAtMs >= end || (fact.kind === "outcome" && fact.conversionEvent !== run.conversionEvent)) throw new Error("invalid");
+          const write = this.ctx.storage.sql.exec("INSERT INTO facts(producer_id,event_id,schema_version,kind,subject_key,occurred_at_ms,received_at_ms,policy_revision,arm,conversion_event,digest) VALUES(?,?,?,?,?,?,?,?,?,?,?)", producerId, fact.eventId, fact.schemaVersion, fact.kind, fact.subjectKey, fact.occurredAtMs, receiptTime, fact.policyRevision, fact.kind === "exposure" ? fact.arm : null, fact.kind === "outcome" ? fact.conversionEvent : null, digest);
+          rowsWritten += write.rowsWritten;
+          inserted++;
+          const sequence = this.ctx.storage.sql.exec<{ seq: number }>("SELECT last_insert_rowid() AS seq").one().seq;
+          receipts.push({ producerId, eventId: fact.eventId, sequence });
+          if (interruptBeforeCommit) throw new Error("injected interruption");
+        }
+        return { inserted, duplicates, receipts, ...(producerId === "cflag-benchmark" ? { accounting: { rowsRead, rowsWritten } } : {}) };
+      });
+      await this.ctx.storage.sync();
+      return { ok: true, ...counts };
+    } catch (error) {
+      if (error instanceof Error && (error.message === "outside_outcome_window" || error.message === "delivery_closed")) {
+        return { ok: false, error: "invalid", reason: error.message };
+      }
+      if (error instanceof Error && (error.message === "conflict" || error.message === "invalid")) return { ok: false, error: error.message };
+      throw error;
+    }
+    });
+  }
+}

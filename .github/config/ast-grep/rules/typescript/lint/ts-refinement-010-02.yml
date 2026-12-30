@@ -1,0 +1,17 @@
+id: ts-refinement-010-02
+language: TypeScript
+severity: off
+message: "Write a callable signature that describes the arguments and return type."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: type_identifier
+  regex: '^Function$'
+  inside:
+    kind: type_annotation
+    stopBy: neighbor

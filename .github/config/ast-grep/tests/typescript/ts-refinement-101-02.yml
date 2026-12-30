@@ -1,0 +1,7 @@
+id: ts-refinement-101-02
+valid:
+  - 'interface Nested { options: { a?: string; b?: string; c?: string } }'
+  - 'interface Query { owner?: string; after?: string; before: string }'
+invalid:
+  - 'interface Auth { token?: string; user?: string; password?: string }'
+  - 'interface Filters { owner?: string; after?: string; before?: string; limit?: number }'

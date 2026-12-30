@@ -1,0 +1,21 @@
+id: ts-refinement-009-01
+valid:
+  - 'export default {} satisfies ExportedHandler<Env>'
+  - 'export default handler as ExportedHandler<Env>'
+  - 'export default factory({}) as ExportedHandler<Env>'
+  - 'export default {} as Qualified.ExportedHandler<Env>'
+  - 'export const handler = {} as ExportedHandler<Env>'
+  - "export default ((factory({}))) as ExportedHandler<Env>"
+  - "export default (({})) as CustomHandler<Env>"
+invalid:
+  - 'export default ({}) as (ExportedHandler<Env>)'
+  - 'export default { fetch() { return new Response() } } as ExportedHandler<Env>'
+  - 'export default (({} as ExportedHandler))'
+  - 'export default <ExportedHandler<Env>>{ fetch() { return new Response() } }'
+  - "export default ({ fetch() { return new Response() } }) as ExportedHandler<Env>"
+  - "export default (((({})) as ExportedHandler))"
+  - "export default <ExportedHandler<Env>>(({}))"
+tsx:
+  omitInvalid:
+    - "export default <ExportedHandler<Env>>(({}))"
+    - 'export default <ExportedHandler<Env>>{ fetch() { return new Response() } }'

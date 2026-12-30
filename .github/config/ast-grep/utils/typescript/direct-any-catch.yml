@@ -1,0 +1,16 @@
+id: direct-any-catch
+language: TypeScript
+rule:
+  kind: predefined_type
+  matches: explicit-any
+  inside:
+    kind: type_annotation
+    stopBy: neighbor
+    inside:
+      kind: catch_clause
+      field: type
+      stopBy: neighbor
+      has:
+        field: parameter
+        kind: identifier
+        stopBy: neighbor

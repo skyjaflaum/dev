@@ -1,0 +1,224 @@
+id: ts-refinement-335-02-tsx
+snapshots:
+  "class C extends Base { constructor(protected override name: string) { super() } }":
+    labels:
+    - source: "protected override name: string"
+      style: primary
+      start: 35
+      end: 66
+    - source: "{ constructor(protected override name: string) { super() } }"
+      style: secondary
+      start: 21
+      end: 81
+    - source: "constructor(protected override name: string) { super() }"
+      style: secondary
+      start: 23
+      end: 79
+    - source: "(protected override name: string)"
+      style: secondary
+      start: 34
+      end: 67
+    - source: protected
+      style: secondary
+      start: 35
+      end: 44
+  "class C { \"\\u{63}onstructor\"(public id: string) {} }":
+    labels:
+    - source: "public id: string"
+      style: primary
+      start: 29
+      end: 46
+    - source: \u{63}
+      style: secondary
+      start: 11
+      end: 17
+    - source: "\"\\u{63}onstructor\""
+      style: secondary
+      start: 10
+      end: 28
+    - source: "{ \"\\u{63}onstructor\"(public id: string) {} }"
+      style: secondary
+      start: 8
+      end: 52
+    - source: "\"\\u{63}onstructor\"(public id: string) {}"
+      style: secondary
+      start: 10
+      end: 50
+    - source: "(public id: string)"
+      style: secondary
+      start: 28
+      end: 47
+    - source: public
+      style: secondary
+      start: 29
+      end: 35
+  "class C { \"constr\\u0075ctor\"(public id: string) {} }":
+    labels:
+    - source: "public id: string"
+      style: primary
+      start: 29
+      end: 46
+    - source: \u0075
+      style: secondary
+      start: 17
+      end: 23
+    - source: "\"constr\\u0075ctor\""
+      style: secondary
+      start: 10
+      end: 28
+    - source: "{ \"constr\\u0075ctor\"(public id: string) {} }"
+      style: secondary
+      start: 8
+      end: 52
+    - source: "\"constr\\u0075ctor\"(public id: string) {}"
+      style: secondary
+      start: 10
+      end: 50
+    - source: "(public id: string)"
+      style: secondary
+      start: 28
+      end: 47
+    - source: public
+      style: secondary
+      start: 29
+      end: 35
+  "class C { \"constr\\x75ctor\"(readonly id: number) {} }":
+    labels:
+    - source: "readonly id: number"
+      style: primary
+      start: 27
+      end: 46
+    - source: \x75
+      style: secondary
+      start: 17
+      end: 21
+    - source: "\"constr\\x75ctor\""
+      style: secondary
+      start: 10
+      end: 26
+    - source: "{ \"constr\\x75ctor\"(readonly id: number) {} }"
+      style: secondary
+      start: 8
+      end: 52
+    - source: "\"constr\\x75ctor\"(readonly id: number) {}"
+      style: secondary
+      start: 10
+      end: 50
+    - source: "(readonly id: number)"
+      style: secondary
+      start: 26
+      end: 47
+    - source: readonly
+      style: secondary
+      start: 27
+      end: 35
+  "class C { \"constructor\"(readonly id: string) {} }":
+    labels:
+    - source: "readonly id: string"
+      style: primary
+      start: 24
+      end: 43
+    - source: "{ \"constructor\"(readonly id: string) {} }"
+      style: secondary
+      start: 8
+      end: 49
+    - source: "\"constructor\"(readonly id: string) {}"
+      style: secondary
+      start: 10
+      end: 47
+    - source: "(readonly id: string)"
+      style: secondary
+      start: 23
+      end: 44
+    - source: readonly
+      style: secondary
+      start: 24
+      end: 32
+  "class C { 'constructor'(readonly id: string) {} }":
+    labels:
+    - source: "readonly id: string"
+      style: primary
+      start: 24
+      end: 43
+    - source: "{ 'constructor'(readonly id: string) {} }"
+      style: secondary
+      start: 8
+      end: 49
+    - source: "'constructor'(readonly id: string) {}"
+      style: secondary
+      start: 10
+      end: 47
+    - source: "(readonly id: string)"
+      style: secondary
+      start: 23
+      end: 44
+    - source: readonly
+      style: secondary
+      start: 24
+      end: 32
+  "class C { constructor(private readonly x = 1) {} }":
+    labels:
+    - source: private readonly x = 1
+      style: primary
+      start: 22
+      end: 44
+    - source: "{ constructor(private readonly x = 1) {} }"
+      style: secondary
+      start: 8
+      end: 50
+    - source: constructor(private readonly x = 1) {}
+      style: secondary
+      start: 10
+      end: 48
+    - source: (private readonly x = 1)
+      style: secondary
+      start: 21
+      end: 45
+    - source: private
+      style: secondary
+      start: 22
+      end: 29
+  "class C { constructor(public x?: number) {} }":
+    labels:
+    - source: "public x?: number"
+      style: primary
+      start: 22
+      end: 39
+    - source: "{ constructor(public x?: number) {} }"
+      style: secondary
+      start: 8
+      end: 45
+    - source: "constructor(public x?: number) {}"
+      style: secondary
+      start: 10
+      end: 43
+    - source: "(public x?: number)"
+      style: secondary
+      start: 21
+      end: 40
+    - source: public
+      style: secondary
+      start: 22
+      end: 28
+  "class C { constructor(readonly id: string) {} }":
+    labels:
+    - source: "readonly id: string"
+      style: primary
+      start: 22
+      end: 41
+    - source: "{ constructor(readonly id: string) {} }"
+      style: secondary
+      start: 8
+      end: 47
+    - source: "constructor(readonly id: string) {}"
+      style: secondary
+      start: 10
+      end: 45
+    - source: "(readonly id: string)"
+      style: secondary
+      start: 21
+      end: 42
+    - source: readonly
+      style: secondary
+      start: 22
+      end: 30

@@ -1,0 +1,8 @@
+id: ts-refinement-394-01
+valid:
+  - "declare module '*.svg' {}"
+  - "declare module 'some-pkg' {}"
+  - "declare namespace Any {}"
+invalid:
+  - "declare module '*' {}"
+  - "declare module \"*\""

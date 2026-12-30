@@ -1,0 +1,168 @@
+id: ts-refinement-220-01-tsx
+snapshots:
+  "switch (((job.kind))) { default: throw fail }":
+    labels:
+    - source: "switch (((job.kind))) { default: throw fail }"
+      style: primary
+      start: 0
+      end: 45
+    - source: job.kind
+      style: secondary
+      start: 10
+      end: 18
+    - source: (job.kind)
+      style: secondary
+      start: 9
+      end: 19
+    - source: ((job.kind))
+      style: secondary
+      start: 8
+      end: 20
+    - source: (((job.kind)))
+      style: secondary
+      start: 7
+      end: 21
+  "switch ((job.kind)) { default: throw new Error() }":
+    labels:
+    - source: "switch ((job.kind)) { default: throw new Error() }"
+      style: primary
+      start: 0
+      end: 50
+    - source: job.kind
+      style: secondary
+      start: 9
+      end: 17
+    - source: (job.kind)
+      style: secondary
+      start: 8
+      end: 18
+    - source: ((job.kind))
+      style: secondary
+      start: 7
+      end: 19
+  "switch (job.kind) { case \"run\": return; }":
+    labels:
+    - source: "switch (job.kind) { case \"run\": return; }"
+      style: primary
+      start: 0
+      end: 41
+    - source: job.kind
+      style: secondary
+      start: 8
+      end: 16
+    - source: (job.kind)
+      style: secondary
+      start: 7
+      end: 17
+  "switch (job.kind) { case \"run\": return; } handle(); assertNever(job);":
+    labels:
+    - source: "switch (job.kind) { case \"run\": return; }"
+      style: primary
+      start: 0
+      end: 41
+    - source: job.kind
+      style: secondary
+      start: 8
+      end: 16
+    - source: (job.kind)
+      style: secondary
+      start: 7
+      end: 17
+  "switch (job.kind) { default: assertNever(other) }":
+    labels:
+    - source: "switch (job.kind) { default: assertNever(other) }"
+      style: primary
+      start: 0
+      end: 49
+    - source: job.kind
+      style: secondary
+      start: 8
+      end: 16
+    - source: (job.kind)
+      style: secondary
+      start: 7
+      end: 17
+  "switch (job.kind) { default: function nested() { return assertNever(job) } }":
+    labels:
+    - source: "switch (job.kind) { default: function nested() { return assertNever(job) } }"
+      style: primary
+      start: 0
+      end: 76
+    - source: job.kind
+      style: secondary
+      start: 8
+      end: 16
+    - source: (job.kind)
+      style: secondary
+      start: 7
+      end: 17
+  "switch (job.kind) { default: log(assertNever(job)) }":
+    labels:
+    - source: "switch (job.kind) { default: log(assertNever(job)) }"
+      style: primary
+      start: 0
+      end: 52
+    - source: job.kind
+      style: secondary
+      start: 8
+      end: 16
+    - source: (job.kind)
+      style: secondary
+      start: 7
+      end: 17
+  "switch (job.kind) { default: return assertNever(other); }":
+    labels:
+    - source: "switch (job.kind) { default: return assertNever(other); }"
+      style: primary
+      start: 0
+      end: 57
+    - source: job.kind
+      style: secondary
+      start: 8
+      end: 16
+    - source: (job.kind)
+      style: secondary
+      start: 7
+      end: 17
+  "switch (job.kind) { default: return job as never; }":
+    labels:
+    - source: "switch (job.kind) { default: return job as never; }"
+      style: primary
+      start: 0
+      end: 51
+    - source: job.kind
+      style: secondary
+      start: 8
+      end: 16
+    - source: (job.kind)
+      style: secondary
+      start: 7
+      end: 17
+  "switch (job.kind) { default: switch (other.kind) { default: return assertNever(job) } }":
+    labels:
+    - source: "switch (job.kind) { default: switch (other.kind) { default: return assertNever(job) } }"
+      style: primary
+      start: 0
+      end: 87
+    - source: job.kind
+      style: secondary
+      start: 8
+      end: 16
+    - source: (job.kind)
+      style: secondary
+      start: 7
+      end: 17
+  "switch (job.kind) { default: { if (fallback) { assertNever(job) } } }":
+    labels:
+    - source: "switch (job.kind) { default: { if (fallback) { assertNever(job) } } }"
+      style: primary
+      start: 0
+      end: 69
+    - source: job.kind
+      style: secondary
+      start: 8
+      end: 16
+    - source: (job.kind)
+      style: secondary
+      start: 7
+      end: 17
