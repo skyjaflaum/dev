@@ -23,3 +23,15 @@ npm run test:inventory
 The cases cover branch selectors, release generations, and rejection of stale inventory writes. The third case runs the original SQL schema in in-memory SQLite behind an injected fetch adapter. The fixture uses synthetic credentials and the same branch policy bootstrap. Node permissions allow reads from this directory, and migration qualification uses OS-level socket denial. Hosted D1 behavior has its own verification.
 
 The original release-contract test, inventory adapter, and SQL schema come from the same Status commit and source directory. The test uses the opt-in `.test.fixture.mjs` suffix and runs separately from the policy and ordinary Product suites.
+
+## GitHub branch queries and dispatch requests
+
+From this directory with Node.js 26 and npm, run the five original GitHub adapter cases.
+
+```sh
+npm run test:github-branches
+```
+
+The tests cover branch lookup and deletion, pagination, exact-commit CI results, stale success rejection, and eligibility checks for preview dispatch. Each case supplies an in-memory fetch mock. It uses synthetic credentials and workflow names and performs no GitHub requests. The fixture's Node permissions allow local reads only. Migration qualification also denies OS sockets.
+
+The adapter and test come from the same Status commit and source directory. The test's opt-in suffix keeps it outside ordinary Product discovery. The shared synthetic setup provides the two workflow names used to build request URLs. The policy and inventory commands remain available above.

@@ -7,4 +7,5 @@ configure('1468279539', {
     stage: 'stage',
     schema: 'schema',
   },
+  workflows: { ci: 'ci.yml', preview: 'branch-previews.yml' },
 })
