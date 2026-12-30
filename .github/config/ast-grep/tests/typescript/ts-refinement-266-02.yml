@@ -1,0 +1,12 @@
+id: ts-refinement-266-02
+tsx:
+  omitValid: []
+  omitInvalid: []
+  addValid: []
+  addInvalid: []
+valid:
+- /** @param ttl Lifetime in seconds. */
+- /** @example @param {number} ttl */
+invalid:
+- /** @param {number} ttl - Lifetime. */
+- "/**\n * @returns {Reply} output\n */"

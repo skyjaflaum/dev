@@ -1,0 +1,38 @@
+id: ts-refinement-133-03-tsx
+snapshots:
+  const n = (settings as any).tag:
+    labels:
+    - source: (settings as any).tag
+      style: primary
+      start: 10
+      end: 31
+  const v = ((raw as any)).value:
+    labels:
+    - source: ((raw as any)).value
+      style: primary
+      start: 10
+      end: 30
+  const v = ((raw as any).value) + 1:
+    labels:
+    - source: (raw as any).value
+      style: primary
+      start: 11
+      end: 29
+  const v = (raw as (any)).value:
+    labels:
+    - source: (raw as (any)).value
+      style: primary
+      start: 10
+      end: 30
+  "const value = (settings as any)[key]":
+    labels:
+    - source: (settings as any)[key]
+      style: primary
+      start: 14
+      end: 36
+  const x = ((raw as any).tag).value:
+    labels:
+    - source: (raw as any).tag
+      style: primary
+      start: 11
+      end: 27

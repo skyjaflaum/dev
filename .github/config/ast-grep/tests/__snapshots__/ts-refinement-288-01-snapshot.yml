@@ -1,0 +1,44 @@
+id: ts-refinement-288-01
+snapshots:
+  const count = value as number:
+    labels:
+      - source: count = value as number
+        style: primary
+        start: 6
+        end: 29
+      - source: count
+        style: secondary
+        start: 6
+        end: 11
+      - source: value as number
+        style: secondary
+        start: 14
+        end: 29
+  "const response = { status: 200 } as Reply":
+    labels:
+      - source: "response = { status: 200 } as Reply"
+        style: primary
+        start: 6
+        end: 41
+      - source: response
+        style: secondary
+        start: 6
+        end: 14
+      - source: "{ status: 200 } as Reply"
+        style: secondary
+        start: 17
+        end: 41
+  let count = <number>value:
+    labels:
+      - source: count = <number>value
+        style: primary
+        start: 4
+        end: 25
+      - source: count
+        style: secondary
+        start: 4
+        end: 9
+      - source: <number>value
+        style: secondary
+        start: 12
+        end: 25

@@ -1,0 +1,94 @@
+id: ts-refinement-231-01-tsx
+snapshots:
+  "const outcomes = { ok: 200 }":
+    labels:
+    - source: "outcomes = { ok: 200 }"
+      style: primary
+      start: 6
+      end: 28
+    - source: outcomes
+      style: secondary
+      start: 6
+      end: 14
+    - source: "{ ok: 200 }"
+      style: secondary
+      start: 17
+      end: 28
+  "const outcomes = { ok: 200 } satisfies Record<string, number>":
+    labels:
+    - source: "outcomes = { ok: 200 } satisfies Record<string, number>"
+      style: primary
+      start: 6
+      end: 61
+    - source: outcomes
+      style: secondary
+      start: 6
+      end: 14
+    - source: "{ ok: 200 }"
+      style: secondary
+      start: 17
+      end: 28
+    - source: "{ ok: 200 } satisfies Record<string, number>"
+      style: secondary
+      start: 17
+      end: 61
+  "const outcomes = {}":
+    labels:
+    - source: outcomes = {}
+      style: primary
+      start: 6
+      end: 19
+    - source: outcomes
+      style: secondary
+      start: 6
+      end: 14
+    - source: "{}"
+      style: secondary
+      start: 17
+      end: 19
+  "const outcomes = {} satisfies Other":
+    labels:
+    - source: outcomes = {} satisfies Other
+      style: primary
+      start: 6
+      end: 35
+    - source: outcomes
+      style: secondary
+      start: 6
+      end: 14
+    - source: "{}"
+      style: secondary
+      start: 17
+      end: 19
+    - source: "{} satisfies Other"
+      style: secondary
+      start: 17
+      end: 35
+  "const outcomes: Record<Outcome, number> = { ok: 200 }; function f() { const outcomes = {} }":
+    labels:
+    - source: outcomes = {}
+      style: primary
+      start: 76
+      end: 89
+    - source: outcomes
+      style: secondary
+      start: 76
+      end: 84
+    - source: "{}"
+      style: secondary
+      start: 87
+      end: 89
+  "const outcomes: Record<Result, number> = {}":
+    labels:
+    - source: "outcomes: Record<Result, number> = {}"
+      style: primary
+      start: 6
+      end: 43
+    - source: outcomes
+      style: secondary
+      start: 6
+      end: 14
+    - source: "{}"
+      style: secondary
+      start: 41
+      end: 43

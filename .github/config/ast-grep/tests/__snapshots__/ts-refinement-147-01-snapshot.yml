@@ -1,0 +1,14 @@
+id: ts-refinement-147-01
+snapshots:
+  "try { run() } catch (err: any) { throw err }":
+    labels:
+    - source: any
+      style: primary
+      start: 26
+      end: 29
+  "try {} catch (caught: any) { log(caught.message) }":
+    labels:
+    - source: any
+      style: primary
+      start: 22
+      end: 25

@@ -1,0 +1,10 @@
+cache = true
+max_cache_age = "1d"
+cache_exclude_status = "400.."
+include_fragments = "anchor-only"
+exclude_all_private = true
+
+exclude_path = [
+    # The print view concatenates the chapters checked individually.
+    '(^|/)docs/book/print\.html$',
+]

@@ -1,0 +1,18 @@
+{
+  "name": "@skyaflaum/aethersprite-background",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "26.14.0"
+  },
+  "dependencies": {
+    "pg": "8.16.3"
+  },
+  "scripts": {
+    "check": "node --permission --allow-fs-read=. --experimental-vm-modules --disable-warning=ExperimentalWarning ./tests/check-syntax.mjs",
+    "test": "node --permission --allow-fs-read=. ./tests/run-helpers.mjs",
+    "test:unit": "npm test && node --permission --allow-fs-read=. --allow-fs-read=../../node_modules ./tests/run-helpers.mjs --safety && node --permission --allow-fs-read=. --allow-fs-read=../../node_modules ./tests/run-helpers.mjs --queue && node --permission --allow-fs-read=. ./tests/run-helpers.mjs --dispatch-retry && node --permission --allow-fs-read=. ./tests/run-helpers.mjs --dispatch-ambiguous && node --permission --allow-fs-read=. ./tests/run-helpers.mjs --dispatch-permit-fence && node --permission --allow-fs-read=. ./tests/run-helpers.mjs --dispatch-settlement-once && node --permission --allow-fs-read=. ./tests/run-helpers.mjs --dispatch-wire-bytes && node --permission --allow-fs-read=. ./tests/run-helpers.mjs --outbound-response-bound && node --permission --allow-fs-read=. ./tests/run-helpers.mjs --outbound-http-400 && node --permission --allow-fs-read=. ./tests/run-helpers.mjs --outbound-signer-hold && node --permission --allow-fs-read=. ./tests/run-helpers.mjs --outbound-preflight-hold && node --permission --allow-fs-read=. ./tests/run-helpers.mjs --outbound-lease-ambiguity",
+    "test:dispatch": "node --permission --allow-fs-read=. ./tests/run-helpers.mjs --dispatch"
+  }
+}

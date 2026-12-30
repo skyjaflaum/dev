@@ -1,0 +1,15 @@
+id: ts-refinement-077-01
+valid:
+  - "type Present = number"
+  - "type Member = { offset: number | null }"
+  - "type Nested = Box<string | null> | number"
+  - "type Fn = () => number | undefined"
+  - "type Both = A & (B | null)"
+  - "type Alias = Maybe"
+  - "type Literal = 'null'"
+invalid:
+  - "type Missing = null"
+  - "type Position = undefined"
+  - "type A = null | number | string"
+  - "type Nested = A | (((B | ((undefined)))))"
+  - "type Position = number | null | undefined"

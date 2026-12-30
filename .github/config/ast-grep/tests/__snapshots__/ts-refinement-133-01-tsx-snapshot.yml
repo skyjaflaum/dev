@@ -1,0 +1,68 @@
+id: ts-refinement-133-01-tsx
+snapshots:
+  "class C { m(): any { return null } }":
+    labels:
+    - source: any
+      style: primary
+      start: 15
+      end: 18
+  "const f = (): any => 2":
+    labels:
+    - source: any
+      style: primary
+      start: 14
+      end: 17
+  "const fn = function (): any { return 1 }":
+    labels:
+    - source: any
+      style: primary
+      start: 24
+      end: 27
+  "declare function decode(text: string): any":
+    labels:
+    - source: any
+      style: primary
+      start: 39
+      end: 42
+  "function f(): ((any)) { return 0 }":
+    labels:
+    - source: any
+      style: primary
+      start: 16
+      end: 19
+  "function f(): any { return 1 }":
+    labels:
+    - source: any
+      style: primary
+      start: 14
+      end: 17
+  "function f(): | any { return 1 }":
+    labels:
+    - source: any
+      style: primary
+      start: 16
+      end: 19
+  "interface C { m(): any }":
+    labels:
+    - source: any
+      style: primary
+      start: 19
+      end: 22
+  "interface Callable { (key: string): any }":
+    labels:
+    - source: any
+      style: primary
+      start: 36
+      end: 39
+  type F = () => (| /* note */ any):
+    labels:
+    - source: any
+      style: primary
+      start: 29
+      end: 32
+  "type F = (x: number) => (any)":
+    labels:
+    - source: any
+      style: primary
+      start: 25
+      end: 28

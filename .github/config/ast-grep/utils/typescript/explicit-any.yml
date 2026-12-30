@@ -1,0 +1,5 @@
+id: explicit-any
+language: TypeScript
+rule:
+  kind: predefined_type
+  regex: '^any$'

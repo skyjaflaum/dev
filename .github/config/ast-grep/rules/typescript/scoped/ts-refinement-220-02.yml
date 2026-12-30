@@ -1,0 +1,33 @@
+id: ts-refinement-220-02
+language: TypeScript
+severity: off
+message: "Review this open-ended switch default."
+files:
+  - 'workers/example--api/src/jobs.{ts,tsx,mts,cts}'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: switch_default
+  has:
+    kind: throw_statement
+    stopBy: neighbor
+  not:
+    has:
+      nthChild:
+        position: 2
+        ofRule:
+          regex: '(?s).+'
+          not: { kind: comment }
+      stopBy: neighbor
+  inside:
+    kind: switch_body
+    inside:
+      kind: switch_statement
+      has:
+        field: value
+        pattern: '(job.kind)'
+        stopBy: neighbor
+      stopBy: neighbor
+    stopBy: neighbor

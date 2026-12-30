@@ -1,0 +1,41 @@
+id: ts-refinement-147-02
+language: TypeScript
+severity: off
+message: "Use unknown at the JSON boundary and validate it."
+files:
+  - 'workers/example--api/src/request-adapter.{ts,tsx,mts,cts}'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: variable_declarator
+  inside:
+    kind: lexical_declaration
+    has: {field: kind, regex: '^const$'}
+    not:
+      inside: {kind: export_statement, field: declaration}
+  all:
+    - has:
+        field: type
+        kind: type_annotation
+        has: {matches: explicit-any}
+    - has:
+        field: value
+        kind: await_expression
+        has:
+          kind: call_expression
+          not:
+            has: {regex: '^\?\.$'}
+          all:
+            - has:
+                field: function
+                kind: member_expression
+                has: {field: property, kind: property_identifier, regex: '^json$'}
+                not:
+                  has: {regex: '^\?\.$'}
+            - has:
+                field: arguments
+                not:
+                  has:
+                    nthChild: {position: 1, ofRule: {not: {kind: comment}}}

@@ -1,0 +1,124 @@
+id: ts-refinement-183-01-tsx
+snapshots:
+  "declare function choose(x: string): number; declare function choose(x: number): number;":
+    labels:
+    - source: "function choose(x: string): number;"
+      style: primary
+      start: 8
+      end: 43
+    - source: choose
+      style: secondary
+      start: 17
+      end: 23
+    - source: choose
+      style: secondary
+      start: 61
+      end: 67
+    - source: "function choose(x: number): number;"
+      style: secondary
+      start: 52
+      end: 87
+    - source: "declare function choose(x: number): number;"
+      style: secondary
+      start: 44
+      end: 87
+    - source: "declare function choose(x: string): number;"
+      style: secondary
+      start: 0
+      end: 43
+  "declare namespace A { function read(x: number): number; function read(x: string): string }":
+    labels:
+    - source: "function read(x: number): number;"
+      style: primary
+      start: 22
+      end: 55
+    - source: read
+      style: secondary
+      start: 31
+      end: 35
+    - source: read
+      style: secondary
+      start: 65
+      end: 69
+    - source: "function read(x: string): string"
+      style: secondary
+      start: 56
+      end: 88
+  "export declare function fetchItem(v: number): number;\n/* another variant */\nexport declare function fetchItem(v: string): string;":
+    labels:
+    - source: "function fetchItem(v: number): number;"
+      style: primary
+      start: 15
+      end: 53
+    - source: fetchItem
+      style: secondary
+      start: 24
+      end: 33
+    - source: fetchItem
+      style: secondary
+      start: 100
+      end: 109
+    - source: "function fetchItem(v: string): string;"
+      style: secondary
+      start: 91
+      end: 129
+    - source: "declare function fetchItem(v: string): string;"
+      style: secondary
+      start: 83
+      end: 129
+    - source: "export declare function fetchItem(v: string): string;"
+      style: secondary
+      start: 76
+      end: 129
+    - source: "export declare function fetchItem(v: number): number;"
+      style: secondary
+      start: 0
+      end: 53
+    - source: "declare function fetchItem(v: number): number;"
+      style: secondary
+      start: 7
+      end: 53
+  "export function code(x: 'a'): 1;\n// Choose another result for b.\nexport function code(x: 'b'): 2;\n":
+    labels:
+    - source: "function code(x: 'a'): 1;"
+      style: primary
+      start: 7
+      end: 32
+    - source: code
+      style: secondary
+      start: 16
+      end: 20
+    - source: code
+      style: secondary
+      start: 81
+      end: 85
+    - source: "function code(x: 'b'): 2;"
+      style: secondary
+      start: 72
+      end: 97
+    - source: "export function code(x: 'b'): 2;"
+      style: secondary
+      start: 65
+      end: 97
+    - source: "export function code(x: 'a'): 1;"
+      style: secondary
+      start: 0
+      end: 32
+  "function code(x: 'a'): 1; function code(x: 'b'): 2;":
+    labels:
+    - source: "function code(x: 'a'): 1;"
+      style: primary
+      start: 0
+      end: 25
+    - source: code
+      style: secondary
+      start: 9
+      end: 13
+    - source: code
+      style: secondary
+      start: 35
+      end: 39
+    - source: "function code(x: 'b'): 2;"
+      style: secondary
+      start: 26
+      end: 51

@@ -1,0 +1,5 @@
+id: ts-refinement-387-02
+valid:
+  - 'items.filter(item => item !== null)'
+invalid:
+  - 'items.filter(Boolean)'

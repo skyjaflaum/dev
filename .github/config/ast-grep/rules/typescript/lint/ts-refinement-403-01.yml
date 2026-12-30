@@ -1,0 +1,52 @@
+id: ts-refinement-403-01
+language: TypeScript
+severity: warning
+message: "Check the value directly for null or choose the intended typeof tag."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: binary_expression
+  all:
+    - has: { field: operator, regex: '^(===|==|!==|!=)$' }
+    - has: { matches: typeof-operand }
+    - has: { matches: null-string }
+utils:
+  typeof-operand:
+    any:
+      - kind: unary_expression
+        has:
+          field: operator
+          regex: '^typeof$'
+      - kind: parenthesized_expression
+        has: { matches: typeof-operand }
+      - kind: non_null_expression
+        has: { matches: typeof-operand }
+      - kind: member_expression
+        has:
+          field: object
+          matches: typeof-operand
+          stopBy: neighbor
+      - kind: subscript_expression
+        has:
+          field: object
+          matches: typeof-operand
+          stopBy: neighbor
+      - kind: call_expression
+        has: {field: function, matches: typeof-operand}
+      # Postfix assertions can move a preceding lower-precedence operator
+      # into the apparent operand. The runner verifies the comparison span.
+      - kind: binary_expression
+        all:
+          - has: {field: operator, regex: '^(?:&&|\|\||\?\?|&|\||\^)$'}
+          - has: {field: right, matches: typeof-operand}
+  null-string:
+    any:
+      - kind: string
+        regex: '^("null"|''null'')$'
+      - kind: parenthesized_expression
+        has: { matches: null-string }

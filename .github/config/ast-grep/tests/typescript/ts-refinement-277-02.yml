@@ -1,0 +1,45 @@
+id: ts-refinement-277-02
+valid:
+  - "export type X = import('buffer').Buffer"
+  - "type Timer = NodeJS.Timeout"
+  - "declare module 'node:path' {}"
+  - "type X = 'node:fs'"
+  - "declare const val: typeof other"
+  - 'export import fs = require("fs")'
+  - 'export import fs = local; ("node:fs")'
+  - 'export import fs = require; ("node:fs")'
+  - 'export import fs = someAlias; ("node:fs")'
+  - |-
+    export import fs = require;
+    // Keep the following string.
+    ("node:fs");
+  - |-
+    export import fs = require
+    other();
+    ("node:fs");
+  - 'type X = import("node\\u003afs").Stats; type Y = import("fs").Stats'
+invalid:
+  - |-
+    export import clock = require
+    // Keep this format.
+    ("node:perf_hooks");
+  - |-
+    export import clock = require
+    /* Keep this format. */
+    ("node:perf_hooks");
+  - 'import x /* kept */ from "node:fs"'
+  - 'export { x } /* kept */ from "node:fs"'
+  - 'import("node:fs")'
+  - 'import /* internal */ x from "node:fs"'
+  - 'import x from /* internal */ "node:fs"'
+  - 'export { x } from /* internal */ "node:fs"'
+  - 'const x = import(/* internal */ "node:fs")'
+  - 'export import fs = /*source*/ require("node:fs")'
+  - 'export import fs = require /*source*/ ("node:fs")'
+  - 'export import fs = require("node:fs")'
+  - "import x from 'node:fs'"
+  - "export type { Stats } from \"node:fs\""
+  - "type X = import('node:buffer').Buffer"
+  - "import fs = require('node:fs')"
+  - "import 'node:module'"
+  - 'type X = import("node:fs").Stats;'

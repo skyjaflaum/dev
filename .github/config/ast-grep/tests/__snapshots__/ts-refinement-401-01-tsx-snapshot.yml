@@ -1,0 +1,8 @@
+id: ts-refinement-401-01-tsx
+snapshots:
+  "function put<K extends keyof Jobs>(key: K, value: Jobs[K]) { save(key, value) }":
+    labels:
+    - source: "function put<K extends keyof Jobs>(key: K, value: Jobs[K]) { save(key, value) }"
+      style: primary
+      start: 0
+      end: 79

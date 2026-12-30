@@ -1,5 +1,7 @@
 # Fulcrum API Worker
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-awaiting%20platform%20configuration-lightgrey)
+
 The TypeScript API Worker handles operator commands and report reads. It provides the private Capture entrypoint and hosts two SQLite Durable Objects. Catalog coordinates runs and report claims per project and environment. Facts stores deduplicated events and watermarks per scoped run.
 
 - [API Worker entrypoint](upstream/workers/api/index.ts)

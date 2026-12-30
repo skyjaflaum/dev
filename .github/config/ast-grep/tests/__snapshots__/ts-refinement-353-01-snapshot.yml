@@ -1,0 +1,130 @@
+id: ts-refinement-353-01
+snapshots:
+  const button = ((event.target)) as HTMLDivElement:
+    labels:
+    - source: ((event.target)) as HTMLDivElement
+      style: primary
+      start: 15
+      end: 49
+    - source: HTMLDivElement
+      style: secondary
+      start: 35
+      end: 49
+    - source: target
+      style: secondary
+      start: 23
+      end: 29
+    - source: event.target
+      style: secondary
+      start: 17
+      end: 29
+    - source: (event.target)
+      style: secondary
+      start: 16
+      end: 30
+    - source: ((event.target))
+      style: secondary
+      start: 15
+      end: 31
+  const button = ((event.target)).target as HTMLButtonElement:
+    labels:
+    - source: ((event.target)).target as HTMLButtonElement
+      style: primary
+      start: 15
+      end: 59
+    - source: HTMLButtonElement
+      style: secondary
+      start: 42
+      end: 59
+    - source: target
+      style: secondary
+      start: 32
+      end: 38
+    - source: ((event.target)).target
+      style: secondary
+      start: 15
+      end: 38
+  const button = (event.target) as HTMLDivElement:
+    labels:
+    - source: (event.target) as HTMLDivElement
+      style: primary
+      start: 15
+      end: 47
+    - source: HTMLDivElement
+      style: secondary
+      start: 33
+      end: 47
+    - source: target
+      style: secondary
+      start: 22
+      end: 28
+    - source: event.target
+      style: secondary
+      start: 16
+      end: 28
+    - source: (event.target)
+      style: secondary
+      start: 15
+      end: 29
+  const button = <HTMLButtonElement>(event.target):
+    labels:
+    - source: <HTMLButtonElement>(event.target)
+      style: primary
+      start: 15
+      end: 48
+    - source: HTMLButtonElement
+      style: secondary
+      start: 16
+      end: 33
+    - source: <HTMLButtonElement>
+      style: secondary
+      start: 15
+      end: 34
+    - source: target
+      style: secondary
+      start: 41
+      end: 47
+    - source: event.target
+      style: secondary
+      start: 35
+      end: 47
+    - source: (event.target)
+      style: secondary
+      start: 34
+      end: 48
+  const button = event.target as HTMLButtonElement:
+    labels:
+    - source: event.target as HTMLButtonElement
+      style: primary
+      start: 15
+      end: 48
+    - source: HTMLButtonElement
+      style: secondary
+      start: 31
+      end: 48
+    - source: target
+      style: secondary
+      start: 21
+      end: 27
+    - source: event.target
+      style: secondary
+      start: 15
+      end: 27
+  const button = make().target as HTMLButtonElement:
+    labels:
+    - source: make().target as HTMLButtonElement
+      style: primary
+      start: 15
+      end: 49
+    - source: HTMLButtonElement
+      style: secondary
+      start: 32
+      end: 49
+    - source: target
+      style: secondary
+      start: 22
+      end: 28
+    - source: make().target
+      style: secondary
+      start: 15
+      end: 28

@@ -1,0 +1,9 @@
+id: ts-refinement-335-01
+valid:
+  - "declare enum E { A }"
+  - "declare namespace Ext { enum E { A } }"
+  - "const Mode = { Read: 'read' } as const"
+invalid:
+  - "enum E { A }"
+  - "export const enum E { A }"
+  - "namespace N { export enum Mode { Read = 'read' } }"
