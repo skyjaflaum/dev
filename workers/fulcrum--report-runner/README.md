@@ -23,3 +23,5 @@ The workspace check parses the original TypeScript. The two upstream tests trans
 - [Upstream ReportRunner specification](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/design/phase-04-worker-specs.md)
 - [Upstream observation requirements](https://github.com/aRustyDev/cflag/blob/515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53/docs/design/observability.md#obs-runner-poc)
 - [Original MIT license](LICENSE)
+- [Query Runner and report jobs](docs/query-runner.md)
+- [Report results and checks](docs/report-results.md)
