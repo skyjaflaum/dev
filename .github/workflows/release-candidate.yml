@@ -106,6 +106,8 @@ jobs:
         with:
           node-version: '26.14.0'
           package-manager-cache: false
+      - name: Verify Tenjin Gateway Metrics offline
+        run: env -i PATH="$PATH" python3 -B -S -m unittest -v ci.tenjin.metrics.test_diagnostics
       - run: node --test ci/*.test.mjs
       - name: Lint workflows
         run: |
