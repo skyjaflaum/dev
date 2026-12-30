@@ -1,0 +1,11 @@
+{
+  "name": "@skyaflaum/mapi-kratos-stage-input-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check upstream/src/workers/kratos/race-stage-input-fixture.mjs && node --check upstream/src/workers/kratos/race-stage-input.mjs && node --check upstream/src/workers/kratos/race-case-register.mjs && node --check upstream/src/workers/kratos/stage-a-lanes.mjs && node --check upstream/src/workers/kratos/prototype-scope.mjs && node --check upstream/src/workers/kratos/scoped-browser.mjs && node --check upstream/src/workers/kratos/browser-adapter.mjs && node --check upstream/src/workers/kratos/session-authority.mjs && node --check upstream/src/workers/kratos/telemetry.mjs && node --check upstream/src/workers/kratos/race-stage-input.test.mjs",
+    "test:workerd": "node upstream/src/workers/kratos/race-stage-input.test.mjs"
+  }
+}
