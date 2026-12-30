@@ -1,5 +1,7 @@
 # Deja Gateway Worker
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-awaiting%20platform%20configuration-lightgrey)
+
 Gateway routes status, monitoring, and operations API requests through service bindings. It checks identity for UI and preview routing, applies role checks to admin requests, and strips reusable Access headers before forwarding. The JavaScript runtime uses the pinned TypeScript entrypoint and shared API scope classifier.
 
 ## Local checks

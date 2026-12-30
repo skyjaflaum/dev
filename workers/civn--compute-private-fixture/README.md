@@ -1,5 +1,7 @@
 # Civ n Compute private gateway fixture
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 This local fixture preserves the TypeScript Compute Worker and its private gateway and runner lifecycle tests
 from Terrapod revision `45257031c7e3a568147af6ff154d0b0cb689fdac`. The
 [upstream license](LICENSE) is MPL-2.0. The original tests bundle the three source files and replace

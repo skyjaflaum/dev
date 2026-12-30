@@ -1,5 +1,7 @@
 # Deja CAS helper
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-awaiting%20platform%20configuration-lightgrey)
+
 The private TypeScript CAS helper runs an approved, versioned HTTP check on behalf of Deja Probe. It reads the saved check from D1 and handles the CAS ticket exchange using the provider and target approved by the endpoint registry.
 
 - [Worker entrypoint](upstream/apps/probe/src/cas-worker.ts)
