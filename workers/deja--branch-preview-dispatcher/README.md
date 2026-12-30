@@ -1,0 +1,15 @@
+# Deja controller Branch Preview Dispatcher
+
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
+This Worker evaluates preview selectors against the controller’s flag catalog. The two original tests exercise the distinction between an absent selector (404) and a failed evaluation (503). They also check that a synthetic verification request cannot succeed when the active flag is absent.
+
+After installing the repository’s frozen lock, run the original tests in an environment that denies sockets.
+
+```sh
+npm run test:original --workspace @skyaflaum/deja-branch-preview-dispatcher
+```
+
+The tests call the Worker directly with synthetic requests and in-memory flag bindings. The runtime supports private service authentication. This workspace contains no serving configuration and keeps the tests opt-in.
+
+The [original entrypoint](upstream/runtime/dispatcher.ts), [tests](upstream/runtime/dispatcher.test.mjs) and [test helper](upstream/src/verify-candidate.mjs) are from Status commit `1d04ccca2b7407f7c498922dc1eb4970f8998972`. The [original component MIT license](LICENSE) applies.

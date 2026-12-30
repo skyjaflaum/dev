@@ -1,0 +1,15 @@
+{
+  "name": "@skyaflaum/deja-branch-preview-dispatcher",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": "./upstream/runtime/dispatcher.ts",
+  "scripts": {
+    "check": "node --check upstream/runtime/dispatcher.ts",
+    "test:original": "node --test upstream/runtime/dispatcher.test.mjs"
+  },
+  "dependencies": {
+    "jose": "6.2.12"
+  }
+}
