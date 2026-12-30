@@ -6,7 +6,7 @@ Background handles Queue hints for scoped dispatch and runs scheduled repair for
 
 ## Source ownership
 
-The Aethersprite upstream outbound maintainers own the shared database adapter, MLflow store, origin adapter, and observability helper. This workspace temporarily carries byte-identical copies to keep the pinned imports intact. Coordinate changes through the upstream owner and verify Producer and Background parity before updating these files.
+The Aethersprite upstream outbound maintainers own the shared database adapter, MLflow store, origin adapter, and observability helper. This workspace carries byte-identical copies to keep the pinned imports intact.
 
 ## Local checks
 
