@@ -4,8 +4,8 @@ import { tap } from 'node:test/reporters';
 import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
-const mode = args.length === 0 ? 'helper' : args.length === 1 && ['--dispatch', '--dispatch-ambiguous', '--dispatch-permit-fence', '--dispatch-retry', '--dispatch-settlement-once', '--dispatch-wire-bytes', '--queue', '--outbound', '--outbound-http-400', '--outbound-response-bound', '--safety'].includes(args[0]) ? args[0].slice(2) : null;
-assert.ok(mode, 'Usage: run-helpers.mjs [--dispatch|--dispatch-ambiguous|--dispatch-permit-fence|--dispatch-retry|--dispatch-settlement-once|--dispatch-wire-bytes|--queue|--outbound|--outbound-http-400|--outbound-response-bound|--safety]');
+const mode = args.length === 0 ? 'helper' : args.length === 1 && ['--dispatch', '--dispatch-ambiguous', '--dispatch-permit-fence', '--dispatch-retry', '--dispatch-settlement-once', '--dispatch-wire-bytes', '--queue', '--outbound', '--outbound-http-400', '--outbound-response-bound', '--outbound-signer-hold', '--safety'].includes(args[0]) ? args[0].slice(2) : null;
+assert.ok(mode, 'Usage: run-helpers.mjs [--dispatch|--dispatch-ambiguous|--dispatch-permit-fence|--dispatch-retry|--dispatch-settlement-once|--dispatch-wire-bytes|--queue|--outbound|--outbound-http-400|--outbound-response-bound|--outbound-signer-hold|--safety]');
 
 for (const permission of ['net', 'fs.write', 'child']) {
   assert.equal(process.permission.has(permission), false);
@@ -42,10 +42,11 @@ const queueExpected = [
 ];
 const outboundResponseBoundCase = 'signs original bytes with the exact version and bounds the response';
 const outboundHttp400Case = 'HTTP 400 settles as failed and retains the failed telemetry outcome';
+const outboundSignerHoldCase = 'denied, unavailable, malformed and wrong-version signer results are held before send';
 const outboundExpected = [
   outboundResponseBoundCase,
   outboundHttp400Case,
-  'denied, unavailable, malformed and wrong-version signer results are held before send',
+  outboundSignerHoldCase,
   'foreign scope, changed route, wrong leaf and missing bindings hold without I/O',
   'a stale lease cannot send, and receiver ambiguity has no settlement',
 ];
@@ -95,6 +96,10 @@ const modes = {
   },
   'outbound-response-bound': {
     selected: [outboundResponseBoundCase],
+    files: ['dispatch.test.mjs'],
+  },
+  'outbound-signer-hold': {
+    selected: [outboundSignerHoldCase],
     files: ['dispatch.test.mjs'],
   },
   safety: {
