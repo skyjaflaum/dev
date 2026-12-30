@@ -47,3 +47,15 @@ npm run test:lifecycle
 The suites check abandoned release cleanup and retry markers, retained release grace periods and protection of active releases, and branch retirement after propagation. They use an in-memory inventory and injected clocks and callbacks. Callback assertions check the order and outcome of simulated operations. These tests make no provider requests and change no flags, bindings, or resources.
 
 The six source files come from the same Status commit and source directory. The opt-in suffix keeps these cases outside ordinary Product discovery. Node permissions allow local reads only, and migration qualification also denies OS sockets.
+
+## Release coordination and recovery
+
+From this directory with Node.js 26 and npm, run the six release-coordinator cases and three candidate-recovery cases.
+
+```sh
+npm run test:recovery
+```
+
+The cases cover resource inventory recorded before activation, interrupted activation, changed or deleted branch heads, and retries that reuse a prepared or active release. They share the synthetic installation setup and supply in-memory stores and callbacks for preparing, activating, and checking published candidates. The command exercises local fixture behavior with read-only Node permissions. Migration qualification also denies OS sockets.
+
+The four source and test files come from the Status commit and source directory listed above. The `.test.fixture.mjs` suffix keeps the cases opt-in. The Preview Worker and its serving observations have separate qualification.
