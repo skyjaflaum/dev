@@ -4,7 +4,7 @@ The [Documentation workflow](https://github.com/skyjaflaum/dev/blob/main/.github
 
 A `bundle.json` records the inputs to a documentation packet and the artifacts it contains. Run `python3 -I docs/src/ci/check-docs.py` from the repository root to validate bundle references under `docs/`, `diagrams/`, `.agents/plans/`, and `.github/workflows/`. Relative references in `inputs` and `artifacts` must point to tracked files or directories.
 
-Lychee checks links and anchors in the rendered book and in source Markdown at the repository root, under `docs/`, `diagrams/`, `.agents/plans/`, and `.github/workflows/`, and in each Worker README. CI checks this repository's GitHub `blob/main` and `tree/main` links against the checked-out commit and reports results in the job summary. The [Lychee configuration](https://github.com/skyjaflaum/dev/blob/main/.github/config/lychee.toml) controls input exclusions and the one-day response cache. To check rendered links locally without network requests, build the book and run Lychee 0.25.0 from the repository root.
+Lychee checks links and anchors in the rendered book, root Markdown, Worker READMEs, scoped `AGENTS.md` files, and Markdown under `docs/`, `diagrams/`, `.agents/plans/`, `.agents/skills/`, and `.github/workflows/`. CI checks this repository's GitHub `blob/main` and `tree/main` links against the checked-out commit and reports results in the job summary. The [Lychee configuration](https://github.com/skyjaflaum/dev/blob/main/.github/config/lychee.toml) controls input exclusions and the one-day response cache. To check rendered links locally without network requests, build the book and run Lychee 0.25.0 from the repository root.
 
 ```sh
 mdbook build docs

@@ -49,7 +49,8 @@ jobs:
             --remap "$LYCHEE_REMAP" --hidden --extensions md,mdx,markdown
             --exclude-path '(^|/)docs/book(/|$)'
             '*.md' '*.mdx' '*.markdown' docs 'diagrams/**/*'
-            '.agents/plans/**/*' .github/workflows 'workers/*/[Rr][Ee][Aa][Dd][Mm][Ee].*'
+            '**/AGENTS.md' '.agents/plans/**/*' '.agents/skills/**/*'
+            .github/workflows 'workers/*/[Rr][Ee][Aa][Dd][Mm][Ee].*'
       - name: Check rendered book links and anchors
         if: ${{ !cancelled() && steps.book.outcome == 'success' }}
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
