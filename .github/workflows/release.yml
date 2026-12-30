@@ -1,0 +1,36 @@
+name: GitHub Worker Release
+
+on:
+  push:
+    tags: ['*/v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.repository == 'skyjaflaum/dev' && vars.WORKER_RELEASE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: worker-release
+    concurrency:
+      group: github-release-${{ github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/node-bootstrap
+        with:
+          install: 'false'
+      - id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.WORKER_RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.WORKER_RELEASE_APP_PRIVATE_KEY }}
+          permission-actions: read
+          permission-contents: write
+      - env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: node ci/release.mjs release "$GITHUB_REF_NAME" qualified

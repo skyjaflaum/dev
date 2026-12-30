@@ -1,0 +1,186 @@
+id: ts-refinement-011-02
+snapshots:
+  "type Alias<T> = Pick<T, Exclude<keyof T, \"secret\">>":
+    labels:
+    - source: Pick<T, Exclude<keyof T, "secret">>
+      style: primary
+      start: 16
+      end: 51
+    - source: T
+      style: secondary
+      start: 21
+      end: 22
+    - source: <T, Exclude<keyof T, "secret">>
+      style: secondary
+      start: 20
+      end: 51
+    - source: Exclude
+      style: secondary
+      start: 24
+      end: 31
+    - source: T
+      style: secondary
+      start: 38
+      end: 39
+    - source: keyof T
+      style: secondary
+      start: 32
+      end: 39
+    - source: "\"secret\""
+      style: secondary
+      start: 41
+      end: 49
+    - source: <keyof T, "secret">
+      style: secondary
+      start: 31
+      end: 50
+    - source: Exclude<keyof T, "secret">
+      style: secondary
+      start: 24
+      end: 50
+    - source: Exclude<keyof T, "secret">
+      style: secondary
+      start: 24
+      end: 50
+    - source: Pick
+      style: secondary
+      start: 16
+      end: 20
+  "type Alias<T> = Pick<T, Exclude<keyof T, \"secret\">> | T":
+    labels:
+    - source: Pick<T, Exclude<keyof T, "secret">>
+      style: primary
+      start: 16
+      end: 51
+    - source: T
+      style: secondary
+      start: 21
+      end: 22
+    - source: <T, Exclude<keyof T, "secret">>
+      style: secondary
+      start: 20
+      end: 51
+    - source: Exclude
+      style: secondary
+      start: 24
+      end: 31
+    - source: T
+      style: secondary
+      start: 38
+      end: 39
+    - source: keyof T
+      style: secondary
+      start: 32
+      end: 39
+    - source: "\"secret\""
+      style: secondary
+      start: 41
+      end: 49
+    - source: <keyof T, "secret">
+      style: secondary
+      start: 31
+      end: 50
+    - source: Exclude<keyof T, "secret">
+      style: secondary
+      start: 24
+      end: 50
+    - source: Exclude<keyof T, "secret">
+      style: secondary
+      start: 24
+      end: 50
+    - source: Pick
+      style: secondary
+      start: 16
+      end: 20
+  "type Alias<T> = Pick<Wrapper<T>, /* comment */ Exclude<keyof /* comment */ Wrapper<T>, \"x\">>":
+    labels:
+    - source: Pick<Wrapper<T>, /* comment */ Exclude<keyof /* comment */ Wrapper<T>, "x">>
+      style: primary
+      start: 16
+      end: 92
+    - source: Wrapper<T>
+      style: secondary
+      start: 21
+      end: 31
+    - source: <Wrapper<T>, /* comment */ Exclude<keyof /* comment */ Wrapper<T>, "x">>
+      style: secondary
+      start: 20
+      end: 92
+    - source: Exclude
+      style: secondary
+      start: 47
+      end: 54
+    - source: Wrapper<T>
+      style: secondary
+      start: 75
+      end: 85
+    - source: keyof /* comment */ Wrapper<T>
+      style: secondary
+      start: 55
+      end: 85
+    - source: "\"x\""
+      style: secondary
+      start: 87
+      end: 90
+    - source: <keyof /* comment */ Wrapper<T>, "x">
+      style: secondary
+      start: 54
+      end: 91
+    - source: Exclude<keyof /* comment */ Wrapper<T>, "x">
+      style: secondary
+      start: 47
+      end: 91
+    - source: Exclude<keyof /* comment */ Wrapper<T>, "x">
+      style: secondary
+      start: 47
+      end: 91
+    - source: Pick
+      style: secondary
+      start: 16
+      end: 20
+  "type P<T> = Pick<T, /*x*/ Exclude<keyof T, \"x\">>":
+    labels:
+    - source: Pick<T, /*x*/ Exclude<keyof T, "x">>
+      style: primary
+      start: 12
+      end: 48
+    - source: T
+      style: secondary
+      start: 17
+      end: 18
+    - source: <T, /*x*/ Exclude<keyof T, "x">>
+      style: secondary
+      start: 16
+      end: 48
+    - source: Exclude
+      style: secondary
+      start: 26
+      end: 33
+    - source: T
+      style: secondary
+      start: 40
+      end: 41
+    - source: keyof T
+      style: secondary
+      start: 34
+      end: 41
+    - source: "\"x\""
+      style: secondary
+      start: 43
+      end: 46
+    - source: <keyof T, "x">
+      style: secondary
+      start: 33
+      end: 47
+    - source: Exclude<keyof T, "x">
+      style: secondary
+      start: 26
+      end: 47
+    - source: Exclude<keyof T, "x">
+      style: secondary
+      start: 26
+      end: 47
+    - source: Pick
+      style: secondary
+      start: 12
+      end: 16

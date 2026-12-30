@@ -1,0 +1,13 @@
+id: ts-refinement-123-01
+tsx:
+  omitValid: []
+  omitInvalid: []
+  addValid: []
+  addInvalid: []
+valid:
+- type InvoiceInfo = string
+- 'interface AccountEntity { id: string }'
+invalid:
+- 'type Info = { invoiceId: string }'
+- 'interface Entity { id: string }'
+- type Entity = string

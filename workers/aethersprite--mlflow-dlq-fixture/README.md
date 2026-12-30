@@ -1,5 +1,7 @@
 # Aethersprite Queue retry and dead-letter fixture
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 This fixture runs two JavaScript Workers in one workerd instance. The source Worker acknowledges a successful message and retries a deliberately failing message. The sink Worker receives that message after retry exhaustion. Both send receipts to synthetic service bindings inside Miniflare.
 
 - [Source Worker](docs/source-worker.md)

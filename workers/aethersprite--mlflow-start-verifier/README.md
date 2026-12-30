@@ -1,5 +1,7 @@
 # Aethersprite MLflow Start Verifier
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 This JavaScript Worker is a private fixture binding for Tenjin’s send-permit Worker. It checks that the presented delivery start matches a committed, current PostgreSQL attempt. The fixture returns a bounded status and leaves the ledger read-only.
 
 - [Worker entrypoint](upstream/experiments/outbound-hosted/mlflow-start-verifier.mjs)

@@ -1,0 +1,31 @@
+id: ts-refinement-252-01
+language: Json
+severity: off
+message: Check whether the package is needed at runtime before moving it to devDependencies.
+files:
+  - 'workers/example--api/package.json'
+rule:
+  kind: pair
+  has:
+    field: key
+    stopBy: neighbor
+    kind: string
+    regex: '^"(typescript|@types/[^"/\\]+)"$'
+  inside:
+    kind: object
+    stopBy: neighbor
+    inside:
+      kind: pair
+      field: value
+      stopBy: neighbor
+      has:
+        kind: string
+        field: key
+        stopBy: neighbor
+        regex: '^"dependencies"$'
+      inside:
+        kind: object
+        stopBy: neighbor
+        inside:
+          kind: document
+          stopBy: neighbor

@@ -1,0 +1,8 @@
+id: ts-refinement-396-02-tsx
+snapshots:
+  return new Error('missing'):
+    labels:
+    - source: return new Error('missing')
+      style: primary
+      start: 0
+      end: 27

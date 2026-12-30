@@ -1,0 +1,92 @@
+id: ts-refinement-252-01
+snapshots:
+  "{\"dependencies\":{\"@types/node\":\"^22.0.0\"}}":
+    labels:
+    - source: "\"@types/node\":\"^22.0.0\""
+      style: primary
+      start: 17
+      end: 40
+    - source: "{\"dependencies\":{\"@types/node\":\"^22.0.0\"}}"
+      style: secondary
+      start: 0
+      end: 42
+    - source: "{\"dependencies\":{\"@types/node\":\"^22.0.0\"}}"
+      style: secondary
+      start: 0
+      end: 42
+    - source: "\"dependencies\""
+      style: secondary
+      start: 1
+      end: 15
+    - source: "\"dependencies\":{\"@types/node\":\"^22.0.0\"}"
+      style: secondary
+      start: 1
+      end: 41
+    - source: "{\"@types/node\":\"^22.0.0\"}"
+      style: secondary
+      start: 16
+      end: 41
+    - source: "\"@types/node\""
+      style: secondary
+      start: 17
+      end: 30
+  "{\"dependencies\":{\"typescript\":\"^5.9.0\"}}":
+    labels:
+    - source: "\"typescript\":\"^5.9.0\""
+      style: primary
+      start: 17
+      end: 38
+    - source: "{\"dependencies\":{\"typescript\":\"^5.9.0\"}}"
+      style: secondary
+      start: 0
+      end: 40
+    - source: "{\"dependencies\":{\"typescript\":\"^5.9.0\"}}"
+      style: secondary
+      start: 0
+      end: 40
+    - source: "\"dependencies\""
+      style: secondary
+      start: 1
+      end: 15
+    - source: "\"dependencies\":{\"typescript\":\"^5.9.0\"}"
+      style: secondary
+      start: 1
+      end: 39
+    - source: "{\"typescript\":\"^5.9.0\"}"
+      style: secondary
+      start: 16
+      end: 39
+    - source: "\"typescript\""
+      style: secondary
+      start: 17
+      end: 29
+  "{\"name\":\"worker\",\"dependencies\":{\"@types/scope__pkg\":\"1.0.0\"}}":
+    labels:
+    - source: "\"@types/scope__pkg\":\"1.0.0\""
+      style: primary
+      start: 33
+      end: 60
+    - source: "{\"name\":\"worker\",\"dependencies\":{\"@types/scope__pkg\":\"1.0.0\"}}"
+      style: secondary
+      start: 0
+      end: 62
+    - source: "{\"name\":\"worker\",\"dependencies\":{\"@types/scope__pkg\":\"1.0.0\"}}"
+      style: secondary
+      start: 0
+      end: 62
+    - source: "\"dependencies\""
+      style: secondary
+      start: 17
+      end: 31
+    - source: "\"dependencies\":{\"@types/scope__pkg\":\"1.0.0\"}"
+      style: secondary
+      start: 17
+      end: 61
+    - source: "{\"@types/scope__pkg\":\"1.0.0\"}"
+      style: secondary
+      start: 32
+      end: 61
+    - source: "\"@types/scope__pkg\""
+      style: secondary
+      start: 33
+      end: 52

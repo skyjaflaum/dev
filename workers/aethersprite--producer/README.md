@@ -1,5 +1,7 @@
 # Aethersprite Producer Worker
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-awaiting%20platform%20configuration-lightgrey)
+
 The Producer admits approved events for an authenticated application scope. The trial exposes the two POST aliases for /api/v1/event and returns scoped results for rejected or duplicate submissions. The pinned JavaScript entrypoint retains its relative imports and uses the ORIGIN PostgreSQL binding through the existing adapter. Its source plan keeps intent, matching, and outbox changes in the authorized transaction.
 
 ## Local validation

@@ -1,0 +1,39 @@
+id: ts-refinement-225-01
+language: TypeScript
+severity: off
+message: "Review whether Object.entries fits this key and value loop."
+files:
+  - 'workers/**/*.{ts,tsx,mts,cts}'
+  - 'packages/**/*.{ts,tsx,mts,cts}'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - kind: for_in_statement
+    - has:
+        field: operator
+        regex: ^in$
+    - has:
+        field: left
+        kind: identifier
+        pattern: $KEY
+    - has:
+        field: right
+        kind: identifier
+        pattern: $OBJ
+    - has:
+        field: body
+        has:
+          all:
+            - kind: subscript_expression
+            - has:
+                field: object
+                pattern: $OBJ
+            - has:
+                field: index
+                pattern: $KEY
+            - matches: read-access
+          stopBy:
+            matches: callable-boundary

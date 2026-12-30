@@ -1,5 +1,7 @@
 # Aethersprite Background Worker
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-awaiting%20platform%20configuration-lightgrey)
+
 Background handles Queue hints for scoped dispatch and runs scheduled repair for due work. PostgreSQL remains authoritative for send starts and settlement. Retention is deferred. The optional MLflow fixture remains off.
 
 ## Source ownership

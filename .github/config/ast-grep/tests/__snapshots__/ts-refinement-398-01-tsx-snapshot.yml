@@ -1,0 +1,12 @@
+id: ts-refinement-398-01-tsx
+snapshots:
+  "declare const runtime: string":
+    labels:
+    - source: "declare const runtime: string"
+      style: primary
+      start: 0
+      end: 29
+    - source: "const runtime: string"
+      style: secondary
+      start: 8
+      end: 29

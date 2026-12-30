@@ -1,0 +1,5 @@
+id: ts-refinement-399-01
+valid:
+  - 'declare global { interface Window {} }'
+invalid:
+  - "import type { Schema } from 'schema-lib'"

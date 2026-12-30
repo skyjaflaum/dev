@@ -1,0 +1,16 @@
+name: Set up Worker CI Node
+description: Install the pinned Node.js runtime and optionally install workspace dependencies
+inputs:
+  install:
+    description: Install locked npm workspace dependencies
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: '26.14.0'
+        package-manager-cache: false
+    - if: inputs.install == 'true'
+      shell: bash
+      run: npm ci --ignore-scripts --no-audit --no-fund

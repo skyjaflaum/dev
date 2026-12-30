@@ -1,0 +1,15 @@
+id: ts-refinement-378-01
+valid:
+  - "function nested() { const nested = require('foo'); module.exports = handler; } if (enabled) { exports.run = handler; }"
+  - "let adapter = require('./mod'); var legacy = require('./old');"
+  - "const nested = () => { const hidden = require('./mod'); return hidden; };"
+  - "const adapted = wrap(require('./mod'));"
+  - 'exports["x"] = handler;'
+invalid:
+  - "const x = 0, y = require('foo')"
+  - 'const a = require("a"), b = require("b"); module.exports = a; exports.run = b;'
+  - "const adapter: Adapter = require('./mod');"
+  - "const ready = true, adapter = require('./mod');"
+  - "const top = require('foo');"
+  - 'module.exports = handler;'
+  - 'exports.run = handler;'

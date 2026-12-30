@@ -1,0 +1,21 @@
+id: ts-refinement-335-02
+valid:
+  - 'class C { ["constructor"](public id: string) {} }'
+  - 'class C { ["constructor"](readonly id: string) {} }'
+  - "class C { constructor(ids: readonly string[]) {} }"
+  - 'class C { "constructor"(ids: readonly string[]) {} }'
+  - "class C { 'constructor'(ids: readonly string[]) {} }"
+  - "class C { constructor(x: { readonly a: string }) {} }"
+  - "class C { constructor(readonly: number) {} }"
+  - "class C { constructor(f: (id: string) => void) {} }"
+  - "const o = { constructor(x: string) {} }"
+invalid:
+  - 'class C { "constr\x75ctor"(readonly id: number) {} }'
+  - 'class C { "\u{63}onstructor"(public id: string) {} }'
+  - 'class C { "constr\u0075ctor"(public id: string) {} }'
+  - "class C { constructor(readonly id: string) {} }"
+  - 'class C { "constructor"(readonly id: string) {} }'
+  - "class C { 'constructor'(readonly id: string) {} }"
+  - "class C { constructor(public x?: number) {} }"
+  - "class C { constructor(private readonly x = 1) {} }"
+  - "class C extends Base { constructor(protected override name: string) { super() } }"

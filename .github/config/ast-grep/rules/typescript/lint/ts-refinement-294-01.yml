@@ -1,0 +1,40 @@
+id: ts-refinement-294-01
+language: TypeScript
+severity: warning
+message: "Use the lowercase primitive spelling if this reference names a built-in wrapper."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - kind: type_identifier
+    - regex: '^(String|Number|Boolean|Symbol|BigInt)$'
+    - not:
+        any:
+          - inside:
+              field: name
+              any:
+                - kind: type_alias_declaration
+                - kind: type_parameter
+                - kind: class_declaration
+                - kind: abstract_class_declaration
+                - kind: class
+                - kind: interface_declaration
+                - kind: mapped_type_clause
+              stopBy: neighbor
+          - inside:
+              kind: nested_type_identifier
+              stopBy: neighbor
+          - inside:
+              any:
+                - kind: import_specifier
+                - kind: import_clause
+                - kind: export_specifier
+              stopBy: end
+          - all:
+              - inside: { kind: infer_type }
+              - nthChild: { position: 1, ofRule: { kind: type_identifier } }

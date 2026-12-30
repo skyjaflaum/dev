@@ -1,0 +1,68 @@
+id: ts-refinement-048-01-tsx
+snapshots:
+  "function f() { const a = [/* empty */]; for(const x of list) { a.push(x) } }":
+    labels:
+    - source: for(const x of list) { a.push(x) }
+      style: primary
+      start: 40
+      end: 74
+    - source: a
+      style: secondary
+      start: 21
+      end: 22
+    - source: "[/* empty */]"
+      style: secondary
+      start: 25
+      end: 38
+    - source: a = [/* empty */]
+      style: secondary
+      start: 21
+      end: 38
+    - source: const a = [/* empty */];
+      style: secondary
+      start: 15
+      end: 39
+  "function f() { const ids = []; for (const row of rows) { ids.push(row.id); } }":
+    labels:
+    - source: for (const row of rows) { ids.push(row.id); }
+      style: primary
+      start: 31
+      end: 76
+    - source: ids
+      style: secondary
+      start: 21
+      end: 24
+    - source: "[]"
+      style: secondary
+      start: 27
+      end: 29
+    - source: ids = []
+      style: secondary
+      start: 21
+      end: 29
+    - source: const ids = [];
+      style: secondary
+      start: 15
+      end: 30
+  "function f() { let ids: number[] = []; for (const row of rows) { ids.push(row.id); } }":
+    labels:
+    - source: for (const row of rows) { ids.push(row.id); }
+      style: primary
+      start: 39
+      end: 84
+    - source: ids
+      style: secondary
+      start: 19
+      end: 22
+    - source: "[]"
+      style: secondary
+      start: 35
+      end: 37
+    - source: "ids: number[] = []"
+      style: secondary
+      start: 19
+      end: 37
+    - source: "let ids: number[] = [];"
+      style: secondary
+      start: 15
+      end: 38

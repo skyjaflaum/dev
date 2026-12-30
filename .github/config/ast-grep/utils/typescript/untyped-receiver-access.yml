@@ -1,0 +1,10 @@
+id: untyped-receiver-access
+language: TypeScript
+rule:
+  any:
+    - kind: member_expression
+    - kind: subscript_expression
+  has:
+    field: object
+    matches: any-assertion
+    stopBy: neighbor

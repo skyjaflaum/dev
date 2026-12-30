@@ -1,0 +1,11 @@
+id: nonambient-declaration
+language: TypeScript
+rule:
+  any:
+    - kind: enum_declaration
+    - kind: internal_module
+    - kind: module
+  not:
+    inside:
+      kind: ambient_declaration
+      stopBy: end

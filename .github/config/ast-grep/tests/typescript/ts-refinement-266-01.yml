@@ -1,0 +1,15 @@
+id: ts-refinement-266-01
+valid:
+  - export const value = 1
+  - export default function read() {}
+  - export default class Store {}
+  - 'export function read(): number;'
+invalid:
+  - export function readCache() {}
+  - |-
+    /** Read value. */
+    export function read() {}
+  - export type Query = string
+  - export class Store {}
+  - 'export abstract class Task { abstract step(): void }'
+  - export async function* read() { yield 1; }

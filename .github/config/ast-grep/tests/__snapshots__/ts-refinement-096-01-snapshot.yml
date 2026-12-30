@@ -1,0 +1,250 @@
+id: ts-refinement-096-01
+snapshots:
+  "const MISSING = -1; function parseCount(): number { function findJob(): number { return -1; } return MISSING; }":
+    labels:
+    - source: return -1;
+      style: primary
+      start: 81
+      end: 91
+    - source: '-'
+      style: secondary
+      start: 88
+      end: 89
+    - source: "1"
+      style: secondary
+      start: 89
+      end: 90
+    - source: "-1"
+      style: secondary
+      start: 88
+      end: 90
+    - source: findJob
+      style: secondary
+      start: 61
+      end: 68
+    - source: number
+      style: secondary
+      start: 72
+      end: 78
+    - source: ": number"
+      style: secondary
+      start: 70
+      end: 78
+    - source: "function findJob(): number { return -1; }"
+      style: secondary
+      start: 52
+      end: 93
+  "function findJob(s: string): number { return 0 }":
+    labels:
+    - source: return 0
+      style: primary
+      start: 38
+      end: 46
+    - source: "0"
+      style: secondary
+      start: 45
+      end: 46
+    - source: findJob
+      style: secondary
+      start: 9
+      end: 16
+    - source: number
+      style: secondary
+      start: 29
+      end: 35
+    - source: ": number"
+      style: secondary
+      start: 27
+      end: 35
+    - source: "function findJob(s: string): number { return 0 }"
+      style: secondary
+      start: 0
+      end: 48
+  "function findJob(s: string): string { if (bad(s)) return (''); return s }":
+    labels:
+    - source: return ('');
+      style: primary
+      start: 50
+      end: 62
+    - source: "''"
+      style: secondary
+      start: 58
+      end: 60
+    - source: ('')
+      style: secondary
+      start: 57
+      end: 61
+    - source: findJob
+      style: secondary
+      start: 9
+      end: 16
+    - source: string
+      style: secondary
+      start: 29
+      end: 35
+    - source: ": string"
+      style: secondary
+      start: 27
+      end: 35
+    - source: "function findJob(s: string): string { if (bad(s)) return (''); return s }"
+      style: secondary
+      start: 0
+      end: 73
+  "function findJob(s: string): string { if (missing(s)) return \"\"; return lookup(s) }":
+    labels:
+    - source: return "";
+      style: primary
+      start: 54
+      end: 64
+    - source: "\"\""
+      style: secondary
+      start: 61
+      end: 63
+    - source: findJob
+      style: secondary
+      start: 9
+      end: 16
+    - source: string
+      style: secondary
+      start: 29
+      end: 35
+    - source: ": string"
+      style: secondary
+      start: 27
+      end: 35
+    - source: "function findJob(s: string): string { if (missing(s)) return \"\"; return lookup(s) }"
+      style: secondary
+      start: 0
+      end: 83
+  "function findJob(s: string): string { return '' }":
+    labels:
+    - source: return ''
+      style: primary
+      start: 38
+      end: 47
+    - source: "''"
+      style: secondary
+      start: 45
+      end: 47
+    - source: findJob
+      style: secondary
+      start: 9
+      end: 16
+    - source: string
+      style: secondary
+      start: 29
+      end: 35
+    - source: ": string"
+      style: secondary
+      start: 27
+      end: 35
+    - source: "function findJob(s: string): string { return '' }"
+      style: secondary
+      start: 0
+      end: 49
+  "function parseCount(): (number) { return (-1) }":
+    labels:
+    - source: return (-1)
+      style: primary
+      start: 34
+      end: 45
+    - source: '-'
+      style: secondary
+      start: 42
+      end: 43
+    - source: "1"
+      style: secondary
+      start: 43
+      end: 44
+    - source: "-1"
+      style: secondary
+      start: 42
+      end: 44
+    - source: (-1)
+      style: secondary
+      start: 41
+      end: 45
+    - source: parseCount
+      style: secondary
+      start: 9
+      end: 19
+    - source: number
+      style: secondary
+      start: 24
+      end: 30
+    - source: (number)
+      style: secondary
+      start: 23
+      end: 31
+    - source: ": (number)"
+      style: secondary
+      start: 21
+      end: 31
+    - source: "function parseCount(): (number) { return (-1) }"
+      style: secondary
+      start: 0
+      end: 47
+  "function parseCount(s: string): number { if (bad(s)) return (0); return 1 }":
+    labels:
+    - source: return (0);
+      style: primary
+      start: 53
+      end: 64
+    - source: "0"
+      style: secondary
+      start: 61
+      end: 62
+    - source: (0)
+      style: secondary
+      start: 60
+      end: 63
+    - source: parseCount
+      style: secondary
+      start: 9
+      end: 19
+    - source: number
+      style: secondary
+      start: 32
+      end: 38
+    - source: ": number"
+      style: secondary
+      start: 30
+      end: 38
+    - source: "function parseCount(s: string): number { if (bad(s)) return (0); return 1 }"
+      style: secondary
+      start: 0
+      end: 75
+  "function parseCount(s: string): number { if (invalid(s)) return -1; return count(s) }":
+    labels:
+    - source: return -1;
+      style: primary
+      start: 57
+      end: 67
+    - source: '-'
+      style: secondary
+      start: 64
+      end: 65
+    - source: "1"
+      style: secondary
+      start: 65
+      end: 66
+    - source: "-1"
+      style: secondary
+      start: 64
+      end: 66
+    - source: parseCount
+      style: secondary
+      start: 9
+      end: 19
+    - source: number
+      style: secondary
+      start: 32
+      end: 38
+    - source: ": number"
+      style: secondary
+      start: 30
+      end: 38
+    - source: "function parseCount(s: string): number { if (invalid(s)) return -1; return count(s) }"
+      style: secondary
+      start: 0
+      end: 85

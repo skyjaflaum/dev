@@ -1,0 +1,63 @@
+{
+  "dependencies": {},
+  "integration": {
+    "thrust-space-http": {
+      "spec": "tests/thrust/space.integration.test.mjs",
+      "harness": "tests/thrust/space-harness.mjs",
+      "workers": [
+        "thrust--spike-0004-space"
+      ],
+      "inputs": [
+        "tests/thrust/space-harness.mjs",
+        "tests/thrust/package.json"
+      ]
+    },
+    "tenjin-tracking-response-loss": {
+      "spec": "tests/tenjin/tracking-loss.integration.test.mjs",
+      "harness": "tests/tenjin/tracking-loss-harness.mjs",
+      "workers": [
+        "tenjin--gateway",
+        "tenjin--core"
+      ],
+      "inputs": [
+        "tests/tenjin/p02/metric-fault-worker.mjs",
+        "tests/tenjin/p02-workerd.mjs",
+        "tests/tenjin/tracking-loss-harness.mjs",
+        "tests/tenjin/qualification/tenjin-verify-observations.mjs",
+        "tests/tenjin/p02-sdk.mjs",
+        "ci/tenjin/qualify.sh",
+        "ci/tenjin/observation-verdict.py",
+        "ci/tenjin/toolkit/package.json",
+        "ci/tenjin/toolkit/package-lock.json"
+      ]
+    }
+  },
+  "e2e": {
+    "tenjin-p02-tracking": {
+      "spec": "tests/tenjin/p02-tracking.spec.mjs",
+      "harness": "tests/tenjin/p02-workerd.mjs",
+      "workers": [
+        "tenjin--gateway",
+        "tenjin--core"
+      ],
+      "inputs": [
+        "tests/tenjin/p02/**",
+        "tests/tenjin/p02-workerd.mjs",
+        "tests/tenjin/p02-sdk.mjs",
+        "tests/tenjin/qualification/tenjin-qualify-p02.mjs",
+        "tests/tenjin/qualification/tenjin-verify-observations.mjs",
+        "tests/tenjin/p02-sdk.mjs",
+        "ci/tenjin/qualify.sh",
+        "ci/tenjin/observation-verdict.py",
+        "ci/tenjin/toolkit/package.json",
+        "ci/tenjin/toolkit/package-lock.json",
+        "ci/tenjin/p02-verdict.py",
+        "ci/tenjin/wheels-linux-arm64.lock"
+      ],
+      "runner": "node"
+    }
+  },
+  "release": {
+    "tenjin--core": { "name": "@skyjaflaum/tenjin-core", "slug": "tenjin-core" }
+  }
+}

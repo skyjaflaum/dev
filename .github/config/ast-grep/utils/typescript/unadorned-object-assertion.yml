@@ -1,0 +1,21 @@
+id: unadorned-object-assertion
+language: TypeScript
+rule:
+  any:
+    - kind: as_expression
+      has: { matches: object-literal, stopBy: neighbor }
+      not:
+        has: { regex: '^const$', stopBy: neighbor }
+    - kind: type_assertion
+      has: { matches: object-literal, stopBy: neighbor }
+      not:
+        has:
+          kind: type_arguments
+          has: { regex: '^const$', stopBy: neighbor }
+          stopBy: neighbor
+utils:
+  object-literal:
+    any:
+      - kind: object
+      - kind: parenthesized_expression
+        has: { matches: object-literal, stopBy: neighbor }
