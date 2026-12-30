@@ -16,10 +16,4 @@ The original direct test uses a synthetic operator mock. It checks the fixed pro
 
 Run the original `capacity-operator-workerd.test.mjs` separately in a disposable Linux guest with loopback only and zero configured NICs, host shares or socket devices. Place the exact original test beside the pinned proxy in guest scratch. Resolve its import from verified Miniflare `5.20261118.0-beta` and verify workerd and its Linux ARM64 binary at `1.20261118.1`. The witness checks delegation to a synthetic named service, the projected success and denial responses, and wrong-port rejection. Success prints `PASS local workerd operator bridge private RPC and status projection`. Actual operator access, provisioning receipts and authoritative session reads require independent evidence.
 
-Capture only the fixed marker or a redacted failure category. Verify that the witness disposes its local workerd instance. On success or interruption, stop any remaining processes owned by the run and verify removal of the guest and host scratch. Retain the staged worktree, recovery patch and redacted receipt.
-
-## Observation and recovery
-
-Prepare the Kratos Control and Reader observations under OBS-v1 and verify each matching task, candidate and local configuration before refinement. Keep coverage unchanged until independent review accepts the scoped evidence and cleanup. Serving remains held pending its own authorization and deployed evidence.
-
-If an exact tool archive or import path is unavailable, preserve the direct test result and hold the named RPC witness. Restore the approved pin and retry in fresh scratch after verifying cleanup. If the run reaches an actual operator binding or encounters credential material, stop the affected lane and give the coordinator a redacted account before any retry.
+Witness teardown includes the local workerd instance, guest, and scratch. The direct test and named RPC witness supply distinct evidence. Serving remains held pending its own authorization and deployed evidence.
