@@ -12,6 +12,7 @@
   },
   "include": [
     "upstream/apps/worker/src/**/*.ts",
-    "upstream/apps/gateway/api.ts"
+    "upstream/apps/gateway/api.ts",
+    "upstream/apps/gateway/assets.ts"
   ]
 }
