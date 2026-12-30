@@ -193,3 +193,15 @@ Copied byte-for-byte from Hestia at commit `45257031c7e3a568147af6ff154d0b0cb689
 
 - `cloudflare-poc/test/configure.test.mjs` (blob `9aab3d83eb4be79126a25f1845648a48d26ba84f`)
 - `cloudflare-poc/test/configure-handoff.test.mjs` (blob `276dba832a51e8643c652ab3b13ae342354907a7`)
+
+## CLI identity and SAML state
+
+Run the four integration cases from `workers/civn--control` with Node 26.14.0 and the repository lockfile dependencies installed, including esbuild 0.27.7 and Miniflare 5.20261118.0-beta.
+
+```sh
+node --test --test-concurrency=1 --test-timeout=40000 test/identity.test.mjs
+```
+
+The cases cover loopback redirect validation, browser-bound login state, authorization code consumption, token revocation, PKCE rejection, and SAML browser state and assertion replay. They use local Workerd, disposable D1 with the base Control and identity migrations, and a synthetic SAML Helper binding. The fixture disposes Miniflare after the suite. Run with loopback access and external egress denied. The existing `test/*.test.mjs` selector includes this file.
+
+Copied byte-for-byte from Hestia's `cloudflare-poc/test/identity.test.mjs` at commit `45257031c7e3a568147af6ff154d0b0cb689fdac` (blob `5c8043e6bfa14b4ead7396914536f84dfc5fc580`) under the [MPL-2.0 license](../LICENSE).
