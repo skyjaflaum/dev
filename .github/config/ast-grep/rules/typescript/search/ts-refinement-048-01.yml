@@ -1,0 +1,39 @@
+id: ts-refinement-048-01
+language: TypeScript
+severity: off
+message: "Review append-only mapping loops for a map expression."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - pattern: 'for (const $ITEM of $SOURCE) { $ARR.push($VALUE) }'
+    - not:
+        pattern: 'for (const $ITEM of $SOURCE) { $ARR.push(...$$$VALUES) }'
+    - not:
+        pattern: 'for (const $ARR of $SOURCE) { $ARR.push($VALUE) }'
+    - not:
+        pattern: 'for await (const $ITEM of $SOURCE) { $ARR.push($VALUE) }'
+    - follows:
+        kind: lexical_declaration
+        has:
+          kind: variable_declarator
+          all:
+            - has:
+                field: name
+                kind: identifier
+                pattern: $ARR
+                stopBy: neighbor
+            - has:
+                field: value
+                matches: empty-array
+                stopBy: neighbor
+          stopBy: neighbor
+        stopBy: neighbor
+constraints:
+  ARR: {kind: identifier}
+  ITEM: {kind: identifier}

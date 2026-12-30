@@ -1,0 +1,26 @@
+id: ts-refinement-142-01-tsx
+snapshots:
+  export const event = ((payload as unknown) as Event):
+    labels:
+    - source: (payload as unknown) as Event
+      style: primary
+      start: 22
+      end: 51
+  export const event = payload as unknown as Event:
+    labels:
+    - source: payload as unknown as Event
+      style: primary
+      start: 21
+      end: 48
+  export const item = ((data as unknown as A) as B):
+    labels:
+    - source: (data as unknown as A) as B
+      style: primary
+      start: 21
+      end: 48
+  export const item = data as unknown as A as any as B:
+    labels:
+    - source: data as unknown as A as any as B
+      style: primary
+      start: 20
+      end: 52

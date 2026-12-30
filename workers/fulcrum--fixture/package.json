@@ -1,0 +1,22 @@
+{
+  "name": "@skyaflaum/fulcrum-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "26.14.0"
+  },
+  "scripts": {
+    "check": "node --check upstream/workers/fixture/index.ts && node --check upstream/workers/fixture/actions.ts && node --check upstream/workers/fixture/assignment.ts && node --check upstream/workers/fixture/managed.ts && node --check upstream/workers/fixture/pilot.ts && node --check upstream/workers/names.ts && node --check upstream/packages/sdk/index.ts && node --check upstream/scripts/fixture-observability-test.mjs",
+    "typecheck": "tsc --project tsconfig.json",
+    "test": "node --permission --allow-fs-read=. --allow-fs-read=../../node_modules/typescript upstream/scripts/fixture-observability-test.mjs"
+  },
+  "dependencies": {
+    "jose": "6.2.19"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261128.1",
+    "typescript": "5.9.3"
+  }
+}

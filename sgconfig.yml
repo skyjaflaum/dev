@@ -1,0 +1,7 @@
+ruleDirs:
+  - .github/config/ast-grep/rules
+utilDirs:
+  - .github/config/ast-grep/utils
+testConfigs:
+  - testDir: .github/config/ast-grep/tests
+    snapshotDir: __snapshots__

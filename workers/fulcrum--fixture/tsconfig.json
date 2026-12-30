@@ -1,0 +1,7 @@
+{
+  "extends": "../fulcrum--api/tsconfig.json",
+  "compilerOptions": {
+    "rootDirs": ["upstream", "types"]
+  },
+  "files": ["upstream/workers/fixture/index.ts"]
+}

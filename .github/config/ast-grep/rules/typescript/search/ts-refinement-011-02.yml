@@ -1,0 +1,54 @@
+id: ts-refinement-011-02
+language: TypeScript
+severity: off
+message: Review whether this expanded projection can use Omit.
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: generic_type
+  has:
+    field: name
+    kind: type_identifier
+    regex: '^Pick$'
+  all:
+    - has:
+        field: type_arguments
+        matches: two-arguments
+        has:
+          nthChild: {position: 1, ofRule: {not: {kind: comment}}}
+          pattern: $SOURCE
+    - has:
+        field: type_arguments
+        has:
+          nthChild: {position: 2, ofRule: {not: {kind: comment}}}
+          matches: exclusion
+utils:
+  two-arguments:
+    kind: type_arguments
+    not:
+      has:
+        nthChild: {position: 3, ofRule: {not: {kind: comment}}}
+  exclusion:
+    kind: generic_type
+    all:
+      - has:
+          field: name
+          kind: type_identifier
+          regex: '^Exclude$'
+      - has:
+          field: type_arguments
+          matches: two-arguments
+          all:
+            - has:
+                nthChild: {position: 1, ofRule: {not: {kind: comment}}}
+                kind: index_type_query
+                has:
+                  pattern: $SOURCE
+                  not: {kind: comment}
+            - has:
+                nthChild: {position: 2, ofRule: {not: {kind: comment}}}

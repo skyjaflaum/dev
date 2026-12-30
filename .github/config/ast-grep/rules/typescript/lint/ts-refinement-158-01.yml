@@ -1,0 +1,19 @@
+id: ts-refinement-158-01
+language: TypeScript
+severity: warning
+message: "Use unknown and narrow the value, or document why this explicit any is needed."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: predefined_type
+  matches: explicit-any
+  not:
+    any:
+      - matches: direct-any-return
+      - matches: direct-any-catch
+      - matches: direct-union-top-type

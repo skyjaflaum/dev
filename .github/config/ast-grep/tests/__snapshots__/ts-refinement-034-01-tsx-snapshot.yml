@@ -1,0 +1,256 @@
+id: ts-refinement-034-01-tsx
+snapshots:
+  "function f() { const a = /* init */ s.job; if (a != null) { return s.job; } }":
+    labels:
+    - source: if (a != null) { return s.job; }
+      style: primary
+      start: 43
+      end: 75
+    - source: a
+      style: secondary
+      start: 21
+      end: 22
+    - source: s.job
+      style: secondary
+      start: 36
+      end: 41
+    - source: a = /* init */ s.job
+      style: secondary
+      start: 21
+      end: 41
+    - source: const a = /* init */ s.job;
+      style: secondary
+      start: 15
+      end: 42
+    - source: s.job
+      style: secondary
+      start: 67
+      end: 72
+    - source: return s.job;
+      style: secondary
+      start: 60
+      end: 73
+    - source: return s.job;
+      style: secondary
+      start: 60
+      end: 73
+  "function f() { const a = s.job; /* immediately before */ if (a != null) { return s.job; } }":
+    labels:
+    - source: if (a != null) { return s.job; }
+      style: primary
+      start: 57
+      end: 89
+    - source: a
+      style: secondary
+      start: 21
+      end: 22
+    - source: s.job
+      style: secondary
+      start: 25
+      end: 30
+    - source: a = s.job
+      style: secondary
+      start: 21
+      end: 30
+    - source: const a = s.job;
+      style: secondary
+      start: 15
+      end: 31
+    - source: /* immediately before */
+      style: secondary
+      start: 32
+      end: 56
+    - source: s.job
+      style: secondary
+      start: 81
+      end: 86
+    - source: return s.job;
+      style: secondary
+      start: 74
+      end: 87
+    - source: return s.job;
+      style: secondary
+      start: 74
+      end: 87
+  "function f() { const a = s.job; /* one */ // two\n if (a != null) { return s.job; } }":
+    labels:
+    - source: if (a != null) { return s.job; }
+      style: primary
+      start: 50
+      end: 82
+    - source: a
+      style: secondary
+      start: 21
+      end: 22
+    - source: s.job
+      style: secondary
+      start: 25
+      end: 30
+    - source: a = s.job
+      style: secondary
+      start: 21
+      end: 30
+    - source: const a = s.job;
+      style: secondary
+      start: 15
+      end: 31
+    - source: /* one */
+      style: secondary
+      start: 32
+      end: 41
+    - source: // two
+      style: secondary
+      start: 42
+      end: 48
+    - source: s.job
+      style: secondary
+      start: 74
+      end: 79
+    - source: return s.job;
+      style: secondary
+      start: 67
+      end: 80
+    - source: return s.job;
+      style: secondary
+      start: 67
+      end: 80
+  "function f() { const a = s.job; // immediately before\n if (a != null) { return s.job; } }":
+    labels:
+    - source: if (a != null) { return s.job; }
+      style: primary
+      start: 55
+      end: 87
+    - source: a
+      style: secondary
+      start: 21
+      end: 22
+    - source: s.job
+      style: secondary
+      start: 25
+      end: 30
+    - source: a = s.job
+      style: secondary
+      start: 21
+      end: 30
+    - source: const a = s.job;
+      style: secondary
+      start: 15
+      end: 31
+    - source: // immediately before
+      style: secondary
+      start: 32
+      end: 53
+    - source: s.job
+      style: secondary
+      start: 79
+      end: 84
+    - source: return s.job;
+      style: secondary
+      start: 72
+      end: 85
+    - source: return s.job;
+      style: secondary
+      start: 72
+      end: 85
+  "function f() { const a = s.job; if (a != null) { /* keep */ return s.job; } }":
+    labels:
+    - source: if (a != null) { /* keep */ return s.job; }
+      style: primary
+      start: 32
+      end: 75
+    - source: a
+      style: secondary
+      start: 21
+      end: 22
+    - source: s.job
+      style: secondary
+      start: 25
+      end: 30
+    - source: a = s.job
+      style: secondary
+      start: 21
+      end: 30
+    - source: const a = s.job;
+      style: secondary
+      start: 15
+      end: 31
+    - source: s.job
+      style: secondary
+      start: 67
+      end: 72
+    - source: return s.job;
+      style: secondary
+      start: 60
+      end: 73
+    - source: return s.job;
+      style: secondary
+      start: 60
+      end: 73
+  "function f() { const a = s.job; if (a != null) { return s.job; } }":
+    labels:
+    - source: if (a != null) { return s.job; }
+      style: primary
+      start: 32
+      end: 64
+    - source: a
+      style: secondary
+      start: 21
+      end: 22
+    - source: s.job
+      style: secondary
+      start: 25
+      end: 30
+    - source: a = s.job
+      style: secondary
+      start: 21
+      end: 30
+    - source: const a = s.job;
+      style: secondary
+      start: 15
+      end: 31
+    - source: s.job
+      style: secondary
+      start: 56
+      end: 61
+    - source: return s.job;
+      style: secondary
+      start: 49
+      end: 62
+    - source: return s.job;
+      style: secondary
+      start: 49
+      end: 62
+  "function f() { const a = s.job; if (a != null) { work(); if (a.ok) return s.job; } }":
+    labels:
+    - source: if (a != null) { work(); if (a.ok) return s.job; }
+      style: primary
+      start: 32
+      end: 82
+    - source: a
+      style: secondary
+      start: 21
+      end: 22
+    - source: s.job
+      style: secondary
+      start: 25
+      end: 30
+    - source: a = s.job
+      style: secondary
+      start: 21
+      end: 30
+    - source: const a = s.job;
+      style: secondary
+      start: 15
+      end: 31
+    - source: s.job
+      style: secondary
+      start: 74
+      end: 79
+    - source: return s.job;
+      style: secondary
+      start: 67
+      end: 80
+    - source: return s.job;
+      style: secondary
+      start: 67
+      end: 80

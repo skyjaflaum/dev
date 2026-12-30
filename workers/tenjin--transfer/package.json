@@ -1,0 +1,13 @@
+{
+  "name": "@skyaflaum/tenjin-transfer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "26.14.0"
+  },
+  "scripts": {
+    "check": "node --check workers/artifacts/transfer.mjs && node --check workers/artifacts/grant.mjs && node --check workers/observability.mjs && node --check tests/t04/profile.test.mjs && node --check tests/t04/external-source.mjs",
+    "test": "node --permission --allow-fs-read=. --test-isolation=none --test tests/t04/profile.test.mjs"
+  }
+}

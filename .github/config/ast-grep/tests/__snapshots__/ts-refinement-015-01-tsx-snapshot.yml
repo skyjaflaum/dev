@@ -1,0 +1,274 @@
+id: ts-refinement-015-01-tsx
+snapshots:
+  "class C { method() { if (ready) { let flag: boolean = false } } }":
+    labels:
+    - source: "flag: boolean = false"
+      style: primary
+      start: 38
+      end: 59
+    - source: boolean
+      style: secondary
+      start: 44
+      end: 51
+    - source: boolean
+      style: secondary
+      start: 44
+      end: 51
+    - source: "false"
+      style: secondary
+      start: 54
+      end: 59
+    - source: flag
+      style: secondary
+      start: 38
+      end: 42
+    - source: "method() { if (ready) { let flag: boolean = false } }"
+      style: secondary
+      start: 10
+      end: 63
+    - source: "{ let flag: boolean = false }"
+      style: secondary
+      start: 32
+      end: 61
+    - source: "let flag: boolean = false"
+      style: secondary
+      start: 34
+      end: 59
+  "class C { static { function f() { let n: number = 1 } } }":
+    labels:
+    - source: "n: number = 1"
+      style: primary
+      start: 38
+      end: 51
+    - source: number
+      style: secondary
+      start: 41
+      end: 47
+    - source: number
+      style: secondary
+      start: 41
+      end: 47
+    - source: "1"
+      style: secondary
+      start: 50
+      end: 51
+    - source: "n"
+      style: secondary
+      start: 38
+      end: 39
+    - source: "function f() { let n: number = 1 }"
+      style: secondary
+      start: 19
+      end: 53
+    - source: "{ let n: number = 1 }"
+      style: secondary
+      start: 32
+      end: 53
+    - source: "let n: number = 1"
+      style: secondary
+      start: 34
+      end: 51
+  "const f = () => { let s: string = 'hello' }":
+    labels:
+    - source: "s: string = 'hello'"
+      style: primary
+      start: 22
+      end: 41
+    - source: string
+      style: secondary
+      start: 25
+      end: 31
+    - source: string
+      style: secondary
+      start: 25
+      end: 31
+    - source: "'hello'"
+      style: secondary
+      start: 34
+      end: 41
+    - source: s
+      style: secondary
+      start: 22
+      end: 23
+    - source: "() => { let s: string = 'hello' }"
+      style: secondary
+      start: 10
+      end: 43
+    - source: "{ let s: string = 'hello' }"
+      style: secondary
+      start: 16
+      end: 43
+    - source: "let s: string = 'hello'"
+      style: secondary
+      start: 18
+      end: 41
+  "function f() { let n: number = 3 }":
+    labels:
+    - source: "n: number = 3"
+      style: primary
+      start: 19
+      end: 32
+    - source: number
+      style: secondary
+      start: 22
+      end: 28
+    - source: number
+      style: secondary
+      start: 22
+      end: 28
+    - source: "3"
+      style: secondary
+      start: 31
+      end: 32
+    - source: "n"
+      style: secondary
+      start: 19
+      end: 20
+    - source: "function f() { let n: number = 3 }"
+      style: secondary
+      start: 0
+      end: 34
+    - source: "{ let n: number = 3 }"
+      style: secondary
+      start: 13
+      end: 34
+    - source: "let n: number = 3"
+      style: secondary
+      start: 15
+      end: 32
+  "function f(value: string) { switch (value) { case 'a': let item: string = 'value'; break } }":
+    labels:
+    - source: "item: string = 'value'"
+      style: primary
+      start: 59
+      end: 81
+    - source: string
+      style: secondary
+      start: 65
+      end: 71
+    - source: string
+      style: secondary
+      start: 65
+      end: 71
+    - source: "'value'"
+      style: secondary
+      start: 74
+      end: 81
+    - source: item
+      style: secondary
+      start: 59
+      end: 63
+    - source: "function f(value: string) { switch (value) { case 'a': let item: string = 'value'; break } }"
+      style: secondary
+      start: 0
+      end: 92
+    - source: "case 'a': let item: string = 'value'; break"
+      style: secondary
+      start: 45
+      end: 88
+    - source: "let item: string = 'value';"
+      style: secondary
+      start: 55
+      end: 82
+  "function f(value: string) { switch (value) { default: let item: string = 'value' } }":
+    labels:
+    - source: "item: string = 'value'"
+      style: primary
+      start: 58
+      end: 80
+    - source: string
+      style: secondary
+      start: 64
+      end: 70
+    - source: string
+      style: secondary
+      start: 64
+      end: 70
+    - source: "'value'"
+      style: secondary
+      start: 73
+      end: 80
+    - source: item
+      style: secondary
+      start: 58
+      end: 62
+    - source: "function f(value: string) { switch (value) { default: let item: string = 'value' } }"
+      style: secondary
+      start: 0
+      end: 84
+    - source: "default: let item: string = 'value'"
+      style: secondary
+      start: 45
+      end: 80
+    - source: "let item: string = 'value'"
+      style: secondary
+      start: 54
+      end: 80
+  "function factory() { class C { m() { let x: boolean = true } } }":
+    labels:
+    - source: "x: boolean = true"
+      style: primary
+      start: 41
+      end: 58
+    - source: boolean
+      style: secondary
+      start: 44
+      end: 51
+    - source: boolean
+      style: secondary
+      start: 44
+      end: 51
+    - source: "true"
+      style: secondary
+      start: 54
+      end: 58
+    - source: x
+      style: secondary
+      start: 41
+      end: 42
+    - source: "m() { let x: boolean = true }"
+      style: secondary
+      start: 31
+      end: 60
+    - source: "{ let x: boolean = true }"
+      style: secondary
+      start: 35
+      end: 60
+    - source: "let x: boolean = true"
+      style: secondary
+      start: 37
+      end: 58
+  "function* g() { let x: boolean = true }":
+    labels:
+    - source: "x: boolean = true"
+      style: primary
+      start: 20
+      end: 37
+    - source: boolean
+      style: secondary
+      start: 23
+      end: 30
+    - source: boolean
+      style: secondary
+      start: 23
+      end: 30
+    - source: "true"
+      style: secondary
+      start: 33
+      end: 37
+    - source: x
+      style: secondary
+      start: 20
+      end: 21
+    - source: "function* g() { let x: boolean = true }"
+      style: secondary
+      start: 0
+      end: 39
+    - source: "{ let x: boolean = true }"
+      style: secondary
+      start: 14
+      end: 39
+    - source: "let x: boolean = true"
+      style: secondary
+      start: 16
+      end: 37

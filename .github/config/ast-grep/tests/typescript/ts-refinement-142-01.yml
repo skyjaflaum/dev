@@ -1,0 +1,22 @@
+id: ts-refinement-142-01
+valid:
+  - 'const event = payload as unknown as Event'
+  - 'export const event = payload as Event'
+  - 'export function f() { const event = payload as unknown as Event }'
+  - 'export const f = () => { const event = payload as unknown as Event }'
+  - 'export const event = factory(payload as unknown as Event)'
+  - 'export const event = payload as Original as Event'
+  - "export const item = wrap(data as any as A as unknown as B)"
+invalid:
+  - 'export const event = payload as unknown as Event'
+  - 'export const event = ((payload as unknown) as Event)'
+  - 'export let output = <Event><unknown>payload'
+  - 'export const event = (<unknown>payload) as Event'
+  - "export const item = data as unknown as A as any as B"
+  - "export const item = ((data as unknown as A) as B)"
+  - "export const item = <B>(<A><unknown>data)"
+tsx:
+  omitInvalid:
+    - "export const item = <B>(<A><unknown>data)"
+    - 'export let output = <Event><unknown>payload'
+    - 'export const event = (<unknown>payload) as Event'

@@ -1,0 +1,62 @@
+id: ts-refinement-085-01-tsx
+snapshots:
+  "interface A { readonly kind: 'a' | 'b' | 'c'; id: string; value?: Item | string }":
+    labels:
+    - source: "readonly kind: 'a' | 'b' | 'c'"
+      style: primary
+      start: 14
+      end: 44
+    - source: "'a' | 'b' | 'c'"
+      style: secondary
+      start: 29
+      end: 44
+    - source: "'a' | 'b' | 'c'"
+      style: secondary
+      start: 29
+      end: 44
+    - source: "{ readonly kind: 'a' | 'b' | 'c'; id: string; value?: Item | string }"
+      style: secondary
+      start: 12
+      end: 81
+    - source: Item | string
+      style: secondary
+      start: 66
+      end: 79
+    - source: Item | string
+      style: secondary
+      start: 66
+      end: 79
+    - source: "value?: Item | string"
+      style: secondary
+      start: 58
+      end: 79
+  "interface X { a: | A | B; b: | C | D }":
+    labels:
+    - source: "a: | A | B"
+      style: primary
+      start: 14
+      end: 24
+    - source: "| A | B"
+      style: secondary
+      start: 17
+      end: 24
+    - source: "| A | B"
+      style: secondary
+      start: 17
+      end: 24
+    - source: "{ a: | A | B; b: | C | D }"
+      style: secondary
+      start: 12
+      end: 38
+    - source: "| C | D"
+      style: secondary
+      start: 29
+      end: 36
+    - source: "| C | D"
+      style: secondary
+      start: 29
+      end: 36
+    - source: "b: | C | D"
+      style: secondary
+      start: 26
+      end: 36

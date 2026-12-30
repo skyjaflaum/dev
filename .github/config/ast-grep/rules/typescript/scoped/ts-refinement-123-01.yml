@@ -1,0 +1,14 @@
+id: ts-refinement-123-01
+language: TypeScript
+severity: off
+message: "Review this domain type name."
+files:
+  - 'workers/example--api/src/domain.{ts,tsx,mts,cts}'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  any:
+    - all: [{ kind: type_alias_declaration }, { has: { field: name, regex: '^(Info|Entity)$' } }]
+    - all: [{ kind: interface_declaration }, { has: { field: name, regex: '^(Info|Entity)$' } }]

@@ -1,0 +1,132 @@
+id: ts-refinement-304-01-tsx
+snapshots:
+  "const reads = (x: unknown): asserts x is string => {}":
+    labels:
+    - source: "reads = (x: unknown): asserts x is string => {}"
+      style: primary
+      start: 6
+      end: 53
+    - source: ": unknown"
+      style: secondary
+      start: 16
+      end: 25
+    - source: "x: unknown"
+      style: secondary
+      start: 15
+      end: 25
+    - source: "(x: unknown)"
+      style: secondary
+      start: 14
+      end: 26
+    - source: ": asserts x is string"
+      style: secondary
+      start: 26
+      end: 47
+    - source: "(x: unknown): asserts x is string => {}"
+      style: secondary
+      start: 14
+      end: 53
+  "const run = (request: Request): Promise<Response> => handle(request)":
+    labels:
+    - source: "run = (request: Request): Promise<Response> => handle(request)"
+      style: primary
+      start: 6
+      end: 68
+    - source: ": Request"
+      style: secondary
+      start: 20
+      end: 29
+    - source: "request: Request"
+      style: secondary
+      start: 13
+      end: 29
+    - source: "(request: Request)"
+      style: secondary
+      start: 12
+      end: 30
+    - source: ": Promise<Response>"
+      style: secondary
+      start: 30
+      end: 49
+    - source: "(request: Request): Promise<Response> => handle(request)"
+      style: secondary
+      start: 12
+      end: 68
+  "const yes = (input: Request, retry = false): Response => execute(input, retry);":
+    labels:
+    - source: "yes = (input: Request, retry = false): Response => execute(input, retry)"
+      style: primary
+      start: 6
+      end: 78
+    - source: ": Request"
+      style: secondary
+      start: 18
+      end: 27
+    - source: "input: Request"
+      style: secondary
+      start: 13
+      end: 27
+    - source: "(input: Request, retry = false)"
+      style: secondary
+      start: 12
+      end: 43
+    - source: ": Response"
+      style: secondary
+      start: 43
+      end: 53
+    - source: "(input: Request, retry = false): Response => execute(input, retry)"
+      style: secondary
+      start: 12
+      end: 78
+  "const yes = (x: number): asserts x => { throw 1 }":
+    labels:
+    - source: "yes = (x: number): asserts x => { throw 1 }"
+      style: primary
+      start: 6
+      end: 49
+    - source: ": number"
+      style: secondary
+      start: 14
+      end: 22
+    - source: "x: number"
+      style: secondary
+      start: 13
+      end: 22
+    - source: "(x: number)"
+      style: secondary
+      start: 12
+      end: 23
+    - source: ": asserts x"
+      style: secondary
+      start: 23
+      end: 34
+    - source: "(x: number): asserts x => { throw 1 }"
+      style: secondary
+      start: 12
+      end: 49
+  "const yes2 = (input?: Request): Response => execute(input);":
+    labels:
+    - source: "yes2 = (input?: Request): Response => execute(input)"
+      style: primary
+      start: 6
+      end: 58
+    - source: ": Request"
+      style: secondary
+      start: 20
+      end: 29
+    - source: "input?: Request"
+      style: secondary
+      start: 14
+      end: 29
+    - source: "(input?: Request)"
+      style: secondary
+      start: 13
+      end: 30
+    - source: ": Response"
+      style: secondary
+      start: 30
+      end: 40
+    - source: "(input?: Request): Response => execute(input)"
+      style: secondary
+      start: 13
+      end: 58

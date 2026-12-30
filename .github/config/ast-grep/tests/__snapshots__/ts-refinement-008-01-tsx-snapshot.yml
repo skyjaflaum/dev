@@ -1,0 +1,682 @@
+id: ts-refinement-008-01-tsx
+snapshots:
+  "async function decode(request: Request) { return (await request.json()) as Job }":
+    labels:
+    - source: (await request.json()) as Job
+      style: primary
+      start: 49
+      end: 78
+    - source: request.json()
+      style: secondary
+      start: 56
+      end: 70
+    - source: await request.json()
+      style: secondary
+      start: 50
+      end: 70
+    - source: (await request.json())
+      style: secondary
+      start: 49
+      end: 71
+    - source: decode
+      style: secondary
+      start: 15
+      end: 21
+    - source: "async function decode(request: Request) { return (await request.json()) as Job }"
+      style: secondary
+      start: 0
+      end: 80
+    - source: request
+      style: secondary
+      start: 22
+      end: 29
+    - source: "request: Request"
+      style: secondary
+      start: 22
+      end: 38
+    - source: "request: Request"
+      style: secondary
+      start: 22
+      end: 38
+    - source: "async function decode(request: Request) { return (await request.json()) as Job }"
+      style: secondary
+      start: 0
+      end: 80
+  const parsed = (JSON.parse(raw)) as Job:
+    labels:
+    - source: (JSON.parse(raw)) as Job
+      style: primary
+      start: 15
+      end: 39
+    - source: JSON.parse(raw)
+      style: secondary
+      start: 16
+      end: 31
+    - source: (JSON.parse(raw))
+      style: secondary
+      start: 15
+      end: 32
+  "export async function fetch(http: Request) { const payload = (await http.json()) as Job }":
+    labels:
+    - source: (await http.json()) as Job
+      style: primary
+      start: 61
+      end: 87
+    - source: http.json()
+      style: secondary
+      start: 68
+      end: 79
+    - source: await http.json()
+      style: secondary
+      start: 62
+      end: 79
+    - source: (await http.json())
+      style: secondary
+      start: 61
+      end: 80
+    - source: "export async function fetch(http: Request) { const payload = (await http.json()) as Job }"
+      style: secondary
+      start: 0
+      end: 89
+    - source: "export async function fetch(http: Request) { const payload = (await http.json()) as Job }"
+      style: secondary
+      start: 0
+      end: 89
+    - source: fetch
+      style: secondary
+      start: 22
+      end: 27
+    - source: http
+      style: secondary
+      start: 28
+      end: 32
+    - source: "http: Request"
+      style: secondary
+      start: 28
+      end: 41
+    - source: "http: Request"
+      style: secondary
+      start: 28
+      end: 41
+    - source: "async function fetch(http: Request) { const payload = (await http.json()) as Job }"
+      style: secondary
+      start: 7
+      end: 89
+  "export async function fetch(http: Request) { const payload = await http.json() as Job }":
+    labels:
+    - source: http.json() as Job
+      style: primary
+      start: 67
+      end: 85
+    - source: http.json()
+      style: secondary
+      start: 67
+      end: 78
+    - source: await http.json() as Job
+      style: secondary
+      start: 61
+      end: 85
+    - source: "export async function fetch(http: Request) { const payload = await http.json() as Job }"
+      style: secondary
+      start: 0
+      end: 87
+    - source: "export async function fetch(http: Request) { const payload = await http.json() as Job }"
+      style: secondary
+      start: 0
+      end: 87
+    - source: fetch
+      style: secondary
+      start: 22
+      end: 27
+    - source: http
+      style: secondary
+      start: 28
+      end: 32
+    - source: "http: Request"
+      style: secondary
+      start: 28
+      end: 41
+    - source: "http: Request"
+      style: secondary
+      start: 28
+      end: 41
+    - source: "async function fetch(http: Request) { const payload = await http.json() as Job }"
+      style: secondary
+      start: 7
+      end: 87
+  "export async function fetch(req: Request) { return (await (req.json())) as Model }":
+    labels:
+    - source: (await (req.json())) as Model
+      style: primary
+      start: 51
+      end: 80
+    - source: req.json()
+      style: secondary
+      start: 59
+      end: 69
+    - source: (req.json())
+      style: secondary
+      start: 58
+      end: 70
+    - source: await (req.json())
+      style: secondary
+      start: 52
+      end: 70
+    - source: (await (req.json()))
+      style: secondary
+      start: 51
+      end: 71
+    - source: "export async function fetch(req: Request) { return (await (req.json())) as Model }"
+      style: secondary
+      start: 0
+      end: 82
+    - source: "export async function fetch(req: Request) { return (await (req.json())) as Model }"
+      style: secondary
+      start: 0
+      end: 82
+    - source: fetch
+      style: secondary
+      start: 22
+      end: 27
+    - source: req
+      style: secondary
+      start: 28
+      end: 31
+    - source: "req: Request"
+      style: secondary
+      start: 28
+      end: 40
+    - source: "req: Request"
+      style: secondary
+      start: 28
+      end: 40
+    - source: "async function fetch(req: Request) { return (await (req.json())) as Model }"
+      style: secondary
+      start: 7
+      end: 82
+  "export async function fetch(req: Request) { return await ((req.json())) as Model }":
+    labels:
+    - source: ((req.json())) as Model
+      style: primary
+      start: 57
+      end: 80
+    - source: req.json()
+      style: secondary
+      start: 59
+      end: 69
+    - source: (req.json())
+      style: secondary
+      start: 58
+      end: 70
+    - source: ((req.json()))
+      style: secondary
+      start: 57
+      end: 71
+    - source: await ((req.json())) as Model
+      style: secondary
+      start: 51
+      end: 80
+    - source: "export async function fetch(req: Request) { return await ((req.json())) as Model }"
+      style: secondary
+      start: 0
+      end: 82
+    - source: "export async function fetch(req: Request) { return await ((req.json())) as Model }"
+      style: secondary
+      start: 0
+      end: 82
+    - source: fetch
+      style: secondary
+      start: 22
+      end: 27
+    - source: req
+      style: secondary
+      start: 28
+      end: 31
+    - source: "req: Request"
+      style: secondary
+      start: 28
+      end: 40
+    - source: "req: Request"
+      style: secondary
+      start: 28
+      end: 40
+    - source: "async function fetch(req: Request) { return await ((req.json())) as Model }"
+      style: secondary
+      start: 7
+      end: 82
+  "export async function fetch(this: void, input: Request) { return Response.json((await input.json()) as Job); }":
+    labels:
+    - source: (await input.json()) as Job
+      style: primary
+      start: 79
+      end: 106
+    - source: input.json()
+      style: secondary
+      start: 86
+      end: 98
+    - source: await input.json()
+      style: secondary
+      start: 80
+      end: 98
+    - source: (await input.json())
+      style: secondary
+      start: 79
+      end: 99
+    - source: "export async function fetch(this: void, input: Request) { return Response.json((await input.json()) as Job); }"
+      style: secondary
+      start: 0
+      end: 110
+    - source: "export async function fetch(this: void, input: Request) { return Response.json((await input.json()) as Job); }"
+      style: secondary
+      start: 0
+      end: 110
+    - source: fetch
+      style: secondary
+      start: 22
+      end: 27
+    - source: input
+      style: secondary
+      start: 40
+      end: 45
+    - source: "input: Request"
+      style: secondary
+      start: 40
+      end: 54
+    - source: "input: Request"
+      style: secondary
+      start: 40
+      end: 54
+    - source: "async function fetch(this: void, input: Request) { return Response.json((await input.json()) as Job); }"
+      style: secondary
+      start: 7
+      end: 110
+  "export default ({ async fetch(input: Request) { return (await input.json()) as Job; } }) satisfies ExportedHandler<Env>;":
+    labels:
+    - source: (await input.json()) as Job
+      style: primary
+      start: 55
+      end: 82
+    - source: input.json()
+      style: secondary
+      start: 62
+      end: 74
+    - source: await input.json()
+      style: secondary
+      start: 56
+      end: 74
+    - source: (await input.json())
+      style: secondary
+      start: 55
+      end: 75
+    - source: "export default ({ async fetch(input: Request) { return (await input.json()) as Job; } }) satisfies ExportedHandler<Env>;"
+      style: secondary
+      start: 0
+      end: 120
+    - source: default
+      style: secondary
+      start: 7
+      end: 14
+    - source: "export default ({ async fetch(input: Request) { return (await input.json()) as Job; } }) satisfies ExportedHandler<Env>;"
+      style: secondary
+      start: 0
+      end: 120
+    - source: "({ async fetch(input: Request) { return (await input.json()) as Job; } }) satisfies ExportedHandler<Env>"
+      style: secondary
+      start: 15
+      end: 119
+    - source: "({ async fetch(input: Request) { return (await input.json()) as Job; } })"
+      style: secondary
+      start: 15
+      end: 88
+    - source: "{ async fetch(input: Request) { return (await input.json()) as Job; } }"
+      style: secondary
+      start: 16
+      end: 87
+    - source: fetch
+      style: secondary
+      start: 24
+      end: 29
+    - source: input
+      style: secondary
+      start: 30
+      end: 35
+    - source: "input: Request"
+      style: secondary
+      start: 30
+      end: 44
+    - source: "input: Request"
+      style: secondary
+      start: 30
+      end: 44
+    - source: "async fetch(input: Request) { return (await input.json()) as Job; }"
+      style: secondary
+      start: 18
+      end: 85
+  "export default ({ async fetch(req: Request) { return (await ((req.json()))) as Job; } }) as ExportedHandler<Env>;":
+    labels:
+    - source: (await ((req.json()))) as Job
+      style: primary
+      start: 53
+      end: 82
+    - source: req.json()
+      style: secondary
+      start: 62
+      end: 72
+    - source: (req.json())
+      style: secondary
+      start: 61
+      end: 73
+    - source: ((req.json()))
+      style: secondary
+      start: 60
+      end: 74
+    - source: await ((req.json()))
+      style: secondary
+      start: 54
+      end: 74
+    - source: (await ((req.json())))
+      style: secondary
+      start: 53
+      end: 75
+    - source: "export default ({ async fetch(req: Request) { return (await ((req.json()))) as Job; } }) as ExportedHandler<Env>;"
+      style: secondary
+      start: 0
+      end: 113
+    - source: default
+      style: secondary
+      start: 7
+      end: 14
+    - source: "export default ({ async fetch(req: Request) { return (await ((req.json()))) as Job; } }) as ExportedHandler<Env>;"
+      style: secondary
+      start: 0
+      end: 113
+    - source: "({ async fetch(req: Request) { return (await ((req.json()))) as Job; } }) as ExportedHandler<Env>"
+      style: secondary
+      start: 15
+      end: 112
+    - source: "({ async fetch(req: Request) { return (await ((req.json()))) as Job; } })"
+      style: secondary
+      start: 15
+      end: 88
+    - source: "{ async fetch(req: Request) { return (await ((req.json()))) as Job; } }"
+      style: secondary
+      start: 16
+      end: 87
+    - source: fetch
+      style: secondary
+      start: 24
+      end: 29
+    - source: req
+      style: secondary
+      start: 30
+      end: 33
+    - source: "req: Request"
+      style: secondary
+      start: 30
+      end: 42
+    - source: "req: Request"
+      style: secondary
+      start: 30
+      end: 42
+    - source: "async fetch(req: Request) { return (await ((req.json()))) as Job; }"
+      style: secondary
+      start: 18
+      end: 85
+  "export default { async \"fetch\"(input: Request) { return (await input.json()) as Job; } };":
+    labels:
+    - source: (await input.json()) as Job
+      style: primary
+      start: 56
+      end: 83
+    - source: input.json()
+      style: secondary
+      start: 63
+      end: 75
+    - source: await input.json()
+      style: secondary
+      start: 57
+      end: 75
+    - source: (await input.json())
+      style: secondary
+      start: 56
+      end: 76
+    - source: "export default { async \"fetch\"(input: Request) { return (await input.json()) as Job; } };"
+      style: secondary
+      start: 0
+      end: 89
+    - source: default
+      style: secondary
+      start: 7
+      end: 14
+    - source: "export default { async \"fetch\"(input: Request) { return (await input.json()) as Job; } };"
+      style: secondary
+      start: 0
+      end: 89
+    - source: "{ async \"fetch\"(input: Request) { return (await input.json()) as Job; } }"
+      style: secondary
+      start: 15
+      end: 88
+    - source: "\"fetch\""
+      style: secondary
+      start: 23
+      end: 30
+    - source: input
+      style: secondary
+      start: 31
+      end: 36
+    - source: "input: Request"
+      style: secondary
+      start: 31
+      end: 45
+    - source: "input: Request"
+      style: secondary
+      start: 31
+      end: 45
+    - source: "async \"fetch\"(input: Request) { return (await input.json()) as Job; }"
+      style: secondary
+      start: 17
+      end: 86
+  "export default { async fetch(input: Request) { return (await input.json()) as Job } }":
+    labels:
+    - source: (await input.json()) as Job
+      style: primary
+      start: 54
+      end: 81
+    - source: input.json()
+      style: secondary
+      start: 61
+      end: 73
+    - source: await input.json()
+      style: secondary
+      start: 55
+      end: 73
+    - source: (await input.json())
+      style: secondary
+      start: 54
+      end: 74
+    - source: "export default { async fetch(input: Request) { return (await input.json()) as Job } }"
+      style: secondary
+      start: 0
+      end: 85
+    - source: default
+      style: secondary
+      start: 7
+      end: 14
+    - source: "export default { async fetch(input: Request) { return (await input.json()) as Job } }"
+      style: secondary
+      start: 0
+      end: 85
+    - source: "{ async fetch(input: Request) { return (await input.json()) as Job } }"
+      style: secondary
+      start: 15
+      end: 85
+    - source: fetch
+      style: secondary
+      start: 23
+      end: 28
+    - source: input
+      style: secondary
+      start: 29
+      end: 34
+    - source: "input: Request"
+      style: secondary
+      start: 29
+      end: 43
+    - source: "input: Request"
+      style: secondary
+      start: 29
+      end: 43
+    - source: "async fetch(input: Request) { return (await input.json()) as Job }"
+      style: secondary
+      start: 17
+      end: 83
+  "export default { async fetch(req: Request) { return ((await ((req.json())))) as Model } }":
+    labels:
+    - source: ((await ((req.json())))) as Model
+      style: primary
+      start: 52
+      end: 85
+    - source: req.json()
+      style: secondary
+      start: 62
+      end: 72
+    - source: (req.json())
+      style: secondary
+      start: 61
+      end: 73
+    - source: ((req.json()))
+      style: secondary
+      start: 60
+      end: 74
+    - source: await ((req.json()))
+      style: secondary
+      start: 54
+      end: 74
+    - source: (await ((req.json())))
+      style: secondary
+      start: 53
+      end: 75
+    - source: ((await ((req.json()))))
+      style: secondary
+      start: 52
+      end: 76
+    - source: "export default { async fetch(req: Request) { return ((await ((req.json())))) as Model } }"
+      style: secondary
+      start: 0
+      end: 89
+    - source: default
+      style: secondary
+      start: 7
+      end: 14
+    - source: "export default { async fetch(req: Request) { return ((await ((req.json())))) as Model } }"
+      style: secondary
+      start: 0
+      end: 89
+    - source: "{ async fetch(req: Request) { return ((await ((req.json())))) as Model } }"
+      style: secondary
+      start: 15
+      end: 89
+    - source: fetch
+      style: secondary
+      start: 23
+      end: 28
+    - source: req
+      style: secondary
+      start: 29
+      end: 32
+    - source: "req: Request"
+      style: secondary
+      start: 29
+      end: 41
+    - source: "req: Request"
+      style: secondary
+      start: 29
+      end: 41
+    - source: "async fetch(req: Request) { return ((await ((req.json())))) as Model }"
+      style: secondary
+      start: 17
+      end: 87
+  "export default { async fetch(this: object, input: Request) { return (await input.json()) as Job; } };":
+    labels:
+    - source: (await input.json()) as Job
+      style: primary
+      start: 68
+      end: 95
+    - source: input.json()
+      style: secondary
+      start: 75
+      end: 87
+    - source: await input.json()
+      style: secondary
+      start: 69
+      end: 87
+    - source: (await input.json())
+      style: secondary
+      start: 68
+      end: 88
+    - source: "export default { async fetch(this: object, input: Request) { return (await input.json()) as Job; } };"
+      style: secondary
+      start: 0
+      end: 101
+    - source: default
+      style: secondary
+      start: 7
+      end: 14
+    - source: "export default { async fetch(this: object, input: Request) { return (await input.json()) as Job; } };"
+      style: secondary
+      start: 0
+      end: 101
+    - source: "{ async fetch(this: object, input: Request) { return (await input.json()) as Job; } }"
+      style: secondary
+      start: 15
+      end: 100
+    - source: fetch
+      style: secondary
+      start: 23
+      end: 28
+    - source: input
+      style: secondary
+      start: 43
+      end: 48
+    - source: "input: Request"
+      style: secondary
+      start: 43
+      end: 57
+    - source: "input: Request"
+      style: secondary
+      start: 43
+      end: 57
+    - source: "async fetch(this: object, input: Request) { return (await input.json()) as Job; }"
+      style: secondary
+      start: 17
+      end: 98
+  "export default { fetch(input: Request) { return JSON.parse(input.body) as Job } }":
+    labels:
+    - source: JSON.parse(input.body) as Job
+      style: primary
+      start: 48
+      end: 77
+    - source: JSON.parse(input.body)
+      style: secondary
+      start: 48
+      end: 70
+  "export function decodeRequest(request: Request) { return JSON.parse(request.body) as Job }":
+    labels:
+    - source: JSON.parse(request.body) as Job
+      style: primary
+      start: 57
+      end: 88
+    - source: JSON.parse(request.body)
+      style: secondary
+      start: 57
+      end: 81
+  "export function parseRequest(raw: string) { const payload = JSON.parse(raw) as Job }":
+    labels:
+    - source: JSON.parse(raw) as Job
+      style: primary
+      start: 60
+      end: 82
+    - source: JSON.parse(raw)
+      style: secondary
+      start: 60
+      end: 75

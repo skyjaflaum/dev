@@ -1,0 +1,34 @@
+id: ts-refinement-043-01
+language: TypeScript
+severity: off
+message: "Review an untyped empty local initializer."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - kind: variable_declarator
+    - has: { field: name, kind: identifier, stopBy: neighbor }
+    - not: { has: { field: type, kind: type_annotation, stopBy: neighbor } }
+    - any:
+        - has:
+            field: value
+            matches: empty-array
+            stopBy: neighbor
+        - has:
+            field: value
+            any:
+              - kind: 'null'
+              - pattern: undefined
+            stopBy: neighbor
+          inside:
+            any:
+              - kind: variable_declaration
+              - kind: lexical_declaration
+                has: { field: kind, regex: '^let$', stopBy: neighbor }
+            stopBy: neighbor
+    - inside: { matches: callable-boundary, stopBy: { kind: class_static_block } }

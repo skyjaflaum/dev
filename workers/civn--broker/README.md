@@ -1,5 +1,7 @@
 # Civ n Broker Worker
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-awaiting%20platform%20configuration-lightgrey)
+
 This directory contains the three-file TypeScript source closure of Terrapod’s private key-broker Worker, pinned to `45257031c7e3a568147af6ff154d0b0cb689fdac`. The upstream Control Worker calls the Broker over a service binding. The source and MPL-2.0 license are preserved byte for byte.
 
 The Civ n design assigns scoped C4 credential issuance and issuance audit to S4 Broker after S2 Control records phase intent and acquires permits. Control retains run-state authority. The mapping from this source to the planned authorization and scoped lease still needs independent qualification. Live provider issuance remains gated.

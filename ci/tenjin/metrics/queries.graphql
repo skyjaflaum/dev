@@ -1,0 +1,47 @@
+query TenjinTrackingTotals($account: string, $name: string, $start: string, $end: string) {
+  viewer {
+    accounts(filter: {accountTag: $account}) {
+      workersInvocationsAdaptive(limit: 2, filter: {
+        scriptName: $name
+        datetime_geq: $start
+        datetime_lt: $end
+      }) {
+        dimensions { scriptName }
+        sum { requests errors }
+      }
+    }
+  }
+}
+
+query TenjinTrackingBuckets($account: string, $name: string, $start: string, $end: string) {
+  viewer {
+    accounts(filter: {accountTag: $account}) {
+      workersInvocationsAdaptive(limit: 100, filter: {
+        scriptName: $name
+        datetime_geq: $start
+        datetime_lt: $end
+      }) {
+        dimensions { scriptName scriptVersion datetime status }
+        sum { requests errors }
+      }
+    }
+  }
+}
+
+query TenjinTrackingConfidence($account: string, $name: string, $start: string, $end: string) {
+  viewer {
+    accounts(filter: {accountTag: $account}) {
+      workersInvocationsAdaptive(limit: 2, filter: {
+        scriptName: $name
+        datetime_geq: $start
+        datetime_lt: $end
+      }) {
+        dimensions { scriptName }
+        sum { requests errors }
+        confidence(level: 0.95) {
+          sum { requests { estimate lower upper sampleSize } }
+        }
+      }
+    }
+  }
+}

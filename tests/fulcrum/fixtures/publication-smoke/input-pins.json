@@ -1,0 +1,237 @@
+{
+  "donor": "515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53",
+  "stage": "6f52d4c4b802e4d5e0819fb82cf545ac0921e17e",
+  "inputs": [
+    {
+      "source": "workers/fulcrum--api/LICENSE",
+      "destination": "LICENSE",
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92",
+      "mirrors": [
+        "workers/fulcrum--fixture/LICENSE",
+        "workers/fulcrum--report-runner/LICENSE"
+      ]
+    },
+    {
+      "source": "original/cloudflare.fixture.ts",
+      "destination": "cloudflare.config.ts",
+      "sha256": "a59ca977c32422f314c3ea42c7eeb9584f9ed5882da433cf9897d9463b80fa23"
+    },
+    {
+      "source": "original/local-settings.fixture.ts",
+      "destination": "local-settings.ts",
+      "sha256": "20f890a3feff41df5056c7adf543fba1486ed5451f41295984bc5afc614c63a8"
+    },
+    {
+      "source": "original/package-lock.fixture.json",
+      "destination": "package-lock.json",
+      "sha256": "9346af24bac797994c365d8f95d3a320bd4d59c37e6c4e2786594fa2bd6a1f0b"
+    },
+    {
+      "source": "original/package.fixture.json",
+      "destination": "package.json",
+      "sha256": "843a9f2070d15413afdf4eb391e4337a0aeb816f7ff29d185c28891493842371"
+    },
+    {
+      "source": "workers/fulcrum--fixture/upstream/packages/sdk/index.ts",
+      "destination": "packages/sdk/index.ts",
+      "sha256": "a9c98b1d7f3b2e32fe7eb77ec44fc6d3375e6b436777d89f95c1ff4536f4c667"
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/scripts/capture-smoke.mjs",
+      "destination": "scripts/capture-smoke.mjs",
+      "sha256": "39bd2478eb32c44887621d7b591b752d8995223f29e820d622399d8e27f4353b"
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/scripts/catalog-smoke.mjs",
+      "destination": "scripts/catalog-smoke.mjs",
+      "sha256": "a6bf140ed3bb87e754475d0914a31fde2ffd36b9cfbf4543e954a4f8048befef"
+    },
+    {
+      "source": "original/scripts/dev.fixture.mjs",
+      "destination": "scripts/dev.mjs",
+      "sha256": "e6f4fbb2ef2e68d30717dc16d6c4c8f7fb2bd8f10d09b34ec961e17de5c0ad2b"
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/scripts/inference-smoke.mjs",
+      "destination": "scripts/inference-smoke.mjs",
+      "sha256": "bb403714ad6078d9df02468a1decd4a987cf470c77b476ee6533821147136d51"
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/scripts/ledger-smoke.mjs",
+      "destination": "scripts/ledger-smoke.mjs",
+      "sha256": "ea15a149e5fc083c0518a4b3259614d74773fc17a80a0d9d022cdf6fcc831b60"
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/scripts/publication-observability-test.mjs",
+      "destination": "scripts/publication-observability-test.mjs",
+      "sha256": "705cd2ffe809716fad51349016d47fcd996614e273ecd00144e2bd183e003238"
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/scripts/publication-smoke.mjs",
+      "destination": "scripts/publication-smoke.mjs",
+      "sha256": "7b48247f8502c23e64de3c4d7411db31a53cba8a67db2702eaaaf3db59778904"
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/scripts/report-jobs-smoke.mjs",
+      "destination": "scripts/report-jobs-smoke.mjs",
+      "sha256": "bec3f1e54967df4e686ad33a31dbc2858713d879acb9b9e07aa8a30d51d67391"
+    },
+    {
+      "source": "original/tsconfig.fixture.json",
+      "destination": "tsconfig.json",
+      "sha256": "d44eb934033e68a8687de3ded5c6c4d557a8d62a1dff7a1be1e55f4e1fb62d12"
+    },
+    {
+      "source": "original/vite.fixture.ts",
+      "destination": "vite.config.ts",
+      "sha256": "9d753d79dc3f1cd2315cc74564beb945dc440a660b353033a3f6d9a13d96dd94"
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/workers/api/admin.ts",
+      "destination": "workers/api/admin.ts",
+      "sha256": "b8e3349586d71d79d5e6abda3bd5eb1a4f66dc8d61811d6531c74d456b5f0770"
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/workers/api/facts.ts",
+      "destination": "workers/api/facts.ts",
+      "sha256": "02d6fd86428e7c7ff294138a4b73cc9d35c252001e82189046c1cc08683cec14"
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/workers/api/index.ts",
+      "destination": "workers/api/index.ts",
+      "sha256": "e9ff7e45e34f5645e600c8c7f7c09cab67ad68db97672d70f8267af87532f37d"
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/workers/api/jobs.ts",
+      "destination": "workers/api/jobs.ts",
+      "sha256": "0ea8c81614747dd93c7ed05ba4934ab2a559e2c5270b52e8e5871d962bb709b4"
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/workers/api/publish.ts",
+      "destination": "workers/api/publish.ts",
+      "sha256": "8c09882a82c455f7d567fa9382e6fa541c948bc6e0dd4f942097aacd151a3cd4"
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/workers/api/telemetry.ts",
+      "destination": "workers/api/telemetry.ts",
+      "sha256": "ce1648e40f31a00e2bf52c3bb6ef9fc66185e10760d99199f9fc3ea9324ce9be"
+    },
+    {
+      "source": "workers/fulcrum--fixture/upstream/workers/fixture/actions.ts",
+      "destination": "workers/fixture/actions.ts",
+      "sha256": "f07b7ed2e026c650ee8fd901ab7ba331d409148695fd014c9a2ebad034119a58"
+    },
+    {
+      "source": "workers/fulcrum--fixture/upstream/workers/fixture/assignment.ts",
+      "destination": "workers/fixture/assignment.ts",
+      "sha256": "7283a09adf5086fa464583c3d9f07a8f5a72275225caa875ab35d64f068b0196"
+    },
+    {
+      "source": "workers/fulcrum--fixture/upstream/workers/fixture/index.ts",
+      "destination": "workers/fixture/index.ts",
+      "sha256": "090c9414a47eaa0b1a6594a15d6235eac1223117e7924932651ed213ddcb076b"
+    },
+    {
+      "source": "workers/fulcrum--fixture/upstream/workers/fixture/managed.ts",
+      "destination": "workers/fixture/managed.ts",
+      "sha256": "14b3a5b6818c7079f007b816f583a2ecd1eb9791689972b188e4957197d28e2f"
+    },
+    {
+      "source": "workers/fulcrum--fixture/upstream/workers/fixture/pilot.ts",
+      "destination": "workers/fixture/pilot.ts",
+      "sha256": "78029e4ee977fca95208db0bc9a390f69bdefdd38e41a7ba34eceea7613e6fd3"
+    },
+    {
+      "source": "workers/fulcrum--fixture/upstream/workers/fixture/runs.json",
+      "destination": "workers/fixture/runs.json",
+      "sha256": "797ae4abb89b10b0127aa29c1631cedcec9693d4f3c2946b0afcf7371329850a",
+      "mirrors": [
+        "workers/fulcrum--api/upstream/workers/fixture/runs.json"
+      ]
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/workers/names.ts",
+      "destination": "workers/names.ts",
+      "sha256": "1264f43335b4ea9113f83fd80b82601eb2d6b418242f31a388b2052c5aebacbc",
+      "mirrors": [
+        "workers/fulcrum--fixture/upstream/workers/names.ts"
+      ]
+    },
+    {
+      "source": "workers/fulcrum--report-runner/upstream/workers/report/index.ts",
+      "destination": "workers/report/index.ts",
+      "sha256": "cc8a0cdcc62681aa0cff22f696719fe85e41f42080f6c1c662408c590ba66b24",
+      "mirrors": [
+        "workers/fulcrum--api/upstream/workers/report/index.ts"
+      ]
+    },
+    {
+      "source": "workers/fulcrum--api/upstream/workers/report/results.ts",
+      "destination": "workers/report/results.ts",
+      "sha256": "97f87b9f3d3a0d74f8a318190bd4cdd8ec0fc94b72e3736bc00e6da935c5115b",
+      "mirrors": [
+        "workers/fulcrum--catalog-inference/upstream/workers/report/results.ts"
+      ]
+    }
+  ],
+  "linuxArm64Archives": [
+    "node_modules/@cloudflare/build-output-utils",
+    "node_modules/@cloudflare/config",
+    "node_modules/@cloudflare/runtime-types",
+    "node_modules/@cloudflare/unenv-preset",
+    "node_modules/@cloudflare/vite-plugin",
+    "node_modules/@cloudflare/workerd-linux-arm64",
+    "node_modules/@cloudflare/workers-types",
+    "node_modules/@cspotcode/source-map-support",
+    "node_modules/@emnapi/runtime",
+    "node_modules/@img/colour",
+    "node_modules/@img/sharp-libvips-linux-arm64",
+    "node_modules/@img/sharp-linux-arm64",
+    "node_modules/@img/sharp-wasm32",
+    "node_modules/@jridgewell/resolve-uri",
+    "node_modules/@jridgewell/sourcemap-codec",
+    "node_modules/@jridgewell/trace-mapping",
+    "node_modules/@oxc-project/types",
+    "node_modules/@poppinss/colors",
+    "node_modules/@poppinss/dumper",
+    "node_modules/@poppinss/exception",
+    "node_modules/@rolldown/binding-linux-arm64-gnu",
+    "node_modules/@rolldown/pluginutils",
+    "node_modules/@sindresorhus/is",
+    "node_modules/@speed-highlight/core",
+    "node_modules/@types/node",
+    "node_modules/blake3-wasm",
+    "node_modules/cf",
+    "node_modules/cookie",
+    "node_modules/detect-libc",
+    "node_modules/error-stack-parser-es",
+    "node_modules/fdir",
+    "node_modules/jose",
+    "node_modules/kleur",
+    "node_modules/lightningcss",
+    "node_modules/lightningcss-linux-arm64-gnu",
+    "node_modules/miniflare",
+    "node_modules/nanoid",
+    "node_modules/pathe",
+    "node_modules/picocolors",
+    "node_modules/picomatch",
+    "node_modules/postcss",
+    "node_modules/rolldown",
+    "node_modules/semver",
+    "node_modules/sharp",
+    "node_modules/source-map-js",
+    "node_modules/supports-color",
+    "node_modules/tinyglobby",
+    "node_modules/tslib",
+    "node_modules/typescript",
+    "node_modules/undici",
+    "node_modules/undici-types",
+    "node_modules/unenv",
+    "node_modules/vite",
+    "node_modules/workerd",
+    "node_modules/ws",
+    "node_modules/youch",
+    "node_modules/youch-core",
+    "node_modules/zod"
+  ]
+}

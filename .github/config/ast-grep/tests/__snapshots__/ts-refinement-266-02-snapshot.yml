@@ -1,0 +1,17 @@
+id: ts-refinement-266-02
+snapshots:
+  "/**\n * @returns {Reply} output\n */":
+    labels:
+    - source: |-
+        /**
+         * @returns {Reply} output
+         */
+      style: primary
+      start: 0
+      end: 34
+  "/** @param {number} ttl - Lifetime. */":
+    labels:
+    - source: /** @param {number} ttl - Lifetime. */
+      style: primary
+      start: 0
+      end: 38

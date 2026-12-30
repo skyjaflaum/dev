@@ -1,0 +1,38 @@
+id: ts-refinement-138-01-tsx
+snapshots:
+  "function count(items: any) { return items.length }":
+    labels:
+    - source: "items: any"
+      style: primary
+      start: 15
+      end: 25
+    - source: any
+      style: secondary
+      start: 22
+      end: 25
+    - source: ": any"
+      style: secondary
+      start: 20
+      end: 25
+    - source: items
+      style: secondary
+      start: 15
+      end: 20
+  "function f(value?: any) {}":
+    labels:
+    - source: "value?: any"
+      style: primary
+      start: 11
+      end: 22
+    - source: any
+      style: secondary
+      start: 19
+      end: 22
+    - source: ": any"
+      style: secondary
+      start: 17
+      end: 22
+    - source: value
+      style: secondary
+      start: 11
+      end: 16

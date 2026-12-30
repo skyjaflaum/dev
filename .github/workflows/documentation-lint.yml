@@ -1,0 +1,65 @@
+name: Documentation
+
+on:
+  pull_request:
+    branches: [main, 'migration/*']
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: Documentation lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      LYCHEE_VERSION: v0.25.0
+      LYCHEE_REMAP: >-
+        ^https://github\.com/skyjaflaum/dev/(blob|tree)/main/
+        https://github.com/skyjaflaum/dev/$1/${{ github.sha }}/
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate documentation bundles
+        run: python3 -I docs/src/ci/check-docs.py
+      - name: Set up mdBook
+        uses: peaceiris/actions-mdbook@ee69d230fe19748b7abf22df32acaa93833fad08 # v2.0.0
+        with:
+          mdbook-version: '0.5.4'
+      - name: Build the mdBook
+        id: book
+        run: mdbook build docs
+      - name: Cache Lychee results
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lycheecache
+          key: lychee-${{ env.LYCHEE_VERSION }}-${{ hashFiles('.github/config/lychee.toml') }}-${{ github.sha }}
+          restore-keys: lychee-${{ env.LYCHEE_VERSION }}-${{ hashFiles('.github/config/lychee.toml') }}-
+      - name: Check Markdown links and anchors
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: ${{ env.LYCHEE_VERSION }}
+          output: lychee/markdown.md
+          args: >-
+            --config .github/config/lychee.toml --no-progress
+            --remap "$LYCHEE_REMAP" --hidden --extensions md,mdx,markdown
+            --exclude-path '(^|/)docs/book(/|$)'
+            '*.md' '*.mdx' '*.markdown' docs 'diagrams/**/*'
+            '**/AGENTS.md' '.agents/plans/**/*' '.agents/skills/**/*'
+            .github/workflows 'workers/*/[Rr][Ee][Aa][Dd][Mm][Ee].*'
+      - name: Check rendered book links and anchors
+        if: ${{ !cancelled() && steps.book.outcome == 'success' }}
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: ${{ env.LYCHEE_VERSION }}
+          output: lychee/book.md
+          args: >-
+            --config .github/config/lychee.toml --no-progress
+            --remap "$LYCHEE_REMAP" --no-ignore --extensions html
+            --root-dir "$GITHUB_WORKSPACE/docs/book"
+            --fallback-extensions html --index-files index.html
+            docs/book

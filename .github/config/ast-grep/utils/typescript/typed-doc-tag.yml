@@ -1,0 +1,7 @@
+id: typed-doc-tag
+language: TypeScript
+rule:
+  kind: comment
+  all:
+    - regex: '^/\*\*'
+    - regex: '(?m)^(?:/\*\*[ \t]*|[ \t]*\*[ \t]*|[ \t]*)@(?:param|returns?)\b[ \t]+\{[^}]+\}'
