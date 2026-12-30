@@ -1,0 +1,258 @@
+{
+  "source_commit": "a84dd4bc8c128f24ffa6f5896b8e58a884a1b0c20a9cb80f4631c8f6fbf02fb1",
+  "source_tree": "74b62c2bcc6ca2c63bba3da28334479ab6937c991b76411451a5f1417bc62f82",
+  "inputs": [
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "source_blob": "18f1854aafe3e0d3bffa91d6e589c461f2b00487d6d77851bb8bf73d72400676",
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92"
+    },
+    {
+      "path": "cloudflare.config.ts",
+      "mode": "100644",
+      "source_blob": "8e8cc7e51d07dfdee3e4c4baf10194a96deed7ba5a6cc427320e31e7c9446717",
+      "sha256": "07ca0a6905ce5dd922491a173de148916b1503b806689828e64302d3b491f423"
+    },
+    {
+      "path": "docs/recovery.md",
+      "mode": "100644",
+      "source_blob": "242721cd5ca6c1d1cae9289b705412cfcfe5770a6def013ba2c51db0b9f40671",
+      "sha256": "b2ef2c8c252d8e39276e0a56200ca77ba35e6cf83950415d2d572742a30f2ba9"
+    },
+    {
+      "path": "local-settings.ts",
+      "mode": "100644",
+      "source_blob": "b6be01d5fd20dbc85181422ae45342df2bde9199b374514e8b0df84ea193c2f5",
+      "sha256": "20f890a3feff41df5056c7adf543fba1486ed5451f41295984bc5afc614c63a8"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "source_blob": "56406b5f6f435a658363b9a89cd5920e362712f4adad5b0c120c891332308476",
+      "sha256": "9346af24bac797994c365d8f95d3a320bd4d59c37e6c4e2786594fa2bd6a1f0b"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "source_blob": "b1b5cf0874d3aed36fe982aa6a90541bd40d9ed8e1059227969599e22c8292f6",
+      "sha256": "2380d7c04d33f63976cc14aa14d0e78ad885d83b5130593481fe84bb4817b1cb"
+    },
+    {
+      "path": "packages/diagnostics/index.ts",
+      "mode": "100644",
+      "source_blob": "6d1e70a923893e50a65b87a552207977fc28b8744f4fbf103f502a9e8917d797",
+      "sha256": "12bd93a34c5f1436ad3a49637febfaaba46104a0d89cc84ed32c175b646b7189"
+    },
+    {
+      "path": "packages/recovery-admission/index.ts",
+      "mode": "100644",
+      "source_blob": "e47e8b167ed94a8d638d538fcfd0d9103cb41b267d54d586071ed1183317bfef",
+      "sha256": "02bb39998ccd0d13f921b24c7d20f7207f115ac457e3d211baa3814868b7efe1"
+    },
+    {
+      "path": "packages/recovery-admission/reconcile.ts",
+      "mode": "100644",
+      "source_blob": "879c14ebfe6020712601bc2087a2c2ca7c2277a66d0f2598a9e6fe9316a26c91",
+      "sha256": "2c48dcb7876f6fc67d12d082f9b9f73d2e163a16f04c5b6edcc02d7c831e42ac"
+    },
+    {
+      "path": "packages/release-hold/index.ts",
+      "mode": "100644",
+      "source_blob": "faab405e2b6bc906d095c9e519bd4ba94c3af4435ae3a0769fd4092c2e19c896",
+      "sha256": "beb4306be39c236c3278110d596388e4cbff5182c0e258f6ce71ef8bb61bb22d"
+    },
+    {
+      "path": "packages/report-budget/index.ts",
+      "mode": "100644",
+      "source_blob": "0f8b230cb3a52b846349a205025de167ddd992b1d7fba7f6e350e1039e515161",
+      "sha256": "e3cb1b3d781a2c8155a178e11b73616b2ce63ea5b92f0666100b01c57cc4a903"
+    },
+    {
+      "path": "packages/retention/index.ts",
+      "mode": "100644",
+      "source_blob": "677501cdcaafe6752bbae9f25a20468d94cf702d26a4445c292a40c898123fc6",
+      "sha256": "2495e2f72fe0f407e3a9e8b5b2cfd7179d21dc8ae2e971d2673a437e8e69790c"
+    },
+    {
+      "path": "packages/sdk/index.ts",
+      "mode": "100644",
+      "source_blob": "ba2add787c789b7a7f38dc311bab4316978c1eef8f8e32584ccce2b1f59d93b9",
+      "sha256": "0484c12807f572b6fa2b62cce33c081e83e5cc2ef7116c0380e1a67b631d3654"
+    },
+    {
+      "path": "production-profile.ts",
+      "mode": "100644",
+      "source_blob": "73a23bebb7429a15b100ed27620905260d75823ad2805eb7433e150965a3ced7",
+      "sha256": "bd136460c6f7789afd554a7d36f3f476613fc60c8a286c8de9dbe2eab67b9182"
+    },
+    {
+      "path": "scripts/dev.mjs",
+      "mode": "100644",
+      "source_blob": "56828ad83452c78c0c171571b36c0920531713b3e43f1ff03148693a3c7fe26a",
+      "sha256": "e6f4fbb2ef2e68d30717dc16d6c4c8f7fb2bd8f10d09b34ec961e17de5c0ad2b"
+    },
+    {
+      "path": "scripts/recovery-admission-smoke.mjs",
+      "mode": "100644",
+      "source_blob": "382891be1cc090235603daf445376e530c601ab081f9f70904ecc473805167f1",
+      "sha256": "973420f6808f64506682492c32973bb4d4241a75cea6ff7c339b8f407781f704"
+    },
+    {
+      "path": "scripts/recovery-capture-gate-smoke.mjs",
+      "mode": "100644",
+      "source_blob": "9a6fc1c5fcc785121dc4d4deb1864db9e1524d589ea70df32cf1470894d69f18",
+      "sha256": "21e4e54f923851d95f16f9c97f97dfd60dd95eca3794a49b6042ccd761a3275f"
+    },
+    {
+      "path": "scripts/recovery-evidence-smoke.mjs",
+      "mode": "100644",
+      "source_blob": "1c9f77b15cce9d176fb0a5c349f5f1bb55041823beb0f6b011b837a5155a436b",
+      "sha256": "ef6991bf657436b982063d8972726ef71e759517d8903a5afb382ecd9f065b44"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "source_blob": "442256653ad511fbcbfa01c5647a64f92c0dd3bcd276159de96b7a76e0a8155b",
+      "sha256": "d44eb934033e68a8687de3ded5c6c4d557a8d62a1dff7a1be1e55f4e1fb62d12"
+    },
+    {
+      "path": "vite.config.ts",
+      "mode": "100644",
+      "source_blob": "f9a4964649180fa098a2576cbfb2f3b1e77dcbe0f312f0a4fe9819934277a5ee",
+      "sha256": "0460df458f040aaa0fbc857c76ffc89bd7090a45cd46159abe312b494e5bd56f"
+    },
+    {
+      "path": "workers/api/admin.ts",
+      "mode": "100644",
+      "source_blob": "e2bb888df2774194a3e05c8bdc4bd3dcfbfb974bfb715e00071cd494d4b060f6",
+      "sha256": "e8129da7683decd640ae7d234591553a7e2847ee26fd0d4eece908dff7c8d825"
+    },
+    {
+      "path": "workers/api/control.ts",
+      "mode": "100644",
+      "source_blob": "70699890b9f1ffcaeedcdc797f94e2a3f6819b6fe3cb1f6d69e08d1970e89749",
+      "sha256": "aebd43168970e32716a1f84358deda939ba298858190a8e5b3982d2080ca8a91"
+    },
+    {
+      "path": "workers/api/facts.ts",
+      "mode": "100644",
+      "source_blob": "df5c97afd10d036cadb95567919515d43eaa3ce381604661cbf541cd343bf77a",
+      "sha256": "c6041da0292fdde19d144a2fdddfc66aa15690c08bdf4beb81ff1fc581921aa8"
+    },
+    {
+      "path": "workers/api/index.ts",
+      "mode": "100644",
+      "source_blob": "a0d57dcc137c7aad7f83e61da0ac6173e2c90172ccbbc429f25a69436c6871eb",
+      "sha256": "0c2d8b82b5dd525157fcd61dc0f8494a9cf0d3e257476dcf0514a59879da42db"
+    },
+    {
+      "path": "workers/api/jobs.ts",
+      "mode": "100644",
+      "source_blob": "7c81498e19cb16d5e56b30458c7b8c419cf2e9b8c6ccd0a22c5db8534d06997d",
+      "sha256": "81f77fa37077f3672cba0704240f1405791fff5b744eeb0ab93fdef11d410c05"
+    },
+    {
+      "path": "workers/api/lifecycle.ts",
+      "mode": "100644",
+      "source_blob": "8223396332bdcf3e24cf9a03c10d19888b3cb6da7dcf9b0c274088908d273b5c",
+      "sha256": "088f92ad8dc07b07bf251b6fa31e5f3a06041991c65004d241d693ed3038b381"
+    },
+    {
+      "path": "workers/api/publish.ts",
+      "mode": "100644",
+      "source_blob": "87d581212bcec09573860194bda404061260e6d9b6ee92a33a23ccd1eb727e85",
+      "sha256": "d31dc33fb32c569bd0100902b690103b69dd924276d08c9bf649ad425be781d7"
+    },
+    {
+      "path": "workers/api/recovery-inventory.ts",
+      "mode": "100644",
+      "source_blob": "96e081f63fb82a829466264be8275252618a1906bf5fc6f1e1073e37ae3dffd2",
+      "sha256": "a2e34f29507605279d67032bd446faf6618cde65e6c3729b36990da48cd28278"
+    },
+    {
+      "path": "workers/api/retention.ts",
+      "mode": "100644",
+      "source_blob": "1d716146ba42f04833c5a86a4f2b710cd85abd18bf415143296523b6f28e4f74",
+      "sha256": "ea07bceb3a2ee3ea6e06bcc4f4a7c03d911e6a0584b04ea19a82c79e461a783a"
+    },
+    {
+      "path": "workers/fixture/access.ts",
+      "mode": "100644",
+      "source_blob": "ddc6e43d4644d6e24164f9b9061ef57facb5a23eeb9dba2b4997ac3ac2a54cc6",
+      "sha256": "343f14727980eadd75b8d1e8c929f2ca552df7bdcf701566c3682d49699a9a5d"
+    },
+    {
+      "path": "workers/fixture/actions.ts",
+      "mode": "100644",
+      "source_blob": "c6e0e2101da491b1e8b54f82280bde0979af446d8768755fd59569856616b5c2",
+      "sha256": "f07b7ed2e026c650ee8fd901ab7ba331d409148695fd014c9a2ebad034119a58"
+    },
+    {
+      "path": "workers/fixture/assignment.ts",
+      "mode": "100644",
+      "source_blob": "81f2e819eba0d1304fd02103cfa0b156c11bb73c5462eb54721b4e12869d4d49",
+      "sha256": "7283a09adf5086fa464583c3d9f07a8f5a72275225caa875ab35d64f068b0196"
+    },
+    {
+      "path": "workers/fixture/index.ts",
+      "mode": "100644",
+      "source_blob": "af626048ddb190ce4223fc7e5c1954ded6c9b7e3d58b7a9f083a607fa54040bc",
+      "sha256": "5ff7b562283103abdf0ef72701ab5ab1a0d346e687423fc585b2adbefc433376"
+    },
+    {
+      "path": "workers/fixture/managed.ts",
+      "mode": "100644",
+      "source_blob": "05cb21c78deb3a71e2fa734440198c9cbee63fb351d7c2b122772155b0803b64",
+      "sha256": "de323dd1f81c528dd1e422762ed4707bc6b9d79fc48037db6b5855755157589b"
+    },
+    {
+      "path": "workers/fixture/pilot.ts",
+      "mode": "100644",
+      "source_blob": "cc9bef71ad9df1bbb750274e3a5f84db9b756b5be0058788321d17c45988805e",
+      "sha256": "7ce8dfeb47e6c0068d83eb039944fe45699e7d0fdf64d1cefe7322320b15eaae"
+    },
+    {
+      "path": "workers/fixture/runs.json",
+      "mode": "100644",
+      "source_blob": "e7dba6dd6b5474cdae48ee0a0850b72e391fe9a2b0cd71fa5fb8304c23eaef06",
+      "sha256": "797ae4abb89b10b0127aa29c1631cedcec9693d4f3c2946b0afcf7371329850a"
+    },
+    {
+      "path": "workers/names.ts",
+      "mode": "100644",
+      "source_blob": "ffcd0d9e258bf8e62f3501295399047d13142b221af77bd0471b76811ab9dd11",
+      "sha256": "1264f43335b4ea9113f83fd80b82601eb2d6b418242f31a388b2052c5aebacbc"
+    },
+    {
+      "path": "workers/recovery/admission.ts",
+      "mode": "100644",
+      "source_blob": "32666c3d0ce3d2643ecd95f57c8474e8cebcdb91d19a8944d41e73327ef0d968",
+      "sha256": "dd957e63d3c51dbdfdfc1a36b8a5975a56d02ab83b6a786307c1012fd8859860"
+    },
+    {
+      "path": "workers/recovery/index.ts",
+      "mode": "100644",
+      "source_blob": "8dcf91b16f614835af0d5b62a11c96c2b02ca77fcf7a1e63dba918b343c1bbab",
+      "sha256": "bdc048a37e4df7409be50bf60191c64c91ce02fcda91fe5a640b58693c4e82e1"
+    },
+    {
+      "path": "workers/recovery/test-decisions.ts",
+      "mode": "100644",
+      "source_blob": "1872706d756ffe28ffc8685d9c0e060e54a29aeaa15b1db21bfc87baaf18101c",
+      "sha256": "8215402f836e7eb18df1aeceb9ff87ba77ccbee0f411d0e339622eedc841b17a"
+    },
+    {
+      "path": "workers/report/index.ts",
+      "mode": "100644",
+      "source_blob": "a002078fda59d552c271a4780b9d213fe66bd1c7384a8965d379c05c5c2cd110",
+      "sha256": "35ef9b846a070cc42c124a99b35367ef9e9f9ea375280ead7096ed44647f715e"
+    },
+    {
+      "path": "workers/report/results.ts",
+      "mode": "100644",
+      "source_blob": "3da0209903ce145bf0b10c82b81504d3052168d8fcbd5635c9868a5e57a49b03",
+      "sha256": "97f87b9f3d3a0d74f8a318190bd4cdd8ec0fc94b72e3736bc00e6da935c5115b"
+    }
+  ]
+}
