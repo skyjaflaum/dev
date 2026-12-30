@@ -10,7 +10,7 @@ The two pinned fixtures cover preview admission and denial, missing dispatcher h
 
 ## Deployment prerequisites
 
-Platform owns deployment configuration. The pinned reference has no staging routes, workers.dev, or preview URLs enabled. The upstream Deja API owner maintains the shared route classifier. This package temporarily carries its byte-identical pinned copy at `scope.ts` to retain the original Gateway import. Review classifier parity with the API wrapper before updating it. Release requires verification of companion bindings and the actual Access routing configuration. Verify invocation traces, metrics, and automatic redaction with synthetic requests before refinement.
+Platform owns deployment configuration. The pinned reference has no staging routes, workers.dev, or preview URLs enabled. The upstream Deja API owner maintains the shared route classifier. This package carries its byte-identical pinned copy at `scope.ts` to retain the original Gateway import. Release qualification covers companion bindings, actual Access routing, invocation traces, metrics, and redaction.
 
 - [Entrypoint](index.ts)
 - [Preview fixture](tests/preview.test.mts)
