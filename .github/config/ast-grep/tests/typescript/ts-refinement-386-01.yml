@@ -1,0 +1,16 @@
+id: ts-refinement-386-01
+valid:
+  - 'const registry = { health: healthHandler } satisfies Record<string, Handler>'
+  - 'const unrelated = { health: healthHandler } as Record<string, Handler>'
+  - 'const registry = { health: healthHandler } as const'
+  - 'const registry = create({ health: healthHandler }) as Record<string, Handler>'
+  - 'const registry = <const>{ health: healthHandler }'
+invalid:
+  - 'const registry = { health: healthHandler } as Record<string, Handler>'
+  - 'const registry = ({ health: healthHandler }) as Registry'
+  - 'const registry = <Registry>{ health: healthHandler }'
+tsx:
+  omitValid:
+    - 'const registry = <const>{ health: healthHandler }'
+  omitInvalid:
+    - 'const registry = <Registry>{ health: healthHandler }'

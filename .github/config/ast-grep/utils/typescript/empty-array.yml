@@ -1,0 +1,12 @@
+id: empty-array
+language: TypeScript
+rule:
+  # An elision is an unnamed comma token. Only brackets and comments are empty.
+  kind: array
+  not:
+    has:
+      not:
+        any:
+          - kind: comment
+          - regex: '^[\[\]]$'
+      stopBy: neighbor

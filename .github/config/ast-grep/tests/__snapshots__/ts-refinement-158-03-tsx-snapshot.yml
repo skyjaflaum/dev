@@ -1,0 +1,456 @@
+id: ts-refinement-158-03-tsx
+snapshots:
+  "class C { static { function f(item: Job) { item.n++ } } }":
+    labels:
+    - source: item.n++
+      style: primary
+      start: 43
+      end: 51
+    - source: item
+      style: secondary
+      start: 43
+      end: 47
+    - source: item.n
+      style: secondary
+      start: 43
+      end: 49
+    - source: "function f(item: Job) { item.n++ }"
+      style: secondary
+      start: 19
+      end: 53
+    - source: "{ item.n++ }"
+      style: secondary
+      start: 41
+      end: 53
+    - source: item
+      style: secondary
+      start: 30
+      end: 34
+    - source: "item: Job"
+      style: secondary
+      start: 30
+      end: 39
+    - source: "item: Job"
+      style: secondary
+      start: 30
+      end: 39
+    - source: "function f(item: Job) { item.n++ }"
+      style: secondary
+      start: 19
+      end: 53
+  "function f(item: Item) { ((item).n)++ }":
+    labels:
+    - source: ((item).n)++
+      style: primary
+      start: 25
+      end: 37
+    - source: item
+      style: secondary
+      start: 27
+      end: 31
+    - source: (item)
+      style: secondary
+      start: 26
+      end: 32
+    - source: (item).n
+      style: secondary
+      start: 26
+      end: 34
+    - source: ((item).n)
+      style: secondary
+      start: 25
+      end: 35
+    - source: "function f(item: Item) { ((item).n)++ }"
+      style: secondary
+      start: 0
+      end: 39
+    - source: "{ ((item).n)++ }"
+      style: secondary
+      start: 23
+      end: 39
+    - source: item
+      style: secondary
+      start: 11
+      end: 15
+    - source: "item: Item"
+      style: secondary
+      start: 11
+      end: 21
+    - source: "item: Item"
+      style: secondary
+      start: 11
+      end: 21
+    - source: "function f(item: Item) { ((item).n)++ }"
+      style: secondary
+      start: 0
+      end: 39
+  "function f(item: Item) { (item).n = 1; (item).n++; delete (item).n; }":
+    labels:
+    - source: (item).n = 1
+      style: primary
+      start: 25
+      end: 37
+    - source: item
+      style: secondary
+      start: 26
+      end: 30
+    - source: (item)
+      style: secondary
+      start: 25
+      end: 31
+    - source: (item).n
+      style: secondary
+      start: 25
+      end: 33
+    - source: "function f(item: Item) { (item).n = 1; (item).n++; delete (item).n; }"
+      style: secondary
+      start: 0
+      end: 69
+    - source: "{ (item).n = 1; (item).n++; delete (item).n; }"
+      style: secondary
+      start: 23
+      end: 69
+    - source: item
+      style: secondary
+      start: 11
+      end: 15
+    - source: "item: Item"
+      style: secondary
+      start: 11
+      end: 21
+    - source: "item: Item"
+      style: secondary
+      start: 11
+      end: 21
+    - source: "function f(item: Item) { (item).n = 1; (item).n++; delete (item).n; }"
+      style: secondary
+      start: 0
+      end: 69
+  "function f(item: Job) { (item.n)++ }":
+    labels:
+    - source: (item.n)++
+      style: primary
+      start: 24
+      end: 34
+    - source: item
+      style: secondary
+      start: 25
+      end: 29
+    - source: item.n
+      style: secondary
+      start: 25
+      end: 31
+    - source: (item.n)
+      style: secondary
+      start: 24
+      end: 32
+    - source: "function f(item: Job) { (item.n)++ }"
+      style: secondary
+      start: 0
+      end: 36
+    - source: "{ (item.n)++ }"
+      style: secondary
+      start: 22
+      end: 36
+    - source: item
+      style: secondary
+      start: 11
+      end: 15
+    - source: "item: Job"
+      style: secondary
+      start: 11
+      end: 20
+    - source: "item: Job"
+      style: secondary
+      start: 11
+      end: 20
+    - source: "function f(item: Job) { (item.n)++ }"
+      style: secondary
+      start: 0
+      end: 36
+  "function f(item: Job) { if (ok) { delete ((item[\"n\"])) } }":
+    labels:
+    - source: delete ((item["n"]))
+      style: primary
+      start: 34
+      end: 54
+    - source: delete
+      style: secondary
+      start: 34
+      end: 40
+    - source: item
+      style: secondary
+      start: 43
+      end: 47
+    - source: item["n"]
+      style: secondary
+      start: 43
+      end: 52
+    - source: (item["n"])
+      style: secondary
+      start: 42
+      end: 53
+    - source: ((item["n"]))
+      style: secondary
+      start: 41
+      end: 54
+    - source: "function f(item: Job) { if (ok) { delete ((item[\"n\"])) } }"
+      style: secondary
+      start: 0
+      end: 58
+    - source: "{ if (ok) { delete ((item[\"n\"])) } }"
+      style: secondary
+      start: 22
+      end: 58
+    - source: item
+      style: secondary
+      start: 11
+      end: 15
+    - source: "item: Job"
+      style: secondary
+      start: 11
+      end: 20
+    - source: "item: Job"
+      style: secondary
+      start: 11
+      end: 20
+    - source: "function f(item: Job) { if (ok) { delete ((item[\"n\"])) } }"
+      style: secondary
+      start: 0
+      end: 58
+  "function next(job: Job) { ++job.attempts }":
+    labels:
+    - source: ++job.attempts
+      style: primary
+      start: 26
+      end: 40
+    - source: job
+      style: secondary
+      start: 28
+      end: 31
+    - source: job.attempts
+      style: secondary
+      start: 28
+      end: 40
+    - source: "function next(job: Job) { ++job.attempts }"
+      style: secondary
+      start: 0
+      end: 42
+    - source: "{ ++job.attempts }"
+      style: secondary
+      start: 24
+      end: 42
+    - source: job
+      style: secondary
+      start: 14
+      end: 17
+    - source: "job: Job"
+      style: secondary
+      start: 14
+      end: 22
+    - source: "job: Job"
+      style: secondary
+      start: 14
+      end: 22
+    - source: "function next(job: Job) { ++job.attempts }"
+      style: secondary
+      start: 0
+      end: 42
+  "function next(job: Job) { job.attempts++ }":
+    labels:
+    - source: job.attempts++
+      style: primary
+      start: 26
+      end: 40
+    - source: job
+      style: secondary
+      start: 26
+      end: 29
+    - source: job.attempts
+      style: secondary
+      start: 26
+      end: 38
+    - source: "function next(job: Job) { job.attempts++ }"
+      style: secondary
+      start: 0
+      end: 42
+    - source: "{ job.attempts++ }"
+      style: secondary
+      start: 24
+      end: 42
+    - source: job
+      style: secondary
+      start: 14
+      end: 17
+    - source: "job: Job"
+      style: secondary
+      start: 14
+      end: 22
+    - source: "job: Job"
+      style: secondary
+      start: 14
+      end: 22
+    - source: "function next(job: Job) { job.attempts++ }"
+      style: secondary
+      start: 0
+      end: 42
+  "function next(job: Job) { job.state = \"new\" }":
+    labels:
+    - source: job.state = "new"
+      style: primary
+      start: 26
+      end: 43
+    - source: job
+      style: secondary
+      start: 26
+      end: 29
+    - source: job.state
+      style: secondary
+      start: 26
+      end: 35
+    - source: "function next(job: Job) { job.state = \"new\" }"
+      style: secondary
+      start: 0
+      end: 45
+    - source: "{ job.state = \"new\" }"
+      style: secondary
+      start: 24
+      end: 45
+    - source: job
+      style: secondary
+      start: 14
+      end: 17
+    - source: "job: Job"
+      style: secondary
+      start: 14
+      end: 22
+    - source: "job: Job"
+      style: secondary
+      start: 14
+      end: 22
+    - source: "function next(job: Job) { job.state = \"new\" }"
+      style: secondary
+      start: 0
+      end: 45
+  "function next(job?: Job) { if (job) delete job.retry }":
+    labels:
+    - source: delete job.retry
+      style: primary
+      start: 36
+      end: 52
+    - source: delete
+      style: secondary
+      start: 36
+      end: 42
+    - source: job
+      style: secondary
+      start: 43
+      end: 46
+    - source: job.retry
+      style: secondary
+      start: 43
+      end: 52
+    - source: "function next(job?: Job) { if (job) delete job.retry }"
+      style: secondary
+      start: 0
+      end: 54
+    - source: "{ if (job) delete job.retry }"
+      style: secondary
+      start: 25
+      end: 54
+    - source: job
+      style: secondary
+      start: 14
+      end: 17
+    - source: "job?: Job"
+      style: secondary
+      start: 14
+      end: 23
+    - source: "job?: Job"
+      style: secondary
+      start: 14
+      end: 23
+    - source: "function next(job?: Job) { if (job) delete job.retry }"
+      style: secondary
+      start: 0
+      end: 54
+  "function next(options: Options, job: Job) { delete job.retry }":
+    labels:
+    - source: delete job.retry
+      style: primary
+      start: 44
+      end: 60
+    - source: delete
+      style: secondary
+      start: 44
+      end: 50
+    - source: job
+      style: secondary
+      start: 51
+      end: 54
+    - source: job.retry
+      style: secondary
+      start: 51
+      end: 60
+    - source: "function next(options: Options, job: Job) { delete job.retry }"
+      style: secondary
+      start: 0
+      end: 62
+    - source: "{ delete job.retry }"
+      style: secondary
+      start: 42
+      end: 62
+    - source: job
+      style: secondary
+      start: 32
+      end: 35
+    - source: "job: Job"
+      style: secondary
+      start: 32
+      end: 40
+    - source: "job: Job"
+      style: secondary
+      start: 32
+      end: 40
+    - source: "function next(options: Options, job: Job) { delete job.retry }"
+      style: secondary
+      start: 0
+      end: 62
+  "function next(options: Options, job: Job) { job[\"tries\"] += 1 }":
+    labels:
+    - source: job["tries"] += 1
+      style: primary
+      start: 44
+      end: 61
+    - source: job
+      style: secondary
+      start: 44
+      end: 47
+    - source: job["tries"]
+      style: secondary
+      start: 44
+      end: 56
+    - source: "function next(options: Options, job: Job) { job[\"tries\"] += 1 }"
+      style: secondary
+      start: 0
+      end: 63
+    - source: "{ job[\"tries\"] += 1 }"
+      style: secondary
+      start: 42
+      end: 63
+    - source: job
+      style: secondary
+      start: 32
+      end: 35
+    - source: "job: Job"
+      style: secondary
+      start: 32
+      end: 40
+    - source: "job: Job"
+      style: secondary
+      start: 32
+      end: 40
+    - source: "function next(options: Options, job: Job) { job[\"tries\"] += 1 }"
+      style: secondary
+      start: 0
+      end: 63

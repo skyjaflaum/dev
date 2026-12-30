@@ -1,0 +1,14 @@
+{
+  "name": "@skyaflaum/fulcrum-catalog-inference",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "26.14.0"
+  },
+  "scripts": {
+    "check": "node --permission --allow-fs-read=. --experimental-vm-modules --disable-warning=ExperimentalWarning ./tests/check-inference.mjs",
+    "test": "node --permission --allow-fs-read=. ./tests/run-inference.mjs"
+  }
+}

@@ -1,0 +1,160 @@
+id: ts-refinement-170-01-tsx
+snapshots:
+  "/** @typeParam Missing unrelated. */ export function wrong<T>(x: T) { return x; }":
+    labels:
+    - source: "export function wrong<T>(x: T) { return x; }"
+      style: primary
+      start: 37
+      end: 81
+    - source: <T>
+      style: secondary
+      start: 58
+      end: 61
+    - source: "function wrong<T>(x: T) { return x; }"
+      style: secondary
+      start: 44
+      end: 81
+  "/** @typeParam T Input value */\nexport type Decoder<T> = T":
+    labels:
+    - source: export type Decoder<T> = T
+      style: primary
+      start: 32
+      end: 58
+    - source: <T>
+      style: secondary
+      start: 51
+      end: 54
+    - source: type Decoder<T> = T
+      style: secondary
+      start: 39
+      end: 58
+  "/** @typeParam U documented. */ export function partial<T, U>(x: T, y: U) { return x; }":
+    labels:
+    - source: "export function partial<T, U>(x: T, y: U) { return x; }"
+      style: primary
+      start: 32
+      end: 87
+    - source: <T, U>
+      style: secondary
+      start: 55
+      end: 61
+    - source: "function partial<T, U>(x: T, y: U) { return x; }"
+      style: secondary
+      start: 39
+      end: 87
+  "export abstract class Provider<T> { abstract read(): T; }":
+    labels:
+    - source: "export abstract class Provider<T> { abstract read(): T; }"
+      style: primary
+      start: 0
+      end: 57
+    - source: <T>
+      style: secondary
+      start: 30
+      end: 33
+    - source: "abstract class Provider<T> { abstract read(): T; }"
+      style: secondary
+      start: 7
+      end: 57
+  "export declare function pick<T>(x: T): T;":
+    labels:
+    - source: "export declare function pick<T>(x: T): T;"
+      style: primary
+      start: 0
+      end: 41
+    - source: <T>
+      style: secondary
+      start: 28
+      end: 31
+    - source: "function pick<T>(x: T): T;"
+      style: secondary
+      start: 15
+      end: 41
+    - source: "declare function pick<T>(x: T): T;"
+      style: secondary
+      start: 7
+      end: 41
+  "export default function<T>(value: T) { return value; }":
+    labels:
+    - source: "export default function<T>(value: T) { return value; }"
+      style: primary
+      start: 0
+      end: 54
+    - source: <T>
+      style: secondary
+      start: 23
+      end: 26
+    - source: "function<T>(value: T) { return value; }"
+      style: secondary
+      start: 15
+      end: 54
+  "export function pick<T>(x: T): T;":
+    labels:
+    - source: "export function pick<T>(x: T): T;"
+      style: primary
+      start: 0
+      end: 33
+    - source: <T>
+      style: secondary
+      start: 20
+      end: 23
+    - source: "function pick<T>(x: T): T;"
+      style: secondary
+      start: 7
+      end: 33
+  "export function untagged<T>(x: T) { return x; }":
+    labels:
+    - source: "export function untagged<T>(x: T) { return x; }"
+      style: primary
+      start: 0
+      end: 47
+    - source: <T>
+      style: secondary
+      start: 24
+      end: 27
+    - source: "function untagged<T>(x: T) { return x; }"
+      style: secondary
+      start: 7
+      end: 47
+  "export function unwrap<T>(value: T): T { return value }":
+    labels:
+    - source: "export function unwrap<T>(value: T): T { return value }"
+      style: primary
+      start: 0
+      end: 55
+    - source: <T>
+      style: secondary
+      start: 22
+      end: 25
+    - source: "function unwrap<T>(value: T): T { return value }"
+      style: secondary
+      start: 7
+      end: 55
+  "export function* iterate<T>(item: T) { yield item; }":
+    labels:
+    - source: "export function* iterate<T>(item: T) { yield item; }"
+      style: primary
+      start: 0
+      end: 52
+    - source: <T>
+      style: secondary
+      start: 24
+      end: 27
+    - source: "function* iterate<T>(item: T) { yield item; }"
+      style: secondary
+      start: 7
+      end: 52
+  "export type Decoder<T> = (input: T) => T":
+    labels:
+    - source: "export type Decoder<T> = (input: T) => T"
+      style: primary
+      start: 0
+      end: 40
+    - source: <T>
+      style: secondary
+      start: 19
+      end: 22
+    - source: "type Decoder<T> = (input: T) => T"
+      style: secondary
+      start: 7
+      end: 40

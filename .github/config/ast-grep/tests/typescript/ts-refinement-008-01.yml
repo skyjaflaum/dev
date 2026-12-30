@@ -1,0 +1,50 @@
+id: ts-refinement-008-01
+valid:
+  - 'export namespace Helpers { export async function fetch(input: Request) { return (await input.json()) as Job; } }'
+  - 'class InputFormatter { async fetch(input: Request) { return (await input.json()) as Job; } }'
+  - 'export default wrap({ async fetch(input: Request) { return (await input.json()) as Job; } });'
+  - 'export default { other: { async fetch(input: Request) { return (await input.json()) as Job; } } };'
+  - 'export default { fetch: async (input: Request) => (await input.json()) as Job }'
+  - 'export async function fetch(request: Request) { return (await request.json()) as unknown as Job }'
+  - 'export async function fetch(request: Request) { const typed = schema.parse(await request.json()) }'
+  - 'export async function fetch(request: Request) { const typed = (await request.json()) as unknown }'
+  - 'export async function fetch(request: Request) { const typed = validate(JSON.parse(request.body)) }'
+  - 'function other(request: Request) { const typed = (await request.json()) as Payload }'
+  - 'export async function fetch(request: Request) { return await request.json() }'
+  - 'export default { async fetch(request: Request) { return (await request.json()) as (unknown) } }'
+  - 'export default { async fetch(input: Request) { return (await request.json()) as Job } }'
+  - 'export default { async fetch(input: Request) { return async () => (await input.json()) as Job } }'
+  - 'const parsed = schema.parse(JSON.parse(raw)) as Job'
+  - "export async function fetch(req: Request) { return (await ((other.json()))) as Model }"
+  - "export async function fetch(req: Request) { return (await (req.json())) as (unknown) }"
+  - "export async function fetch(req: Request) { return (await decode(req.json())) as Model }"
+  - "export async function fetch(req: Request) { return async () => (await (req.json())) as Model }"
+invalid:
+  - 'export default ({ async fetch(req: Request) { return (await ((req.json()))) as Job; } }) as ExportedHandler<Env>;'
+  - 'export default { async fetch(this: object, input: Request) { return (await input.json()) as Job; } };'
+  - 'export async function fetch(this: void, input: Request) { return Response.json((await input.json()) as Job); }'
+  - 'export default { async "fetch"(input: Request) { return (await input.json()) as Job; } };'
+  - 'export default ({ async fetch(input: Request) { return (await input.json()) as Job; } }) satisfies ExportedHandler<Env>;'
+  - 'export default { async fetch(input: Request) { return (await input.json()) as Job } }'
+  - 'export default { fetch(input: Request) { return JSON.parse(input.body) as Job } }'
+  - 'export function decodeRequest(request: Request) { return JSON.parse(request.body) as Job }'
+  - 'async function decode(request: Request) { return (await request.json()) as Job }'
+  - 'const parsed = (JSON.parse(raw)) as Job'
+  - 'export async function fetch(http: Request) { const payload = (await http.json()) as Job }'
+  - 'export async function fetch(http: Request) { const payload = await http.json() as Job }'
+  - 'export async function fetch(http: Request) { const payload = <Job>await http.json() }'
+  - 'export function parseRequest(raw: string) { const payload = JSON.parse(raw) as Job }'
+  - 'export function parseRequest(raw: string) { const payload = <Job>JSON.parse(raw) }'
+  - "export async function fetch(req: Request) { return (await (req.json())) as Model }"
+  - "export async function fetch(req: Request) { return await ((req.json())) as Model }"
+  - "export default { async fetch(req: Request) { return ((await ((req.json())))) as Model } }"
+  - "export async function fetch(req: Request) { return <Model>await (req.json()) }"
+tsx:
+  omitValid: []
+  omitInvalid:
+    - "export async function fetch(req: Request) { return <Model>await (req.json()) }"
+    - 'export async function fetch(http: Request) { const payload = <Job>await http.json() }'
+    - 'export function parseRequest(raw: string) { const payload = <Job>JSON.parse(raw) }'
+  addValid:
+    - 'export async function fetch(http: Request) { const node = <Job /> }'
+  addInvalid: []

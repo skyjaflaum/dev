@@ -1,0 +1,158 @@
+{
+  "donor": "3d203b4b9dc1435ff72830118588cab55b270a32",
+  "staging": "973cbab1cda307f16727a14ab67a4c7f82313717",
+  "projectFiles": [
+    {
+      "source": "workers/aethersprite--producer/LICENSE",
+      "destination": "LICENSE",
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92"
+    },
+    {
+      "source": "workers/aethersprite--producer/experiments/outbound-hosted/body.mjs",
+      "destination": "experiments/outbound-hosted/body.mjs",
+      "sha256": "ba968e4ccbfb1b3ba1a2d47a1296c3041eb589f1aabd629963099202734059a8"
+    },
+    {
+      "source": "workers/aethersprite--producer/experiments/outbound-hosted/database.mjs",
+      "destination": "experiments/outbound-hosted/database.mjs",
+      "sha256": "a9c258eea615daed8813745fc254a94cd09e4d60145f2039bf12af7d886eea4e"
+    },
+    {
+      "source": "workers/aethersprite--producer/experiments/outbound-hosted/mlflow-store.mjs",
+      "destination": "experiments/outbound-hosted/mlflow-store.mjs",
+      "sha256": "b70c2f54864aa28b81b9c47d9e0d49c335620000a40c28c93e5e3fb8eb6a64d4"
+    },
+    {
+      "source": "workers/aethersprite--producer/experiments/outbound-hosted/observability.mjs",
+      "destination": "experiments/outbound-hosted/observability.mjs",
+      "sha256": "2e93337f66e926cbf3bc75caa2dc5aae8116f526012d355540ea9d638f2af658"
+    },
+    {
+      "source": "workers/aethersprite--producer/experiments/outbound-hosted/producer.mjs",
+      "destination": "experiments/outbound-hosted/producer.mjs",
+      "sha256": "cb7900bd6d1415bb48d6cf10523e4222edb5b42fb954f336c42923a17a376684"
+    },
+    {
+      "source": "workers/aethersprite--producer/experiments/outbound-local/origin.mjs",
+      "destination": "experiments/outbound-local/origin.mjs",
+      "sha256": "12e8305f868531960844c231e281b6c37acf3e34a6227460e507faebe7ebef99"
+    },
+    {
+      "source": "workers/aethersprite--background/LICENSE",
+      "destination": "LICENSE",
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92"
+    },
+    {
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/background.mjs",
+      "destination": "experiments/outbound-hosted/background.mjs",
+      "sha256": "76d8ea9a54993dee9496c180464326c4db6388d6a56f3cf00f2bf1b0b1d79deb"
+    },
+    {
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/database.mjs",
+      "destination": "experiments/outbound-hosted/database.mjs",
+      "sha256": "a9c258eea615daed8813745fc254a94cd09e4d60145f2039bf12af7d886eea4e"
+    },
+    {
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/dispatch.mjs",
+      "destination": "experiments/outbound-hosted/dispatch.mjs",
+      "sha256": "91e30cf9f7f8b64a679525cd2862300be553860ad0eab3d584b350e9573efe55"
+    },
+    {
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/mlflow-dispatch.mjs",
+      "destination": "experiments/outbound-hosted/mlflow-dispatch.mjs",
+      "sha256": "83971fab8efffcb5f8b1bba46c23587c719a01a29783e7506d0b90d09cb8a3fc"
+    },
+    {
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/mlflow-profile.mjs",
+      "destination": "experiments/outbound-hosted/mlflow-profile.mjs",
+      "sha256": "0b433f720a33214b88ec420eef4df87258b7f711bc4775b5293f7b1f69408d0d"
+    },
+    {
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/mlflow-retry.mjs",
+      "destination": "experiments/outbound-hosted/mlflow-retry.mjs",
+      "sha256": "150a7c6afe681181e925d4a25cd0f24cd1593f63e29cf61ea225237571a65582"
+    },
+    {
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/mlflow-store.mjs",
+      "destination": "experiments/outbound-hosted/mlflow-store.mjs",
+      "sha256": "b70c2f54864aa28b81b9c47d9e0d49c335620000a40c28c93e5e3fb8eb6a64d4"
+    },
+    {
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/observability.mjs",
+      "destination": "experiments/outbound-hosted/observability.mjs",
+      "sha256": "2e93337f66e926cbf3bc75caa2dc5aae8116f526012d355540ea9d638f2af658"
+    },
+    {
+      "source": "workers/aethersprite--background/experiments/outbound-local/origin.mjs",
+      "destination": "experiments/outbound-local/origin.mjs",
+      "sha256": "12e8305f868531960844c231e281b6c37acf3e34a6227460e507faebe7ebef99"
+    },
+    {
+      "source": "workers/aethersprite--background/experiments/outbound-local/signature.mjs",
+      "destination": "experiments/outbound-local/signature.mjs",
+      "sha256": "569ea121b731a06c06d7c40e1e46f0ab4357d15163d35f4031bcecbfc2e8f442"
+    }
+  ],
+  "fixtureFiles": [
+    {
+      "source": "original/LICENSE",
+      "destination": "LICENSE",
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92"
+    },
+    {
+      "source": "original/experiments/outbound-hosted/build.mjs",
+      "destination": "experiments/outbound-hosted/build.mjs",
+      "sha256": "05d68883ed001d76b77cea65ddc70c59290f9bf2d6a5c44d70657c43223920f4"
+    },
+    {
+      "source": "original/experiments/outbound-hosted/check-readback.mjs",
+      "destination": "experiments/outbound-hosted/check-readback.mjs",
+      "sha256": "3ee3a673ae032a96ec86140a52ba4c74d83e443f934b89586d0653f2b8c34e89"
+    },
+    {
+      "source": "original/experiments/outbound-hosted/config.mjs",
+      "destination": "experiments/outbound-hosted/config.mjs",
+      "sha256": "0cde15df47f32c47fd17db2395d43af73182e28edca0e4342e9295a94e0f8b96"
+    },
+    {
+      "source": "original/experiments/outbound-hosted/local-smoke.fixture.mjs",
+      "destination": "experiments/outbound-hosted/local-smoke.test.mjs",
+      "sha256": "07d2dcc09be166a54d9cac823d228c8d02827acd89ad02903abb5cb70f78957e"
+    },
+    {
+      "source": "original/experiments/outbound-hosted/origin-grants.sql",
+      "destination": "experiments/outbound-hosted/origin-grants.sql",
+      "sha256": "0ae26d5b235c98d37fa7102a72fec39f7919e134464ec8011b8014d87b79943c"
+    },
+    {
+      "source": "original/experiments/outbound-hosted/package-lock.fixture.json",
+      "destination": "experiments/outbound-hosted/package-lock.json",
+      "sha256": "fca0ee31525233a8146c4a3a529a3dbe734cac0998000998e8b395bfe75d0b93"
+    },
+    {
+      "source": "original/experiments/outbound-hosted/package.fixture.json",
+      "destination": "experiments/outbound-hosted/package.json",
+      "sha256": "9d42fdf8013c1542474bab3e7ec377d36ad2b41515cd2518445e1fb10eb42c72"
+    },
+    {
+      "source": "original/experiments/outbound-hosted/receiver-grants.sql",
+      "destination": "experiments/outbound-hosted/receiver-grants.sql",
+      "sha256": "98b21e736fb83272764e40bd4aaec27f998d85e675ffdd0e20db05ab8e1a149e"
+    },
+    {
+      "source": "original/experiments/outbound-hosted/receiver.mjs",
+      "destination": "experiments/outbound-hosted/receiver.mjs",
+      "sha256": "24d4ae9bf180dca7eee1a185fa965ab3c1e4633ba0c7b1fa50ea5ae919b56d5d"
+    },
+    {
+      "source": "original/experiments/outbound-hosted/receiver.sql",
+      "destination": "experiments/outbound-hosted/receiver.sql",
+      "sha256": "5b9244fc558e9b36112182c034a2bf557280dda47d17458a6eefad609b325015"
+    },
+    {
+      "source": "original/experiments/outbound-local/origin.sql",
+      "destination": "experiments/outbound-local/origin.sql",
+      "sha256": "5d624a3971f58877feecfb7c55504d9e0c4c6f40b43f41b450239ef4c3661e29"
+    }
+  ]
+}

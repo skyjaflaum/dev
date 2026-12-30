@@ -1,0 +1,10 @@
+id: ts-refinement-393-01
+valid:
+  - 'function size(v: boolean): number'
+  - 'function f(this: void): string; function f(this: void): number'
+invalid:
+  - 'function yes1(v: string): number; function yes1(d: number): number'
+  - |
+    function yes2(v: number): number
+    function yes2(d: string): number
+  - 'function yes3(v: string): Promise<number>; function yes3(v: number): Promise<number>'

@@ -1,0 +1,21 @@
+id: ts-refinement-391-01
+language: TypeScript
+severity: warning
+message: "Use ES module exports or document why this namespace is required."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  any:
+    - kind: internal_module
+    - kind: module
+  matches: nonambient-declaration
+  has:
+    field: name
+    any:
+      - kind: identifier
+      - kind: nested_identifier

@@ -1,0 +1,11 @@
+id: ts-refinement-330
+valid:
+  - 'type Dict = { [key: string]: number }'
+  - 'type Keys = { [key in number]: string }'
+  - 'type Key = number; interface Slots { [i: Key]: string }'
+  - 'type Tuple = readonly [string, number]'
+  - 'interface Map { [k: string | number]: number }'
+invalid:
+  - 'type Slots = { [index: number]: string }'
+  - 'interface Codes { readonly [n: number]: Status }'
+  - 'class Batch { [i: number]: Job }'

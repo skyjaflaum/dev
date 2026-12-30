@@ -1,0 +1,8 @@
+id: ts-refinement-387-02-tsx
+snapshots:
+  items.filter(Boolean):
+    labels:
+    - source: items.filter(Boolean)
+      style: primary
+      start: 0
+      end: 21

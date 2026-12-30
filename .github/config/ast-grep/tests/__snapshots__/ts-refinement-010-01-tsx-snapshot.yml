@@ -1,0 +1,62 @@
+id: ts-refinement-010-01-tsx
+snapshots:
+  "export async function loadJob(): Promise<any> { return readJob() }":
+    labels:
+      - source: "export async function loadJob(): Promise<any> { return readJob() }"
+        style: primary
+        start: 0
+        end: 66
+      - source: Promise
+        style: secondary
+        start: 33
+        end: 40
+      - source: any
+        style: secondary
+        start: 41
+        end: 44
+      - source: <any>
+        style: secondary
+        start: 40
+        end: 45
+      - source: Promise<any>
+        style: secondary
+        start: 33
+        end: 45
+      - source: ": Promise<any>"
+        style: secondary
+        start: 31
+        end: 45
+      - source: "async function loadJob(): Promise<any> { return readJob() }"
+        style: secondary
+        start: 7
+        end: 66
+  "export function loadJob(): Promise< /* contract */ any > { return readJob() }":
+    labels:
+      - source: "export function loadJob(): Promise< /* contract */ any > { return readJob() }"
+        style: primary
+        start: 0
+        end: 77
+      - source: Promise
+        style: secondary
+        start: 27
+        end: 34
+      - source: any
+        style: secondary
+        start: 51
+        end: 54
+      - source: < /* contract */ any >
+        style: secondary
+        start: 34
+        end: 56
+      - source: Promise< /* contract */ any >
+        style: secondary
+        start: 27
+        end: 56
+      - source: ": Promise< /* contract */ any >"
+        style: secondary
+        start: 25
+        end: 56
+      - source: "function loadJob(): Promise< /* contract */ any > { return readJob() }"
+        style: secondary
+        start: 7
+        end: 77

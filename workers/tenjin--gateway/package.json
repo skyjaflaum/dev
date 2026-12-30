@@ -1,0 +1,19 @@
+{
+  "name": "@skyaflaum/tenjin-gateway",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "26.14.0"
+  },
+  "scripts": {
+    "build": "node ../tenjin--core/release/build.mjs tenjin--gateway"
+  },
+  "devDependencies": {
+    "@skyaflaum/tenjin-core": "*"
+  },
+  "skyjaflaum": {
+    "entrypoint": "dist/worker.mjs"
+  }
+}

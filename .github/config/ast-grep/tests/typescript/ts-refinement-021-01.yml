@@ -1,0 +1,9 @@
+id: ts-refinement-021-01
+valid:
+  - 'const other = 1'
+  - 'const job = { label: "flush" }'
+  - "const {} = { kind: 'work' }"
+invalid:
+  - "const job = { kind: 'flush' }"
+  - 'const job = { "type": "flush" }'
+  - "const job = { 'kind': 'flush' }"

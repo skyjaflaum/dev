@@ -1,0 +1,19 @@
+id: ts-refinement-188-01
+language: TypeScript
+severity: off
+message: "Review whether this conditional type should distribute over union members."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - pattern: 'type $NAME<$T> = $T extends $BOUND ? $YES : $NO'
+    - inside:
+        any:
+          - kind: program
+          - kind: export_statement
+            inside: {kind: program}

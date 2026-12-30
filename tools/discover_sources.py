@@ -24,7 +24,9 @@ PRODUCTS = {
     "tenjin": ("tenjin",),
     "thrust": ("thrust",),
 }
-WORKER_CONFIG = re.compile(r"(?:wrangler(?:\.[^/]+)?\.(?:toml|jsonc?)|cloudflare\.config\.[cm]?[jt]s)")
+WORKER_CONFIG = re.compile(
+    r"(?:(?:[^/]+\.)?wrangler(?:\.[^/]+)?\.(?:toml|jsonc?)|cloudflare\.config\.[cm]?[jt]s)"
+)
 ENTRYPOINT = re.compile(r"(?:^|[,{])\s*[\"']?(?:main|entrypoint)[\"']?\s*[:=]\s*[\"']([^\"'\r\n]+)[\"']", re.M)
 PLAN_NAMES = re.compile(r"(?:worker|implementation|roadmap|observability|architecture|specification|runtime|seams|data.flow|decision|tasks?|plans?)", re.I)
 SKIP_DIRECTORIES = {".git", "node_modules", ".venv", "target", "dist", "vendor", ".next", ".cache"}

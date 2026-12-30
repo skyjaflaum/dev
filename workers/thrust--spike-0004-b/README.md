@@ -1,5 +1,7 @@
 # Thrust Spike 0004 Worker B
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 Worker B is a private JavaScript fixture for comparing the Edge caller's in-process calculation with service-binding fetch and RPC. Edge binds `B` to the named `Compute` entrypoint. Both binding methods use the same [shared logic](worker/shared/logic.js). The [default entrypoint](worker/b/src/index.js) returns 404. The [original Wrangler configuration](worker/b/wrangler.jsonc) disables workers.dev and preview URLs and defines no public route.
 
 The unchanged source is pinned to Thrust `6449cbaf1950cf1025762067de335fbb2c178b39`. The [license](LICENSE) and [source attribution](NOTICE.md) accompany the fixture. This fixture does not require Cargo, in-process Wasm, an npm workspace package or npm dependencies. The Worker runtime provides `cloudflare:workers`.

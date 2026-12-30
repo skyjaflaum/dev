@@ -1,0 +1,15 @@
+id: ts-refinement-399-01
+language: TypeScript
+severity: off
+message: 'Check whether this top-level import changes intended global-script declarations.'
+files:
+  - 'workers/example--api/types/globals.d.ts'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+rule:
+  all:
+    - kind: import_statement
+    - inside:
+        kind: program
+        stopBy: neighbor

@@ -1,0 +1,27 @@
+id: ts-refinement-077-01
+language: TypeScript
+severity: warning
+message: "Move the explicit null or undefined branch to the use site if this alias names a present value."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: type_alias_declaration
+  has:
+    field: value
+    matches: explicit-nullish-type
+utils:
+  explicit-nullish-type:
+    any:
+      - kind: literal_type
+        regex: '^(null|undefined)$'
+      - any:
+          - kind: parenthesized_type
+          - kind: union_type
+        has:
+          matches: explicit-nullish-type
+          stopBy: neighbor

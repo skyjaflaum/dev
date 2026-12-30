@@ -1,0 +1,32 @@
+<!doctype html>
+<div id="parent"><button id="child">Nested</button></div>
+<div id="host"></div>
+<pre id="result"></pre>
+<script>
+const observations = [];
+const label = value => value == null ? null : value === window ? "window" : value.id || value.nodeName || value.constructor.name;
+function observe(scope, event) {
+  observations.push({
+    scope,
+    target: label(event.target),
+    currentTarget: label(event.currentTarget),
+    path: event.composedPath().map(label),
+    button: event.target instanceof HTMLButtonElement,
+  });
+}
+const parent = document.querySelector('#parent');
+parent.addEventListener('probe', event => observe('parent', event));
+parent.querySelector('button').dispatchEvent(new Event('probe', { bubbles: true }));
+const host = document.querySelector('#host');
+const shadow = host.attachShadow({ mode: 'open' });
+const inner = shadow.appendChild(document.createElement('button'));
+inner.id = 'shadow-child';
+inner.addEventListener('probe', event => observe('inside', event));
+host.addEventListener('probe', event => observe('outside', event));
+inner.dispatchEvent(new Event('probe', { bubbles: true, composed: true }));
+const plain = new EventTarget();
+plain.addEventListener('probe', event => observe('non-element', event));
+plain.dispatchEvent(new Event('probe'));
+observe('undispatched', new Event('probe'));
+document.querySelector('#result').textContent = JSON.stringify(observations);
+</script>

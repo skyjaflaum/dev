@@ -1,0 +1,32 @@
+id: ts-refinement-393-01-tsx
+snapshots:
+  "function yes1(v: string): number; function yes1(d: number): number":
+    labels:
+    - source: "function yes1(d: number): number"
+      style: primary
+      start: 34
+      end: 66
+    - source: "function yes1(v: string): number;"
+      style: secondary
+      start: 0
+      end: 33
+  "function yes2(v: number): number\nfunction yes2(d: string): number\n":
+    labels:
+    - source: "function yes2(d: string): number"
+      style: primary
+      start: 33
+      end: 65
+    - source: "function yes2(v: number): number"
+      style: secondary
+      start: 0
+      end: 32
+  "function yes3(v: string): Promise<number>; function yes3(v: number): Promise<number>":
+    labels:
+    - source: "function yes3(v: number): Promise<number>"
+      style: primary
+      start: 43
+      end: 84
+    - source: "function yes3(v: string): Promise<number>;"
+      style: secondary
+      start: 0
+      end: 42
