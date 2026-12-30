@@ -1,5 +1,7 @@
 # Kratos capacity operator proxy fixture
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 This package contains the loopback operator proxy from MaPi commit `45afa4f7c7f115bb88be002035e4c7be387645aa`. It is for offline synthetic qualification. The Worker accepts `POST /read` on its configured loopback origin, sends a fixed project and list request to the injected operator binding, and reduces the response to a status and, on success, the configured project. [MIT license](LICENSE) · [Pinned upstream capacity traffic report](https://github.com/aRustyDev/MaPi/blob/45afa4f7c7f115bb88be002035e4c7be387645aa/docs/src/reports/kratos-capacity-traffic-local.md)
 
 ## Direct fixture

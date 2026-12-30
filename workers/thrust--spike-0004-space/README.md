@@ -1,5 +1,7 @@
 # Thrust Spike 0004 Space fixture
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 Space is the JSON Worker used as the separate destination in the Spike 0004 topology experiment. It reports the request pathname, hostname, and presence of two Access indicators. The internal and gated fixture prefixes return HTTP 404. The original source is dependency-free.
 
 ## Local validation

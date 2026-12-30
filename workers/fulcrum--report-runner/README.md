@@ -1,5 +1,7 @@
 # Fulcrum ReportRunner fixture
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-local%20fixture-lightgrey)
+
 This local fixture package preserves the private ReportRunner Worker source and its two direct Node tests from `aRustyDev/cflag` at `515bdb5a269d53a62860b32acc1b89834c903e4fa28056cbf4d92aa81e1acc53`. The original source and fixture paths are preserved under `upstream/`.
 
 ReportRunner processes a Catalog claim, reads a scoped Facts watermark and aggregate, and returns a settlement to Catalog. Catalog owns durable job state and finalization. The original Worker imports shared naming, Facts and Catalog modules. Their owners must provide the pinned paths before standalone type checking or bundling. This fixture package has no serving configuration.
