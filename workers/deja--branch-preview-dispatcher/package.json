@@ -7,7 +7,8 @@
   "exports": "./upstream/runtime/dispatcher.ts",
   "scripts": {
     "check": "node --check upstream/runtime/dispatcher.ts",
-    "test:original": "node --test upstream/runtime/dispatcher.test.mjs"
+    "test": "npm run test:original",
+    "test:original": "node --permission --allow-fs-read=./package.json --allow-fs-read=./upstream/runtime/dispatcher.test.mjs --allow-fs-read=./upstream/runtime/dispatcher.ts --allow-fs-read=./upstream/src/verify-candidate.mjs --allow-fs-read=./node_modules/jose --allow-fs-read=../../node_modules/jose upstream/runtime/dispatcher.test.mjs"
   },
   "dependencies": {
     "jose": "6.2.12"
