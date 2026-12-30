@@ -12,4 +12,4 @@ npm run smoke:recovery-evidence
 npm run smoke:recovery-capture-gate
 ```
 
-The helper cases cover admission and evidence comparison in Node. The capture case exercises Recovery Admission, Catalog, Facts and the synthetic Fixture through the original Workerd topology. Keep this fixture out of default discovery and keep the hosted gate disabled.
+The helper cases cover admission and evidence comparison in Node. The capture case exercises Recovery Admission, Catalog, Facts and the synthetic Fixture through the original Workerd topology. The suite is opt-in and the hosted gate remains disabled.
