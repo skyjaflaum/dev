@@ -1,0 +1,14 @@
+{
+  "name": "@skyaflaum/mapi-kratos-courier-relay-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check upstream/src/workers/kratos/operator/courier-relay.mjs && node --check upstream/src/workers/kratos/operator/courier-db.mjs && node --check upstream/src/workers/kratos/courier-scan.mjs && node --check upstream/src/workers/kratos/courier-lease.mjs && node --check upstream/src/workers/kratos/courier-scan.test.mjs && node --check upstream/src/workers/kratos/operator/courier-db.test.mjs",
+    "test": "sh ./scan-fixture.sh"
+  },
+  "dependencies": {
+    "pg": "8.16.3"
+  }
+}
