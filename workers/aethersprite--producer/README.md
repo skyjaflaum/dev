@@ -6,7 +6,7 @@ The Producer admits approved events for an authenticated application scope. The 
 
 This workspace uses Node 26.14.0 and pg 8.16.3. Run the check and test workspace scripts after installing the approved destination dependencies. The unit fixture covers guarded replay activation and rejection of the legacy replay route. A positive durable admission test also needs the isolated PostgreSQL origin, the exact SQL schema and grants, and the shared synthetic harness. The database and Producer OBS-v1 gates remain open.
 
-The Background Worker, receiver, SQL fixtures, and shared configuration generator have separate ownership. Preserve the existing optional fixture and delivery controls. Deployment is managed through aRustyDev/platform when an approved target exists.
+The Background Worker, receiver, SQL fixtures, and shared configuration generator have separate ownership. Optional fixture and delivery paths use their existing controls. Deployment is managed through aRustyDev/platform when an approved target exists.
 
 - [Worker entrypoint](experiments/outbound-hosted/producer.mjs)
 - [Replay containment test](experiments/outbound-hosted/mlflow-replay-containment.test.mjs)
