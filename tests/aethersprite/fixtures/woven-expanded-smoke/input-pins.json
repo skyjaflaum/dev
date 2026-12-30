@@ -1,0 +1,277 @@
+{
+  "donor": "0ec054d6c192f933a63f0e8e7718d7a6371bcc93",
+  "files": [
+    {
+      "blob": "39577371b4a9c6d7ba2e056ccf7a89a29d488134",
+      "bytes": 1066,
+      "donor_path": "LICENSE",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/LICENSE",
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92"
+    },
+    {
+      "blob": "c17c69d4e1f9509416228d42b9900aa46cfba4e5",
+      "bytes": 6248,
+      "donor_path": "experiments/outbound-hosted/background.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/background.mjs",
+      "sha256": "92af6ce4aa2536318c963336cc125cb689752df4ded5880189e3fd52a2b608bc"
+    },
+    {
+      "blob": "03a52c3fafd6bf611f29773d2fef61383142a81a",
+      "bytes": 475,
+      "donor_path": "experiments/outbound-hosted/body.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/body.mjs",
+      "sha256": "ba968e4ccbfb1b3ba1a2d47a1296c3041eb589f1aabd629963099202734059a8"
+    },
+    {
+      "blob": "1eb3eedc879f0bb2b88c9613250e5c0236bcf6b0",
+      "bytes": 2754,
+      "donor_path": "experiments/outbound-hosted/build.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/build.mjs",
+      "sha256": "05d68883ed001d76b77cea65ddc70c59290f9bf2d6a5c44d70657c43223920f4"
+    },
+    {
+      "blob": "afe60aeb136cb9165f37e9b2ce3be6cc480a6e76",
+      "bytes": 4171,
+      "donor_path": "experiments/outbound-hosted/check-readback.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/check-readback.mjs",
+      "sha256": "3ee3a673ae032a96ec86140a52ba4c74d83e443f934b89586d0653f2b8c34e89"
+    },
+    {
+      "blob": "fbe39716cc424a10bbb4f754cbee47470907d823",
+      "bytes": 4737,
+      "donor_path": "experiments/outbound-hosted/config.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/config.mjs",
+      "sha256": "0cde15df47f32c47fd17db2395d43af73182e28edca0e4342e9295a94e0f8b96"
+    },
+    {
+      "blob": "e199f04f522b194dd1b2cbc6f6391d68a3803bed",
+      "bytes": 2790,
+      "donor_path": "experiments/outbound-hosted/database.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/database.mjs",
+      "sha256": "edf2812ecb78b9aef0d67a13682608da78533019944471fd49c64e21039c878d"
+    },
+    {
+      "blob": "b8a479a22d2cbb068a3ebf8aec0001e8abecadad",
+      "bytes": 4754,
+      "donor_path": "experiments/outbound-hosted/dispatch.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/dispatch.mjs",
+      "sha256": "7d4a3962fab68efba602e5aa94b84a1e9ace0006ce6f147017919b9f8d58471a"
+    },
+    {
+      "blob": "13a6b470e556b6c49311a3dac3f4e38541cf78c1",
+      "bytes": 775,
+      "donor_path": "experiments/outbound-hosted/local-deadline.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/local-deadline.mjs",
+      "sha256": "98f81705fc7623ab08608da15ee49bdbe6f8beb6633a0b492506d4afb9f36fac"
+    },
+    {
+      "blob": "bc2413b45e13dc59d32e4d5ba0b3db4327b9db27",
+      "bytes": 23036,
+      "donor_path": "experiments/outbound-hosted/local-smoke.test.mjs",
+      "mapping": "test entrypoint renamed to .fixture.mjs",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/local-smoke.fixture.mjs",
+      "sha256": "c867848130902837a956788e03b8d3421d974f853313ece87f2c5289aa56ddde"
+    },
+    {
+      "blob": "338669444afd0ff18cf49ef715a4ce32a5198479",
+      "bytes": 7850,
+      "donor_path": "experiments/outbound-hosted/mlflow-dispatch.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/mlflow-dispatch.mjs",
+      "sha256": "bc34c8f7666e12416c7072d75d2d16da8dc5827ccdaf7da1fe8b37b36c6cf6d0"
+    },
+    {
+      "blob": "b24ff0ec07d0b51c6e75a23056ec1c002a283da9",
+      "bytes": 864,
+      "donor_path": "experiments/outbound-hosted/mlflow-profile.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/mlflow-profile.mjs",
+      "sha256": "0b433f720a33214b88ec420eef4df87258b7f711bc4775b5293f7b1f69408d0d"
+    },
+    {
+      "blob": "ee983302215f27e9a4873bf6461dd3f6f5ef743f",
+      "bytes": 1278,
+      "donor_path": "experiments/outbound-hosted/mlflow-retry.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/mlflow-retry.mjs",
+      "sha256": "150a7c6afe681181e925d4a25cd0f24cd1593f63e29cf61ea225237571a65582"
+    },
+    {
+      "blob": "b4c74a8f14d0eb7f2d3588006e1b9c0ce91afbcb",
+      "bytes": 18846,
+      "donor_path": "experiments/outbound-hosted/mlflow-store.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/mlflow-store.mjs",
+      "sha256": "e89739c12ff6fde37049e208490fb338275f20fa5239c9a797e16ff681df9df7"
+    },
+    {
+      "blob": "1546938e8f22a7e06dae635eb4e6ef2b4af0344b",
+      "bytes": 5015,
+      "donor_path": "experiments/outbound-hosted/observability.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/observability.mjs",
+      "sha256": "97b30ae7e7d82e953bde86fb1a31030f9ffcd88cd493828d59bc456c911e00bc"
+    },
+    {
+      "blob": "a513679650f7c59926376be54deaca1c7316643a",
+      "bytes": 816,
+      "donor_path": "experiments/outbound-hosted/ordinary-observation-upgrade.sql",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/ordinary-observation-upgrade.sql",
+      "sha256": "400b52fc5d70ffef8234ac088b1d127f03251d8968afbc25c5d79f71aec15b36"
+    },
+    {
+      "blob": "f68f61df55cfa25590e1a90f882caac528acc3b3",
+      "bytes": 1262,
+      "donor_path": "experiments/outbound-hosted/ordinary-retry.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/ordinary-retry.mjs",
+      "sha256": "83bd443c6f6dffdffb465022e3a3e0da9fbb7bf0e4173e58d66753f1f44d08c9"
+    },
+    {
+      "blob": "56eb2183160cebe079f271f75792057ad178926d",
+      "bytes": 1744,
+      "donor_path": "experiments/outbound-hosted/origin-grants.sql",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/origin-grants.sql",
+      "sha256": "d0332c2848942392bbf7759efc675f6e3b6e2b75594f624316238e45dba269fd"
+    },
+    {
+      "blob": "9fd9fa18b01b47597dcf1b04274ab29a42f9df3e",
+      "bytes": 74557,
+      "donor_path": "experiments/outbound-hosted/package-lock.json",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/package-lock.json",
+      "sha256": "fca0ee31525233a8146c4a3a529a3dbe734cac0998000998e8b395bfe75d0b93"
+    },
+    {
+      "blob": "dda200b25825410abb44c5bd54fceea087a9c118",
+      "bytes": 418,
+      "donor_path": "experiments/outbound-hosted/package.json",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/package.json",
+      "sha256": "9d42fdf8013c1542474bab3e7ec377d36ad2b41515cd2518445e1fb10eb42c72"
+    },
+    {
+      "blob": "3f6a54bb591ebfe9b6f192a3043fc786d6592645",
+      "bytes": 6851,
+      "donor_path": "experiments/outbound-hosted/producer.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/producer.mjs",
+      "sha256": "03a893a8ba988016ce0edc8a3ab31e9f410fdb1088836cff77a7073845665f91"
+    },
+    {
+      "blob": "c5664506e57e355a3fa2dbf23e9e88920f75944d",
+      "bytes": 574,
+      "donor_path": "experiments/outbound-hosted/receiver-grants.sql",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/receiver-grants.sql",
+      "sha256": "98b21e736fb83272764e40bd4aaec27f998d85e675ffdd0e20db05ab8e1a149e"
+    },
+    {
+      "blob": "1ecc9bb67e8f5edc6d0e97cd08cd72a2e1abdf90",
+      "bytes": 5747,
+      "donor_path": "experiments/outbound-hosted/receiver.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/receiver.mjs",
+      "sha256": "24d4ae9bf180dca7eee1a185fa965ab3c1e4633ba0c7b1fa50ea5ae919b56d5d"
+    },
+    {
+      "blob": "b85086a1c996e43c3e2bf3ce19bf555bd6231ac0",
+      "bytes": 208,
+      "donor_path": "experiments/outbound-hosted/receiver.sql",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/receiver.sql",
+      "sha256": "5b9244fc558e9b36112182c034a2bf557280dda47d17458a6eefad609b325015"
+    },
+    {
+      "blob": "2fa22b321ae25a50723ad05c31d1b1c4ac39a4ca",
+      "bytes": 289,
+      "donor_path": "experiments/outbound-hosted/safe-fixture-check.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/safe-fixture-check.mjs",
+      "sha256": "88fa403827b4fe4b779c9a769d135e5bbb7fd4b3bfcd18ccc9643907bfa33a67"
+    },
+    {
+      "blob": "24c975fed8d70d4b23b739a73e77d81cc6db3373",
+      "bytes": 1019,
+      "donor_path": "experiments/outbound-hosted/settlement-exit-fixture.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-hosted/settlement-exit-fixture.mjs",
+      "sha256": "c022c4309e7b2c3ce2942fbcef9dc105a5997134bf5763d32e3118ef4b2e3a15"
+    },
+    {
+      "blob": "d46639452bba3fb70457da3b953fbbf00d0ce1a2",
+      "bytes": 10128,
+      "donor_path": "experiments/outbound-local/origin.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-local/origin.mjs",
+      "sha256": "34b8bb191ee60544c9f7375f0526efeacf73b1d56b81687a9d381e18d0ff8577"
+    },
+    {
+      "blob": "59397cdba1934a1c7978ae78c6409958aab513ca",
+      "bytes": 1726,
+      "donor_path": "experiments/outbound-local/origin.sql",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-local/origin.sql",
+      "sha256": "be35f1f62d4646131ad6c70cf17c4850df84784ffd68e0ed46441a60e2ac2490"
+    },
+    {
+      "blob": "7567c47c54b7ff6db8544b96b89e6368cf0807eb",
+      "bytes": 685,
+      "donor_path": "experiments/outbound-local/signature.mjs",
+      "mapping": "byte-preserving",
+      "mode": "100644",
+      "path": "tests/aethersprite/fixtures/woven-expanded-smoke/original/experiments/outbound-local/signature.mjs",
+      "sha256": "569ea121b731a06c06d7c40e1e46f0ab4357d15163d35f4031bcecbfc2e8f442"
+    }
+  ],
+  "omitted": [
+    {
+      "blob": "f07dd9a05e737d6e9662ec678b713399efc90e36",
+      "mode": "100644",
+      "path": "experiments/outbound-hosted/run-smoke.sh",
+      "reason": "obsolete host-network/port-mapping launcher; excluded from publication"
+    }
+  ],
+  "packet": "SF-MIG-AETHERSPRITE-WOVEN-EXPANDED-SMOKE-183-20261229-01",
+  "stage": "6e96c958b98047ef39f8e8e160499d6f55f9462f",
+  "stage_tree": "67efd04a2b329fe99df3a6aa4d969339a1fb810e"
+}
