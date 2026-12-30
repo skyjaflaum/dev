@@ -1,0 +1,8 @@
+{
+  "name": "@skyjaflaum/deja-preview-policy-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:policy": "node --permission --allow-fs-read=. --import ./test/setup.mjs --test --test-isolation=none src/fixture-policy.test.fixture.mjs"
+  }
+}
