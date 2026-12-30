@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { randomBytes } from 'node:crypto'
 import test from 'node:test'
 import gatewayModule from '../index.ts'
 import dispatcherModule from '../preview-dispatcher.ts'
@@ -86,7 +87,7 @@ test('returns an uncached 404 for a deleted selector flag and keeps evaluation f
 })
 
 test('verifies a bound candidate only with a valid, fresh signature and Access identity', async () => {
-  const secret = 'private-verification-secret-32-bytes-long'
+  const secret = randomBytes(32).toString("hex")
   const verifyEnv = { FLAGS: flags, PREVIEW_VERIFY_SECRET: secret, [binding]: target } as never
   let serviceAuthorized = false
   const serviceDispatcher = createDispatcher(async () => serviceAuthorized)

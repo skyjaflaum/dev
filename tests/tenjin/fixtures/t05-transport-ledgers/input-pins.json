@@ -1,0 +1,126 @@
+{
+  "aethersprite_stage": "6e96c958b98047ef39f8e8e160499d6f55f9462f",
+  "aethersprite_tree": "67efd04a2b329fe99df3a6aa4d969339a1fb810e",
+  "inputs": [
+    {
+      "blob": "438e3dabd23fe17b2658aed7ec1411c201661a03",
+      "destination": "tests/t05/transport-ledgers.mjs",
+      "mode": "100644",
+      "product": "tenjin",
+      "sha256": "bea76eb6ec180e14be547358dcd6715ed806050a30a4401d533f3fa9b8b5a66d",
+      "source": "tests/tenjin/fixtures/t05-transport-ledgers/transport-ledgers.mjs.fixture",
+      "source_tree": "fixture"
+    },
+    {
+      "blob": "4d52868511bfa6039a9df7500cce8c34b317e192",
+      "destination": "workers/core/schema.sql",
+      "mode": "100644",
+      "product": "tenjin",
+      "sha256": "aa7dc9fbf8aaf3c5c27ce699e8bd1dabbb4e839a6b59e6b38921ba6f3aaae849",
+      "source": "workers/tenjin--core/workers/core/schema.sql",
+      "source_tree": "7a57ba7ad89be6b87e870b2f210ee70ba7a5a1a4"
+    },
+    {
+      "blob": "29591ae7b4a43c3cf6643ad3632e706346b33513",
+      "destination": "workers/core/tracking.sql",
+      "mode": "100644",
+      "product": "tenjin",
+      "sha256": "2ea19f1b396e87e8f60c54531146f583f3698a3964d763e01843e61c7216443e",
+      "source": "workers/tenjin--core/workers/core/tracking.sql",
+      "source_tree": "7a57ba7ad89be6b87e870b2f210ee70ba7a5a1a4"
+    },
+    {
+      "blob": "0dd87f49469ab612dc79031094942ba989e1303f",
+      "destination": "workers/core/artifacts.sql",
+      "mode": "100644",
+      "product": "tenjin",
+      "sha256": "95b29e38f92813f261d2811405bcea94954036c57ae78871271cf52f8cae770a",
+      "source": "workers/tenjin--core/workers/core/artifacts.sql",
+      "source_tree": "7a57ba7ad89be6b87e870b2f210ee70ba7a5a1a4"
+    },
+    {
+      "blob": "5aaac33bc2b8b98609531d6aac21da04dfb9659a",
+      "destination": "workers/core/registry.sql",
+      "mode": "100644",
+      "product": "tenjin",
+      "sha256": "38a11198595e04131a9293d03a3b840ff920377840442aab65248ff7fd7f7224",
+      "source": "workers/tenjin--core/workers/core/registry.sql",
+      "source_tree": "7a57ba7ad89be6b87e870b2f210ee70ba7a5a1a4"
+    },
+    {
+      "blob": "0f931bb648e11f059161b2e4b4f739cad32facb0",
+      "destination": "workers/core/migrations/0004_local_transactions.sql",
+      "mode": "100644",
+      "product": "tenjin",
+      "sha256": "f56322752fbfb069f29126c8fa8ee1a78a1e678b3ecd983860cde02f48dfdd27",
+      "source": "workers/tenjin--core/workers/core/migrations/0004_local_transactions.sql",
+      "source_tree": "7a57ba7ad89be6b87e870b2f210ee70ba7a5a1a4"
+    },
+    {
+      "blob": "273d9ab8c3c6dc7618dc032e7d7289ba6dddd37e",
+      "destination": "workers/core/hook-state.mjs",
+      "mode": "100644",
+      "product": "tenjin",
+      "sha256": "568aa65a63bd95ca20b503b8c1be5e3527897f7fbb2af97aabe8ab4cc138c8ac",
+      "source": "workers/tenjin--webhook-fixture/upstream/workers/core/hook-state.mjs",
+      "source_tree": "7a57ba7ad89be6b87e870b2f210ee70ba7a5a1a4"
+    },
+    {
+      "blob": "cfd72e7720a64d48cd0fee218991f3727ff02183",
+      "destination": "workers/core/migrations/0007_hook_receipts.sql",
+      "mode": "100644",
+      "product": "tenjin",
+      "sha256": "cff157861500f9378d15949f5a8b41b55ef1b2b115421b69358d6b1d838c51cc",
+      "source": "workers/tenjin--webhook-fixture/upstream/workers/core/migrations/0007_hook_receipts.sql",
+      "source_tree": "7a57ba7ad89be6b87e870b2f210ee70ba7a5a1a4"
+    },
+    {
+      "blob": "cb2a29741f2fdff915fbbfc4d929e9867de2da36",
+      "destination": "workers/core/migrations/0011_hook_transport_projection.sql",
+      "mode": "100644",
+      "product": "tenjin",
+      "sha256": "a055a7a678155ee28f928b1d40f9bdc587dc00ac8fcf06270174a200777d571d",
+      "source": "workers/tenjin--webhook-fixture/upstream/workers/core/migrations/0011_hook_transport_projection.sql",
+      "source_tree": "7a57ba7ad89be6b87e870b2f210ee70ba7a5a1a4"
+    },
+    {
+      "blob": "bd50ce8f3610769f652c418631f7c3a260a84c08",
+      "destination": "experiments/outbound-hosted/mlflow-store.mjs",
+      "mode": "100644",
+      "product": "aethersprite",
+      "sha256": "b70c2f54864aa28b81b9c47d9e0d49c335620000a40c28c93e5e3fb8eb6a64d4",
+      "source": "workers/aethersprite--mlflow-start-verifier/upstream/experiments/outbound-hosted/mlflow-store.mjs",
+      "source_tree": "6e96c958b98047ef39f8e8e160499d6f55f9462f"
+    },
+    {
+      "blob": "95040acf9cd3b08cdff300a68eefbc8dcf01d949",
+      "destination": "experiments/outbound-hosted/mlflow-store.sql",
+      "mode": "100644",
+      "product": "aethersprite",
+      "sha256": "14b29bf58e49e465f54719e033bc8c8d4f50820ccec26e188a242b26206a7e96",
+      "source": "workers/aethersprite--mlflow-start-verifier/upstream/experiments/outbound-hosted/mlflow-store.sql",
+      "source_tree": "6e96c958b98047ef39f8e8e160499d6f55f9462f"
+    },
+    {
+      "blob": "dda200b25825410abb44c5bd54fceea087a9c118",
+      "destination": "experiments/outbound-hosted/package.json",
+      "mode": "100644",
+      "product": "aethersprite",
+      "sha256": "9d42fdf8013c1542474bab3e7ec377d36ad2b41515cd2518445e1fb10eb42c72",
+      "source": "tests/aethersprite/fixtures/producer-background-postgres/original/experiments/outbound-hosted/package.fixture.json",
+      "source_tree": "6e96c958b98047ef39f8e8e160499d6f55f9462f"
+    },
+    {
+      "blob": "9fd9fa18b01b47597dcf1b04274ab29a42f9df3e",
+      "destination": "experiments/outbound-hosted/package-lock.json",
+      "mode": "100644",
+      "product": "aethersprite",
+      "sha256": "fca0ee31525233a8146c4a3a529a3dbe734cac0998000998e8b395bfe75d0b93",
+      "source": "tests/aethersprite/fixtures/producer-background-postgres/original/experiments/outbound-hosted/package-lock.fixture.json",
+      "source_tree": "6e96c958b98047ef39f8e8e160499d6f55f9462f"
+    }
+  ],
+  "packet": "SF-MIG-TENJIN-TRANSPORT-LEDGERS-AFTER221-20261229-01",
+  "tenjin_stage": "7a57ba7ad89be6b87e870b2f210ee70ba7a5a1a4",
+  "tenjin_tree": "d0b89e4e449c69929b7cae9225359a05164896e8"
+}
