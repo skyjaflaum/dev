@@ -1,0 +1,38 @@
+# cflag
+
+The local proof of concept uses Node.js 24.22 or later on the Node 24 line, or Node.js 26.12 or later. From a fresh checkout run:
+
+```sh
+npm ci
+npm run dev
+```
+
+The command seeds the local Flagship app (use `FLAGSHIP_APP_ID` to override the synthetic default) and starts the fixture, API, and private report Worker on `http://127.0.0.1:5173`. The fixture exposes `/__poc/smoke` for local topology checks. SQLite and Flagship state reside in `.cloudflare/state`, or in the directory specified by `CFLAG_STATE_DIR`. No Cloudflare account or credentials are required.
+
+Run the acceptance checks with `npm run typecheck` and `npm run smoke:topology`. The smoke test uses temporary state directories and port 18787. It restarts the Workers to verify SQLite persistence and checks a second state directory for isolation.
+
+The [implementation specification](implementation-spec.md) describes the planned experiment and reporting behavior.
+
+Run `npm run smoke:assignment` to verify local Flagship assignment, rollout coverage, and restart stability. The fixture uses synthetic identities and an HMAC key intended for local testing.
+
+Run `npm run smoke:capture` to verify acknowledged fact writes, retry behavior, restart persistence, and isolation.
+
+Run `npm run smoke:aggregate` to verify fixed-cutoff report aggregation and watermarks.
+
+Run `npm run smoke:e2e` to verify Flagship assignment, acknowledged capture, conversion, retry, and reporting together.
+
+Local topology verification uses Node 24.22.0, npm 11.19.1, cf 1.0.0-rc.7, Cloudflare Vite plugin 2.0.0-rc.7, Miniflare 5.20261127.1-beta, TypeScript 5.9.3, and compatibility date 2026-11-30. The fixture binds local `FLAGS` and the named `Capture` service. The API owns separate SQLite `ExperimentCatalog` and `ExperimentFacts` namespaces and binds the named private `ReportRunner`, which also binds both namespaces. All workers use isolated local state with remote bindings disabled. The topology smoke test invokes the report scheduled handler through Local Explorer with a fixed timestamp and checks an unseeded Flagship store.
+
+Run `npm run smoke:catalog` to verify authenticated draft creation, idempotency, persistence and scope isolation using synthetic signed Access tokens. The local admin API is available under `/v1/` on the development port. Requests require a signed Access assertion for the configured `ACCESS_ISSUER`, `ACCESS_AUDIENCE`, `CFLAG_PROJECT` and `CFLAG_ENVIRONMENT`. Set `CFLAG_ADMIN_ACTORS` to a JSON array of Access subject IDs and authorized service actors for the configured project and environment. Service actors use the `service:` prefix followed by their Access client ID. Scope components must be nonempty and cannot contain a slash. The remote signing-key path is exercised with a synthetic issuer and fault injection off. Synthetic signing-key overrides and raw fixture capture are available in tests with `CFLAG_TEST_FAULTS=1`.
+
+Run `npm run smoke:ledger` to check scoped capture, producer receipts, batch limits, atomic failures, and event and receipt windows. This test uses a test-gated confirmation fixture pending the publication implementation. Configure producer IDs through `CFLAG_PRODUCERS` and service binding properties.
+
+Run `npm run smoke:publication` to test Flagship publication against the local flag store, including lost replies, conflicts, fencing and launch warnings. Hosted publication requires `FLAGSHIP_ACCOUNT_ID`, `FLAGSHIP_APP_ID` and the `FLAGSHIP_API_TOKEN` Worker secret.
+
+Run `npm run smoke:managed-aggregate` to verify fixed-cutoff aggregation against a scoped run and its configured conversion metric.
+
+Run `npm run smoke:managed-sdk` to verify managed Flagship evaluation and acknowledged capture through the application fixture. The fixture receives its expected run through `CFLAG_MANAGED_RUN` and uses the `CFLAG_SUBJECT_SECRET` Worker secret for scoped HMAC identifiers. The smoke test supplies a synthetic key and enables fault injection locally. It also compares manual and Cron snapshots from matching inputs and verifies retries, lineage, out-of-order delivery, and crossover detection.
+
+Run `npm run smoke:report-jobs` to verify durable manual and scheduled report submissions, pinned inputs, receipt gates, lease fencing, and retry recovery in the local runtime. Completed jobs persist immutable descriptive snapshots. Authenticated clients can read status and the latest report. During a historical snapshot migration, the latest report endpoint returns a retryable 503 until the catalog has scanned its history. Final snapshots include binary inference and quality checks. Run `npm run smoke:inference` to compare SRM and confidence intervals against independent reference vectors.
+
+Hosted staging uses separate Workers and Durable Object namespaces and requires independently configured access and qualification.
