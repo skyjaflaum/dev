@@ -2,6 +2,10 @@
 
 [Skyaflaum Dev](index.md)
 
+# Projects
+
+- [Aethersprite](projects/aethersprite/README.md)
+
 # CI
 
 - [Documentation lint](ci/documentation-lint.md)
