@@ -1,0 +1,50 @@
+{
+  "checks": [
+    { "resource": "folder:root", "permission": "view", "subject": "user:alice", "expect": "HAS_PERMISSION" },
+    { "resource": "folder:child", "permission": "view", "subject": "user:alice", "expect": "HAS_PERMISSION" },
+    { "resource": "folder:child", "permission": "admin", "subject": "user:alice", "expect": "NO_PERMISSION" },
+    { "resource": "document:spec", "permission": "view", "subject": "user:alice", "expect": "HAS_PERMISSION" },
+    { "resource": "folder:root", "permission": "view", "subject": "user:bob", "expect": "HAS_PERMISSION" },
+    { "resource": "folder:child", "permission": "view", "subject": "user:bob", "expect": "HAS_PERMISSION" },
+    { "resource": "document:spec", "permission": "view", "subject": "user:bob", "expect": "NO_PERMISSION" },
+    { "resource": "document:spec", "permission": "view", "subject": "user:carol", "expect": "HAS_PERMISSION" },
+    { "resource": "document:spec", "permission": "view", "subject": "user:erin", "expect": "HAS_PERMISSION" },
+    { "resource": "folder:child", "permission": "view", "subject": "user:erin", "expect": "NO_PERMISSION" },
+    { "resource": "folder:root", "permission": "view", "subject": "user:nobody", "expect": "NO_PERMISSION" },
+    { "resource": "folder:secret", "permission": "view", "subject": "user:dave", "expect": "CONDITIONAL_PERMISSION" },
+    {
+      "resource": "folder:secret",
+      "permission": "view",
+      "subject": "user:dave",
+      "context": { "ip": "10.0.0.1" },
+      "expect": "HAS_PERMISSION"
+    },
+    {
+      "resource": "folder:secret",
+      "permission": "view",
+      "subject": "user:dave",
+      "context": { "ip": "1.1.1.1" },
+      "expect": "NO_PERMISSION"
+    },
+    {
+      "resource": "document:private",
+      "permission": "view",
+      "subject": "user:dave",
+      "context": { "ip": "10.0.0.1" },
+      "expect": "HAS_PERMISSION"
+    },
+    { "resource": "folder:secret", "permission": "view", "subject": "user:alice", "expect": "HAS_PERMISSION" }
+  ],
+  "lookupResources": [
+    { "resourceType": "folder", "permission": "view", "subject": "user:alice", "expect": ["child", "root", "secret"] },
+    { "resourceType": "folder", "permission": "view", "subject": "user:bob", "expect": ["child", "root"] },
+    { "resourceType": "folder", "permission": "view", "subject": "user:erin", "expect": [] },
+    { "resourceType": "document", "permission": "view", "subject": "user:alice", "expect": ["private", "spec"] },
+    { "resourceType": "document", "permission": "view", "subject": "user:bob", "expect": [] },
+    { "resourceType": "document", "permission": "view", "subject": "user:carol", "expect": ["spec"] }
+  ],
+  "lookupSubjects": [
+    { "resource": "document:spec", "permission": "view", "subjectType": "user", "expect": ["alice", "carol", "erin"] },
+    { "resource": "folder:root", "permission": "view", "subjectType": "user", "expect": ["alice", "bob", "carol"] }
+  ]
+}

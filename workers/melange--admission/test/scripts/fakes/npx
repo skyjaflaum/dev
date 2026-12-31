@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Fake npx: emulates `wrangler containers push` output and records `wrangler secret bulk` input.
+set -euo pipefail
+state="${FAKE_STATE:?}"
+echo "npx $*" >>"$state/calls.log"
+acct="${FAKE_ACCOUNT:-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}"
+case "$*" in
+  *"containers push"*)
+    tag="${!#}"
+    name="${tag%%:*}"
+    version="${tag##*:}"
+    echo " ⛅️ wrangler 4.162.0"
+    echo "▲ [WARNING] 🚧 \`wrangler containers push\` is an open-beta command."
+    echo "Login Succeeded"
+    echo "The push refers to repository [registry.cloudflare.com/${acct}/${name}]"
+    if [[ "${FAKE_PUSH_NO_DIGEST:-0}" != "1" ]]; then
+      echo "${version}: digest: sha256:$(printf 'd%.0s' {1..64}) size: 530"
+    fi
+    echo "Pushed image: registry.cloudflare.com/${acct}/${name}:${version}"
+    ;;
+  *"secret bulk"*)
+    file="$(awk '{for (i = 1; i <= NF; i++) if ($i == "bulk") print $(i + 1)}' <<<"$*")"
+    cp "$file" "$state/secrets.json"
+    stat -c '%a' "$file" >"$state/secrets.mode" 2>/dev/null || stat -f '%Lp' "$file" >"$state/secrets.mode"
+    ;;
+  *) echo "fake npx: unhandled: $*" >&2; exit 2 ;;
+esac

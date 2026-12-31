@@ -1,0 +1,30 @@
+// Test schema for the gateway integration and differential suites.
+// {{ns}} is replaced with the fixed namespace "gwtest" so the suites never touch real definitions
+// (SpiceDB schema prefixes). The suites refuse to run if the target holds any other definition.
+
+definition {{ns}}/user {}
+
+definition {{ns}}/group {
+  relation member: {{ns}}/user | {{ns}}/group#member
+}
+
+definition {{ns}}/folder {
+  relation parent: {{ns}}/folder
+  relation owner: {{ns}}/user
+  relation viewer: {{ns}}/user | {{ns}}/group#member | {{ns}}/user with {{ns}}/ip_allowlist
+
+  permission admin = owner
+  permission view = viewer + owner + parent->view
+}
+
+definition {{ns}}/document {
+  relation folder: {{ns}}/folder
+  relation reader: {{ns}}/user | {{ns}}/group#member
+  relation banned: {{ns}}/user
+
+  permission view = (reader + folder->view) - banned
+}
+
+caveat {{ns}}/ip_allowlist(allowed string, ip string) {
+  ip == allowed
+}
