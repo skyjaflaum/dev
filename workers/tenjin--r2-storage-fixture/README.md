@@ -40,3 +40,16 @@ MINIFLARE_MODULE="$MINIFLARE_MODULE" P07_R2_BUNDLE="$SCRATCH/bundle/r2-storage.j
 Expect `PASS local R2 S3 create, presign, upload, complete, inspect and download`. The test also verifies abort, expiration and rejection cases. Remove scratch after the run.
 
 The fixture uses synthetic credentials and keeps all traffic on loopback. Its configuration serves local testing only. Artifact Transfer’s joined reservation, R2 verification and publication pointer are outside this fixture.
+
+## Original R2 unit tests
+
+From the same scratch copy of `upstream/`, install the locked npm dependencies as above and run:
+
+```sh
+test -n "$TENJIN_R2_ATTACHMENT_KEY"
+(umask 077; printf '%s' "$TENJIN_R2_ATTACHMENT_KEY" > tests/t04/r2-attachment-key.txt)
+node --test --test-reporter=tap tests/t04/r2-attachment.test.mjs
+node --test --test-reporter=tap tests/p07-r2/interrupted-put.test.mjs
+```
+
+Set `TENJIN_R2_ATTACHMENT_KEY` to a synthetic key under `generations/` and place it in the fixture's private input file as shown. The download test reads the file from its disposable checkout. The attachment test verifies the download disposition in a synthetic URL. It needs no network access. The two interrupted-upload cases verify a partial request on loopback and rejection before a request opens when the sizes are invalid. All three cases use synthetic inputs and run without Wrangler or a deployed R2 bucket.
