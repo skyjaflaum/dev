@@ -1,0 +1,28 @@
+flowchart TD
+    accTitle: Civ n transfer admission and staging
+    accDescr: Conditional registration checks authority, wraps material and inserts with guards. Local or signed staging precedes a separate commit with replay and settlement checks.
+    A[Flagged internal route] --> B[Bearer, version and capability checks]
+    B --> C[Broker wrap]
+    C -->|Valid material| D[Guarded transfer insert]
+    C -->|Non-OK or missing material| E[503]
+    C -->|Throw or malformed JSON| F[Outer generic 503]
+    D -->|No row| G[409]
+    D -->|Inserted| H[Form staging URL]
+    H --> I{Staging path}
+    I -->|Local flag enabled| J[Only-if-absent local write]
+    I -->|Signed upload| K[Signed staging upload]
+    L[Separate commit request] --> M{Same transfer already settled}
+    M -->|Matching size and digest| N[200 replay]
+    M -->|Changed content| O[409]
+    M -->|Fresh commit| P[Check staged encrypted size and ETag]
+    P --> Q[Conditional candidate artifact put]
+    Q --> R[Guarded version settlement]
+    R -->|Settled| S[Success and best-effort staging cleanup]
+    R -->|Zero rows| T{Same transfer won}
+    T -->|Yes| U{Size and digest match}
+    U -->|Yes| AB[200 replay]
+    U -->|No| AC[409 without deletion]
+    T -->|No| V[Attempt candidate deletion, return 409]
+    W[Scheduled handler] -->|Not maintenance| Y[Reap expired uncleaned staging]
+    Z[Direct upload: separate path]
+    AA[Archive retrieval: separate helper]

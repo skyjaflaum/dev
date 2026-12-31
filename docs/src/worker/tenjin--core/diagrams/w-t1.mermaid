@@ -1,0 +1,17 @@
+flowchart TD
+    accTitle: Tenjin artifact grants and readiness
+    accDescr: Ordinary server info and artifact routes check prerequisites with distinct success outcomes. Delegated calls recheck authority before signing. Registry dispatch branches separately.
+    A[Authenticated server info] --> P{Binding and key present}
+    B[Ordinary run artifact] --> P
+    P -->|Either missing| X[503]
+    P -->|Server info| C[Return capabilities]
+    P -->|Ordinary list| D[Read Core D1]
+    P -->|Delegated operation| E[Invocation authority recheck]
+    E --> F[Live credential and run membership]
+    F --> G[Role and model scope if applicable]
+    G -->|Denied| H[403 before signing or call]
+    G -->|Allowed| I[Sign scoped grant]
+    I --> J[Call Transfer binding]
+    J --> K[Transfer verification helper: peer]
+    L[Registry-pinned dispatch] --> M[Authorized local listing]
+    L --> N[Transfer-bound download]

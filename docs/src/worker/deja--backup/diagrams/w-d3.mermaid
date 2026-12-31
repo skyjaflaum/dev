@@ -1,0 +1,16 @@
+flowchart TD
+    accTitle: Deja retry and read failure boundaries
+    accDescr: Workflow declares a distinct retry policy for each step. Read routes distinguish manifest absence, size mismatch and digest mismatch; restore is a local simulation.
+    A[Start export] --> B[Store and verify]
+    P[Limit 3, exponential, 10s delay, 1m timeout] -.-> A
+    Q[Limit 20, constant, 15s delay, 10m timeout] -.-> B
+    B -->|Success| C[Manifest published]
+    B -->|Failure after SQL put| D[SQL may remain, no new manifest]
+    E[Verify or download] --> F{Valid manifest}
+    F -->|No| G[404]
+    F -->|Yes| H{Data present and size matches}
+    H -->|No| I[409 both routes]
+    H -->|Yes| J[Download accepts size predicate]
+    H -->|Yes| K[Verify compares digest]
+    K -->|Mismatch| L[Reject corruption]
+    M[Local restore fixture] --> N[Separate in-memory SQLite]

@@ -1,0 +1,27 @@
+flowchart TD
+accTitle: Fulcrum report settlement and recovery
+accDescr: Catalog records the job. Runner claims it and coordinates Facts, then asks Catalog to settle under a live lease. Failure or timeout can leave work for recovery.
+  U[Operator or service] --> A[API checks admission and intent]
+  A -->|Refused| R[Refusal]
+  A -->|Accepted| SUB[Catalog writes job, audit and replay]
+  SUB --> RESP[Return 202]
+  SUB --> DIS[Dispatch Runner]
+  DIS -->|Promise rejects| LOG[Bounded signal]
+  DIS --> RUN[Runner receives job]
+  SCH[Scheduled recovery] -->|Up to 20 eligible| RUN
+  RUN --> CLAIM[Catalog claim]
+  CLAIM -->|No token| STOP[Stop before Facts]
+  CLAIM -->|Live token| WATER[Check pinned watermark]
+  WATER -->|Already pinned| AGG[Facts aggregate]
+  WATER -->|Missing| CUT[Facts cut; final gate for final jobs]
+  CUT --> PIN[Catalog pins cut under token]
+  PIN -->|Rejected| STALE[Stale before aggregate]
+  PIN -->|Accepted| AGG
+  AGG --> SET[Catalog settles under token]
+  SET -->|Stale| SS[Stale settlement]
+  SET -->|Transaction fails| ROLL[Snapshot and job roll back]
+  SET -->|Accepted| SNAP[Create or reuse snapshot]
+  SNAP --> LATEST[Complete job; advance latest conditionally]
+  WATER -->|Execution fails or times out| FAIL[Request failure update]
+  FAIL -->|Accepted| RETRY[Retry or fail]
+  FAIL -->|False or throws| ERR[No persisted failure assured]

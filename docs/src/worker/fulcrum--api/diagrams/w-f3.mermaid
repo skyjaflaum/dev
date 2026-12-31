@@ -1,0 +1,20 @@
+flowchart TD
+    accTitle: Fulcrum Catalog and Facts storage
+    accDescr: Catalog and Facts use separate Durable Object stores. Catalog joins latest pointers to snapshots and uses logical application references elsewhere.
+    subgraph C[Catalog storage]
+      J[Jobs: primary key, nullable unique dedup key]
+      S[Snapshots: primary key, unique required identity]
+      L[Latest pointers: primary key]
+      R[Runs and idempotency records]
+      L -->|Explicit SQL join| S
+      J -.->|Application lookup| R
+      J -.->|Serialized logical reference| S
+      B[Batch backfill and cursor transaction]
+      Y[Lazy read backfill transaction]
+      Z[Completion, snapshot and latest transaction]
+      E[Empty-store migration fast path]
+    end
+    subgraph F[Facts storage]
+      V[Ledger: unique producer and event]
+      Q[Single-row receipt and contract keys]
+    end

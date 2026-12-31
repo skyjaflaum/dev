@@ -1,0 +1,27 @@
+flowchart TD
+accTitle: Civ n configuration transfer boundary
+accDescr: Control admits and fences transfer and owns metadata and artifacts. Broker wraps or unwraps for the supplied context. Direct upload bypasses Broker.
+  U[Client] --> R[Control checks reservation]
+  R -->|Denied| D[Refusal]
+  R -->|Accepted| P[Write pending version]
+  P -->|Registered internal route| T[Trusted transfer start]
+  T --> V[Check capability and state]
+  V --> W[Broker wraps context]
+  W -->|Refused or missing material| E[503 before insert]
+  W -->|Success| F[Control checks write fence]
+  F -->|Fails| C409[Conflict 409]
+  F -->|Passes| I[Insert transfer metadata]
+  I --> S[Construct upload URL]
+  S -->|Signer fails| EX[Row may expire]
+  S --> ST[Stage local or signed PUT]
+  ST --> CM[Check receipt and write artifact]
+  CM --> SET[Fenced version settlement]
+  SET -->|Stale| CL[Attempt cleanup and conflict]
+  SET -->|Accepted| DONE[Committed version]
+  U --> DV[Check direct grant and pending state]
+  DV -->|Accepted| RAW[Control writes artifact and version]
+  DV -->|Refused| D
+  U --> AR[Transferred archive read]
+  AR --> UW[Broker unwraps context]
+  UW -->|Success| OPEN[Control opens artifact]
+  UW -->|Refused or missing material| AE[Archive read unavailable]

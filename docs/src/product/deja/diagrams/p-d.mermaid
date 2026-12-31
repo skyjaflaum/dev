@@ -1,0 +1,25 @@
+flowchart TD
+accTitle: Deja backup launch and status
+accDescr: Shared API admits an admin request. Backup attempts Workflow creation or checks status after rejection, then writes a marker. Audit and export are separate effects; list and digest verification differ.
+  U[Admin request] --> A[Shared API admission]
+  A -->|Refused| R[Bounded refusal]
+  A -->|Valid POST| F[Forward bodyless intent]
+  F --> V[Backup validates headers]
+  V --> W[Attempt Workflow creation]
+  W -->|Rejected| L[Look up same ID]
+  L -->|Unavailable| X[Backup 503]
+  L -->|Found| M[Backup writes marker]
+  W -->|Created| M
+  W -->|Created| EX[Workflow orchestrates export]
+  M -->|Write fails| X
+  M -->|Accepted| Q[Return 202]
+  Q --> AU[Shared API writes audit]
+  AU -->|Throws| E[Shared API 500]
+  A -->|Valid GET| G[Forward read]
+  G --> LS[List markers]
+  LS -->|Valid manifest| SZ[Check object size]
+  LS -->|No valid manifest| WS[Read Workflow status]
+  SZ --> ST[List outcome]
+  WS --> ST
+  G --> VR[Verify digest]
+  G --> DL[Download with size gate]
