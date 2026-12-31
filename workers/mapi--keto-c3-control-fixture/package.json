@@ -1,0 +1,12 @@
+{
+  "name": "@skyaflaum/mapi-keto-c3-control-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check upstream/src/workers/keto-admin/c3-fixture-control.mjs && node --check upstream/src/workers/keto-admin/c3-evaluator.mjs && node --check upstream/src/workers/keto-admin/c3-fixture.mjs && node --check upstream/src/workers/keto-admin/c3-smoke-proxy.mjs && node --check upstream/src/workers/keto-admin/smoke-proxy.js && node --check upstream/src/workers/keto-admin/receipt-scope.mjs && node --check upstream/src/experiments/keto-sqlite-do/owner-snapshot/list-revision.mjs && node --check upstream/src/experiments/keto-sqlite-do/owner-snapshot/keto-policy.mjs && node --check upstream/src/experiments/keto-sqlite-do/owner-snapshot/hex.mjs && node --check upstream/src/experiments/keto-sqlite-do/owner-snapshot/projection.mjs && node --check upstream/worker/request-body.js && node --check upstream/worker/owner-fence.js && node --check upstream/worker/admin-list-schema.js && node --check upstream/src/workers/keto-admin/c3-fixture.test.mjs && node --check upstream/c3-synthetic-bindings.mjs && node --check upstream/c3-local-workerd.test.mjs",
+    "test": "node --test --test-reporter=tap upstream/src/workers/keto-admin/c3-fixture.test.mjs",
+    "test:workerd": "node --test --test-reporter=tap upstream/c3-local-workerd.test.mjs"
+  }
+}
