@@ -7,6 +7,7 @@
     "test:inventory": "node --permission --allow-fs-read=. --import ./test/setup.mjs --test --test-isolation=none src/release-contract.test.fixture.mjs",
     "test:github-branches": "node --permission --allow-fs-read=. --import ./test/setup.mjs --test --test-isolation=none src/branch-github.test.fixture.mjs",
     "test:lifecycle": "node --permission --allow-fs-read=. --test --test-isolation=none src/cleanup-abandoned.test.fixture.mjs src/cleanup-retained.test.fixture.mjs src/release-lifecycle.test.fixture.mjs",
-    "test:recovery": "node --permission --allow-fs-read=. --import ./test/setup.mjs --test --test-isolation=none src/release-coordinator.test.fixture.mjs src/recover-candidate.test.fixture.mjs"
+    "test:recovery": "node --permission --allow-fs-read=. --import ./test/setup.mjs --test --test-isolation=none src/release-coordinator.test.fixture.mjs src/recover-candidate.test.fixture.mjs",
+    "test:reconcile": "node --permission --allow-fs-read=. --import ./test/setup.mjs --test --test-isolation=none src/reconcile.test.fixture.mjs"
   }
 }
