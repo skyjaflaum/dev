@@ -1,0 +1,137 @@
+{
+  "donor": "fdf5afc0ed755a925680283030ae3af04acc052a",
+  "inputs": [
+    {
+      "source": "tests/tenjin/fixtures/r2-joined/LICENSE",
+      "destination": "LICENSE",
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92"
+    },
+    {
+      "source": "workers/tenjin--r2-storage-fixture/upstream/package-lock.json",
+      "destination": "package-lock.json",
+      "sha256": "48671bcbfaedff082c529fec8858b3cf272aaf2361e863517b0f98f77a0e589b"
+    },
+    {
+      "source": "workers/tenjin--r2-storage-fixture/upstream/package.json",
+      "destination": "package.json",
+      "sha256": "cb06080b45829fe52a62c769869ec63f74262add10b3492f36de61112602603f"
+    },
+    {
+      "source": "tests/tenjin/fixtures/r2-joined/original/scripts/p01/requirements.lock",
+      "destination": "scripts/p01/requirements.lock",
+      "sha256": "add12402025a892372ed8dd504a9ddd959bf5ed7af6494717e2fc8c49b3784d9"
+    },
+    {
+      "source": "tests/tenjin/fixtures/r2-joined/original/tests/integration/r2-workerd.mjs.fixture",
+      "destination": "tests/integration/r2-workerd.mjs",
+      "sha256": "1f5ab83d121763d039c7a94c12aed2099ffd7c1a76dc0692ebb087caae60fd70"
+    },
+    {
+      "source": "tests/tenjin/fixtures/r2-joined/original/tests/integration/sdk.py.fixture",
+      "destination": "tests/integration/sdk.py",
+      "sha256": "14395b74ea6b08dc1a062d7e3f0ab5a83096137314465de3282578013a4d4eb3"
+    },
+    {
+      "source": "tests/tenjin/fixtures/r2-joined/original/tests/p06/destination.mjs.fixture",
+      "destination": "tests/p06/destination.mjs",
+      "sha256": "4d94ab46f2f5db91de7dc690b69d88f6fea45291553e639a891d8f41aec60f2c"
+    },
+    {
+      "source": "tests/tenjin/fixtures/r2-joined/original/tests/p06/no_redirect.py.fixture",
+      "destination": "tests/p06/no_redirect.py",
+      "sha256": "095eb601bfc60938904d57d23c0a1e8c40cebe74e4395870ff2f963206d1d23d"
+    },
+    {
+      "source": "tests/tenjin/fixtures/r2-joined/original/tests/p06/registry.mjs.fixture",
+      "destination": "tests/p06/registry.mjs",
+      "sha256": "5e6abf25476b014d6ce77bbc8f6afd63b6161760b4031cc4512179b44e261fdb"
+    },
+    {
+      "source": "tests/tenjin/fixtures/r2-joined/original/tests/p07-r2/interrupted-put.mjs.fixture",
+      "destination": "tests/p07-r2/interrupted-put.mjs",
+      "sha256": "952d3538f0c3c96091ecaca8eb1473ac85888c40e94a5f1de426dfcac9563e44"
+    },
+    {
+      "source": "tests/tenjin/fixtures/r2-joined/original/tests/p07-r2/preflight.mjs.fixture",
+      "destination": "tests/p07-r2/preflight.mjs",
+      "sha256": "1b4c74022ea79c3a3e7e6becdee92f6349567a80267f15370125beb7836848bc"
+    },
+    {
+      "source": "workers/tenjin--r2-storage-fixture/upstream/tests/p07-r2/wrangler.jsonc",
+      "destination": "tests/p07-r2/wrangler.jsonc",
+      "sha256": "efca7acacb1a53525f8a7466df559cc2ee99f3dc89d2b5b9ec60df008f1f111d"
+    },
+    {
+      "source": "workers/tenjin--core/workers/artifacts/grant.mjs",
+      "destination": "workers/artifacts/grant.mjs",
+      "sha256": "fc1da68139f606d5fe3c2ac8d938982f78c10d3b53e33ee790f5880d43ad8d24",
+      "mirrors": [
+        "workers/tenjin--transfer/workers/artifacts/grant.mjs"
+      ]
+    },
+    {
+      "source": "workers/tenjin--r2-storage-fixture/upstream/workers/artifacts/r2-storage.mjs",
+      "destination": "workers/artifacts/r2-storage.mjs",
+      "sha256": "e52d936ef92b863f35890b5ea009641e92f1d3f79b0a5d48a3b14f5ba39bc239"
+    },
+    {
+      "source": "workers/tenjin--transfer/workers/artifacts/transfer.mjs",
+      "destination": "workers/artifacts/transfer.mjs",
+      "sha256": "426bd2f8c45bf0842c4251f47d852cfe0ad3ce67dcb89c268f58845293a9e4ba"
+    },
+    {
+      "source": "workers/tenjin--core/workers/core/artifacts.mjs",
+      "destination": "workers/core/artifacts.mjs",
+      "sha256": "cdb86631a4b1408abd3a0b8e9a2d1ccc7053ca5f5132a1151e8c46ddcebf1dcf"
+    },
+    {
+      "source": "workers/tenjin--core/workers/core/artifacts.sql",
+      "destination": "workers/core/artifacts.sql",
+      "sha256": "95b29e38f92813f261d2811405bcea94954036c57ae78871271cf52f8cae770a"
+    },
+    {
+      "source": "workers/tenjin--core/workers/core/index.mjs",
+      "destination": "workers/core/index.mjs",
+      "sha256": "f2fc46d51f797f87ba208d91ffbdda1badd955a011169aa8de8caf5ac8fef001"
+    },
+    {
+      "source": "workers/tenjin--core/workers/core/registry.mjs",
+      "destination": "workers/core/registry.mjs",
+      "sha256": "d038be1b7fde5873c22c282b9281fcb95730e2bc6f6527f4fcbcfb8949b9098e"
+    },
+    {
+      "source": "workers/tenjin--core/workers/core/registry.sql",
+      "destination": "workers/core/registry.sql",
+      "sha256": "38a11198595e04131a9293d03a3b840ff920377840442aab65248ff7fd7f7224"
+    },
+    {
+      "source": "workers/tenjin--core/workers/core/schema.sql",
+      "destination": "workers/core/schema.sql",
+      "sha256": "aa7dc9fbf8aaf3c5c27ce699e8bd1dabbb4e839a6b59e6b38921ba6f3aaae849"
+    },
+    {
+      "source": "workers/tenjin--core/workers/core/tracking.mjs",
+      "destination": "workers/core/tracking.mjs",
+      "sha256": "f4211b03b3848bf77a75a77eaf21d80df4f28828462d91581d74afe001a4e268"
+    },
+    {
+      "source": "workers/tenjin--core/workers/core/tracking.sql",
+      "destination": "workers/core/tracking.sql",
+      "sha256": "2ea19f1b396e87e8f60c54531146f583f3698a3964d763e01843e61c7216443e"
+    },
+    {
+      "source": "workers/tenjin--gateway/workers/gateway/index.mjs",
+      "destination": "workers/gateway/index.mjs",
+      "sha256": "9e5c947269bddda3786c292e2bce416aacf866ccfce8be322ce8fa1a2ca56785"
+    },
+    {
+      "source": "workers/tenjin--core/workers/observability.mjs",
+      "destination": "workers/observability.mjs",
+      "sha256": "766f515a56fd523529be052948653361e4c5c19ba559eba41dd211a06289c6cb",
+      "mirrors": [
+        "workers/tenjin--gateway/workers/observability.mjs",
+        "workers/tenjin--transfer/workers/observability.mjs"
+      ]
+    }
+  ]
+}
