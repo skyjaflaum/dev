@@ -1,0 +1,15 @@
+{
+  // Synthetic image fields for the rewrite test.
+  "env": {
+    "staging": {
+      "containers": [
+        { "images": { "spicedb": { "image": "registry.cloudflare.com/00000000000000000000000000000000/fixture@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" } } },
+      ],
+    },
+    "production": {
+      "containers": [
+        { "images": { "spicedb": { "image": "registry.cloudflare.com/11111111111111111111111111111111/fixture@sha256:0000000000000000000000000000000000000000000000000000000000000000" } } },
+      ],
+    },
+  },
+}

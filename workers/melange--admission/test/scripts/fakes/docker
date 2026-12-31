@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Fake docker for mirror/version/migrate tests.
+set -euo pipefail
+state="${FAKE_STATE:?}"
+echo "docker $*" >>"$state/calls.log"
+case "$1" in
+  pull) echo "pulled" ;;
+  tag) ;;
+  image)
+    if [[ "$*" == *Architecture* ]]; then echo "${FAKE_ARCH:-amd64}"; fi
+    ;; # RepoDigests lookups print nothing
+  run)
+    if [[ "$*" == *"version"* ]]; then
+      echo "spicedb ${FAKE_REPORTED_VERSION:-v1.57.1}"
+    else
+      echo "ran: $*" >>"$state/run.log"
+    fi
+    ;;
+  buildx)
+    echo "sha256:$(printf 'c%.0s' {1..64})"
+    ;;
+  *) echo "fake docker: unhandled: $*" >&2; exit 2 ;;
+esac

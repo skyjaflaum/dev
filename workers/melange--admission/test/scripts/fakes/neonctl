@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Fake Neon CLI with just enough state to test scripts/neon-setup.sh idempotency.
+set -euo pipefail
+state="${FAKE_STATE:?}"
+echo "neonctl $*" >>"$state/calls.log"
+arg() { # value following a flag
+  local flag="$1"
+  shift
+  while (($#)); do
+    if [[ "$1" == "$flag" ]]; then
+      printf '%s' "${2:-}"
+      return
+    fi
+    shift
+  done
+}
+case "$1 $2" in
+  "projects list")
+    if [[ -s "$state/project" ]]; then
+      read -r id name <"$state/project"
+      jq -nc --arg id "$id" --arg name "$name" '{projects: [{id: $id, name: $name}]}'
+    else
+      echo '{"projects": []}'
+    fi
+    ;;
+  "projects create")
+    name="$(arg --name "$@")"
+    echo "proj-123 $name" >"$state/project"
+    jq -nc --arg name "$name" '{project: {id: "proj-123", name: $name}}'
+    ;;
+  "roles list")
+    if [[ -s "$state/roles" ]]; then jq -Rnc '[inputs | {name: .}]' <"$state/roles"; else echo '[]'; fi
+    ;;
+  "roles create")
+    arg --name "$@" >>"$state/roles"
+    echo >>"$state/roles"
+    sed -i.bak '/^$/d' "$state/roles" && rm -f "$state/roles.bak"
+    echo '{"role": {}}'
+    ;;
+  "databases list")
+    if [[ -s "$state/dbs" ]]; then jq -Rnc '{databases: [inputs | {name: .}]}' <"$state/dbs"; else echo '{"databases": []}'; fi
+    ;;
+  "databases create")
+    arg --name "$@" >>"$state/dbs"
+    echo >>"$state/dbs"
+    sed -i.bak '/^$/d' "$state/dbs" && rm -f "$state/dbs.bak"
+    ;;
+  "connection-string "*)
+    echo "${FAKE_CONNSTR:-postgresql://spicedb_app:pw@ep-cool-123.us-east-2.aws.neon.tech/spicedb?sslmode=require&channel_binding=require}"
+    ;;
+  *)
+    # `connection-string` takes flags rather than a second positional word.
+    if [[ "$1" == "connection-string" ]]; then
+      echo "${FAKE_CONNSTR:-postgresql://spicedb_app:pw@ep-cool-123.us-east-2.aws.neon.tech/spicedb?sslmode=require&channel_binding=require}"
+    else
+      echo "fake neonctl: unhandled: $*" >&2
+      exit 2
+    fi
+    ;;
+esac

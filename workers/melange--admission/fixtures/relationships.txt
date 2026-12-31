@@ -1,0 +1,15 @@
+# type:id#relation@subjectType:subjectId[#subjectRelation][[caveat[:{json context}]]]
+group:eng#member@user:bob
+group:eng#member@user:carol
+
+folder:root#owner@user:alice
+folder:root#viewer@group:eng#member
+folder:child#parent@folder:root
+
+folder:secret#owner@user:alice
+folder:secret#viewer@user:dave[ip_allowlist:{"allowed":"10.0.0.1"}]
+
+document:spec#folder@folder:child
+document:spec#reader@user:erin
+document:spec#banned@user:bob
+document:private#folder@folder:secret

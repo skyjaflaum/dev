@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node"]
+  },
+  "include": ["test", "vitest.config.ts", "src/**/*.ts", "scripts/lib/*.d.mts"],
+  "exclude": ["src/index.ts", "src/spicedb-container.ts"]
+}

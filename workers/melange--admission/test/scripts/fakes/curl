@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Fake curl: answers the Neon API calls and GitHub's latest-release lookup.
+set -euo pipefail
+state="${FAKE_STATE:?}"
+args="$*"
+echo "curl $args" >>"$state/calls.log"
+method=GET
+url=""
+body=""
+while (($#)); do
+  case "$1" in
+    -X)
+      method="$2"
+      shift
+      ;;
+    -d)
+      body="$2"
+      shift
+      ;;
+    http*) url="$1" ;;
+  esac
+  shift
+done
+case "$url" in
+  *api.github.com*)
+    echo '{"tag_name": "v9.9.9"}'
+    ;;
+  *"/endpoints")
+    echo '{"endpoints": [{"id": "ep-ro", "type": "read_only"}, {"id": "ep-rw", "type": "read_write"}]}'
+    ;;
+  *"/endpoints/ep-rw/suspend")
+    echo '{}'
+    ;;
+  *"/endpoints/ep-rw")
+    if [[ "${FAKE_NEON_REJECT_PATCH:-0}" == "1" ]]; then
+      echo "curl: (22) The requested URL returned error: 400" >&2
+      exit 22
+    fi
+    echo "$body" >"$state/patch-body.json"
+    echo '{"endpoint": {}}'
+    ;;
+  *)
+    echo "fake curl: unhandled $method $url" >&2
+    exit 2
+    ;;
+esac
