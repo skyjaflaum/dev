@@ -1,0 +1,17 @@
+{
+  "name": "@skyaflaum/deja-preview-probe-scheduler",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "26.14.0"
+  },
+  "scripts": {
+    "build": "node scripts/check-bundle.mjs",
+    "test": "node --permission --allow-fs-read=. --test --test-isolation=none --test-reporter=tap upstream/runtime/preview-fence.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
