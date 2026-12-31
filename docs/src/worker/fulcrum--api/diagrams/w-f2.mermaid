@@ -1,0 +1,18 @@
+stateDiagram-v2
+    accTitle: Report claim and settlement
+    accDescr: Eligible jobs claim a bounded lease, accept fenced updates, and complete or retry transactionally.
+    [*] --> Pending
+    Pending --> Running: eligible claim
+    Pending --> Failed: claimable, three attempts
+    Running --> Failed: expired, three attempts
+    Running --> Complete: fenced completion
+    Running --> Pending: failure, retry remains
+    Running --> Failed: failure, exhausted
+    Running --> Running: reclaim or watermark update
+    note right of Running
+      Reclaim requires expired lease and fewer than
+      three attempts. Claim increments attempts and
+      sets a fresh token and two-minute lease.
+      Watermark update needs matching live token;
+      set once or repeat the same value.
+    end note

@@ -1,0 +1,28 @@
+flowchart LR
+  accTitle: Four separate effect ownership partitions
+  accDescr: Four disconnected source-level operations show distinct components and data owner roles; no cross-product connection or common store is established.
+  subgraph D["Deja backup"]
+    D1["Shared API and Authority"] --> D2["Backup service"]
+    D2 --> D3["Workflow"]
+    D3 --> D4["Export source"]
+    D3 --> D5["Backup bucket"]
+    D1 --> D6["Audit D1"]
+    D2 --> D5
+  end
+  subgraph F["Fulcrum report"]
+    F1["Admin API"] --> F2["Catalog owner"]
+    F1 --> F3["Report runner"]
+    F3 --> F2
+    F3 --> F4["Facts owner"]
+  end
+  subgraph C["Civ n configuration"]
+    C1["Control handler"] --> C2["Broker"]
+    C1 --> C3["Control DB"]
+    C1 --> C4["Staging"]
+    C1 --> C5["Archive"]
+  end
+  subgraph T["Tenjin managed artifacts"]
+    T1["Core handler"] --> T2["Transfer"]
+    T2 --> T3["Selected storage"]
+    T1 --> T4["Core DB"]
+  end

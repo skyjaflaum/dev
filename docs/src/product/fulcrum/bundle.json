@@ -1,0 +1,11 @@
+{
+  "inputs": [
+    "https://github.com/skyjaflaum/dev/tree/b0519f311dd75befc6628f3c5ca07ed392552ce6"
+  ],
+  "artifacts": [
+    "index.md",
+    "p-f.md",
+    "diagrams/p-f.mermaid",
+    "../../assets/diagrams/product/fulcrum/p-f.svg"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "inputs": [
+    "https://github.com/skyjaflaum/dev/tree/b0519f311dd75befc6628f3c5ca07ed392552ce6"
+  ],
+  "artifacts": [
+    "index.md",
+    "w-f1.md",
+    "diagrams/w-f1.mermaid",
+    "../../assets/diagrams/worker/fulcrum--api/w-f1.svg",
+    "w-f2.md",
+    "diagrams/w-f2.mermaid",
+    "../../assets/diagrams/worker/fulcrum--api/w-f2.svg",
+    "w-f3.md",
+    "diagrams/w-f3.mermaid",
+    "../../assets/diagrams/worker/fulcrum--api/w-f3.svg"
+  ]
+}

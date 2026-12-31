@@ -1,0 +1,20 @@
+erDiagram
+    accTitle: Artifact records and managed pins
+    accDescr: Model version files reference model versions by composite key and uploads by required foreign key. Managed pinning and purge are guarded.
+    MODEL_VERSION ||--o{ MODEL_FILE : "composite FK: name and version"
+    UPLOAD ||--o{ MODEL_FILE : "required FK, restricted delete"
+    MODEL_VERSION {
+      string name PK
+      int version PK
+    }
+    MODEL_FILE {
+      string name PK,FK
+      int version PK,FK
+      string path PK
+      string upload_id FK
+    }
+    UPLOAD {
+      string upload_id PK
+      string state
+      int claim_fence
+    }

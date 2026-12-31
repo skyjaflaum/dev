@@ -1,0 +1,19 @@
+erDiagram
+    accTitle: Configuration migration declarations
+    accDescr: Versions reference workspaces and transfers reference versions. Configure runs have optional archive transfer and version references. Selected transfer is nullable without a declared foreign key.
+    WORKSPACE ||--o{ VERSION : "declared FK"
+    VERSION ||--o{ TRANSFER : "declared FK"
+    TRANSFER o|--o{ CONFIGURE_RUN : "nullable archive transfer FK"
+    VERSION o|--o{ CONFIGURE_RUN : "nullable archive version FK"
+    TRANSFER {
+      string staging_key UK
+      int expires_at "partial cleanup index"
+      int cleaned_at "index WHERE cleaned_at IS NULL"
+    }
+    VERSION {
+      string encryption_transfer_id "nullable application reference, no FK or uniqueness"
+    }
+    CONFIGURE_RUN {
+      string archive_transfer_id FK "nullable"
+      string archive_configuration_id FK "nullable"
+    }

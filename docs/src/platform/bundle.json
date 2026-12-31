@@ -1,0 +1,11 @@
+{
+  "inputs": [
+    "https://github.com/skyjaflaum/dev/tree/b0519f311dd75befc6628f3c5ca07ed392552ce6"
+  ],
+  "artifacts": [
+    "index.md",
+    "x-own.md",
+    "diagrams/x-own.mermaid",
+    "../assets/diagrams/platform/x-own.svg"
+  ]
+}

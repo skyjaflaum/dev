@@ -1,0 +1,30 @@
+sequenceDiagram
+    accTitle: Deja launch and listing
+    accDescr: Valid launch calls create, falls back to status on failure, writes a marker, then returns. Listing follows a separate read path.
+    participant C as Caller
+    participant B as Backup Worker
+    participant W as Workflow
+    participant R as R2
+    C->>B: POST identifier and timestamp
+    B->>B: Validate request
+    B->>W: Create by workflow ID
+    alt Create throws
+        B->>W: Status by workflow ID
+        break Status lookup fails
+            B-->>C: 503
+        end
+    end
+    B->>R: Put timestamp plus ID marker
+    alt Marker write throws
+        B-->>C: Outer boundary returns 503
+    else Marker written
+        B-->>C: 202
+    end
+    C->>B: GET listing
+    B->>R: Read markers and manifest
+    alt Valid manifest
+        B->>R: Check object size
+    else Manifest absent
+        B->>W: Get status
+        W-->>B: Status or lookup failure
+    end

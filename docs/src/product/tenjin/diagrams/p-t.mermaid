@@ -1,0 +1,23 @@
+flowchart TD
+accTitle: Tenjin artifact operation and publication
+accDescr: Core checks authority and signs an operation. Transfer verifies the grant and selects a binding without fallback. Core separately inspects a successful completion and fences publication.
+  U[Client] --> C[Core checks operation and authority]
+  C -->|Missing service or key| CU[Unavailable]
+  C -->|Authorized| SIGN[Sign operation digest]
+  PR[New reservation profile] --> SIGN
+  SP[Stored profile on read] --> SIGN
+  SIGN --> VERIFY[Transfer verifies scope and digest]
+  VERIFY -->|Mismatch| FORBID[Forbidden 403]
+  VERIFY -->|Valid| SELECT[Select profile]
+  SELECT -->|Unknown| BAD[Bad request 400]
+  SELECT -->|Default or recognized| BIND[Selected binding]
+  BIND -->|Missing| UNAV[Unavailable 503]
+  BIND -->|Present| OP[Forward operation data]
+  OP -->|Fetch throws| UNAV
+  OP --> STORAGE[Downstream handles bytes]
+  STORAGE -->|Successful completion| INS[Core requests inspection]
+  INS -->|Incomplete or mismatch| PART[Storage effect may remain]
+  INS -->|Completed and matches| FENCE[Core fences metadata update]
+  FENCE -->|Fails| PART
+  FENCE -->|Succeeds| PUB[Publish metadata]
+  REG[Registry writes authorized references]

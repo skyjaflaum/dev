@@ -1,0 +1,15 @@
+flowchart TD
+    accTitle: Deja export to verifiable backup
+    accDescr: Workflow starts export, validates and downloads the result, writes SQL to R2, reads it back, checks size and hashes before writing a manifest.
+    A[Workflow start step] --> B[D1 export success and bookmark]
+    B --> C[Poll export result]
+    C --> D[Validate HTTPS URL]
+    D --> E[Fetch with manual redirect policy]
+    E -->|Successful body| F[Put SQL object to R2]
+    F -->|Nonempty put result| G[Separate get from same bucket]
+    G --> H{Readback present and size matches}
+    H -->|Yes| I[Digest readback body]
+    I --> J[Put manifest]
+    H -->|No| K[Throw; no manifest this attempt]
+    L[Listing] --> M[HEAD size check]
+    N[Verify] --> O[Fetch and compare digest]

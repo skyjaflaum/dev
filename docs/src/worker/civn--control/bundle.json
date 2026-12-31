@@ -1,0 +1,17 @@
+{
+  "inputs": [
+    "https://github.com/skyjaflaum/dev/tree/b0519f311dd75befc6628f3c5ca07ed392552ce6"
+  ],
+  "artifacts": [
+    "index.md",
+    "w-c1.md",
+    "diagrams/w-c1.mermaid",
+    "../../assets/diagrams/worker/civn--control/w-c1.svg",
+    "w-c2.md",
+    "diagrams/w-c2.mermaid",
+    "../../assets/diagrams/worker/civn--control/w-c2.svg",
+    "w-c3.md",
+    "diagrams/w-c3.mermaid",
+    "../../assets/diagrams/worker/civn--control/w-c3.svg"
+  ]
+}

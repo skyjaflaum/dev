@@ -1,0 +1,20 @@
+classDiagram
+    accTitle: Fulcrum report classes and dispatch
+    accDescr: Catalog inherits through SmokeStore, Facts inherits DurableObject, and Capture inherits WorkerEntrypoint. Catalog constructs Jobs locally; runner is a separate service.
+    DurableObject <|-- SmokeStore
+    SmokeStore <|-- Catalog
+    DurableObject <|-- Facts
+    WorkerEntrypoint <|-- Capture
+    Catalog ..> Jobs : method-local construction
+    Catalog ..> CatalogStorage : uses storage
+    Jobs ..> CatalogStorage : reads and writes
+    Capture ..> Catalog : guarded testReport delegates
+    Admin ..> Catalog : submit report
+    Admin ..> ReportRunner : async service call
+    class Catalog {
+        claim and update
+        sync storage
+    }
+    class Facts {
+        ledger and aggregate reads
+    }

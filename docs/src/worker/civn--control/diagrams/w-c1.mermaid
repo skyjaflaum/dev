@@ -1,0 +1,13 @@
+erDiagram
+    accTitle: Configuration versions and transfers
+    accDescr: A version references one workspace and a transfer references one version. A nullable selected transfer is an application reference without declared foreign key.
+    WORKSPACE ||--o{ VERSION : "declared workspace FK"
+    VERSION ||--o{ TRANSFER : "declared version FK"
+    VERSION {
+      string workspace_id FK
+      string encryption_transfer_id "nullable application reference, no FK or uniqueness"
+    }
+    TRANSFER {
+      string configuration_id FK
+      string staging_key UK
+    }

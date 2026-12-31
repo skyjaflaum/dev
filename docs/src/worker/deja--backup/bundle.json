@@ -1,0 +1,17 @@
+{
+  "inputs": [
+    "https://github.com/skyjaflaum/dev/tree/b0519f311dd75befc6628f3c5ca07ed392552ce6"
+  ],
+  "artifacts": [
+    "index.md",
+    "w-d1.md",
+    "diagrams/w-d1.mermaid",
+    "../../assets/diagrams/worker/deja--backup/w-d1.svg",
+    "w-d2.md",
+    "diagrams/w-d2.mermaid",
+    "../../assets/diagrams/worker/deja--backup/w-d2.svg",
+    "w-d3.md",
+    "diagrams/w-d3.mermaid",
+    "../../assets/diagrams/worker/deja--backup/w-d3.svg"
+  ]
+}

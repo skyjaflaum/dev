@@ -1,0 +1,23 @@
+stateDiagram-v2
+    accTitle: Multipart completion and recovery
+    accDescr: Core claims completion or abort, delegates to Transfer, and settles with a live fence. Completion reconciliation is separate.
+    [*] --> Uploading
+    Uploading --> Completing: finish wins claim
+    Completing --> Available: verified completion or recovery
+    Available --> Available: replay, success or 409
+    Uploading --> Aborting: abort or qualified expiry claim
+    Aborting --> Aborted: empty-object success and live settlement
+    Aborted --> Aborted: already-aborted replay
+    note right of Completing
+      Completion requires matching Transfer inspection
+      and a live Core claim. Recovery inspects after an
+      expired claim. Ambiguity can retain the claim.
+      Recovery does not handle an abort in progress.
+    end note
+    note right of Available
+      Identical parts replay succeeds without another
+      completion call. Changed parts return 409.
+    end note
+    note right of Aborting
+      An ambiguous result can retain the claim.
+    end note
