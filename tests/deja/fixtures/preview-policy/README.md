@@ -35,3 +35,15 @@ npm run test:github-branches
 The tests cover branch lookup and deletion, pagination, exact-commit CI results, stale success rejection, and eligibility checks for preview dispatch. Each case supplies an in-memory fetch mock. It uses synthetic credentials and workflow names and performs no GitHub requests. The fixture's Node permissions allow local reads only. Migration qualification also denies OS sockets.
 
 The adapter and test come from the same Status commit and source directory. The test's opt-in suffix keeps it outside ordinary Product discovery. The shared synthetic setup provides the two workflow names used to build request URLs. The policy and inventory commands remain available above.
+
+## Release lifecycle and cleanup
+
+From this directory with Node.js 26 and npm, run the nine original cases.
+
+```sh
+npm run test:lifecycle
+```
+
+The suites check abandoned release cleanup and retry markers, retained release grace periods and protection of active releases, and branch retirement after propagation. They use an in-memory inventory and injected clocks and callbacks. Callback assertions check the order and outcome of simulated operations. These tests make no provider requests and change no flags, bindings, or resources.
+
+The six source files come from the same Status commit and source directory. The opt-in suffix keeps these cases outside ordinary Product discovery. Node permissions allow local reads only, and migration qualification also denies OS sockets.
