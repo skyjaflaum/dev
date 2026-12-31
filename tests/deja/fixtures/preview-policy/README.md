@@ -59,3 +59,15 @@ npm run test:recovery
 The cases cover resource inventory recorded before activation, interrupted activation, changed or deleted branch heads, and retries that reuse a prepared or active release. They share the synthetic installation setup and supply in-memory stores and callbacks for preparing, activating, and checking published candidates. The command exercises local fixture behavior with read-only Node permissions. Migration qualification also denies OS sockets.
 
 The four source and test files come from the Status commit and source directory listed above. The `.test.fixture.mjs` suffix keeps the cases opt-in. The Preview Worker and its serving observations have separate qualification.
+
+## Branch Preview reconciliation
+
+From this directory with Node.js 26 and npm, run the ten original reconciliation cases.
+
+```sh
+npm run test:reconcile
+```
+
+The cases cover CI and preview dispatch decisions, retired and recreated branches, abandoned preparation, and interrupted activation. Injected callbacks simulate subscriber revocation and execution drain, including independent failures and a branch recreated during cleanup. The in-memory inventory and synthetic installation setup keep the tests local. Node permissions allow local reads only, and migration qualification also denies OS sockets.
+
+The reconciler and test come from the Status commit and source directory listed above. The `.test.fixture.mjs` suffix keeps the suite opt-in. Deployed Preview behavior is verified separately.
