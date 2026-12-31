@@ -1,0 +1,25 @@
+id: ts-refinement-048-01
+valid:
+- function f() { const ids = []; for await (const row of rows) { ids.push(row.id); } }
+- function f() { const buffer = []; for (const buffer of table) { buffer.push(0); } }
+- async function f() { const buffer = []; for await (const record of stream) { buffer.push(record.name); } }
+- function f() { const ids = []; for (const row of rows) { ids.push(...row.ids); } }
+- function f() { const ids = []; for (const row of rows) { const ids = []; ids.push(row.id); } }
+- function f() { const ids = []; for (const row of rows) { other.push(row.id); } }
+- function f() { const ids = []; before(); for (const row of rows) { ids.push(row.id); } }
+- function f() { const ids = []; for (const row of rows) { ids.push(row.id); sideEffect(row); } }
+- function f() { const ids = []; for (const {id} of rows) { ids.push(id); } }
+- function f() { const ids = []; for (const row in rows) { ids.push(row.id); } }
+- function f() { const a = [,,]; for(const x of list) { a.push(x) } }
+- function f() { const a = [/*a*/1/*b*/]; for(const x of list) { a.push(x) } }
+- function f() { const ids = []; /* gap */ for (const row of rows) { ids.push(row.id); } }
+- function f() { const ids = []; /* inline */ for (const row of rows) { ids.push(row.id); } }
+- 'function f() { const ids = [];
+
+  /* sibling */
+
+  for (const row of rows) { ids.push(row.id); } }'
+invalid:
+- function f() { const ids = []; for (const row of rows) { ids.push(row.id); } }
+- 'function f() { let ids: number[] = []; for (const row of rows) { ids.push(row.id); } }'
+- function f() { const a = [/* empty */]; for(const x of list) { a.push(x) } }

@@ -1,0 +1,21 @@
+{
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "preview_urls": false,
+  "workers_dev": false,
+  "env": {
+    "staging": {
+      "preview_urls": false,
+      "workers_dev": false
+    },
+    "production": {
+      "preview_urls": false,
+      "workers_dev": false
+    }
+  }
+}

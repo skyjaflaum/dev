@@ -1,0 +1,12 @@
+id: ts-refinement-326-01-tsx
+snapshots:
+  "interface Open { [key: string]: string }":
+    labels:
+    - source: "[key: string]: string"
+      style: primary
+      start: 17
+      end: 38
+    - source: string
+      style: secondary
+      start: 23
+      end: 29

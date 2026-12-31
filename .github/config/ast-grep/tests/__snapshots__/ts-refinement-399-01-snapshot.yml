@@ -1,0 +1,12 @@
+id: ts-refinement-399-01
+snapshots:
+  "import type { Schema } from 'schema-lib'":
+    labels:
+    - source: import type { Schema } from 'schema-lib'
+      style: primary
+      start: 0
+      end: 40
+    - source: import type { Schema } from 'schema-lib'
+      style: secondary
+      start: 0
+      end: 40

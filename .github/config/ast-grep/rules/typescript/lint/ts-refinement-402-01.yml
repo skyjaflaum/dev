@@ -1,0 +1,13 @@
+id: ts-refinement-402-01
+language: TypeScript
+severity: hint
+message: Choose whether this type should accept arbitrary values or describe the listed alternatives. Simplify the union accordingly.
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  matches: direct-union-top-type

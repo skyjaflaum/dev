@@ -1,0 +1,62 @@
+id: ts-refinement-266-01
+snapshots:
+  "/** Read value. */\nexport function read() {}":
+    labels:
+    - source: export function read() {}
+      style: primary
+      start: 19
+      end: 44
+    - source: function read() {}
+      style: secondary
+      start: 26
+      end: 44
+  "export abstract class Task { abstract step(): void }":
+    labels:
+    - source: "export abstract class Task { abstract step(): void }"
+      style: primary
+      start: 0
+      end: 52
+    - source: "abstract class Task { abstract step(): void }"
+      style: secondary
+      start: 7
+      end: 52
+  "export async function* read() { yield 1; }":
+    labels:
+    - source: export async function* read() { yield 1; }
+      style: primary
+      start: 0
+      end: 42
+    - source: async function* read() { yield 1; }
+      style: secondary
+      start: 7
+      end: 42
+  "export class Store {}":
+    labels:
+    - source: export class Store {}
+      style: primary
+      start: 0
+      end: 21
+    - source: class Store {}
+      style: secondary
+      start: 7
+      end: 21
+  "export function readCache() {}":
+    labels:
+    - source: export function readCache() {}
+      style: primary
+      start: 0
+      end: 30
+    - source: function readCache() {}
+      style: secondary
+      start: 7
+      end: 30
+  export type Query = string:
+    labels:
+    - source: export type Query = string
+      style: primary
+      start: 0
+      end: 26
+    - source: type Query = string
+      style: secondary
+      start: 7
+      end: 26

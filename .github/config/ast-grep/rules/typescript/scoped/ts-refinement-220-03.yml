@@ -1,0 +1,24 @@
+id: ts-refinement-220-03
+language: TypeScript
+severity: off
+message: "Declare the public return contract."
+files:
+  - 'workers/example--api/src/status.{ts,tsx,mts,cts}'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: function_declaration
+  has:
+    field: body
+    pattern: '{ if ($COND) { return $FIRST } return $FALLBACK }'
+    stopBy: neighbor
+  inside:
+    matches: direct-export
+    stopBy: neighbor
+  not:
+    has:
+      field: return_type
+      regex: '(?s).+'
+      stopBy: neighbor

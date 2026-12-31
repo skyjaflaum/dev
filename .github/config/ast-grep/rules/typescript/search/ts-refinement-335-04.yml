@@ -1,0 +1,23 @@
+id: ts-refinement-335-04
+language: TypeScript
+severity: off
+message: "Review explicit member visibility and any subclass contract before changing it."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: accessibility_modifier
+  not:
+    inside: { kind: ambient_declaration, stopBy: end }
+  inside:
+    any:
+      - kind: public_field_definition
+      - kind: abstract_method_signature
+      - kind: method_signature
+      - kind: method_definition
+    inside: { kind: class_body }
+    not: {matches: written-instance-constructor}

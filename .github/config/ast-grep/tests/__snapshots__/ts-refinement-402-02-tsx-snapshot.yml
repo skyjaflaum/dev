@@ -1,0 +1,352 @@
+id: ts-refinement-402-02-tsx
+snapshots:
+  "function f(mode: string = \"a\") { switch (mode) { case \"a\": break; case \"b\": break; } }":
+    labels:
+    - source: "switch (mode) { case \"a\": break; case \"b\": break; }"
+      style: primary
+      start: 33
+      end: 84
+    - source: (mode)
+      style: secondary
+      start: 40
+      end: 46
+    - source: "\"b\""
+      style: secondary
+      start: 71
+      end: 74
+    - source: "case \"b\": break;"
+      style: secondary
+      start: 66
+      end: 82
+    - source: "case \"b\": break;"
+      style: secondary
+      start: 66
+      end: 82
+    - source: mode
+      style: secondary
+      start: 11
+      end: 15
+    - source: string
+      style: secondary
+      start: 17
+      end: 23
+    - source: string
+      style: secondary
+      start: 17
+      end: 23
+    - source: "mode: string = \"a\""
+      style: secondary
+      start: 11
+      end: 29
+    - source: "mode: string = \"a\""
+      style: secondary
+      start: 11
+      end: 29
+    - source: "function f(mode: string = \"a\") { switch (mode) { case \"a\": break; case \"b\": break; } }"
+      style: secondary
+      start: 0
+      end: 86
+    - source: "{ switch (mode) { case \"a\": break; case \"b\": break; } }"
+      style: secondary
+      start: 31
+      end: 86
+  "function f(mode: string) { switch (mode) { case \"a\": break; case \"a\": break; } }":
+    labels:
+    - source: "switch (mode) { case \"a\": break; case \"a\": break; }"
+      style: primary
+      start: 27
+      end: 78
+    - source: (mode)
+      style: secondary
+      start: 34
+      end: 40
+    - source: "\"a\""
+      style: secondary
+      start: 65
+      end: 68
+    - source: "case \"a\": break;"
+      style: secondary
+      start: 60
+      end: 76
+    - source: "case \"a\": break;"
+      style: secondary
+      start: 60
+      end: 76
+    - source: mode
+      style: secondary
+      start: 11
+      end: 15
+    - source: string
+      style: secondary
+      start: 17
+      end: 23
+    - source: string
+      style: secondary
+      start: 17
+      end: 23
+    - source: "mode: string"
+      style: secondary
+      start: 11
+      end: 23
+    - source: "mode: string"
+      style: secondary
+      start: 11
+      end: 23
+    - source: "function f(mode: string) { switch (mode) { case \"a\": break; case \"a\": break; } }"
+      style: secondary
+      start: 0
+      end: 80
+    - source: "{ switch (mode) { case \"a\": break; case \"a\": break; } }"
+      style: secondary
+      start: 25
+      end: 80
+  "function run(mode: /* explanation */ string) { switch (mode) { case 1: return 0; case \"full\": return 1; case \"delta\": return 2 } }":
+    labels:
+    - source: "switch (mode) { case 1: return 0; case \"full\": return 1; case \"delta\": return 2 }"
+      style: primary
+      start: 47
+      end: 128
+    - source: (mode)
+      style: secondary
+      start: 54
+      end: 60
+    - source: "\"delta\""
+      style: secondary
+      start: 109
+      end: 116
+    - source: "case \"delta\": return 2"
+      style: secondary
+      start: 104
+      end: 126
+    - source: "case \"delta\": return 2"
+      style: secondary
+      start: 104
+      end: 126
+    - source: mode
+      style: secondary
+      start: 13
+      end: 17
+    - source: string
+      style: secondary
+      start: 37
+      end: 43
+    - source: string
+      style: secondary
+      start: 37
+      end: 43
+    - source: "mode: /* explanation */ string"
+      style: secondary
+      start: 13
+      end: 43
+    - source: "mode: /* explanation */ string"
+      style: secondary
+      start: 13
+      end: 43
+    - source: "function run(mode: /* explanation */ string) { switch (mode) { case 1: return 0; case \"full\": return 1; case \"delta\": return 2 } }"
+      style: secondary
+      start: 0
+      end: 130
+    - source: "{ switch (mode) { case 1: return 0; case \"full\": return 1; case \"delta\": return 2 } }"
+      style: secondary
+      start: 45
+      end: 130
+  "function run(mode: string) { class Helper { static { switch (mode) { case \"a\": break; case \"b\": break } } } }":
+    labels:
+    - source: "switch (mode) { case \"a\": break; case \"b\": break }"
+      style: primary
+      start: 53
+      end: 103
+    - source: (mode)
+      style: secondary
+      start: 60
+      end: 66
+    - source: "\"b\""
+      style: secondary
+      start: 91
+      end: 94
+    - source: "case \"b\": break"
+      style: secondary
+      start: 86
+      end: 101
+    - source: "case \"b\": break"
+      style: secondary
+      start: 86
+      end: 101
+    - source: mode
+      style: secondary
+      start: 13
+      end: 17
+    - source: string
+      style: secondary
+      start: 19
+      end: 25
+    - source: string
+      style: secondary
+      start: 19
+      end: 25
+    - source: "mode: string"
+      style: secondary
+      start: 13
+      end: 25
+    - source: "mode: string"
+      style: secondary
+      start: 13
+      end: 25
+    - source: "function run(mode: string) { class Helper { static { switch (mode) { case \"a\": break; case \"b\": break } } } }"
+      style: secondary
+      start: 0
+      end: 109
+    - source: "{ class Helper { static { switch (mode) { case \"a\": break; case \"b\": break } } } }"
+      style: secondary
+      start: 27
+      end: 109
+  "function run(mode: string) { switch (mode) { case \"full\": return 1; case \"delta\": return 2 } }":
+    labels:
+    - source: "switch (mode) { case \"full\": return 1; case \"delta\": return 2 }"
+      style: primary
+      start: 29
+      end: 92
+    - source: (mode)
+      style: secondary
+      start: 36
+      end: 42
+    - source: "\"delta\""
+      style: secondary
+      start: 73
+      end: 80
+    - source: "case \"delta\": return 2"
+      style: secondary
+      start: 68
+      end: 90
+    - source: "case \"delta\": return 2"
+      style: secondary
+      start: 68
+      end: 90
+    - source: mode
+      style: secondary
+      start: 13
+      end: 17
+    - source: string
+      style: secondary
+      start: 19
+      end: 25
+    - source: string
+      style: secondary
+      start: 19
+      end: 25
+    - source: "mode: string"
+      style: secondary
+      start: 13
+      end: 25
+    - source: "mode: string"
+      style: secondary
+      start: 13
+      end: 25
+    - source: "function run(mode: string) { switch (mode) { case \"full\": return 1; case \"delta\": return 2 } }"
+      style: secondary
+      start: 0
+      end: 94
+    - source: "{ switch (mode) { case \"full\": return 1; case \"delta\": return 2 } }"
+      style: secondary
+      start: 27
+      end: 94
+  "function run(other: number, mode: string) { switch (mode) { case \"a\": break; case \"b\": break } }":
+    labels:
+    - source: "switch (mode) { case \"a\": break; case \"b\": break }"
+      style: primary
+      start: 44
+      end: 94
+    - source: (mode)
+      style: secondary
+      start: 51
+      end: 57
+    - source: "\"b\""
+      style: secondary
+      start: 82
+      end: 85
+    - source: "case \"b\": break"
+      style: secondary
+      start: 77
+      end: 92
+    - source: "case \"b\": break"
+      style: secondary
+      start: 77
+      end: 92
+    - source: mode
+      style: secondary
+      start: 28
+      end: 32
+    - source: string
+      style: secondary
+      start: 34
+      end: 40
+    - source: string
+      style: secondary
+      start: 34
+      end: 40
+    - source: "mode: string"
+      style: secondary
+      start: 28
+      end: 40
+    - source: "mode: string"
+      style: secondary
+      start: 28
+      end: 40
+    - source: "function run(other: number, mode: string) { switch (mode) { case \"a\": break; case \"b\": break } }"
+      style: secondary
+      start: 0
+      end: 96
+    - source: "{ switch (mode) { case \"a\": break; case \"b\": break } }"
+      style: secondary
+      start: 42
+      end: 96
+  "function run(other: string, mode: string) { switch (mode) { case \"full\": return 1; default: return 0; case \"delta\": return 2 } }":
+    labels:
+    - source: "switch (mode) { case \"full\": return 1; default: return 0; case \"delta\": return 2 }"
+      style: primary
+      start: 44
+      end: 126
+    - source: (mode)
+      style: secondary
+      start: 51
+      end: 57
+    - source: "\"delta\""
+      style: secondary
+      start: 107
+      end: 114
+    - source: "case \"delta\": return 2"
+      style: secondary
+      start: 102
+      end: 124
+    - source: "case \"delta\": return 2"
+      style: secondary
+      start: 102
+      end: 124
+    - source: mode
+      style: secondary
+      start: 28
+      end: 32
+    - source: string
+      style: secondary
+      start: 34
+      end: 40
+    - source: string
+      style: secondary
+      start: 34
+      end: 40
+    - source: "mode: string"
+      style: secondary
+      start: 28
+      end: 40
+    - source: "mode: string"
+      style: secondary
+      start: 28
+      end: 40
+    - source: "function run(other: string, mode: string) { switch (mode) { case \"full\": return 1; default: return 0; case \"delta\": return 2 } }"
+      style: secondary
+      start: 0
+      end: 128
+    - source: "{ switch (mode) { case \"full\": return 1; default: return 0; case \"delta\": return 2 } }"
+      style: secondary
+      start: 42
+      end: 128

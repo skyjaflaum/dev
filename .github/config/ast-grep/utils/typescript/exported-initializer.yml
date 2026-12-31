@@ -1,0 +1,21 @@
+id: exported-initializer
+language: TypeScript
+rule:
+  any:
+    - inside:
+        kind: variable_declarator
+        field: value
+        inside:
+          any:
+            - kind: lexical_declaration
+            - kind: variable_declaration
+          inside:
+            kind: export_statement
+            field: declaration
+            stopBy: neighbor
+          stopBy: neighbor
+        stopBy: neighbor
+    - inside:
+        kind: parenthesized_expression
+        matches: exported-initializer
+        stopBy: neighbor

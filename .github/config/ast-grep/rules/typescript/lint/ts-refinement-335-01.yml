@@ -1,0 +1,14 @@
+id: ts-refinement-335-01
+language: TypeScript
+severity: warning
+message: "Consider a constant object and a derived type if they preserve the enum contract."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: enum_declaration
+  matches: nonambient-declaration

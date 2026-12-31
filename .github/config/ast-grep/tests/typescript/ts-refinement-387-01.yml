@@ -1,0 +1,10 @@
+id: ts-refinement-387-01
+valid:
+  - "function isText(x: unknown): x is string { return typeof x === 'string' }"
+  - "function check(x: unknown): x is Job { if (!x) return false; return true }"
+  - "function check(x: unknown): x is Job { audit(x); return true }"
+  - "function check(x: unknown): x is Job { /* TODO */ return false }"
+invalid:
+  - 'function isText(x: unknown): x is string { return true }'
+  - "function isJob(x: unknown): x is Job { /* TODO */ return true }"
+  - "function guard(x: unknown): x is Job {\n  // unfinished\n  return /* ok */ true; // stub\n}"

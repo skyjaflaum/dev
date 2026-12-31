@@ -1,0 +1,17 @@
+id: ts-refinement-402-01
+valid:
+  - 'type Format = "json" | "csv"'
+  - 'type Result = string | Promise<unknown>'
+  - 'type Nested = Box<any>'
+  - "type T = | unknown"
+  - "type T = | any"
+  - "type T = | /* note */ any"
+  - "function f(): | any { return 1 }"
+  - "type T = Promise<any> | string"
+invalid:
+  - 'type Format = "json" | "csv" | any'
+  - 'type Format = unknown | string'
+  - "type T = | any | string"
+  - "type T = | string | unknown"
+  - "type T =\n | /* first */ any\n | string\n | number"
+  - "function f(): | any | string { return 1 }"

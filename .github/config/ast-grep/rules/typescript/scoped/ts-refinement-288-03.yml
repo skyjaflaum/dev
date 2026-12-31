@@ -1,0 +1,32 @@
+id: ts-refinement-288-03
+language: TypeScript
+severity: off
+message: "Document the reason for this assertion."
+files:
+  - 'workers/example--api/src/registry.{ts,tsx,mts,cts}'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  any:
+    - kind: lexical_declaration
+    - kind: expression_statement
+    - kind: return_statement
+    - kind: variable_declaration
+  has:
+    any:
+      - kind: as_expression
+        not: { has: { regex: '^const$', stopBy: neighbor } }
+      - kind: type_assertion
+        not:
+          has:
+            kind: type_arguments
+            has: { regex: '^const$', stopBy: neighbor }
+            stopBy: neighbor
+      - kind: non_null_expression
+    stopBy:
+      any:
+        - matches: callable-boundary
+        - kind: statement_block
+        - kind: class

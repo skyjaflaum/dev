@@ -1,0 +1,64 @@
+id: ts-refinement-386-02-tsx
+snapshots:
+  "export default ({})":
+    labels:
+    - source: export default ({})
+      style: primary
+      start: 0
+      end: 19
+    - source: "{}"
+      style: secondary
+      start: 16
+      end: 18
+    - source: ({})
+      style: secondary
+      start: 15
+      end: 19
+  "export default { fetch() {} }":
+    labels:
+    - source: export default { fetch() {} }
+      style: primary
+      start: 0
+      end: 29
+    - source: "{ fetch() {} }"
+      style: secondary
+      start: 15
+      end: 29
+  "export default { nested: {} satisfies ExportedHandler<Env> }":
+    labels:
+    - source: "export default { nested: {} satisfies ExportedHandler<Env> }"
+      style: primary
+      start: 0
+      end: 60
+    - source: "{ nested: {} satisfies ExportedHandler<Env> }"
+      style: secondary
+      start: 15
+      end: 60
+  "export default {} satisfies ExportedHandler<Other>":
+    labels:
+    - source: export default {} satisfies ExportedHandler<Other>
+      style: primary
+      start: 0
+      end: 50
+    - source: "{}"
+      style: secondary
+      start: 15
+      end: 17
+    - source: "{} satisfies ExportedHandler<Other>"
+      style: secondary
+      start: 15
+      end: 50
+  "export default {} satisfies Other":
+    labels:
+    - source: export default {} satisfies Other
+      style: primary
+      start: 0
+      end: 33
+    - source: "{}"
+      style: secondary
+      start: 15
+      end: 17
+    - source: "{} satisfies Other"
+      style: secondary
+      start: 15
+      end: 33

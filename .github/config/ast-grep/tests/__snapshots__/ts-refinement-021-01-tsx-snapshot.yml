@@ -1,0 +1,80 @@
+id: ts-refinement-021-01-tsx
+snapshots:
+  "const job = { \"type\": \"flush\" }":
+    labels:
+    - source: "job = { \"type\": \"flush\" }"
+      style: primary
+      start: 6
+      end: 31
+    - source: job
+      style: secondary
+      start: 6
+      end: 9
+    - source: "\"type\""
+      style: secondary
+      start: 14
+      end: 20
+    - source: "\"flush\""
+      style: secondary
+      start: 22
+      end: 29
+    - source: "\"type\": \"flush\""
+      style: secondary
+      start: 14
+      end: 29
+    - source: "{ \"type\": \"flush\" }"
+      style: secondary
+      start: 12
+      end: 31
+  "const job = { 'kind': 'flush' }":
+    labels:
+    - source: "job = { 'kind': 'flush' }"
+      style: primary
+      start: 6
+      end: 31
+    - source: job
+      style: secondary
+      start: 6
+      end: 9
+    - source: "'kind'"
+      style: secondary
+      start: 14
+      end: 20
+    - source: "'flush'"
+      style: secondary
+      start: 22
+      end: 29
+    - source: "'kind': 'flush'"
+      style: secondary
+      start: 14
+      end: 29
+    - source: "{ 'kind': 'flush' }"
+      style: secondary
+      start: 12
+      end: 31
+  "const job = { kind: 'flush' }":
+    labels:
+    - source: "job = { kind: 'flush' }"
+      style: primary
+      start: 6
+      end: 29
+    - source: job
+      style: secondary
+      start: 6
+      end: 9
+    - source: kind
+      style: secondary
+      start: 14
+      end: 18
+    - source: "'flush'"
+      style: secondary
+      start: 20
+      end: 27
+    - source: "kind: 'flush'"
+      style: secondary
+      start: 14
+      end: 27
+    - source: "{ kind: 'flush' }"
+      style: secondary
+      start: 12
+      end: 29

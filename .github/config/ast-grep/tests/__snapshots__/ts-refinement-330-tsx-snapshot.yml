@@ -1,0 +1,32 @@
+id: ts-refinement-330-tsx
+snapshots:
+  "class Batch { [i: number]: Job }":
+    labels:
+    - source: "[i: number]: Job"
+      style: primary
+      start: 14
+      end: 30
+    - source: number
+      style: secondary
+      start: 18
+      end: 24
+  "interface Codes { readonly [n: number]: Status }":
+    labels:
+    - source: "readonly [n: number]: Status"
+      style: primary
+      start: 18
+      end: 46
+    - source: number
+      style: secondary
+      start: 31
+      end: 37
+  "type Slots = { [index: number]: string }":
+    labels:
+    - source: "[index: number]: string"
+      style: primary
+      start: 15
+      end: 38
+    - source: number
+      style: secondary
+      start: 23
+      end: 29

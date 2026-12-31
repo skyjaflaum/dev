@@ -1,0 +1,5 @@
+# Deja Probe Worker
+
+- Trace monitor changes from the saved endpoint and check configuration through the [HTTP evaluator](upstream/apps/probe/src/http-monitor.ts) and [Worker entrypoint](upstream/apps/probe/src/index.ts). Preserve request policy and credential scope. Check the [Shared API](../deja--shared-api/AGENTS.md) when a change affects which configuration it accepts or forwards.
+- Keep the private diagnostic path read-only. For scheduled checks, preserve the fence at result storage and the conditions for downstream effects and retention. Keep the hosted schedule, egress, and delivery behind the [deployment gate](README.md#private-deployment-gate).
+- Choose the [evaluator cases](upstream/apps/probe/test/http-monitor.test.ts) for response handling, the [request policy cases](upstream/apps/probe/test/request-policy.test.ts) for destination and authorization decisions, or the [Worker cases](upstream/apps/probe/test/probe.test.ts) for scheduling and persistence. Use synthetic endpoints and the fixture's injected services.

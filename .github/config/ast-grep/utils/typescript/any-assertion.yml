@@ -1,0 +1,18 @@
+id: any-assertion
+language: TypeScript
+rule:
+  any:
+    - kind: as_expression
+      has: { matches: any-type, stopBy: neighbor }
+    - kind: type_assertion
+      has:
+        kind: type_arguments
+        has: { matches: any-type, stopBy: neighbor }
+    - kind: parenthesized_expression
+      has: { matches: any-assertion, stopBy: neighbor }
+utils:
+  any-type:
+    any:
+      - matches: explicit-any
+      - kind: parenthesized_type
+        has: { matches: any-type, stopBy: neighbor }

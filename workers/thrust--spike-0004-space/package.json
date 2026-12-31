@@ -1,0 +1,18 @@
+{
+  "name": "@skyaflaum/thrust-spike-0004-space",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "check": "node --permission --allow-fs-read=. --check ./src/index.js",
+    "test": "node --permission --allow-fs-read=. --test-isolation=none --test ./tests/space.test.mjs",
+    "build": "node --permission --allow-fs-read=. --allow-fs-write=./dist --allow-fs-write=\"./dist/*\" ./scripts/build.mjs"
+  },
+  "skyjaflaum": {
+    "entrypoint": "dist/worker.mjs",
+    "files": [
+      "dist/worker.mjs"
+    ]
+  }
+}

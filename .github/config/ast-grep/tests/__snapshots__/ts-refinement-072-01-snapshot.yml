@@ -1,0 +1,101 @@
+id: ts-refinement-072-01
+snapshots:
+  "/**\n * @param {number} limit Maximum entries.\n */\nfunction list(limit: number) {}":
+    labels:
+    - source: |-
+        /**
+         * @param {number} limit Maximum entries.
+         */
+      style: primary
+      start: 0
+      end: 49
+    - source: ": number"
+      style: secondary
+      start: 69
+      end: 77
+    - source: "limit: number"
+      style: secondary
+      start: 64
+      end: 77
+    - source: "limit: number"
+      style: secondary
+      start: 64
+      end: 77
+    - source: "function list(limit: number) {}"
+      style: secondary
+      start: 50
+      end: 81
+  "/** @param {number} limit Maximum entries. */ export function list(limit: number) {}":
+    labels:
+    - source: /** @param {number} limit Maximum entries. */
+      style: primary
+      start: 0
+      end: 45
+    - source: ": number"
+      style: secondary
+      start: 72
+      end: 80
+    - source: "limit: number"
+      style: secondary
+      start: 67
+      end: 80
+    - source: "limit: number"
+      style: secondary
+      start: 67
+      end: 80
+    - source: "function list(limit: number) {}"
+      style: secondary
+      start: 53
+      end: 84
+    - source: "export function list(limit: number) {}"
+      style: secondary
+      start: 46
+      end: 84
+  "/** @param {number} limit Maximum entries. */ function list(limit?: number) {}":
+    labels:
+    - source: /** @param {number} limit Maximum entries. */
+      style: primary
+      start: 0
+      end: 45
+    - source: ": number"
+      style: secondary
+      start: 66
+      end: 74
+    - source: "limit?: number"
+      style: secondary
+      start: 60
+      end: 74
+    - source: "limit?: number"
+      style: secondary
+      start: 60
+      end: 74
+    - source: "function list(limit?: number) {}"
+      style: secondary
+      start: 46
+      end: 78
+  "/** @param {number} row - Entry. */ export default function(row: number) {}":
+    labels:
+    - source: /** @param {number} row - Entry. */
+      style: primary
+      start: 0
+      end: 35
+    - source: ": number"
+      style: secondary
+      start: 63
+      end: 71
+    - source: "row: number"
+      style: secondary
+      start: 60
+      end: 71
+    - source: "row: number"
+      style: secondary
+      start: 60
+      end: 71
+    - source: "function(row: number) {}"
+      style: secondary
+      start: 51
+      end: 75
+    - source: "export default function(row: number) {}"
+      style: secondary
+      start: 36
+      end: 75

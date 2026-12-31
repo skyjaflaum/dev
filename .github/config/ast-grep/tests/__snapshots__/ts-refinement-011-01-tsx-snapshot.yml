@@ -1,0 +1,106 @@
+id: ts-refinement-011-01-tsx
+snapshots:
+  "type A = { id: string }; const ignore = 0; type B = {id:string}":
+    labels:
+    - source: type B = {id:string}
+      style: primary
+      start: 43
+      end: 63
+    - source: B
+      style: secondary
+      start: 48
+      end: 49
+    - source: "{id:string}"
+      style: secondary
+      start: 52
+      end: 63
+    - source: A
+      style: secondary
+      start: 5
+      end: 6
+    - source: "{ id: string }"
+      style: secondary
+      start: 9
+      end: 23
+    - source: "type A = { id: string };"
+      style: secondary
+      start: 0
+      end: 24
+  "type A = { id: string }; type B = { id: string }; export type { A as B } from \"./upstream\";":
+    labels:
+    - source: "type B = { id: string };"
+      style: primary
+      start: 25
+      end: 49
+    - source: B
+      style: secondary
+      start: 30
+      end: 31
+    - source: "{ id: string }"
+      style: secondary
+      start: 34
+      end: 48
+    - source: A
+      style: secondary
+      start: 5
+      end: 6
+    - source: "{ id: string }"
+      style: secondary
+      start: 9
+      end: 23
+    - source: "type A = { id: string };"
+      style: secondary
+      start: 0
+      end: 24
+  "type A = { id: string }; type B = { id: string }; export type { A } from \"./upstream\";":
+    labels:
+    - source: "type B = { id: string };"
+      style: primary
+      start: 25
+      end: 49
+    - source: B
+      style: secondary
+      start: 30
+      end: 31
+    - source: "{ id: string }"
+      style: secondary
+      start: 34
+      end: 48
+    - source: A
+      style: secondary
+      start: 5
+      end: 6
+    - source: "{ id: string }"
+      style: secondary
+      start: 9
+      end: 23
+    - source: "type A = { id: string };"
+      style: secondary
+      start: 0
+      end: 24
+  "type A = { id: string }; type B = { id: string }; type C = { id: string }; export { B };":
+    labels:
+    - source: "type C = { id: string };"
+      style: primary
+      start: 50
+      end: 74
+    - source: C
+      style: secondary
+      start: 55
+      end: 56
+    - source: "{ id: string }"
+      style: secondary
+      start: 59
+      end: 73
+    - source: A
+      style: secondary
+      start: 5
+      end: 6
+    - source: "{ id: string }"
+      style: secondary
+      start: 9
+      end: 23
+    - source: "type A = { id: string };"
+      style: secondary
+      start: 0
+      end: 24

@@ -1,0 +1,40 @@
+id: ts-refinement-400-01
+language: TypeScript
+severity: off
+message: Review whether payload presence should follow the state of this type.
+files:
+- workers/**/*
+- packages/**/*
+ignores:
+- '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+- '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+- '**/*.d.{ts,mts,cts}'
+rule:
+  kind: object_type
+  all:
+    - has:
+        kind: property_signature
+        not: {matches: optional-property}
+        all:
+          - has:
+              field: name
+              any:
+                - kind: property_identifier
+                  regex: '^status$'
+                - kind: string
+                  regex: '^(?:"status"|''status'')$'
+          - has:
+              field: type
+              kind: type_annotation
+              has: {matches: literal-union}
+    - has:
+        matches: optional-property
+        all:
+          - has:
+              field: name
+              any:
+                - kind: property_identifier
+                  regex: '^value$'
+                - kind: string
+                  regex: '^(?:"value"|''value'')$'
+          - has: {field: type, kind: type_annotation}

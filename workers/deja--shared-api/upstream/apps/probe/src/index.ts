@@ -1,0 +1,365 @@
+import { endpointFingerprint, parseEndpoints, type Endpoint } from '../../worker/src/endpoint-config'
+import { evaluateHttpMonitor, isBlockedRedirect, parsePersistedHttpConfig, type HttpMonitorConfig, type HttpMonitorResult } from './http-monitor'
+import type { MonitorCredentialSnapshot, ValueCredentialSnapshot } from '../../worker/src/vault-resolver'
+import { channelEndpoints, flushChannelDeliveries } from '../../worker/src/channels-runtime'
+import { emailReady, type EmailChannelEnv } from '../../worker/src/email-channel'
+import { flushActions } from '../../worker/src/actions-runtime'
+import type { Check, Result } from '../../worker/src/storage/contract'
+import { resolveStorage, StorageConfigurationError } from '../../worker/src/storage/config'
+
+type Environment = { DB: D1Database; ENDPOINTS: string; OAUTH2_PROVIDERS?: string; VAULT_ENCRYPTION_KEY?: string; MONITOR_AUTH_READY?: string; [binding: string]: unknown } & EmailChannelEnv
+
+// Attributes are limited to a saved check identity, revision and fixed outcome codes.
+async function traceStep<T>(tracing: Tracing | undefined, name: string, work: () => Promise<T>): Promise<T> {
+  if (!tracing) return work()
+  return tracing.enterSpan(name, async () => work())
+}
+
+async function traceCheck<T>(tracing: Tracing | undefined, check: Check, kind: 'manual' | 'scheduled', work: () => Promise<T>): Promise<T> {
+  if (!tracing) return work()
+  return tracing.enterSpan('monitor.check', async span => {
+    span.setAttributes({ 'monitor.check_id': check.id, 'monitor.revision': check.config_version, 'monitor.execution': kind })
+    const result = await work()
+    if (result && typeof result === 'object') {
+      const outcome = 'effectiveStatus' in result ? result.effectiveStatus : 'status' in result ? result.status : undefined
+      if (outcome === 'up' || outcome === 'down' || outcome === 'degraded') span.setAttribute('monitor.outcome', outcome)
+      if ('credentialUnavailable' in result && result.credentialUnavailable === true) span.setAttribute('monitor.reason', 'credential_unavailable')
+      const allowed = ['credential_unavailable', 'invalid_configuration', 'unapproved_destination', 'destination_fingerprint_mismatch', 'request_failed', 'request_timeout', 'redirect_blocked', 'unexpected_status', 'keyword_missing', 'header_assertion_failed', 'json_assertion_failed', 'json_body_too_large', 'invalid_json_body', 'latency_threshold_exceeded']
+      const reason = 'reason' in result ? result.reason : 'reasons' in result && Array.isArray(result.reasons) ? result.reasons.find((value: unknown) => typeof value === 'string' && allowed.includes(value)) : undefined
+      if (typeof reason === 'string' && allowed.includes(reason)) span.setAttribute('monitor.reason', reason)
+    }
+    return result
+  })
+}
+
+function channelsReady(env: Environment): boolean {
+  return env.CHANNELS_READY === 'true' && (channelEndpoints(typeof env.CHANNEL_ENDPOINTS === 'string' ? env.CHANNEL_ENDPOINTS : undefined).size > 0 || emailReady(env))
+}
+
+// Cloudflare Workers VPC connection errors documented at
+// https://developers.cloudflare.com/workers-vpc/reference/troubleshooting/
+const proxyErrorCodes = new Set([
+  'connection_refused', 'connection_terminated', 'connection_timeout', 'connection_limit_reached',
+  'destination_unavailable', 'destination_not_found', 'destination_ip_prohibited', 'destination_ip_unroutable',
+  'proxy_loop_detected', 'dns_error', 'dns_timeout', 'tls_protocol_error', 'tls_certificate_error',
+  'http_request_error', 'http_upgrade_failed', 'http_request_denied', 'http_protocol_error',
+  'http_response_incomplete', 'connection_read_timeout', 'connection_write_timeout', 'rate_limited',
+  'proxy_internal_error',
+])
+
+function proxyErrorCode(error: unknown): string {
+  if (!(error instanceof Error)) return 'unknown'
+  const code = /(?:^|\b)ProxyError:\s*([a-zA-Z0-9_]+)/.exec(error.message)?.[1]
+  return code && proxyErrorCodes.has(code) ? code : 'unknown'
+}
+
+async function probe(endpoint: Endpoint, expectedStatus: number, env: Environment): Promise<Result> {
+  const startedAt = Date.now()
+  let status: 'up' | 'down' = 'down'
+  let httpStatus: number | null = null
+  const signal = AbortSignal.timeout(5000)
+  try {
+    const options: RequestInit = { method: 'GET', redirect: 'manual', signal }
+    let response: Response
+    if (endpoint.binding) {
+      const binding = env[endpoint.binding]
+      if (!binding || typeof binding !== 'object' || !('fetch' in binding) || typeof binding.fetch !== 'function') {
+        throw new Error('Missing VPC Service binding')
+      }
+      response = await binding.fetch(endpoint.url, options) as Response
+    } else {
+      response = await fetch(endpoint.url, options)
+    }
+    httpStatus = response.status
+    status = !isBlockedRedirect(response) && httpStatus === expectedStatus ? 'up' : 'down'
+    await response.body?.cancel()
+  } catch (error) {
+    // Exception names and messages may contain destination URLs or credentials.
+    const errorName = error instanceof Error && ['Error', 'TypeError', 'TimeoutError', 'AbortError'].includes(error.name)
+      ? error.name : 'UnknownError'
+    const vpcErrorCode = endpoint.binding ? proxyErrorCode(error) : 'unknown'
+    console.log(JSON.stringify({ event: 'probe_failure', endpointId: endpoint.id, errorName, signalAborted: signal.aborted, vpcErrorCode }))
+  }
+  const completedAt = Date.now()
+  return { status, effectiveStatus: status, httpStatus, latencyMs: Math.max(0, completedAt - startedAt), completedAt }
+}
+
+// Resolve credentials only for the persisted check and version, never from a
+// request-supplied secret reference. The approved endpoint is checked again
+// immediately before transmission; responses and errors never include values.
+async function evaluateConfigured(check: Check, config: HttpMonitorConfig, env: Environment, approved: ReadonlyMap<string, Endpoint>, tracing?: Tracing): Promise<HttpMonitorResult> {
+  const storage = resolveStorage(env)
+  let authorization: string | undefined
+  let credential: MonitorCredentialSnapshot | undefined
+  let headerCredentials: Record<string, ValueCredentialSnapshot> = {}
+  let credentialFault = false
+  const unavailable = (): HttpMonitorResult => ({ status: 'down', responseMs: null, httpStatus: null, reasons: ['credential_unavailable'], attempts: 1 })
+  const hasCredentials = Boolean(config.auth || Object.keys(config.vaultHeaders ?? {}).length)
+  if (hasCredentials) {
+    if (env.MONITOR_AUTH_READY !== 'true') return unavailable()
+    if (config.auth?.type === 'oauth2' && env.MONITOR_OAUTH2_READY !== 'true') return unavailable()
+    if (config.auth?.type === 'cas' && env.MONITOR_CAS_READY !== 'true') return unavailable()
+    try {
+      const target = approved.get(check.endpoint_id)
+      if (!target || new URL(target.url).protocol !== 'https:') return unavailable()
+      if (config.auth) {
+        const credentials = await traceStep(tracing, 'monitor.vault', () => storage.credentials.monitor(env.VAULT_ENCRYPTION_KEY, check.id, check.config_version))
+        if (!credentials) return unavailable()
+        if (config.auth.type === 'basic') {
+          if (credentials.username.includes(':')) return unavailable()
+          const bytes = new TextEncoder().encode(`${credentials.username}:${credentials.password}`)
+          if (6 + 4 * Math.ceil(bytes.length / 3) > 8192) return unavailable()
+          authorization = `Basic ${btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''))}`
+        }
+        credential = credentials
+      }
+      if (Object.keys(config.vaultHeaders ?? {}).length) {
+        const snapshots = await traceStep(tracing, 'monitor.vault_headers', () => storage.credentials.headers(env.VAULT_ENCRYPTION_KEY, check.id, check.config_version))
+        if (!snapshots || Object.keys(snapshots).length !== Object.keys(config.vaultHeaders ?? {}).length) return unavailable()
+        const encoder = new TextEncoder()
+        for (const snapshot of Object.values(snapshots)) {
+          const size = encoder.encode(snapshot.value).byteLength
+          if (size > 2048 || Array.from(snapshot.value).some(character => character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127)) return unavailable()
+        }
+        headerCredentials = snapshots
+      }
+      const encoder = new TextEncoder()
+      const customValues = [...Object.values(config.headers ?? {}), ...Object.values(headerCredentials).map(snapshot => snapshot.value)]
+      if (customValues.length) {
+        const total = customValues.reduce((sum, value) => sum + encoder.encode(value).byteLength, 0) + (authorization ? encoder.encode(authorization).byteLength : 0)
+        if (total > 8192) return unavailable()
+      }
+      const current = await traceStep(tracing, 'monitor.destination_snapshot', () => storage.scheduler.matchesSnapshot(check))
+      if (!current) return unavailable()
+    } catch { return unavailable() }
+  }
+  const result = await evaluateHttpMonitor(config, {
+    endpoints: approved,
+    fetch: async (url, init, endpoint) => {
+      if (hasCredentials) {
+        const headers = new Headers(init.headers)
+        // Check every saved credential in the same database snapshot as the
+        // check and destination before each outbound attempt.
+        try {
+          const snapshots = Object.values(headerCredentials)
+          const active = await storage.scheduler.credentialsCurrent(check, config.registryFingerprint, credential, snapshots)
+          if (!active) throw new Error('Check changed')
+          if (authorization) headers.set('authorization', authorization)
+          for (const [name, snapshot] of Object.entries(headerCredentials)) headers.set(name, snapshot.value)
+          init = { ...init, headers }
+        } catch { credentialFault = true; throw new Error('Check unavailable') }
+        if (config.auth?.type === 'oauth2') {
+            const provider = endpoint.authProviders?.oauth2
+            if (!provider || provider.id !== config.auth.oauth2.providerId || !credential) throw new Error('Authentication unavailable')
+            const params = new URLSearchParams({ grant_type: 'client_credentials', client_id: credential.username, client_secret: credential.password })
+            if (config.auth.oauth2.scope) params.set('scope', config.auth.oauth2.scope)
+            const options: RequestInit = { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: params.toString(), redirect: 'manual', signal: init.signal }
+            const binding = provider.binding ? env[provider.binding] : undefined
+            if (provider.binding && (!binding || typeof binding !== 'object' || !('fetch' in binding) || typeof binding.fetch !== 'function')) throw new Error('Authentication unavailable')
+            const response = await traceStep(tracing, 'monitor.oauth2', () => provider.binding ? (binding as { fetch: typeof fetch }).fetch(provider.url, options) : fetch(provider.url, options))
+            if (!response.ok || !response.body) { await response.body?.cancel(); throw new Error('Authentication failed') }
+            const reader = response.body.getReader()
+            let size = 0
+            const chunks: Uint8Array[] = []
+            try {
+              for (;;) {
+                const part = await reader.read()
+                if (part.done) break
+                size += part.value.byteLength
+                if (size > 16384) { await reader.cancel(); throw new Error('Authentication failed') }
+                chunks.push(part.value)
+              }
+            } finally { reader.releaseLock() }
+            const bytes = new Uint8Array(size)
+            let offset = 0
+            for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length }
+            const data: unknown = JSON.parse(new TextDecoder().decode(bytes))
+            const token = data && typeof data === 'object' ? (data as { access_token?: unknown }).access_token : undefined
+            if (typeof token !== 'string' || !token || new TextEncoder().encode(`Bearer ${token}`).byteLength + [...headers.values()].reduce((sum, value) => sum + new TextEncoder().encode(value).byteLength, 0) > 8192 || /[^\x21-\x7e]/.test(token)) throw new Error('Authentication failed')
+            headers.set('authorization', `Bearer ${token}`)
+            try {
+              const snapshots = Object.values(headerCredentials)
+              if (!await storage.scheduler.credentialsCurrent(check, config.registryFingerprint, credential, snapshots)) throw new Error('Check changed')
+            } catch { credentialFault = true; throw new Error('Check unavailable') }
+            init = { ...init, headers }
+          }
+      }
+      if (init.signal?.aborted) throw new Error('Check timed out')
+      if (config.auth?.type === 'cas') {
+        // Only the Probe observes this boundary. Never attach helper headers,
+        // exceptions, response data or credential identifiers to the span.
+        const callCas = async () => {
+          const service = env.CAS_PROBE
+          if (!service || typeof service !== 'object' || !('fetch' in service) || typeof service.fetch !== 'function') {
+            return { outcome: 'unbound' } as const
+          }
+          try {
+            const response = await service.fetch(new Request('https://cas-probe.internal/check', {
+              method: 'POST', headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ checkId: check.id, checkVersion: check.config_version, credential }), signal: init.signal,
+            })) as Response
+            const failure = response.headers.get('x-status-cas-failure')
+            return { response, outcome: failure === 'credential' ? 'denied' : failure ? 'failed' : 'returned' } as const
+          } catch {
+            return { outcome: init.signal?.aborted ? 'timeout' : 'failed' } as const
+          }
+        }
+        const result = tracing ? await tracing.enterSpan('monitor.cas', async span => {
+          const attempt = await callCas()
+          span.setAttribute('monitor.cas.outcome', attempt.outcome)
+          return attempt
+        }) : await callCas()
+        if (!result.response) {
+          if (result.outcome === 'unbound') credentialFault = true
+          throw new Error('Check unavailable')
+        }
+        const response = result.response
+        const headers = new Headers(response.headers)
+        for (const step of ['grant', 'ticket', 'callback', 'target']) headers.delete(`x-status-cas-${step}-ms`)
+        const failure = headers.get('x-status-cas-failure')
+        if (failure) {
+          if (failure === 'credential') credentialFault = true
+          await response.body?.cancel()
+          throw new Error('Authentication failed')
+        }
+        headers.delete('x-status-cas-failure')
+        return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
+      }
+      if (!endpoint.binding) return traceStep(tracing, 'monitor.outbound', () => fetch(url, init))
+      const binding = env[endpoint.binding]
+      if (!binding || typeof binding !== 'object' || !('fetch' in binding) || typeof binding.fetch !== 'function') throw new Error('Missing VPC Service binding')
+      return traceStep(tracing, 'monitor.outbound', () => (binding as { fetch: typeof fetch }).fetch(url, init))
+    },
+  })
+  return credentialFault ? unavailable() : result
+}
+
+async function advancedProbe(check: Check, env: Environment, approved: ReadonlyMap<string, Endpoint>, fingerprint: string, tracing?: Tracing): Promise<Result | null> {
+  let config: unknown
+  try { config = JSON.parse(check.advanced_config!) } catch { return null }
+  const monitorConfig = parsePersistedHttpConfig(config, check.endpoint_id, fingerprint, check.expected_status)
+  if (!monitorConfig) return null
+  const result = await evaluateConfigured(check, monitorConfig, env, approved, tracing)
+  if (result.attempts === 0) return null
+  return { status: result.status === 'up' ? 'up' : 'down', effectiveStatus: result.status, httpStatus: result.httpStatus, latencyMs: result.responseMs ?? 0, completedAt: Date.now(), ...(result.reasons[0] ? { reason: result.reasons[0] } : {}), ...(result.reasons.includes('credential_unavailable') ? { credentialUnavailable: true } : {}) }
+}
+
+export async function runChecks(scheduledTime: number, env: Environment, tracing?: Tracing): Promise<void> {
+  const storage = resolveStorage(env).scheduler
+  const approved = parseEndpoints(env.ENDPOINTS, env.OAUTH2_PROVIDERS)
+  const registry = await storage.endpointIdentities()
+  const current = new Map(registry.map(row => [row.endpoint_id, row.fingerprint]))
+  const scheduledAt = Math.floor(scheduledTime / 60_000) * 60_000
+  const rows = await storage.enabledChecks()
+  const due = rows.filter(check =>
+    (check.last_scheduled_at === null || scheduledAt - check.last_scheduled_at >= check.interval_minutes * 60_000))
+  const validEndpoints = await Promise.all([...approved.values()].map(async endpoint => ({ id: endpoint.id, fingerprint: await endpointFingerprint(endpoint) })))
+  const edges = await storage.dependencies()
+  const remaining = new Map(due.map(check => [check.component_id, check]))
+  while (remaining.size) {
+    const ready = [...remaining.values()].filter(check => !edges.some(edge => edge.dependent_id === check.component_id && remaining.has(edge.depends_on_id)))
+    if (!ready.length) throw new Error('Monitor dependency cycle detected')
+    for (const check of ready) remaining.delete(check.component_id)
+    for (let i = 0; i < ready.length; i += 4) {
+    await Promise.all(ready.slice(i, i + 4).map(async check => traceCheck(tracing, check, 'scheduled', async () => {
+      const endpoint = approved.get(check.endpoint_id)
+      if (!endpoint) {
+        console.error(JSON.stringify({ event: 'probe_endpoint_missing', endpointId: check.endpoint_id }))
+        return
+      }
+      const fingerprint = await traceStep(tracing, 'monitor.destination', () => endpointFingerprint(endpoint))
+      if (current.get(endpoint.id) !== fingerprint) {
+        console.error(JSON.stringify({ event: 'probe_endpoint_mismatch', endpointId: endpoint.id }))
+        return
+      }
+      const result = check.advanced_config === null
+        ? await probe(endpoint, check.expected_status, env)
+        : await advancedProbe(check, env, approved, fingerprint, tracing)
+      if (!result) {
+        console.error(JSON.stringify({ event: 'probe_config_invalid', endpointId: check.endpoint_id }))
+        return
+      }
+      const saved = await storage.saveResult(check, fingerprint, scheduledAt, result, !result.credentialUnavailable && channelsReady(env), env.ACTIONS_READY === 'true' && typeof env.ACTION_ENDPOINTS === 'string' && !!env.ACTION_ENDPOINTS, validEndpoints)
+      if (saved && result.credentialUnavailable) console.warn(JSON.stringify({ event: 'probe_credential_unavailable', checkId: check.id }))
+      console.log(JSON.stringify({ event: saved ? 'probe_completed' : 'probe_discarded', endpointId: endpoint.id, status: result.status }))
+      return result
+    })))
+    }
+  }
+  if (channelsReady(env)) await flushChannelDeliveries(env as Parameters<typeof flushChannelDeliveries>[0])
+  if (env.ACTIONS_READY === 'true' && typeof env.ACTION_ENDPOINTS === 'string' && env.ACTION_ENDPOINTS) await flushActions(env as Parameters<typeof flushActions>[0])
+  await storage.purgeResultsBefore(scheduledAt - 14 * 86_400_000)
+  console.log(JSON.stringify({ event: 'probe_tick', scheduledAt, due: due.length }))
+}
+
+export default {
+  async fetch(request: Request, env: Environment, ctx?: ExecutionContext): Promise<Response> {
+    let storage: ReturnType<typeof resolveStorage>
+    try { storage = resolveStorage(env) } catch (error) {
+      if (error instanceof StorageConfigurationError) return Response.json({ error: 'Storage unavailable' }, { status: 503 })
+      throw error
+    }
+    if (request.method !== 'POST' || new URL(request.url).pathname !== '/test') return new Response('Not found', { status: 404 })
+    const reader = request.body?.getReader()
+    if (!reader) return Response.json({ error: 'Invalid test request' }, { status: 400 })
+    let size = 0
+    const decoder = new TextDecoder()
+    let raw = ''
+    for (;;) {
+      const part = await reader.read()
+      if (part.done) break
+      size += part.value.byteLength
+      // Match the management Worker's bounded byte limit: a valid saved
+      // configuration may use many more UTF-8 bytes than UTF-16 characters.
+      if (size > 256_000) { await reader.cancel(); return Response.json({ error: 'Test request too large' }, { status: 413 }) }
+      raw += decoder.decode(part.value, { stream: true })
+    }
+    raw += decoder.decode()
+    let input: Record<string, unknown>
+    try { input = JSON.parse(raw) as Record<string, unknown> } catch { return Response.json({ error: 'Invalid test request' }, { status: 400 }) }
+    if (!input || typeof input !== 'object' || Array.isArray(input)) return Response.json({ error: 'Invalid test request' }, { status: 400 })
+    const saved = typeof input.checkId === 'string' && Number.isSafeInteger(input.checkVersion) && Object.keys(input).every(key => ['checkId', 'checkVersion'].includes(key))
+    let check: Check | null = null
+    if (saved) check = await storage.scheduler.savedCheck(String(input.checkId), Number(input.checkVersion))
+    if (saved && !check) return Response.json({ error: 'Saved check changed or is unavailable' }, { status: 409 })
+    if (!saved && (Object.keys(input).some(key => !['endpointId', 'expectedStatus', 'advancedConfig'].includes(key)) || typeof input.endpointId !== 'string' || !Number.isInteger(input.expectedStatus) || Number(input.expectedStatus) < 100 || Number(input.expectedStatus) > 599)) return Response.json({ error: 'Invalid test request' }, { status: 400 })
+    const approved = parseEndpoints(env.ENDPOINTS, env.OAUTH2_PROVIDERS)
+    const endpoint = approved.get(saved ? check!.endpoint_id : String(input.endpointId))
+    if (!endpoint) return Response.json({ error: 'Unknown approved destination' }, { status: 400 })
+    const fingerprint = await traceStep(ctx?.tracing, 'monitor.destination', () => endpointFingerprint(endpoint))
+    const registered = await storage.scheduler.fingerprint(endpoint.id)
+    if (!registered || registered !== fingerprint) return Response.json({ error: 'Destination is unavailable' }, { status: 409 })
+    let settings: unknown = input.advancedConfig ?? { timeoutMs: 5000, attempts: 1 }
+    if (saved) { try { settings = check!.advanced_config === null ? { timeoutMs: 5000, attempts: 1 } : JSON.parse(check!.advanced_config) } catch { return Response.json({ error: 'Invalid test settings' }, { status: 400 }) } }
+    const expectedStatus = saved ? check!.expected_status : Number(input.expectedStatus)
+    const config = parsePersistedHttpConfig(settings, endpoint.id, fingerprint, expectedStatus)
+    if (!config || (!saved && (config.auth || Object.keys(config.vaultHeaders ?? {}).length))) return Response.json({ error: 'Invalid test settings' }, { status: 400 })
+    const startedAt = Date.now()
+    const result = saved ? await traceCheck(ctx?.tracing, check!, 'manual', () => evaluateConfigured(check!, config, env, approved, ctx?.tracing)) : await evaluateHttpMonitor(config, {
+      endpoints: approved,
+      fetch: async (url, init, target) => {
+        if (!target.binding) return fetch(url, init)
+        const binding = env[target.binding]
+        if (!binding || typeof binding !== 'object' || !('fetch' in binding) || typeof binding.fetch !== 'function') throw new Error('Missing VPC Service binding')
+        return binding.fetch(url, init) as Promise<Response>
+      },
+    })
+    const expected = config.acceptedStatusRanges
+      ? `Expected HTTP range ${config.acceptedStatusRanges.map(range => `${range.min}–${range.max}`).join(', ')}`
+      : `Expected HTTP ${expectedStatus}`
+    const { previousResponse } = result
+    const response = previousResponse ?? result
+    const statusLabel = previousResponse
+      ? `Response on attempt ${previousResponse.attempt}: HTTP ${previousResponse.httpStatus}`
+      : result.httpStatus === null ? 'No HTTP status received' : `Response: HTTP ${result.httpStatus}`
+    const steps = [
+      { label: result.status === 'up' ? 'HTTP check passed' : result.status === 'degraded' ? 'HTTP check degraded' : 'HTTP check failed', status: result.status === 'up' ? 'ok' : 'error', detail: result.reasons.join(', ') || undefined, durationMs: result.responseMs ?? undefined },
+      ...(previousResponse ? [{ label: 'No HTTP status received on final attempt', status: 'error' }] : []),
+      { label: statusLabel, status: response.httpStatus !== null && !response.reasons.includes('unexpected_status') && !response.reasons.includes('redirect_blocked') ? 'ok' : 'error', detail: expected },
+    ]
+    return Response.json({ overall: result.status === 'up' ? 'ok' : 'error', steps, totalMs: Date.now() - startedAt })
+  },
+  async scheduled(controller: ScheduledController, env: Environment, ctx?: ExecutionContext): Promise<void> {
+    await runChecks(controller.scheduledTime, env, ctx?.tracing)
+  },
+}
