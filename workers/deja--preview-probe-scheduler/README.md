@@ -17,3 +17,5 @@ npm run test --workspace @skyaflaum/deja-preview-probe-scheduler
 ```
 
 Preview scheduling and serving stay disabled for this migration. First hosted use requires exact role observations, independently verified route and binding custody, and disabled-role evidence for the approved candidate.
+
+After verification, the build writes the Scheduler bundle to `dist/worker.mjs` for Worker CI. This generated file stays in the local build directory. The controller continues to use the original Fence source directly.

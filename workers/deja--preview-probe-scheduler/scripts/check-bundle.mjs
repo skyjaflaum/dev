@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
@@ -53,3 +53,7 @@ console.log(JSON.stringify({
   schedulerBundleSha256: digest(bundledScheduler.outputFiles[0].contents),
   fenceUnbundledSourceSha256: digest(await readFile(path.join(workspace, fence))),
 }))
+
+const dist = path.join(workspace, 'dist')
+await mkdir(dist, { recursive: true })
+await writeFile(path.join(dist, 'worker.mjs'), bundledScheduler.outputFiles[0].contents)
