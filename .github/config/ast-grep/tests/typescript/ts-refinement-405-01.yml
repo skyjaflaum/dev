@@ -1,0 +1,5 @@
+id: ts-refinement-405-01
+valid:
+  - 'function record(item: HasId): void { save(item.id) }'
+invalid:
+  - 'function record<T extends HasId>(item: T): void { save(item.id) }'

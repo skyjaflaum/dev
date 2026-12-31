@@ -1,0 +1,130 @@
+id: ts-refinement-029-01-tsx
+snapshots:
+  "function f() {\n  let item = {};\n  // Status is known after setup.\n  item.kind = \"job\";\n}\n":
+    labels:
+    - source: item.kind = "job";
+      style: primary
+      start: 68
+      end: 86
+    - source: item.kind = "job"
+      style: secondary
+      start: 68
+      end: 85
+    - source: item
+      style: secondary
+      start: 21
+      end: 25
+    - source: "{}"
+      style: secondary
+      start: 28
+      end: 30
+    - source: item = {}
+      style: secondary
+      start: 21
+      end: 30
+    - source: let item = {};
+      style: secondary
+      start: 17
+      end: 31
+    - source: |-
+        {
+          let item = {};
+          // Status is known after setup.
+          item.kind = "job";
+        }
+      style: secondary
+      start: 13
+      end: 88
+  "function f() { const item = {}; item.kind = \"job\" }":
+    labels:
+    - source: item.kind = "job"
+      style: primary
+      start: 32
+      end: 49
+    - source: item.kind = "job"
+      style: secondary
+      start: 32
+      end: 49
+    - source: item
+      style: secondary
+      start: 21
+      end: 25
+    - source: "{}"
+      style: secondary
+      start: 28
+      end: 30
+    - source: item = {}
+      style: secondary
+      start: 21
+      end: 30
+    - source: const item = {};
+      style: secondary
+      start: 15
+      end: 31
+    - source: "{ const item = {}; item.kind = \"job\" }"
+      style: secondary
+      start: 13
+      end: 51
+  "function f() { const item: Partial<Item> = {id}; item.kind = \"job\"; }":
+    labels:
+    - source: item.kind = "job";
+      style: primary
+      start: 49
+      end: 67
+    - source: item.kind = "job"
+      style: secondary
+      start: 49
+      end: 66
+    - source: item
+      style: secondary
+      start: 21
+      end: 25
+    - source: "{id}"
+      style: secondary
+      start: 43
+      end: 47
+    - source: "item: Partial<Item> = {id}"
+      style: secondary
+      start: 21
+      end: 47
+    - source: "const item: Partial<Item> = {id};"
+      style: secondary
+      start: 15
+      end: 48
+    - source: "{ const item: Partial<Item> = {id}; item.kind = \"job\"; }"
+      style: secondary
+      start: 13
+      end: 69
+  "function f() { const item: Partial<Item> = {}\n  item.kind = \"job\"\n}":
+    labels:
+    - source: item.kind = "job"
+      style: primary
+      start: 48
+      end: 65
+    - source: item.kind = "job"
+      style: secondary
+      start: 48
+      end: 65
+    - source: item
+      style: secondary
+      start: 21
+      end: 25
+    - source: "{}"
+      style: secondary
+      start: 43
+      end: 45
+    - source: "item: Partial<Item> = {}"
+      style: secondary
+      start: 21
+      end: 45
+    - source: "const item: Partial<Item> = {}"
+      style: secondary
+      start: 15
+      end: 45
+    - source: |-
+        { const item: Partial<Item> = {}
+          item.kind = "job"
+        }
+      style: secondary
+      start: 13
+      end: 67

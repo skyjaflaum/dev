@@ -1,0 +1,50 @@
+id: ts-refinement-034-01
+language: TypeScript
+severity: off
+message: "Review a narrowed alias followed by a repeated property read."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - pattern: 'if ($ALIAS != null) { $$$BODY }'
+    - follows:
+        matches: initializer-before
+        stopBy: neighbor
+    - has:
+        field: consequence
+        has:
+          kind: return_statement
+          has:
+            pattern: '$OBJ.$KEY'
+            stopBy: neighbor
+        stopBy:
+          any:
+            - kind: arrow_function
+            - kind: function_declaration
+            - kind: function_expression
+            - kind: generator_function
+            - kind: generator_function_declaration
+            - kind: method_definition
+constraints:
+  OBJ: {kind: identifier}
+utils:
+  initializer-before:
+    any:
+      - all:
+          - kind: lexical_declaration
+          - has:
+              kind: variable_declarator
+              all:
+                - has: { field: name, kind: identifier, pattern: $ALIAS, stopBy: neighbor }
+                - has: { field: value, pattern: '$OBJ.$KEY', stopBy: neighbor }
+              stopBy: neighbor
+      - all:
+          - kind: comment
+          - follows:
+              matches: initializer-before
+              stopBy: neighbor

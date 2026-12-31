@@ -1,0 +1,11 @@
+{
+  "name": "@skyaflaum/mapi-keto-diagnostics-tail",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check upstream/src/workers/keto-admin/admin-diagnostics-tail.mjs && node --check upstream/src/workers/keto-admin/admin-diagnostics-tail.test.mjs && node --check upstream/worker/runtime-diagnostics.js",
+    "test": "node --test upstream/src/workers/keto-admin/admin-diagnostics-tail.test.mjs"
+  }
+}

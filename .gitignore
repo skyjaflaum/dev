@@ -6,6 +6,9 @@ coverage/
 .DS_Store
 /.agents/worktrees/
 /.agents/local/
+/docs/book/
+/.lycheecache
+/lychee/
 .env
 .env.*
 !.env.example

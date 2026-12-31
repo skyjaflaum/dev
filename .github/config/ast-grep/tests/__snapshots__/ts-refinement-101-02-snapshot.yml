@@ -1,0 +1,22 @@
+id: ts-refinement-101-02
+snapshots:
+  "interface Auth { token?: string; user?: string; password?: string }":
+    labels:
+    - source: "password?: string"
+      style: primary
+      start: 48
+      end: 65
+    - source: "{ token?: string; user?: string; password?: string }"
+      style: secondary
+      start: 15
+      end: 67
+  "interface Filters { owner?: string; after?: string; before?: string; limit?: number }":
+    labels:
+    - source: "before?: string"
+      style: primary
+      start: 52
+      end: 67
+    - source: "{ owner?: string; after?: string; before?: string; limit?: number }"
+      style: secondary
+      start: 18
+      end: 85

@@ -1,0 +1,96 @@
+id: ts-refinement-077-01
+snapshots:
+  type A = null | number | string:
+    labels:
+    - source: type A = null | number | string
+      style: primary
+      start: 0
+      end: 31
+    - source: "null"
+      style: secondary
+      start: 9
+      end: 13
+    - source: null | number
+      style: secondary
+      start: 9
+      end: 22
+    - source: null | number | string
+      style: secondary
+      start: 9
+      end: 31
+  type Missing = null:
+    labels:
+    - source: type Missing = null
+      style: primary
+      start: 0
+      end: 19
+    - source: "null"
+      style: secondary
+      start: 15
+      end: 19
+  type Nested = A | (((B | ((undefined))))):
+    labels:
+    - source: type Nested = A | (((B | ((undefined)))))
+      style: primary
+      start: 0
+      end: 41
+    - source: undefined
+      style: secondary
+      start: 27
+      end: 36
+    - source: (undefined)
+      style: secondary
+      start: 26
+      end: 37
+    - source: ((undefined))
+      style: secondary
+      start: 25
+      end: 38
+    - source: B | ((undefined))
+      style: secondary
+      start: 21
+      end: 38
+    - source: (B | ((undefined)))
+      style: secondary
+      start: 20
+      end: 39
+    - source: ((B | ((undefined))))
+      style: secondary
+      start: 19
+      end: 40
+    - source: (((B | ((undefined)))))
+      style: secondary
+      start: 18
+      end: 41
+    - source: A | (((B | ((undefined)))))
+      style: secondary
+      start: 14
+      end: 41
+  type Position = number | null | undefined:
+    labels:
+    - source: type Position = number | null | undefined
+      style: primary
+      start: 0
+      end: 41
+    - source: "null"
+      style: secondary
+      start: 25
+      end: 29
+    - source: number | null
+      style: secondary
+      start: 16
+      end: 29
+    - source: number | null | undefined
+      style: secondary
+      start: 16
+      end: 41
+  type Position = undefined:
+    labels:
+    - source: type Position = undefined
+      style: primary
+      start: 0
+      end: 25
+    - source: undefined
+      style: secondary
+      start: 16
+      end: 25

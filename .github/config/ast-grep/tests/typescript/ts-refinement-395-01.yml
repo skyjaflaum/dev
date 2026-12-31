@@ -1,0 +1,6 @@
+id: ts-refinement-395-01
+valid:
+  - 'interface Different1 {} interface Different2 {}'
+invalid:
+  - 'interface Same { x: number } interface Same { y: number }'
+  - 'interface Same { x: number } type Spacer = string; interface Same { y: number }'

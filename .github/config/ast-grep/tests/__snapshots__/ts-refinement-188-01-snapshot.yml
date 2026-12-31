@@ -1,0 +1,46 @@
+id: ts-refinement-188-01
+snapshots:
+  "export type IsText<T> = T extends string ? true : false;":
+    labels:
+    - source: "type IsText<T> = T extends string ? true : false;"
+      style: primary
+      start: 7
+      end: 56
+    - source: "export type IsText<T> = T extends string ? true : false;"
+      style: secondary
+      start: 0
+      end: 56
+    - source: "export type IsText<T> = T extends string ? true : false;"
+      style: secondary
+      start: 0
+      end: 56
+  "type IsText<Item> = Item extends string ? Item : never":
+    labels:
+    - source: "type IsText<Item> = Item extends string ? Item : never"
+      style: primary
+      start: 0
+      end: 54
+    - source: "type IsText<Item> = Item extends string ? Item : never"
+      style: secondary
+      start: 0
+      end: 54
+  "type IsText<T> = T extends string ? true : false":
+    labels:
+    - source: "type IsText<T> = T extends string ? true : false"
+      style: primary
+      start: 0
+      end: 48
+    - source: "type IsText<T> = T extends string ? true : false"
+      style: secondary
+      start: 0
+      end: 48
+  "type Select<T> = T /*x*/ extends true ? 1 : 0;":
+    labels:
+    - source: "type Select<T> = T /*x*/ extends true ? 1 : 0;"
+      style: primary
+      start: 0
+      end: 46
+    - source: "type Select<T> = T /*x*/ extends true ? 1 : 0;"
+      style: secondary
+      start: 0
+      end: 46

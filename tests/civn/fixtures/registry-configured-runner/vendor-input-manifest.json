@@ -1,0 +1,55 @@
+{
+  "source_receipt": "runs/worker-migration-20261227/civn-registry-runner-configured-preflight/vendor-media-receipt.json",
+  "source_receipt_sha256": "fe8a308053b044820094f12d29f329bb21a12fe44ca5fd975154de9866efdd7a",
+  "donor": "16764bea8ac9b93dc679db61132f80e4332e3da9",
+  "platform": "linux_amd64",
+  "vendors": {
+    "terraform": {
+      "version": "1.14.9",
+      "primary_fingerprint": "C874011F0AB405110D02105534365D9472D7468F",
+      "signing_fingerprint": "374EC75B485913604A831CC7C820C6D5CD27AB87",
+      "archive": {
+        "name": "terraform_1.14.9_linux_amd64.zip",
+        "url": "https://releases.hashicorp.com/terraform/1.14.9/terraform_1.14.9_linux_amd64.zip",
+        "sha256": "2e5cffc20a0b48a67a76268723bd5a10b8666f69b2aa4f04906e206726bedd63",
+        "bytes": 34900256
+      },
+      "manifest": {
+        "name": "terraform_1.14.9_SHA256SUMS",
+        "url": "https://releases.hashicorp.com/terraform/1.14.9/terraform_1.14.9_SHA256SUMS",
+        "sha256": "3359c782d7da5e1f75a71017391732835a8170ff746287d4d740bc699654b111",
+        "bytes": 1392
+      },
+      "signature": {
+        "name": "terraform_1.14.9_SHA256SUMS.sig",
+        "url": "https://releases.hashicorp.com/terraform/1.14.9/terraform_1.14.9_SHA256SUMS.sig",
+        "sha256": "bede7662ab47c52a49873dfa33b632f23f01750f0543ed470aea65c6ff82f7df",
+        "bytes": 566
+      }
+    },
+    "tofu": {
+      "version": "1.12.4",
+      "primary_fingerprint": "E3E6E43D84CB852EADB0051D0C0AF313E5FD9F80",
+      "signing_fingerprint": "E3E6E43D84CB852EADB0051D0C0AF313E5FD9F80",
+      "archive": {
+        "name": "tofu_1.12.4_linux_amd64.zip",
+        "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.4/tofu_1.12.4_linux_amd64.zip",
+        "sha256": "f5d2ae8a0efcddd3722546b3e0f2f2f0648ce5e5a3e411176041adcb7dccc1e8",
+        "bytes": 34626215
+      },
+      "manifest": {
+        "name": "tofu_1.12.4_SHA256SUMS",
+        "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.4/tofu_1.12.4_SHA256SUMS",
+        "sha256": "d4cf8a1f5963fba1cdf13516e4b3a61374a87617c00d911fc2bce9dde6e71360",
+        "bytes": 3730
+      },
+      "signature": {
+        "name": "tofu_1.12.4_SHA256SUMS.gpgsig",
+        "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.4/tofu_1.12.4_SHA256SUMS.gpgsig",
+        "sha256": "555ddb323e49b530cdac43bcc130a360c3b1839ecf62358f7499a7cef0c943e7",
+        "bytes": 566
+      }
+    }
+  },
+  "scope": "read-only input hashes and local D1/R2 seed recipe; archive bytes stay outside this TS candidate"
+}

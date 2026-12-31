@@ -1,0 +1,13 @@
+id: ts-refinement-007-01
+valid:
+  - "//\u0085@ts-ignore"
+  - "// @ts-expect-error must fail\nroute(123)"
+  - "/* @ts-ignore */"
+  - "// @ts-ignoreExtra"
+  - "// example of @ts-ignore"
+  - "/// @ts-ignore"
+invalid:
+  - "// @ts-ignore legacy suppression\nroute(123)"
+  - "//\ufeff@ts-ignore\nroute(123)"
+  - "//@ts-ignore"
+  - "// @ts-ignore: temporary"

@@ -1,0 +1,29 @@
+id: literal-union
+language: TypeScript
+rule:
+  all:
+    - matches: literal-arms
+    - matches: multiple-alternatives
+utils:
+  literal-arms:
+    any:
+      - kind: literal_type
+      - kind: parenthesized_type
+        has: {matches: literal-arms, stopBy: neighbor}
+      - kind: union_type
+        not:
+          has:
+            not:
+              any:
+                - regex: '^[|]$'
+                - kind: comment
+                - matches: literal-arms
+            stopBy: neighbor
+  multiple-alternatives:
+    any:
+      - kind: union_type
+        not: {matches: singleton-union}
+      - any:
+          - kind: parenthesized_type
+          - matches: singleton-union
+        has: {matches: multiple-alternatives, stopBy: neighbor}

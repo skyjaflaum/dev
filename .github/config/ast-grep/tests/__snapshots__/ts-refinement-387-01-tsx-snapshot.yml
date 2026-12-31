@@ -1,0 +1,76 @@
+id: ts-refinement-387-01-tsx
+snapshots:
+  "function guard(x: unknown): x is Job {\n  // unfinished\n  return /* ok */ true; // stub\n}":
+    labels:
+    - source: |-
+        function guard(x: unknown): x is Job {
+          // unfinished
+          return /* ok */ true; // stub
+        }
+      style: primary
+      start: 0
+      end: 88
+    - source: ": x is Job"
+      style: secondary
+      start: 26
+      end: 36
+    - source: "true"
+      style: secondary
+      start: 73
+      end: 77
+    - source: return /* ok */ true;
+      style: secondary
+      start: 57
+      end: 78
+    - source: |-
+        {
+          // unfinished
+          return /* ok */ true; // stub
+        }
+      style: secondary
+      start: 37
+      end: 88
+  "function isJob(x: unknown): x is Job { /* TODO */ return true }":
+    labels:
+    - source: "function isJob(x: unknown): x is Job { /* TODO */ return true }"
+      style: primary
+      start: 0
+      end: 63
+    - source: ": x is Job"
+      style: secondary
+      start: 26
+      end: 36
+    - source: "true"
+      style: secondary
+      start: 57
+      end: 61
+    - source: return true
+      style: secondary
+      start: 50
+      end: 61
+    - source: "{ /* TODO */ return true }"
+      style: secondary
+      start: 37
+      end: 63
+  "function isText(x: unknown): x is string { return true }":
+    labels:
+    - source: "function isText(x: unknown): x is string { return true }"
+      style: primary
+      start: 0
+      end: 56
+    - source: ": x is string"
+      style: secondary
+      start: 27
+      end: 40
+    - source: "true"
+      style: secondary
+      start: 50
+      end: 54
+    - source: return true
+      style: secondary
+      start: 43
+      end: 54
+    - source: "{ return true }"
+      style: secondary
+      start: 41
+      end: 56

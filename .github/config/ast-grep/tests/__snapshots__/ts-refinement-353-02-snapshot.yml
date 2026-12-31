@@ -1,0 +1,52 @@
+id: ts-refinement-353-02
+snapshots:
+  const image = (document.querySelector("#icon")) as SVGSVGElement:
+    labels:
+      - source: (document.querySelector("#icon")) as SVGSVGElement
+        style: primary
+        start: 14
+        end: 64
+      - source: document.querySelector("#icon")
+        style: secondary
+        start: 15
+        end: 46
+      - source: (document.querySelector("#icon"))
+        style: secondary
+        start: 14
+        end: 47
+      - source: SVGSVGElement
+        style: secondary
+        start: 51
+        end: 64
+  const input = document.querySelector("#email") as HTMLInputElement:
+    labels:
+      - source: document.querySelector("#email") as HTMLInputElement
+        style: primary
+        start: 14
+        end: 66
+      - source: document.querySelector("#email")
+        style: secondary
+        start: 14
+        end: 46
+      - source: HTMLInputElement
+        style: secondary
+        start: 50
+        end: 66
+  const path = <SVGPathElement>document.querySelector("#route"):
+    labels:
+      - source: <SVGPathElement>document.querySelector("#route")
+        style: primary
+        start: 13
+        end: 61
+      - source: document.querySelector("#route")
+        style: secondary
+        start: 29
+        end: 61
+      - source: SVGPathElement
+        style: secondary
+        start: 14
+        end: 28
+      - source: <SVGPathElement>
+        style: secondary
+        start: 13
+        end: 29

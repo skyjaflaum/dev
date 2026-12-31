@@ -1,0 +1,54 @@
+id: ts-refinement-318-01
+snapshots:
+  "type Pair = { input: { id: string }; count: number; output: { id: string } }":
+    labels:
+      - source: "output: { id: string }"
+        style: primary
+        start: 52
+        end: 74
+      - source: "{ id: string }"
+        style: secondary
+        start: 60
+        end: 74
+      - source: ": { id: string }"
+        style: secondary
+        start: 58
+        end: 74
+      - source: "{ id: string }"
+        style: secondary
+        start: 21
+        end: 35
+      - source: ": { id: string }"
+        style: secondary
+        start: 19
+        end: 35
+      - source: "input: { id: string }"
+        style: secondary
+        start: 14
+        end: 35
+  "type Three = { input: { id: string }; count: { label: string }; output: { label: string } }":
+    labels:
+      - source: "output: { label: string }"
+        style: primary
+        start: 64
+        end: 89
+      - source: "{ label: string }"
+        style: secondary
+        start: 72
+        end: 89
+      - source: ": { label: string }"
+        style: secondary
+        start: 70
+        end: 89
+      - source: "{ label: string }"
+        style: secondary
+        start: 45
+        end: 62
+      - source: ": { label: string }"
+        style: secondary
+        start: 43
+        end: 62
+      - source: "count: { label: string }"
+        style: secondary
+        start: 38
+        end: 62

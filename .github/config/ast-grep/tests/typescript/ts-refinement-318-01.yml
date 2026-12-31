@@ -1,0 +1,7 @@
+id: ts-refinement-318-01
+valid:
+  - 'type Pair = { input: { id: string }; count: number; output: { label: string } }'
+  - 'type Different = { input: { id: string }; output: { id: number } }'
+invalid:
+  - 'type Pair = { input: { id: string }; count: number; output: { id: string } }'
+  - 'type Three = { input: { id: string }; count: { label: string }; output: { label: string } }'

@@ -1,0 +1,14 @@
+id: ts-refinement-147-01
+language: TypeScript
+severity: warning
+message: "Use unknown for the catch value and narrow it before inspecting its properties."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: predefined_type
+  matches: direct-any-catch

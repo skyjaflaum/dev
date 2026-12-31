@@ -1,0 +1,11 @@
+{
+  "name": "@skyaflaum/tenjin-t02-fault-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check upstream/workers/t02-fault/index.mjs",
+    "test": "node --test upstream/tests/t02-d1/deployed-fault.test.mjs"
+  }
+}

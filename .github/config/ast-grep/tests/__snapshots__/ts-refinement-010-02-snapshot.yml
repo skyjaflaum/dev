@@ -1,0 +1,42 @@
+id: ts-refinement-010-02
+snapshots:
+  "const transform: Function = run":
+    labels:
+    - source: Function
+      style: primary
+      start: 17
+      end: 25
+    - source: ": Function"
+      style: secondary
+      start: 15
+      end: 25
+  "function choose(): Function { return run }":
+    labels:
+    - source: Function
+      style: primary
+      start: 19
+      end: 27
+    - source: ": Function"
+      style: secondary
+      start: 17
+      end: 27
+  "function format(transform: Function) {}":
+    labels:
+    - source: Function
+      style: primary
+      start: 27
+      end: 35
+    - source: ": Function"
+      style: secondary
+      start: 25
+      end: 35
+  "interface Formatter { apply: Function }":
+    labels:
+    - source: Function
+      style: primary
+      start: 29
+      end: 37
+    - source: ": Function"
+      style: secondary
+      start: 27
+      end: 37

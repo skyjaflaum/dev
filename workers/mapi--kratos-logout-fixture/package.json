@@ -1,0 +1,10 @@
+{
+  "name": "@skyaflaum/mapi-kratos-logout-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check upstream/src/workers/kratos/logout-authority.mjs && node --check upstream/src/workers/kratos/logout-test-worker.mjs && node --check upstream/src/workers/kratos/logout-test.mjs && node --check upstream/src/workers/kratos/session-authority.mjs && node --check upstream/src/workers/kratos/telemetry.mjs"
+  }
+}

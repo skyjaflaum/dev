@@ -1,0 +1,12 @@
+id: ts-refinement-011-01
+valid:
+  - 'type A = { id: string }; type B = {age:number}'
+  - 'export type A = {id:string}; type B = {id:string}'
+  - 'type A = { id: string }; export type B = {id:string}'
+  - 'type A = { id: string }; type B = { id: string }; export type { A };'
+  - 'type A = { id: string }; type B = { id: string }; export { B as PublicB };'
+invalid:
+  - 'type A = { id: string }; const ignore = 0; type B = {id:string}'
+  - 'type A = { id: string }; type B = { id: string }; export type { A } from "./upstream";'
+  - 'type A = { id: string }; type B = { id: string }; type C = { id: string }; export { B };'
+  - 'type A = { id: string }; type B = { id: string }; export type { A as B } from "./upstream";'

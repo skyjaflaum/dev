@@ -1,0 +1,16 @@
+id: ts-refinement-010-02
+valid:
+- 'function format(transform: (x: string) => number) {}'
+- 'function format(transform: Function[]) {}'
+- 'function format(transform: toolkit.Function) {}'
+- type Fn = Function
+- 'function format(transform: FunctionLike) {}'
+- const name = "Function"
+invalid:
+- 'function format(transform: Function) {}'
+- 'interface Formatter { apply: Function }'
+- 'function choose(): Function { return run }'
+- 'const transform: Function = run'
+tsx:
+  addValid:
+  - 'const View = <T,>(value: T) => <Function value={value} />'

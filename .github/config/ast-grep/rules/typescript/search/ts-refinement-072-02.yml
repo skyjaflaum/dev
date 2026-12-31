@@ -1,0 +1,57 @@
+id: ts-refinement-072-02
+language: TypeScript
+severity: off
+message: "Review non-mutation documentation against array parameter mutability."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - kind: comment
+    - regex: |-
+        (?isx) \A /\*\*
+        (?: [^"'`]+ | "(?:\\.|[^"\\])*" | '(?:\\.|[^'\\])*' | `[^`]*` | \p{L}'\p{L} )*
+        \b (?:
+          does  (?:[\x20\t]|\r?\n[\x20\t]*\*?)+ not (?:[\x20\t]|\r?\n[\x20\t]*\*?)+ mutate
+          | never   (?:[\x20\t]|\r?\n[\x20\t]*\*?)+ mutates
+          | without (?:[\x20\t]|\r?\n[\x20\t]*\*?)+ mutating
+        ) \b
+    - precedes:
+        any:
+          - matches: declaration
+          - kind: export_statement
+            any:
+              - has: {field: declaration, matches: declaration}
+              - has: {field: value, matches: declaration}
+        stopBy: neighbor
+utils:
+  declaration:
+    any:
+      - kind: function_declaration
+      - kind: generator_function_declaration
+      - kind: function_expression
+      - kind: generator_function
+    has:
+      field: parameters
+      has:
+        any:
+          - kind: required_parameter
+          - kind: optional_parameter
+        has:
+          field: type
+          kind: type_annotation
+          has: {matches: mutable-array}
+          stopBy: neighbor
+        stopBy: neighbor
+      stopBy: neighbor
+  mutable-array:
+    any:
+      - kind: array_type
+      - kind: generic_type
+        has: {field: name, kind: type_identifier, regex: '^Array$'}
+      - kind: parenthesized_type
+        has: {matches: mutable-array}

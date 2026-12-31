@@ -1,0 +1,15 @@
+id: ts-refinement-231-01
+valid:
+  - "const outcomes: Record<Outcome, number> = { ok: 200 }"
+  - "const outcomes = { ok: 200 } satisfies Record<Outcome, Status>"
+  - "const other = { ok: 200 }"
+  - "const outcomes = registry()"
+  - "const outcomes = registry() satisfies Other"
+  - 'const outcomes: Record<Outcome, number> = { ok: 200 }; function f() { const outcomes = {} satisfies Record<Outcome, number>; }'
+invalid:
+  - 'const outcomes = {}'
+  - "const outcomes = { ok: 200 }"
+  - "const outcomes = { ok: 200 } satisfies Record<string, number>"
+  - "const outcomes: Record<Result, number> = {}"
+  - "const outcomes = {} satisfies Other"
+  - 'const outcomes: Record<Outcome, number> = { ok: 200 }; function f() { const outcomes = {} }'

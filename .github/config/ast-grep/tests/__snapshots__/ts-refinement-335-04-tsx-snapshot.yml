@@ -1,0 +1,170 @@
+id: ts-refinement-335-04-tsx
+snapshots:
+  "abstract class C { protected abstract method(): void }":
+    labels:
+    - source: protected
+      style: primary
+      start: 19
+      end: 28
+    - source: "{ protected abstract method(): void }"
+      style: secondary
+      start: 17
+      end: 54
+    - source: "protected abstract method(): void"
+      style: secondary
+      start: 19
+      end: 52
+  "class C { private \"constr\\u0075ctor\"() {} }":
+    labels:
+    - source: private
+      style: primary
+      start: 10
+      end: 17
+    - source: "{ private \"constr\\u0075ctor\"() {} }"
+      style: secondary
+      start: 8
+      end: 43
+    - source: private "constr\u0075ctor"() {}
+      style: secondary
+      start: 10
+      end: 41
+  "class C { private \"constructorHelper\"() {} }":
+    labels:
+    - source: private
+      style: primary
+      start: 10
+      end: 17
+    - source: "{ private \"constructorHelper\"() {} }"
+      style: secondary
+      start: 8
+      end: 44
+    - source: private "constructorHelper"() {}
+      style: secondary
+      start: 10
+      end: 42
+  "class C { private [\"constructor\"]() {} }":
+    labels:
+    - source: private
+      style: primary
+      start: 10
+      end: 17
+    - source: "{ private [\"constructor\"]() {} }"
+      style: secondary
+      start: 8
+      end: 40
+    - source: private ["constructor"]() {}
+      style: secondary
+      start: 10
+      end: 38
+  "class C { private ordinary() {} }":
+    labels:
+    - source: private
+      style: primary
+      start: 10
+      end: 17
+    - source: "{ private ordinary() {} }"
+      style: secondary
+      start: 8
+      end: 33
+    - source: private ordinary() {}
+      style: secondary
+      start: 10
+      end: 31
+  "class C { private readonly value = 1 }":
+    labels:
+    - source: private
+      style: primary
+      start: 10
+      end: 17
+    - source: "{ private readonly value = 1 }"
+      style: secondary
+      start: 8
+      end: 38
+    - source: private readonly value = 1
+      style: secondary
+      start: 10
+      end: 36
+  "class C { private static \"constructor\"() {} }":
+    labels:
+    - source: private
+      style: primary
+      start: 10
+      end: 17
+    - source: "{ private static \"constructor\"() {} }"
+      style: secondary
+      start: 8
+      end: 45
+    - source: private static "constructor"() {}
+      style: secondary
+      start: 10
+      end: 43
+  "class C { protected static 'constructor'() {} }":
+    labels:
+    - source: protected
+      style: primary
+      start: 10
+      end: 19
+    - source: "{ protected static 'constructor'() {} }"
+      style: secondary
+      start: 8
+      end: 47
+    - source: protected static 'constructor'() {}
+      style: secondary
+      start: 10
+      end: 45
+  "class C { protected x = 1 }":
+    labels:
+    - source: protected
+      style: primary
+      start: 10
+      end: 19
+    - source: "{ protected x = 1 }"
+      style: secondary
+      start: 8
+      end: 27
+    - source: protected x = 1
+      style: secondary
+      start: 10
+      end: 25
+  "class C { public go() {} }":
+    labels:
+    - source: public
+      style: primary
+      start: 10
+      end: 16
+    - source: "{ public go() {} }"
+      style: secondary
+      start: 8
+      end: 26
+    - source: public go() {}
+      style: secondary
+      start: 10
+      end: 24
+  "class C { public static constructor() {} }":
+    labels:
+    - source: public
+      style: primary
+      start: 10
+      end: 16
+    - source: "{ public static constructor() {} }"
+      style: secondary
+      start: 8
+      end: 42
+    - source: public static constructor() {}
+      style: secondary
+      start: 10
+      end: 40
+  "class C { public static create() {} }":
+    labels:
+    - source: public
+      style: primary
+      start: 10
+      end: 16
+    - source: "{ public static create() {} }"
+      style: secondary
+      start: 8
+      end: 37
+    - source: public static create() {}
+      style: secondary
+      start: 10
+      end: 35

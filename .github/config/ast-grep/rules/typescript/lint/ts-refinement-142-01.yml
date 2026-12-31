@@ -1,0 +1,15 @@
+id: ts-refinement-142-01
+language: TypeScript
+severity: off
+message: "Validate the value before exporting it under the asserted type."
+files:
+  - 'workers/**/*.{ts,tsx,mts,cts}'
+  - 'packages/**/*.{ts,tsx,mts,cts}'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - matches: double-assertion
+    - matches: exported-initializer

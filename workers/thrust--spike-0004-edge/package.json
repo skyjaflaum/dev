@@ -1,0 +1,11 @@
+{
+  "name": "@skyaflaum/thrust-spike-0004-edge",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "check": "node --permission --allow-fs-read=. --check ./worker/edge/src/index.js && node --permission --allow-fs-read=. --check ./worker/shared/logic.js",
+    "test": "node --permission --allow-fs-read=. --test-isolation=none --test ./tests/edge-isolated.test.mjs"
+  }
+}

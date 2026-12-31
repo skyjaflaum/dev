@@ -1,10 +1,12 @@
 # Aethersprite Background Worker
 
+![Deploy with Cloudflare status](https://img.shields.io/badge/Deploy%20with%20Cloudflare-awaiting%20platform%20configuration-lightgrey)
+
 Background handles Queue hints for scoped dispatch and runs scheduled repair for due work. PostgreSQL remains authoritative for send starts and settlement. Retention is deferred. The optional MLflow fixture remains off.
 
 ## Source ownership
 
-The Aethersprite upstream outbound maintainers own the shared database adapter, MLflow store, origin adapter, and observability helper. This workspace temporarily carries byte-identical copies to keep the pinned imports intact. Coordinate changes through the upstream owner and verify Producer and Background parity before updating these files.
+The Aethersprite upstream outbound maintainers own the shared database adapter, MLflow store, origin adapter, and observability helper. This workspace carries byte-identical copies to keep the pinned imports intact.
 
 ## Local checks
 

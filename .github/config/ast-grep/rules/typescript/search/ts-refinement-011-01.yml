@@ -1,0 +1,58 @@
+id: ts-refinement-011-01
+language: TypeScript
+severity: off
+message: "Review repeated sibling object type aliases for shared ownership."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  all:
+    - kind: type_alias_declaration
+    - has: {field: name, kind: type_identifier, pattern: $CURRENT}
+    - has:
+        field: value
+        kind: object_type
+        pattern: $SHAPE
+        stopBy: neighbor
+    - not:
+        any:
+          - inside: { kind: export_statement, stopBy: neighbor }
+          - inside:
+              matches: alias-container
+              has:
+                matches: local-export
+                has:
+                  kind: export_clause
+                  has:
+                    kind: export_specifier
+                    has: {field: name, pattern: $CURRENT}
+              stopBy: neighbor
+    - follows:
+        kind: type_alias_declaration
+        all:
+          - has: {field: name, kind: type_identifier, pattern: $EARLIER}
+          - has: {field: value, kind: object_type, pattern: $SHAPE}
+          - not:
+              inside:
+                matches: alias-container
+                has:
+                  matches: local-export
+                  has:
+                    kind: export_clause
+                    has:
+                      kind: export_specifier
+                      has: {field: name, pattern: $EARLIER}
+        stopBy: end
+utils:
+  alias-container:
+    any:
+      - kind: program
+      - kind: statement_block
+  local-export:
+    kind: export_statement
+    not:
+      has: {field: source, kind: string}

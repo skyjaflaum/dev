@@ -1,0 +1,5 @@
+id: ts-refinement-398-01
+valid:
+  - 'interface Runtime { value: string }'
+invalid:
+  - 'declare const runtime: string'

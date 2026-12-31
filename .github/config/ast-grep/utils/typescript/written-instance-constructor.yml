@@ -1,0 +1,15 @@
+id: written-instance-constructor
+language: TypeScript
+rule:
+  any:
+    - kind: method_definition
+    - kind: method_signature
+  has:
+    field: name
+    all:
+      - any:
+          - kind: property_identifier
+          - kind: string
+      - regex: '^(?:constructor|"constructor"|''constructor'')$'
+  not:
+    has: {regex: '^static$'}

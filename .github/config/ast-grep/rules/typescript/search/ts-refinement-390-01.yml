@@ -1,0 +1,19 @@
+id: ts-refinement-390-01
+language: TypeScript
+severity: off
+message: "Review whether this type parameter needs a meaningful constraint."
+files:
+  - 'workers/**/*'
+  - 'packages/**/*'
+ignores:
+  - '**/{node_modules,dist,build,coverage,.wrangler,.agents,worktrees,generated,__generated__,test,tests,__tests__,fixtures,__fixtures__,type-tests}/**'
+  - '**/*.{test,spec,test-d,fixture,generated,gen}.*'
+  - '**/*.d.{ts,mts,cts}'
+rule:
+  kind: type_parameter
+  has:
+    field: constraint
+    kind: constraint
+    has:
+      kind: predefined_type
+      regex: '^any$'
