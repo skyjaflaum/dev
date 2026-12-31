@@ -1,0 +1,132 @@
+{
+  "donor": "3d203b4b9dc1435ff72830118588cab55b270a32",
+  "staging": "6e96c958b98047ef39f8e8e160499d6f55f9462f",
+  "senderTree": "5949d2fd6e387bd09b6b1598c8f95f64d8b49b93",
+  "guide": {
+    "path": "experiments/outbound-hosted/MLFLOW-FIXTURE.md",
+    "blob": "bcdfc9d372468dfabb13885e044a5888522140c4",
+    "sha256": "6a5441b665c16eed2c753707e53f134e77766cd53429678ed132932f23b23e32"
+  },
+  "tenjin": "e22965b44227ffe749f78682985f44c671f9cb36",
+  "workspaceFiles": [
+    {
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/mlflow-profile.mjs",
+      "destination": "aethersprite/experiments/outbound-hosted/mlflow-profile.mjs",
+      "sha256": "0b433f720a33214b88ec420eef4df87258b7f711bc4775b5293f7b1f69408d0d",
+      "blob": "b24ff0ec07d0b51c6e75a23056ec1c002a283da9",
+      "mode": "100644"
+    },
+    {
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/mlflow-local-sender.mjs",
+      "destination": "aethersprite/experiments/outbound-hosted/mlflow-local-sender.mjs",
+      "sha256": "2dc1c10c70ad7b4d99939e00e53d79beb244fb8b49d527e6b9cca23715202680",
+      "blob": "331face017cb47d592b60cca52111c64209a18a7",
+      "mode": "100644"
+    },
+    {
+      "source": "workers/aethersprite--producer/experiments/outbound-hosted/mlflow-store.mjs",
+      "destination": "aethersprite/experiments/outbound-hosted/mlflow-store.mjs",
+      "sha256": "b70c2f54864aa28b81b9c47d9e0d49c335620000a40c28c93e5e3fb8eb6a64d4",
+      "blob": "bd50ce8f3610769f652c418631f7c3a260a84c08",
+      "mode": "100644"
+    },
+    {
+      "source": "workers/aethersprite--mlflow-start-verifier/upstream/experiments/outbound-hosted/mlflow-store.sql",
+      "destination": "aethersprite/experiments/outbound-hosted/mlflow-store.sql",
+      "sha256": "14b29bf58e49e465f54719e033bc8c8d4f50820ccec26e188a242b26206a7e96",
+      "blob": "95040acf9cd3b08cdff300a68eefbc8dcf01d949",
+      "mode": "100644"
+    },
+    {
+      "source": "tests/aethersprite/fixtures/producer-background-postgres/original/experiments/outbound-hosted/package.fixture.json",
+      "destination": "aethersprite/experiments/outbound-hosted/package.json",
+      "sha256": "9d42fdf8013c1542474bab3e7ec377d36ad2b41515cd2518445e1fb10eb42c72",
+      "blob": "dda200b25825410abb44c5bd54fceea087a9c118",
+      "mode": "100644"
+    },
+    {
+      "source": "tests/aethersprite/fixtures/producer-background-postgres/original/experiments/outbound-hosted/package-lock.fixture.json",
+      "destination": "aethersprite/experiments/outbound-hosted/package-lock.json",
+      "sha256": "fca0ee31525233a8146c4a3a529a3dbe734cac0998000998e8b395bfe75d0b93",
+      "blob": "9fd9fa18b01b47597dcf1b04274ab29a42f9df3e",
+      "mode": "100644"
+    }
+  ],
+  "fixtureFiles": [
+    {
+      "source": "original/LICENSE",
+      "destination": "aethersprite/LICENSE",
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92"
+    },
+    {
+      "source": "original/experiments/outbound-hosted/mlflow-cross-repo.mjs",
+      "destination": "aethersprite/experiments/outbound-hosted/mlflow-cross-repo.mjs",
+      "sha256": "a680f11a9ebbd66737d7e1a922984994aa3dfc738fc8721ea9596263188d974d"
+    }
+  ],
+  "tenjinFiles": [
+    {
+      "mode": "100644",
+      "blob": "39577371b4a9c6d7ba2e056ccf7a89a29d488134",
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92",
+      "source": "LICENSE",
+      "destination": "tenjin/LICENSE"
+    },
+    {
+      "mode": "100644",
+      "blob": "0dd87f49469ab612dc79031094942ba989e1303f",
+      "sha256": "95b29e38f92813f261d2811405bcea94954036c57ae78871271cf52f8cae770a",
+      "source": "workers/core/artifacts.sql",
+      "destination": "tenjin/workers/core/artifacts.sql"
+    },
+    {
+      "mode": "100644",
+      "blob": "273d9ab8c3c6dc7618dc032e7d7289ba6dddd37e",
+      "sha256": "568aa65a63bd95ca20b503b8c1be5e3527897f7fbb2af97aabe8ab4cc138c8ac",
+      "source": "workers/core/hook-state.mjs",
+      "destination": "tenjin/workers/core/hook-state.mjs"
+    },
+    {
+      "mode": "100644",
+      "blob": "0f931bb648e11f059161b2e4b4f739cad32facb0",
+      "sha256": "f56322752fbfb069f29126c8fa8ee1a78a1e678b3ecd983860cde02f48dfdd27",
+      "source": "workers/core/migrations/0004_local_transactions.sql",
+      "destination": "tenjin/workers/core/migrations/0004_local_transactions.sql"
+    },
+    {
+      "mode": "100644",
+      "blob": "cfd72e7720a64d48cd0fee218991f3727ff02183",
+      "sha256": "cff157861500f9378d15949f5a8b41b55ef1b2b115421b69358d6b1d838c51cc",
+      "source": "workers/core/migrations/0007_hook_receipts.sql",
+      "destination": "tenjin/workers/core/migrations/0007_hook_receipts.sql"
+    },
+    {
+      "mode": "100644",
+      "blob": "cb2a29741f2fdff915fbbfc4d929e9867de2da36",
+      "sha256": "a055a7a678155ee28f928b1d40f9bdc587dc00ac8fcf06270174a200777d571d",
+      "source": "workers/core/migrations/0011_hook_transport_projection.sql",
+      "destination": "tenjin/workers/core/migrations/0011_hook_transport_projection.sql"
+    },
+    {
+      "mode": "100644",
+      "blob": "5aaac33bc2b8b98609531d6aac21da04dfb9659a",
+      "sha256": "38a11198595e04131a9293d03a3b840ff920377840442aab65248ff7fd7f7224",
+      "source": "workers/core/registry.sql",
+      "destination": "tenjin/workers/core/registry.sql"
+    },
+    {
+      "mode": "100644",
+      "blob": "4d52868511bfa6039a9df7500cce8c34b317e192",
+      "sha256": "aa7dc9fbf8aaf3c5c27ce699e8bd1dabbb4e839a6b59e6b38921ba6f3aaae849",
+      "source": "workers/core/schema.sql",
+      "destination": "tenjin/workers/core/schema.sql"
+    },
+    {
+      "mode": "100644",
+      "blob": "29591ae7b4a43c3cf6643ad3632e706346b33513",
+      "sha256": "2ea19f1b396e87e8f60c54531146f583f3698a3964d763e01843e61c7216443e",
+      "source": "workers/core/tracking.sql",
+      "destination": "tenjin/workers/core/tracking.sql"
+    }
+  ]
+}
