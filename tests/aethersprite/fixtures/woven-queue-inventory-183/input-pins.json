@@ -1,0 +1,417 @@
+{
+  "aethersprite": "0ec054d6c192f933a63f0e8e7718d7a6371bcc93",
+  "aethersprite_files": [
+    {
+      "blob": "39577371b4a9c6d7ba2e056ccf7a89a29d488134",
+      "bytes": 1066,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/LICENSE",
+      "mode": "100644",
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92",
+      "source": "LICENSE"
+    },
+    {
+      "blob": "c17c69d4e1f9509416228d42b9900aa46cfba4e5",
+      "bytes": 6248,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/background.mjs",
+      "mode": "100644",
+      "sha256": "92af6ce4aa2536318c963336cc125cb689752df4ded5880189e3fd52a2b608bc",
+      "source": "experiments/outbound-hosted/background.mjs"
+    },
+    {
+      "blob": "03a52c3fafd6bf611f29773d2fef61383142a81a",
+      "bytes": 475,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/body.mjs",
+      "mode": "100644",
+      "sha256": "ba968e4ccbfb1b3ba1a2d47a1296c3041eb589f1aabd629963099202734059a8",
+      "source": "experiments/outbound-hosted/body.mjs"
+    },
+    {
+      "blob": "1eb3eedc879f0bb2b88c9613250e5c0236bcf6b0",
+      "bytes": 2754,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/build.mjs",
+      "mode": "100644",
+      "sha256": "05d68883ed001d76b77cea65ddc70c59290f9bf2d6a5c44d70657c43223920f4",
+      "source": "experiments/outbound-hosted/build.mjs"
+    },
+    {
+      "blob": "afe60aeb136cb9165f37e9b2ce3be6cc480a6e76",
+      "bytes": 4171,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/check-readback.mjs",
+      "mode": "100644",
+      "sha256": "3ee3a673ae032a96ec86140a52ba4c74d83e443f934b89586d0653f2b8c34e89",
+      "source": "experiments/outbound-hosted/check-readback.mjs"
+    },
+    {
+      "blob": "fbe39716cc424a10bbb4f754cbee47470907d823",
+      "bytes": 4737,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/config.mjs",
+      "mode": "100644",
+      "sha256": "0cde15df47f32c47fd17db2395d43af73182e28edca0e4342e9295a94e0f8b96",
+      "source": "experiments/outbound-hosted/config.mjs"
+    },
+    {
+      "blob": "e199f04f522b194dd1b2cbc6f6391d68a3803bed",
+      "bytes": 2790,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/database.mjs",
+      "mode": "100644",
+      "sha256": "edf2812ecb78b9aef0d67a13682608da78533019944471fd49c64e21039c878d",
+      "source": "experiments/outbound-hosted/database.mjs"
+    },
+    {
+      "blob": "b8a479a22d2cbb068a3ebf8aec0001e8abecadad",
+      "bytes": 4754,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/dispatch.mjs",
+      "mode": "100644",
+      "sha256": "7d4a3962fab68efba602e5aa94b84a1e9ace0006ce6f147017919b9f8d58471a",
+      "source": "experiments/outbound-hosted/dispatch.mjs"
+    },
+    {
+      "blob": "96561ca0d6aa5ecdbd128f732748d318b75e0747",
+      "bytes": 4725,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/fixture-drain-observer.mjs",
+      "mode": "100644",
+      "sha256": "f290120ec44e8c76c2b06d98fd88bfc8dc92d3fa8d0037a6f5f5e5622903226b",
+      "source": "experiments/outbound-hosted/fixture-drain-observer.mjs"
+    },
+    {
+      "blob": "3a13cc066ed42ee0df1eae67926c217a5e332bb3",
+      "bytes": 12306,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/fixture-queue-inventory.mjs",
+      "mode": "100644",
+      "sha256": "bb65eca336086e4e331f438cec3d2a2af599dad4f5f6cb473f9113eefe002a17",
+      "source": "experiments/outbound-hosted/fixture-queue-inventory.mjs"
+    },
+    {
+      "blob": "edec1cea3f30ebf7b9bf551331a08dba63de250a",
+      "bytes": 2474,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/fixture-queue-wrapper.mjs",
+      "mode": "100644",
+      "sha256": "c79f939ed906777e4f8dcd8970be82107bb677d547c4728671dd427f302fe8ac",
+      "source": "experiments/outbound-hosted/fixture-queue-wrapper.mjs"
+    },
+    {
+      "blob": "13a6b470e556b6c49311a3dac3f4e38541cf78c1",
+      "bytes": 775,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/local-deadline.mjs",
+      "mode": "100644",
+      "sha256": "98f81705fc7623ab08608da15ee49bdbe6f8beb6633a0b492506d4afb9f36fac",
+      "source": "experiments/outbound-hosted/local-deadline.mjs"
+    },
+    {
+      "blob": "338669444afd0ff18cf49ef715a4ce32a5198479",
+      "bytes": 7850,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/mlflow-dispatch.mjs",
+      "mode": "100644",
+      "sha256": "bc34c8f7666e12416c7072d75d2d16da8dc5827ccdaf7da1fe8b37b36c6cf6d0",
+      "source": "experiments/outbound-hosted/mlflow-dispatch.mjs"
+    },
+    {
+      "blob": "b207bcadb38c415cef727a3cb0c78a79037cb7e6",
+      "bytes": 43195,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/mlflow-integrated-fixture.mjs",
+      "mode": "100644",
+      "sha256": "d093ce04f8bc285831d6fe62c4e71ef1c0b85a664e55563ff6745427c989c2ad",
+      "source": "experiments/outbound-hosted/mlflow-integrated-fixture.mjs"
+    },
+    {
+      "blob": "b24ff0ec07d0b51c6e75a23056ec1c002a283da9",
+      "bytes": 864,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/mlflow-profile.mjs",
+      "mode": "100644",
+      "sha256": "0b433f720a33214b88ec420eef4df87258b7f711bc4775b5293f7b1f69408d0d",
+      "source": "experiments/outbound-hosted/mlflow-profile.mjs"
+    },
+    {
+      "blob": "ee983302215f27e9a4873bf6461dd3f6f5ef743f",
+      "bytes": 1278,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/mlflow-retry.mjs",
+      "mode": "100644",
+      "sha256": "150a7c6afe681181e925d4a25cd0f24cd1593f63e29cf61ea225237571a65582",
+      "source": "experiments/outbound-hosted/mlflow-retry.mjs"
+    },
+    {
+      "blob": "479e83c207e54d4f6ff711788347e56fe4c29ca8",
+      "bytes": 1853,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/mlflow-start-verifier.mjs",
+      "mode": "100644",
+      "sha256": "758c5471f28b34e6511c66f63d3f1ac314a07e7026309dbc48503a8f3ed9c74a",
+      "source": "experiments/outbound-hosted/mlflow-start-verifier.mjs"
+    },
+    {
+      "blob": "b4c74a8f14d0eb7f2d3588006e1b9c0ce91afbcb",
+      "bytes": 18846,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/mlflow-store.mjs",
+      "mode": "100644",
+      "sha256": "e89739c12ff6fde37049e208490fb338275f20fa5239c9a797e16ff681df9df7",
+      "source": "experiments/outbound-hosted/mlflow-store.mjs"
+    },
+    {
+      "blob": "95040acf9cd3b08cdff300a68eefbc8dcf01d949",
+      "bytes": 2173,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/mlflow-store.sql",
+      "mode": "100644",
+      "sha256": "14b29bf58e49e465f54719e033bc8c8d4f50820ccec26e188a242b26206a7e96",
+      "source": "experiments/outbound-hosted/mlflow-store.sql"
+    },
+    {
+      "blob": "1546938e8f22a7e06dae635eb4e6ef2b4af0344b",
+      "bytes": 5015,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/observability.mjs",
+      "mode": "100644",
+      "sha256": "97b30ae7e7d82e953bde86fb1a31030f9ffcd88cd493828d59bc456c911e00bc",
+      "source": "experiments/outbound-hosted/observability.mjs"
+    },
+    {
+      "blob": "9fd9fa18b01b47597dcf1b04274ab29a42f9df3e",
+      "bytes": 74557,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/package-lock.json",
+      "mode": "100644",
+      "sha256": "fca0ee31525233a8146c4a3a529a3dbe734cac0998000998e8b395bfe75d0b93",
+      "source": "experiments/outbound-hosted/package-lock.json"
+    },
+    {
+      "blob": "dda200b25825410abb44c5bd54fceea087a9c118",
+      "bytes": 418,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/package.json",
+      "mode": "100644",
+      "sha256": "9d42fdf8013c1542474bab3e7ec377d36ad2b41515cd2518445e1fb10eb42c72",
+      "source": "experiments/outbound-hosted/package.json"
+    },
+    {
+      "blob": "3f6a54bb591ebfe9b6f192a3043fc786d6592645",
+      "bytes": 6851,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/producer.mjs",
+      "mode": "100644",
+      "sha256": "03a893a8ba988016ce0edc8a3ab31e9f410fdb1088836cff77a7073845665f91",
+      "source": "experiments/outbound-hosted/producer.mjs"
+    },
+    {
+      "blob": "c5664506e57e355a3fa2dbf23e9e88920f75944d",
+      "bytes": 574,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/receiver-grants.sql",
+      "mode": "100644",
+      "sha256": "98b21e736fb83272764e40bd4aaec27f998d85e675ffdd0e20db05ab8e1a149e",
+      "source": "experiments/outbound-hosted/receiver-grants.sql"
+    },
+    {
+      "blob": "1ecc9bb67e8f5edc6d0e97cd08cd72a2e1abdf90",
+      "bytes": 5747,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/receiver.mjs",
+      "mode": "100644",
+      "sha256": "24d4ae9bf180dca7eee1a185fa965ab3c1e4633ba0c7b1fa50ea5ae919b56d5d",
+      "source": "experiments/outbound-hosted/receiver.mjs"
+    },
+    {
+      "blob": "b85086a1c996e43c3e2bf3ce19bf555bd6231ac0",
+      "bytes": 208,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/receiver.sql",
+      "mode": "100644",
+      "sha256": "5b9244fc558e9b36112182c034a2bf557280dda47d17458a6eefad609b325015",
+      "source": "experiments/outbound-hosted/receiver.sql"
+    },
+    {
+      "blob": "59397cdba1934a1c7978ae78c6409958aab513ca",
+      "bytes": 1726,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-local/origin.sql",
+      "mode": "100644",
+      "sha256": "be35f1f62d4646131ad6c70cf17c4850df84784ffd68e0ed46441a60e2ac2490",
+      "source": "experiments/outbound-local/origin.sql"
+    },
+    {
+      "blob": "d46639452bba3fb70457da3b953fbbf00d0ce1a2",
+      "bytes": 10128,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-local/origin.mjs",
+      "mode": "100644",
+      "sha256": "34b8bb191ee60544c9f7375f0526efeacf73b1d56b81687a9d381e18d0ff8577",
+      "source": "experiments/outbound-local/origin.mjs"
+    },
+    {
+      "blob": "7567c47c54b7ff6db8544b96b89e6368cf0807eb",
+      "bytes": 685,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-local/signature.mjs",
+      "mode": "100644",
+      "sha256": "569ea121b731a06c06d7c40e1e46f0ab4357d15163d35f4031bcecbfc2e8f442",
+      "source": "experiments/outbound-local/signature.mjs"
+    },
+    {
+      "blob": "f68f61df55cfa25590e1a90f882caac528acc3b3",
+      "bytes": 1262,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/aethersprite/experiments/outbound-hosted/ordinary-retry.mjs",
+      "mode": "100644",
+      "sha256": "83bd443c6f6dffdffb465022e3a3e0da9fbb7bf0e4173e58d66753f1f44d08c9",
+      "source": "experiments/outbound-hosted/ordinary-retry.mjs"
+    }
+  ],
+  "generated_dependencies": [
+    {
+      "consumer": "mlflow-integrated-fixture.mjs",
+      "generated_by": "build.mjs",
+      "path": "experiments/outbound-hosted/producer.js",
+      "source": "experiments/outbound-hosted/producer.mjs"
+    },
+    {
+      "consumer": "mlflow-integrated-fixture.mjs and fixture-queue-wrapper.mjs",
+      "generated_by": "build.mjs",
+      "path": "experiments/outbound-hosted/background.js",
+      "source": "experiments/outbound-hosted/background.mjs"
+    },
+    {
+      "consumer": "mlflow-integrated-fixture.mjs",
+      "generated_by": "build.mjs",
+      "path": "experiments/outbound-hosted/mlflow-start-verifier.js",
+      "source": "experiments/outbound-hosted/mlflow-start-verifier.mjs"
+    }
+  ],
+  "packet": "SF-MIG-AETHERSPRITE-WOVEN-QUEUE-INVENTORY-183-20261229-01",
+  "prior_candidate_tree": "838255640f74b284c5757b5448d1288cd2e4b07e",
+  "stage": "6e96c958b98047ef39f8e8e160499d6f55f9462f",
+  "stage_tree": "67efd04a2b329fe99df3a6aa4d969339a1fb810e",
+  "tenjin": "de7e56ec3f70a859a1a5a620fa986317d0c319df",
+  "tenjin_files": [
+    {
+      "blob": "39577371b4a9c6d7ba2e056ccf7a89a29d488134",
+      "bytes": 1066,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/LICENSE",
+      "mode": "100644",
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92",
+      "source": "LICENSE"
+    },
+    {
+      "blob": "0dd87f49469ab612dc79031094942ba989e1303f",
+      "bytes": 643,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/core/artifacts.sql",
+      "mode": "100644",
+      "sha256": "95b29e38f92813f261d2811405bcea94954036c57ae78871271cf52f8cae770a",
+      "source": "workers/core/artifacts.sql"
+    },
+    {
+      "blob": "e4f0f2495f030709aeba35bcbf8c3b78a8a8a7ed",
+      "bytes": 3767,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/core/hook-permit-worker.mjs",
+      "mode": "100644",
+      "sha256": "d91ed382101d337c983a6e16d414e6694f5aa7703f95b2a9c6b906fef16611b1",
+      "source": "workers/core/hook-permit-worker.mjs"
+    },
+    {
+      "blob": "273d9ab8c3c6dc7618dc032e7d7289ba6dddd37e",
+      "bytes": 6975,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/core/hook-state.mjs",
+      "mode": "100644",
+      "sha256": "568aa65a63bd95ca20b503b8c1be5e3527897f7fbb2af97aabe8ab4cc138c8ac",
+      "source": "workers/core/hook-state.mjs"
+    },
+    {
+      "blob": "10943b7abd27dbf86ea2ad6b133eccd08b978958",
+      "bytes": 2572,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/core/hook-transport-permit.mjs",
+      "mode": "100644",
+      "sha256": "d4d61ba9dde7e6f7576fc047683364d16382d96caa2ebd9001a3018690b7076e",
+      "source": "workers/core/hook-transport-permit.mjs"
+    },
+    {
+      "blob": "cffebfa2806ce4f4d27242aa05915c5ddd40ee1a",
+      "bytes": 4766,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/core/hook-transport-sync.mjs",
+      "mode": "100644",
+      "sha256": "6137c72ac432e4ca0beed98e049b9ae3b7c9b5a8d77906e994bae1f422b259f5",
+      "source": "workers/core/hook-transport-sync.mjs"
+    },
+    {
+      "blob": "0f931bb648e11f059161b2e4b4f739cad32facb0",
+      "bytes": 4695,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/core/migrations/0004_local_transactions.sql",
+      "mode": "100644",
+      "sha256": "f56322752fbfb069f29126c8fa8ee1a78a1e678b3ecd983860cde02f48dfdd27",
+      "source": "workers/core/migrations/0004_local_transactions.sql"
+    },
+    {
+      "blob": "cfd72e7720a64d48cd0fee218991f3727ff02183",
+      "bytes": 1417,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/core/migrations/0007_hook_receipts.sql",
+      "mode": "100644",
+      "sha256": "cff157861500f9378d15949f5a8b41b55ef1b2b115421b69358d6b1d838c51cc",
+      "source": "workers/core/migrations/0007_hook_receipts.sql"
+    },
+    {
+      "blob": "cb2a29741f2fdff915fbbfc4d929e9867de2da36",
+      "bytes": 250,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/core/migrations/0011_hook_transport_projection.sql",
+      "mode": "100644",
+      "sha256": "a055a7a678155ee28f928b1d40f9bdc587dc00ac8fcf06270174a200777d571d",
+      "source": "workers/core/migrations/0011_hook_transport_projection.sql"
+    },
+    {
+      "blob": "5c11b1e7f13616f806d0669ac8295a2fefa262e7",
+      "bytes": 810,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/core/migrations/0013_hook_replay_authorizations.sql",
+      "mode": "100644",
+      "sha256": "d1012e769f5bfe9bd03b90b939ca77dc044a1c752a4758292768d1a766c245e2",
+      "source": "workers/core/migrations/0013_hook_replay_authorizations.sql"
+    },
+    {
+      "blob": "7caa1d8990b021e2b5f8af6f3e2d6fdf1977823c",
+      "bytes": 730,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/core/migrations/0014_hook_send_permits.sql",
+      "mode": "100644",
+      "sha256": "5887bbdcd271d7796850bf647b704361a4d759ca01ad81dd82e59ffa426fd0c4",
+      "source": "workers/core/migrations/0014_hook_send_permits.sql"
+    },
+    {
+      "blob": "5aaac33bc2b8b98609531d6aac21da04dfb9659a",
+      "bytes": 2803,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/core/registry.sql",
+      "mode": "100644",
+      "sha256": "38a11198595e04131a9293d03a3b840ff920377840442aab65248ff7fd7f7224",
+      "source": "workers/core/registry.sql"
+    },
+    {
+      "blob": "4d52868511bfa6039a9df7500cce8c34b317e192",
+      "bytes": 514,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/core/schema.sql",
+      "mode": "100644",
+      "sha256": "aa7dc9fbf8aaf3c5c27ce699e8bd1dabbb4e839a6b59e6b38921ba6f3aaae849",
+      "source": "workers/core/schema.sql"
+    },
+    {
+      "blob": "29591ae7b4a43c3cf6643ad3632e706346b33513",
+      "bytes": 1142,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/core/tracking.sql",
+      "mode": "100644",
+      "sha256": "2ea19f1b396e87e8f60c54531146f583f3698a3964d763e01843e61c7216443e",
+      "source": "workers/core/tracking.sql"
+    },
+    {
+      "blob": "0ed47775d9d386d8223cc832a1a8d27572070b68",
+      "bytes": 1933,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/workers/observability.mjs",
+      "mode": "100644",
+      "sha256": "5e11d4377a5d2733b0dd524da70d4f0516d347dbd7da19b1317c7fd0e1a9b4fe",
+      "source": "workers/observability.mjs"
+    },
+    {
+      "blob": "f1dd291c353fa2d1aa792fc4b2529b2bf0b0a335",
+      "bytes": 7888,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/tests/t05/check-queue-inventory.mjs",
+      "mode": "100644",
+      "sha256": "94f23f29fbc6973faca1375b1732e9531e914163fd66c4176834966a6b504ebb",
+      "source": "tests/t05/check-queue-inventory.mjs"
+    },
+    {
+      "blob": "a9f4d6dd30201bb878bf9fcc6aeea522a809340f",
+      "bytes": 4016,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/tests/t05/check-queue-inventory-controls.mjs",
+      "mode": "100644",
+      "sha256": "5f2d6eee5c64efb64c8b4f7062c24e952f447b20998e9ff7e581f901c012ff39",
+      "source": "tests/t05/check-queue-inventory-controls.mjs"
+    },
+    {
+      "blob": "b438ac78392c901c02b0fed1406355ebcfd4c4b9",
+      "bytes": 3427,
+      "destination": "tests/aethersprite/fixtures/woven-queue-inventory-183/queue/tenjin/tests/t05/check-uncertain-evidence.mjs",
+      "mode": "100644",
+      "sha256": "e0a7d125a1aa8371cfefa5fe4928af8ae248fd86830e381b91c1eaa4c3994fff",
+      "source": "tests/t05/check-uncertain-evidence.mjs"
+    }
+  ],
+  "tenjin_tree": "5d8e67fcdf8eabae11b1f091e1ad09e6bcbe4126"
+}
