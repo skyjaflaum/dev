@@ -1,0 +1,7 @@
+# Original T02 Run Lifecycle fixture
+
+This opt-in fixture preserves the Tenjin donor `fdf5afc0ed755a925680283030ae3af04acc052a` under its MIT notice. The two original test bodies carry a `.fixture` suffix here to stay outside ordinary test discovery. `input-pins.json` pairs their original names, the two original lifecycle SQL migrations, the stock Python SDK lock, and the deployed-layout source paths in the repository. The staging source bytes and Gateway observation-module mirror are checked before use.
+
+In an owned mode-0700 scratch directory, run `python3 -IB tests/tenjin/fixtures/t02-lifecycle/prepare-lifecycle.py /absolute/path/to/scratch/project` from the repository. From the resulting project, use the original workflow command `node tests/t02/run-lifecycle.mjs` with `MINIFLARE_MODULE` resolved from Wrangler 4.170.0 and `PYTHON` set to an isolated Python 3.12 executable that satisfies the supplied hash-pinned lock. Keep the harness disconnected except for loopback. The donor workflow lives at `.github/workflows/prototype-fixtures.yml` in the pinned donor and uses Node 24.22.3.
+
+The driver applies both lifecycle migrations only to its disposable D1 binding. It binds the staged Gateway to the staged private Core, with synthetic authentication and no artifact storage, Webhook sender, or external service binding. Its oracle covers stock SDK run and model lifecycle, FTS visibility, version and grant behavior, and zero Webhook deliveries. Ordinary product discovery and serving configuration remain unchanged.
