@@ -1,0 +1,132 @@
+{
+  "donor": "3d203b4b9dc1435ff72830118588cab55b270a32",
+  "inputs": {
+    "LICENSE": {
+      "blob": "39577371b4a9c6d7ba2e056ccf7a89a29d488134",
+      "bytes": 1066,
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92",
+      "source": "tests/aethersprite/fixtures/mlflow-worker/original/LICENSE"
+    },
+    "experiments/outbound-hosted/background.mjs": {
+      "blob": "f30da06af0626d39a422f652ad495740e2dea8e5",
+      "bytes": 4106,
+      "sha256": "76d8ea9a54993dee9496c180464326c4db6388d6a56f3cf00f2bf1b0b1d79deb",
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/background.mjs"
+    },
+    "experiments/outbound-hosted/body.mjs": {
+      "blob": "03a52c3fafd6bf611f29773d2fef61383142a81a",
+      "bytes": 475,
+      "sha256": "ba968e4ccbfb1b3ba1a2d47a1296c3041eb589f1aabd629963099202734059a8",
+      "source": "workers/aethersprite--producer/experiments/outbound-hosted/body.mjs"
+    },
+    "experiments/outbound-hosted/database.mjs": {
+      "blob": "969f4e8ac2c39714f3321cd9a0b74d6d3b220d6f",
+      "bytes": 1080,
+      "sha256": "a9c258eea615daed8813745fc254a94cd09e4d60145f2039bf12af7d886eea4e",
+      "source": "workers/aethersprite--producer/experiments/outbound-hosted/database.mjs"
+    },
+    "experiments/outbound-hosted/dispatch.mjs": {
+      "blob": "f5523ed35b34c06c148a15ce2ad845ee0a0abecb",
+      "bytes": 4318,
+      "sha256": "91e30cf9f7f8b64a679525cd2862300be553860ad0eab3d584b350e9573efe55",
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/dispatch.mjs"
+    },
+    "experiments/outbound-hosted/mlflow-dispatch.mjs": {
+      "blob": "f8a0a3ad21aecc4471891fbe108e51d336f6d5c4",
+      "bytes": 5404,
+      "sha256": "83971fab8efffcb5f8b1bba46c23587c719a01a29783e7506d0b90d09cb8a3fc",
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/mlflow-dispatch.mjs"
+    },
+    "experiments/outbound-hosted/mlflow-fixture-upgrade.sql": {
+      "blob": "53437f9568d389b5d5c9f24e4f65bd5c7d2dfa97",
+      "bytes": 3608,
+      "sha256": "db6c014b000ccd9b76b19603e79e7fb54d1c39405e2b7156619fce4cd268e1ec",
+      "source": "tests/aethersprite/fixtures/mlflow-worker/original/experiments/outbound-hosted/mlflow-fixture-upgrade.sql"
+    },
+    "experiments/outbound-hosted/mlflow-hint-order-upgrade.sql": {
+      "blob": "53123ecc84336c5ccf558fa3c3aac22887e76d5b",
+      "bytes": 563,
+      "sha256": "d17d57b116a121ae41279663cc7889cf402d8cb5d1eb5f3e04a2031d209071c8",
+      "source": "tests/aethersprite/fixtures/mlflow-worker/original/experiments/outbound-hosted/mlflow-hint-order-upgrade.sql"
+    },
+    "experiments/outbound-hosted/mlflow-legacy-schema.sql": {
+      "blob": "b03d0613b7750a8bbb927d29a3b08b7b5e0f30fb",
+      "bytes": 1247,
+      "sha256": "768f5545cc5ae7cb27be60c84d70b17c1d3f8e9cd7ba074e10cab9eeade1acd4",
+      "source": "tests/aethersprite/fixtures/mlflow-worker/original/experiments/outbound-hosted/mlflow-legacy-schema.sql"
+    },
+    "experiments/outbound-hosted/mlflow-profile.mjs": {
+      "blob": "b24ff0ec07d0b51c6e75a23056ec1c002a283da9",
+      "bytes": 864,
+      "sha256": "0b433f720a33214b88ec420eef4df87258b7f711bc4775b5293f7b1f69408d0d",
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/mlflow-profile.mjs"
+    },
+    "experiments/outbound-hosted/mlflow-retry.mjs": {
+      "blob": "ee983302215f27e9a4873bf6461dd3f6f5ef743f",
+      "bytes": 1278,
+      "sha256": "150a7c6afe681181e925d4a25cd0f24cd1593f63e29cf61ea225237571a65582",
+      "source": "workers/aethersprite--background/experiments/outbound-hosted/mlflow-retry.mjs"
+    },
+    "experiments/outbound-hosted/mlflow-store.mjs": {
+      "blob": "bd50ce8f3610769f652c418631f7c3a260a84c08",
+      "bytes": 16097,
+      "sha256": "b70c2f54864aa28b81b9c47d9e0d49c335620000a40c28c93e5e3fb8eb6a64d4",
+      "source": "workers/aethersprite--producer/experiments/outbound-hosted/mlflow-store.mjs"
+    },
+    "experiments/outbound-hosted/mlflow-store.sql": {
+      "blob": "95040acf9cd3b08cdff300a68eefbc8dcf01d949",
+      "bytes": 2173,
+      "sha256": "14b29bf58e49e465f54719e033bc8c8d4f50820ccec26e188a242b26206a7e96",
+      "source": "workers/aethersprite--mlflow-start-verifier/upstream/experiments/outbound-hosted/mlflow-store.sql"
+    },
+    "experiments/outbound-hosted/mlflow-worker-fixture.mjs": {
+      "blob": "45c6725bc24fd04e7ec104c3ef06a412389ffc5a",
+      "bytes": 28580,
+      "sha256": "c8494a398996bc560ceacef630836dea0f4d36e823b68bb9e1387f9d7f040a36",
+      "source": "tests/aethersprite/fixtures/mlflow-worker/original/experiments/outbound-hosted/mlflow-worker-fixture.mjs"
+    },
+    "experiments/outbound-hosted/observability.mjs": {
+      "blob": "8b9ecb1d889e3044d5da3ae095f1e938a516a1d2",
+      "bytes": 935,
+      "sha256": "2e93337f66e926cbf3bc75caa2dc5aae8116f526012d355540ea9d638f2af658",
+      "source": "workers/aethersprite--producer/experiments/outbound-hosted/observability.mjs"
+    },
+    "experiments/outbound-hosted/package-lock.json": {
+      "blob": "9fd9fa18b01b47597dcf1b04274ab29a42f9df3e",
+      "bytes": 74557,
+      "sha256": "fca0ee31525233a8146c4a3a529a3dbe734cac0998000998e8b395bfe75d0b93",
+      "source": "tests/aethersprite/fixtures/producer-background-postgres/original/experiments/outbound-hosted/package-lock.fixture.json"
+    },
+    "experiments/outbound-hosted/package.json": {
+      "blob": "dda200b25825410abb44c5bd54fceea087a9c118",
+      "bytes": 418,
+      "sha256": "9d42fdf8013c1542474bab3e7ec377d36ad2b41515cd2518445e1fb10eb42c72",
+      "source": "tests/aethersprite/fixtures/producer-background-postgres/original/experiments/outbound-hosted/package.fixture.json"
+    },
+    "experiments/outbound-hosted/producer.mjs": {
+      "blob": "dca343b745c32980d26c2d6b8069dfed14c57d1f",
+      "bytes": 6084,
+      "sha256": "cb7900bd6d1415bb48d6cf10523e4222edb5b42fb954f336c42923a17a376684",
+      "source": "workers/aethersprite--producer/experiments/outbound-hosted/producer.mjs"
+    },
+    "experiments/outbound-local/origin.mjs": {
+      "blob": "72ce761d27a36b8726738e05d411c9f531a3fa87",
+      "bytes": 9473,
+      "sha256": "12e8305f868531960844c231e281b6c37acf3e34a6227460e507faebe7ebef99",
+      "source": "workers/aethersprite--producer/experiments/outbound-local/origin.mjs"
+    },
+    "experiments/outbound-local/origin.sql": {
+      "blob": "9818c1b926f832c73e156e1b26355e2c8ed82914",
+      "bytes": 1667,
+      "sha256": "5d624a3971f58877feecfb7c55504d9e0c4c6f40b43f41b450239ef4c3661e29",
+      "source": "tests/aethersprite/fixtures/producer-background-postgres/original/experiments/outbound-local/origin.sql"
+    },
+    "experiments/outbound-local/signature.mjs": {
+      "blob": "7567c47c54b7ff6db8544b96b89e6368cf0807eb",
+      "bytes": 685,
+      "sha256": "569ea121b731a06c06d7c40e1e46f0ab4357d15163d35f4031bcecbfc2e8f442",
+      "source": "workers/aethersprite--background/experiments/outbound-local/signature.mjs"
+    }
+  },
+  "stage_parent": "6e96c958b98047ef39f8e8e160499d6f55f9462f"
+}
