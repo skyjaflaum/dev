@@ -1,0 +1,58 @@
+{
+  "donor": "fdf5afc0ed755a925680283030ae3af04acc052a",
+  "inputs": [
+    {
+      "source": "tests/tenjin/fixtures/p05-workerd/original/tests/p05/workerd.mjs.fixture",
+      "destination": "tests/p05/workerd.mjs",
+      "sha256": "e1647b40c8b62526b2bdcf4761a701cc991808f866fa2412c59c9d4e3d2baaa1"
+    },
+    {
+      "source": "tests/tenjin/fixtures/p05-workerd/LICENSE",
+      "destination": "LICENSE",
+      "sha256": "ac48f194e12438a2706bf7d92b671d659b08a1f19c77c5b9dfb6cdf7ef607c92"
+    },
+    {
+      "source": "workers/tenjin--core/workers/artifacts/grant.mjs",
+      "destination": "workers/artifacts/grant.mjs",
+      "sha256": "fc1da68139f606d5fe3c2ac8d938982f78c10d3b53e33ee790f5880d43ad8d24"
+    },
+    {
+      "source": "workers/tenjin--core/workers/core/artifacts.mjs",
+      "destination": "workers/core/artifacts.mjs",
+      "sha256": "cdb86631a4b1408abd3a0b8e9a2d1ccc7053ca5f5132a1151e8c46ddcebf1dcf"
+    },
+    {
+      "source": "workers/tenjin--core/workers/core/index.mjs",
+      "destination": "workers/core/index.mjs",
+      "sha256": "f2fc46d51f797f87ba208d91ffbdda1badd955a011169aa8de8caf5ac8fef001"
+    },
+    {
+      "source": "workers/tenjin--core/workers/core/registry.mjs",
+      "destination": "workers/core/registry.mjs",
+      "sha256": "d038be1b7fde5873c22c282b9281fcb95730e2bc6f6527f4fcbcfb8949b9098e"
+    },
+    {
+      "source": "workers/tenjin--core/workers/core/schema.sql",
+      "destination": "workers/core/schema.sql",
+      "sha256": "aa7dc9fbf8aaf3c5c27ce699e8bd1dabbb4e839a6b59e6b38921ba6f3aaae849"
+    },
+    {
+      "source": "workers/tenjin--core/workers/core/tracking.mjs",
+      "destination": "workers/core/tracking.mjs",
+      "sha256": "f4211b03b3848bf77a75a77eaf21d80df4f28828462d91581d74afe001a4e268"
+    },
+    {
+      "source": "workers/tenjin--gateway/workers/gateway/index.mjs",
+      "destination": "workers/gateway/index.mjs",
+      "sha256": "9e5c947269bddda3786c292e2bce416aacf866ccfce8be322ce8fa1a2ca56785"
+    },
+    {
+      "source": "workers/tenjin--core/workers/observability.mjs",
+      "destination": "workers/observability.mjs",
+      "sha256": "766f515a56fd523529be052948653361e4c5c19ba559eba41dd211a06289c6cb",
+      "mirrors": [
+        "workers/tenjin--gateway/workers/observability.mjs"
+      ]
+    }
+  ]
+}
