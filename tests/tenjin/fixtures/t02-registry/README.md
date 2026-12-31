@@ -1,0 +1,7 @@
+# Tenjin T02 Registry in Workerd
+
+This opt-in fixture preserves the original Tenjin T02 Registry driver and Python SDK oracle from `fdf5afc0ed755a925680283030ae3af04acc052a`. The driver starts Gateway, a synthetic post-commit response fault, and Core with disposable D1. It checks backfill and scoped search, Registry and local outbox rollback, concurrent version allocation, alias reads after grant withdrawal, and recovery after lost registered-model and model-version creation replies. Delivery assertions inspect local D1 outbox rows. The fixture starts no delivery sender.
+
+From the repository, run `python3 -IB tests/tenjin/fixtures/t02-registry/prepare-registry.py /absolute/private-scratch/fixture` to assemble the original paths and existing Worker inputs. The destination must be new and its parent must be owned by the runner and mode 0700. The assembler verifies every input against `input-pins.json` before writing. The dormant test sources carry a `.fixture` suffix and stay outside ordinary discovery.
+
+Inside the reviewed network-none Linux ARM64 environment, run `node tests/t02/workerd.mjs` from the assembled directory. Use locked Node 26.14.0, Miniflare 5.20261129.0-beta, Workerd 1.20261129.1 and CPython 3.12.13 with the included offline wheel lock. Set `MINIFLARE_MODULE` to the existing loopback-only adapter and `PYTHON` to the isolated Python launcher. Use synthetic local state and discard it during teardown.
