@@ -1,0 +1,192 @@
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import path from 'node:path'
+import { build } from 'esbuild'
+import { Miniflare, convertV4MiniflareOptions } from 'miniflare'
+
+const migrations = path.resolve('workers/deja--shared-api/upstream/apps/worker/migrations')
+const probeSource = path.resolve('workers/deja--probe/upstream/apps/probe/src')
+const scheduledTime = Date.parse('2026-11-01T09:30:59.900-08:00')
+const tick = Date.UTC(2026, 10, 1, 17, 30)
+const cutoff = Date.UTC(2026, 9, 18, 17, 30)
+const stale = [cutoff - 60_000, cutoff - 1]
+const retained = [cutoff, cutoff + 1]
+const persist = process.argv[2]
+assert.ok(persist)
+
+const { outputFiles: [bundle] } = await build({
+  stdin: {
+    resolveDir: probeSource,
+    contents: `
+      import probe from './index.ts'
+      const controller = { scheduledTime: ${scheduledTime} }
+      const purge = 'DELETE FROM http_check_results WHERE scheduled_at < ?'
+
+      function losePurgeReply(db) {
+        return {
+          batch: db.batch.bind(db),
+          prepare(sql) {
+            const statement = db.prepare(sql)
+            if (sql !== purge) return statement
+            return {
+              bind(...args) {
+                const bound = statement.bind(...args)
+                return {
+                  async run() {
+                    await bound.run()
+                    throw new Error('fixture-lost-purge-reply')
+                  },
+                }
+              },
+            }
+          },
+        }
+      }
+
+      export default {
+        async fetch(request, env) {
+          const fault = new URL(request.url).pathname
+          const DB = fault === '/lost-reply' ? losePurgeReply(env.DB) : env.DB
+          try {
+            await probe.scheduled(controller, { ...env, DB })
+            return Response.json({ outcome: 'complete' })
+          } catch (error) {
+            const reason = String(error)
+            if (fault === '/abort' && reason.includes('fixture-retention-abort')) {
+              return Response.json({ outcome: 'transaction-aborted' }, { status: 503 })
+            }
+            if (fault === '/lost-reply' && reason.includes('fixture-lost-purge-reply')) {
+              return Response.json({ outcome: 'reply-lost' }, { status: 503 })
+            }
+            throw error
+          }
+        },
+      }
+    `,
+  },
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  conditions: ['workerd', 'worker', 'browser'],
+  write: false,
+})
+
+function openWorker() {
+  return new Miniflare(convertV4MiniflareOptions({
+    host: '127.0.0.1',
+    modules: true,
+    script: bundle.text,
+    d1Databases: { DB: 'retention-fixture' },
+    resourcePersistencePath: persist,
+    bindings: { ENDPOINTS: '[]', CHANNELS_READY: 'false', ACTIONS_READY: 'false' },
+  }))
+}
+
+async function setup(db) {
+  // Apply the pinned Shared API schema using its storage contract test's SQL splitting.
+  const files = readdirSync(migrations).filter(name => name.endsWith('.sql')).sort()
+  for (const file of files) {
+    const sql = readFileSync(path.join(migrations, file), 'utf8').replace(/^\s*--[^\n]*$/gm, '')
+    const parts = sql.split(/(?=CREATE TRIGGER |DROP TRIGGER )/)
+    const statements = parts.shift().split(';').map(value => value.trim()).filter(Boolean)
+    statements.push(...parts.map(value => value.trim()).filter(Boolean))
+    await db.batch(statements.map(statement => db.prepare(statement)))
+  }
+  await db.batch([
+    db.prepare("INSERT INTO components(id,name,updated_at) VALUES ('component','Fixture',0)"),
+    db.prepare("INSERT INTO endpoint_registry(endpoint_id,fingerprint) VALUES ('endpoint','fixture')"),
+    db.prepare(`INSERT INTO http_checks(id,component_id,endpoint_id,enabled,interval_minutes,expected_status,last_scheduled_at)
+      VALUES ('check','component','endpoint',1,1,200,?)`).bind(tick),
+    db.prepare(`INSERT INTO notification_channels(id,name,endpoint_id,endpoint_fingerprint,vault_id,secret_id,created_at,updated_at)
+      VALUES ('channel','Fixture','endpoint','fixture',1,1,0,0)`),
+    db.prepare(`INSERT INTO worker_actions(id,name,endpoint_id,endpoint_fingerprint,vault_id,secret_id,trigger_status,created_at,updated_at)
+      VALUES ('action','Fixture','endpoint','fixture',1,1,'all',0,0)`),
+    db.prepare(`INSERT INTO notification_outbox
+      (id,channel_id,channel_version,check_id,check_version,scheduled_at,status,state,attempts,lease_token,lease_until,created_at,updated_at)
+      VALUES ('notice-pending','channel',1,'check',1,?,'down','pending',0,NULL,NULL,0,0),
+             ('notice-sending','channel',1,'check',1,?,'down','sending',1,'fixture-lease',?,0,0)`)
+      .bind(...stale, tick + 60_000),
+    db.prepare(`INSERT INTO worker_action_outbox
+      (id,action_id,action_version,check_id,check_version,scheduled_at,status,state,claimed_at,created_at,updated_at)
+      VALUES ('action-pending','action',1,'check',1,?,'down','pending',NULL,0,0),
+             ('action-executing','action',1,'check',1,?,'down','executing',?,0,0)`)
+      .bind(...stale, tick),
+  ])
+  await addResults(db, [...stale, ...retained])
+  return files.length
+}
+
+async function addResults(db, timestamps) {
+  await db.batch(timestamps.map(at => db.prepare(`INSERT INTO http_check_results
+    (check_id,config_version,scheduled_at,completed_at,status,http_status,latency_ms)
+    VALUES ('check',1,?,?,'up',200,1)`).bind(at, tick)))
+}
+
+async function snapshot(db) {
+  const query = async sql => (await db.prepare(sql).all()).results
+  return {
+    results: await query('SELECT scheduled_at,completed_at FROM http_check_results ORDER BY scheduled_at'),
+    notifications: await query('SELECT * FROM notification_outbox ORDER BY id'),
+    actions: await query('SELECT * FROM worker_action_outbox ORDER BY id'),
+    monitor: await query('SELECT * FROM http_checks ORDER BY id'),
+  }
+}
+
+async function runTick(worker, mode, status, outcome) {
+  const reply = await worker.dispatchFetch('http://retention-fixture.invalid' + mode)
+  const body = await reply.text()
+  assert.equal(reply.status, status, body.slice(0, 300))
+  assert.deepEqual(JSON.parse(body), { outcome })
+}
+
+async function withWorker(test) {
+  const worker = openWorker()
+  try {
+    return await test(worker, await worker.getD1Database('DB'))
+  } finally {
+    await worker.dispose()
+  }
+}
+
+const { before, migrationCount } = await withWorker(async (worker, db) => {
+  const migrationCount = await setup(db)
+  const before = await snapshot(db)
+  assert.deepEqual(before.results.map(row => row.scheduled_at), [...stale, ...retained])
+  assert.ok(before.results.every(row => row.completed_at === tick))
+  assert.deepEqual(before.notifications.map(row => row.state), ['pending', 'sending'])
+  assert.deepEqual(before.actions.map(row => row.state), ['executing', 'pending'])
+  await db.prepare(`CREATE TRIGGER fixture_interrupt BEFORE DELETE ON http_check_results
+    BEGIN SELECT CASE WHEN OLD.scheduled_at = ${stale[1]}
+      THEN RAISE(ABORT, 'fixture-retention-abort') END; END`).run()
+  await runTick(worker, '/abort', 503, 'transaction-aborted')
+  assert.deepEqual(await snapshot(db), before)
+  return { before, migrationCount }
+})
+
+const after = { ...before, results: before.results.filter(row => row.scheduled_at >= cutoff) }
+await withWorker(async (worker, db) => {
+  assert.deepEqual(await snapshot(db), before)
+  await db.prepare('DROP TRIGGER fixture_interrupt').run()
+  await runTick(worker, '/tick', 200, 'complete')
+  assert.deepEqual(await snapshot(db), after)
+  await runTick(worker, '/tick', 200, 'complete')
+  assert.deepEqual(await snapshot(db), after)
+
+  await addResults(db, stale)
+  assert.deepEqual(await snapshot(db), before)
+  await runTick(worker, '/lost-reply', 503, 'reply-lost')
+  assert.deepEqual(await snapshot(db), after)
+})
+
+await withWorker(async (worker, db) => {
+  assert.deepEqual(await snapshot(db), after)
+  await runTick(worker, '/tick', 200, 'complete')
+  assert.deepEqual(await snapshot(db), after)
+})
+
+console.log(JSON.stringify({
+  result: 'passed', migrationCount, utcCutoff: new Date(cutoff).toISOString(),
+  seededResults: before.results.length, retainedResults: after.results.length,
+  preservedNotifications: before.notifications.length, preservedActions: before.actions.length,
+  durableTransitions: 2, abortedPrecommit: 1, lostPostcommitReply: 1, restarted: 2, noOpReplays: 2,
+}))
