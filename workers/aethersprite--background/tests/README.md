@@ -193,7 +193,7 @@ node --permission --allow-fs-read=. --allow-fs-read=../../node_modules ./tests/r
 
 The exact `--safety` argument selects only `a failed receipt observer does not retry an acknowledged message` from [`mlflow-fixture-safety.test.mjs`](../experiments/outbound-hosted/mlflow-fixture-safety.test.mjs). It verifies in-process that acknowledgment occurs before receipt observation and that a failed observer does not retry the acknowledged message. The runner requires that exact case to pass and prints `Completed 1 pinned safety cases with zero fetch attempts` on success. Network, filesystem-write, and child-process permissions remain disabled. The selected case makes zero ambient fetch attempts, writes, or child-process calls.
 
-The donor file also contains a separate child-process URL-validation case. That case is excluded from this mode. Use the focused runner with `--safety` to run that single case locally. This local test result makes no deployment or hosted evidence claim.
+The donor file also contains a separate child-process URL-validation case. The `--safety` runner exercises only the receipt-observer case described above. The child-process case requires its own guarded harness. The receipt-observer check provides local evidence for the selected case.
 
 ## Loopback sender denial case
 
